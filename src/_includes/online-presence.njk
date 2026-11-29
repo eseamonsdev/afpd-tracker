@@ -1,0 +1,30 @@
+<div data-online-presence>
+  <div class="officer-filters" role="group" aria-label="Filter online presence" data-presence-filters hidden>
+    {% for category in ["All", "Photos", "Podcasts", "Articles", "Documents"] %}
+    <button class="officer-filter" type="button" data-presence-filter="{{ category | lower }}" aria-pressed="{{ 'true' if category == 'All' else 'false' }}" aria-controls="presence-table-{{ section.id | escape }}">{{ category }}</button>
+    {% endfor %}
+  </div>
+  <p role="status" data-presence-status hidden></p>
+  <div class="csv-table-scroll" tabindex="0" role="region" aria-label="Online presence entries">
+    <table class="csv-table online-presence-table" id="presence-table-{{ section.id | escape }}">
+      <thead><tr><th scope="col">Type</th><th scope="col">Item</th><th scope="col">Published</th></tr></thead>
+      <tbody>
+        {% for entry in section.contents %}
+        <tr data-presence-entry="{{ entry.categories | join(' ') | escape }}">
+          <td class="online-presence-type">{{ entry.type_label | escape }}</td>
+          <td>
+            <a href="{{ entry.source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ entry.source.label | escape }}</a>
+            {% if entry.source.description %}<p>{{ entry.source.description | escape }}</p>{% endif %}
+            {% if entry.archive %}
+            <p><a href="/records/{{ entry.archive.path | escape }}" target="_blank" rel="noopener noreferrer">Archived PDF</a>{% if entry.archive.archivedDate %} · Saved {{ entry.archive.archivedDate | formatArticleDate | escape }}{% endif %}</p>
+            {% if entry.archive_note %}<p class="online-presence-archive-note">{{ entry.archive_note | escape }}</p>{% endif %}
+            {% endif %}
+          </td>
+          <td>{% if entry.source.publishedDate %}<time datetime="{{ entry.source.publishedDate | escape }}">{{ entry.source.publishedDate | formatArticleDate | escape }}</time>{% else %}Date not listed{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p data-presence-empty hidden>No entries have been added in this category yet.</p>
+</div>

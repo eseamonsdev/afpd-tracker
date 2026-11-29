@@ -26,6 +26,11 @@ permalink: "{{ officerPage.url }}"
   <link rel="stylesheet" href="/css/officer-page.css">
   <link rel="stylesheet" href="/css/csv-table.css">
   <link rel="stylesheet" href="/css/radio-evidence.css">
+  {% for section in sections %}{% if section.display == "online-presence" %}
+  <link rel="stylesheet" href="/css/officers.css">
+  <link rel="stylesheet" href="/css/online-presence.css">
+  <script src="/js/online-presence-filters.js" defer></script>
+  {% endif %}{% endfor %}
   {%- if officerPage.photo %}
   <link rel="stylesheet" href="/css/profile-photo.css">
   {%- endif %}
@@ -139,12 +144,16 @@ permalink: "{{ officerPage.url }}"
             {% endif %}
 
             {% if section.contents and section.contents | length %}
+              {% if section.display == "online-presence" %}
+                {% include "online-presence.njk" %}
+              {% else %}
               <ul
                 class="tree"
                 aria-label="{{ section.title | escape }}"
               >
                 {{ renderNodes(section.contents) }}
               </ul>
+              {% endif %}
             {% endif %}{% if section.title == "Overview" and (alternateNames | length) > 0 %}
               {{ renderAlternateNames(alternateNames) }}{% endif %}
           </section>
