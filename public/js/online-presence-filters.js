@@ -2,6 +2,9 @@ document.querySelectorAll("[data-online-presence]").forEach((container) => {
   const filters = container.querySelector("[data-presence-filters]");
   const buttons = container.querySelectorAll("[data-presence-filter]");
   const entries = container.querySelectorAll("[data-presence-entry]");
+  const photos = container.querySelector("[data-presence-photos]");
+  const photoCount = container.querySelectorAll("[data-presence-photo]").length;
+  const table = container.querySelector("[data-presence-table]");
   const status = container.querySelector("[data-presence-status]");
   const empty = container.querySelector("[data-presence-empty]");
 
@@ -14,6 +17,11 @@ document.querySelectorAll("[data-online-presence]").forEach((container) => {
       entry.hidden = category !== "all" && !categories.includes(category);
       if (!entry.hidden) visibleCount += 1;
     });
+    if (table) table.hidden = visibleCount === 0;
+    if (photos) {
+      photos.hidden = category !== "all" && category !== "photos";
+      if (!photos.hidden) visibleCount += photoCount;
+    }
     buttons.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.presenceFilter === category));
     });

@@ -1,11 +1,31 @@
 <div data-online-presence>
   <div class="officer-filters" role="group" aria-label="Filter online presence" data-presence-filters hidden>
     {% for category in ["All", "Photos", "Podcasts", "Articles", "Documents"] %}
-    <button class="officer-filter" type="button" data-presence-filter="{{ category | lower }}" aria-pressed="{{ 'true' if category == 'All' else 'false' }}" aria-controls="presence-table-{{ section.id | escape }}">{{ category }}</button>
+    <button class="officer-filter" type="button" data-presence-filter="{{ category | lower }}" aria-pressed="{{ 'true' if category == 'All' else 'false' }}" aria-controls="presence-content-{{ section.id | escape }}">{{ category }}</button>
     {% endfor %}
   </div>
   <p role="status" data-presence-status hidden></p>
-  <div class="csv-table-scroll" tabindex="0" role="region" aria-label="Online presence entries">
+  <div id="presence-content-{{ section.id | escape }}">
+  {% if section.photos and section.photos | length %}
+  <section class="presence-photos" data-presence-photos aria-label="Collected photographs">
+    <h3>Photos</h3>
+    <p>{{ section.photos_description | escape }}</p>
+    <div class="presence-photo-grid">
+      {% for photo in section.photos %}
+      <figure class="presence-photo" data-presence-photo>
+        <a href="{{ photo.src | escape }}" target="_blank" rel="noopener noreferrer" aria-label="View full photo: {{ photo.alt | escape }}">
+          <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
+        </a>
+        <figcaption>
+          <p>Original source: <a href="{{ photo.source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ photo.source.label | escape }}</a></p>
+          {% if photo.source_note %}<p>{{ photo.source_note | escape }}</p>{% endif %}
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  <div data-presence-table class="csv-table-scroll" tabindex="0" role="region" aria-label="Online presence entries">
     <table class="csv-table online-presence-table" id="presence-table-{{ section.id | escape }}">
       <thead><tr><th scope="col">Type</th><th scope="col">Item</th><th scope="col">Published</th></tr></thead>
       <tbody>
@@ -29,6 +49,7 @@
         {% endfor %}
       </tbody>
     </table>
+  </div>
   </div>
   <p data-presence-empty hidden>No entries have been added in this category yet.</p>
 </div>
