@@ -38,6 +38,11 @@
   <link rel="stylesheet" href="/css/officer-page.css">
   <link rel="stylesheet" href="/css/csv-table.css">
   <link rel="stylesheet" href="/css/radio-evidence.css">
+  
+  <link rel="stylesheet" href="/css/officers.css">
+  <link rel="stylesheet" href="/css/online-presence.css">
+  <script src="/js/online-presence-filters.js" defer></script>
+  
   <link rel="stylesheet" href="/css/profile-photo.css">
 
   
@@ -150,7 +155,7 @@
               data-section-tab="photos-and-media"
               aria-controls="officer-section-photos-and-media"
             >
-              Photos and Media
+              Online Presence
             </button>
           
         </div>
@@ -222,6 +227,7 @@
             
 
             
+              
               <ul
                 class="tree"
                 aria-label="Employment"
@@ -348,6 +354,7 @@
       
     
               </ul>
+              
             
           </section>
         
@@ -358,65 +365,85 @@
             data-section-panel
           >
             <h2 id="officer-section-heading-photos-and-media">
-              Photos and Media
+              Online Presence
             </h2>
 
             
               <div class="officer-section-descriptions">
                 
-                  <p>The article and photographs of Officer Kadance Konecny (also known as Kadance N. St. Peter) published by theCHIVE were saved as a PDF on November 28, 2026, with advertising removed and the layout reformatted.</p>
+                  <p>These photographs, published features, and podcast appearances document Kadance N. St. Peter’s past online presence. Some original pages or accounts are no longer available.</p>
                 
               </div>
             
 
             
-              <ul
-                class="tree"
-                aria-label="Photos and Media"
-              >
-                
-      
+              
+                <div data-online-presence>
+  <div class="officer-filters" role="group" aria-label="Filter online presence" data-presence-filters hidden>
+    
+    <button class="officer-filter" type="button" data-presence-filter="all" aria-pressed="true" aria-controls="presence-table-photos-and-media">All</button>
+    
+    <button class="officer-filter" type="button" data-presence-filter="photos" aria-pressed="false" aria-controls="presence-table-photos-and-media">Photos</button>
+    
+    <button class="officer-filter" type="button" data-presence-filter="podcasts" aria-pressed="false" aria-controls="presence-table-photos-and-media">Podcasts</button>
+    
+    <button class="officer-filter" type="button" data-presence-filter="articles" aria-pressed="false" aria-controls="presence-table-photos-and-media">Articles</button>
+    
+    <button class="officer-filter" type="button" data-presence-filter="documents" aria-pressed="false" aria-controls="presence-table-photos-and-media">Documents</button>
+    
+  </div>
+  <p role="status" data-presence-status hidden></p>
+  <div class="csv-table-scroll" tabindex="0" role="region" aria-label="Online presence entries">
+    <table class="csv-table online-presence-table" id="presence-table-photos-and-media">
+      <thead><tr><th scope="col">Type</th><th scope="col">Item</th><th scope="col">Published</th></tr></thead>
+      <tbody>
         
-          <li class="tree-row">
+        <tr data-presence-entry="photos articles">
+          <td class="online-presence-type">Photo feature</td>
+          <td>
+            <a href="https://thechive.com/military/swat-team-girllooks-like-a-victoria-secret-model-32-hq-photos/" target="_blank" rel="noopener noreferrer">theCHIVE — Kadance Konecny photo gallery (August 30, 2024)</a>
             
-      
-            <svg
-              class="icon news-icon"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 5.25h13.5v14H5.75A1.75 1.75 0 0 1 4 17.5z"/>
-              <path d="M17.5 8H20v9.5a1.75 1.75 0 0 1-1.75 1.75"/>
-              <path d="M7 8.25h4v3H7z"/>
-              <path d="M13 8.5h2"/>
-              <path d="M13 11h2"/>
-              <path d="M7 14.25h8"/>
-              <path d="M7 16.75h8"/>
-            </svg>
-      
-    
-
-            <span class="tree-document-links"><a
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://thechive.com/military/swat-team-girllooks-like-a-victoria-secret-model-32-hq-photos/"
-            >
-              theCHIVE — Kadance Konecny photo gallery (August 30, 2024)
-            </a>
-              <small class="tree-original-source">
-                <a href="/records/thechive/kadance-n-konecny-chive-gallery-snapshot-2026-11-28.pdf" target="_blank" rel="noopener noreferrer">Archived PDF (November 28, 2026)</a>
-              </small>
-            </span>
-          </li>
+            <p>Photo gallery featuring Kadance Konecny, also known as Kadance N. St. Peter, with images credited to Instagram @ofc_kk.</p>
+            
+            <p><a href="/records/thechive/kadance-n-konecny-chive-gallery-snapshot-2026-11-28.pdf" target="_blank" rel="noopener noreferrer">Archived PDF</a> · Saved November 28, 2026</p>
+            <p class="online-presence-archive-note">Advertising was removed and the layout was reformatted. The PDF preserves all 38 photographs from the supplied print capture in their original order, with one photograph per page.</p>
+            
+          </td>
+          <td><time datetime="2024-08-30">August 30, 2024</time></td>
+        </tr>
         
-      
-    
-              </ul>
+        <tr data-presence-entry="podcasts">
+          <td class="online-presence-type">Podcast</td>
+          <td>
+            <a href="https://www.ivoox.com/en/gf-302-8211-a-different-path-audios-mp3_rf_111162843_1.html" target="_blank" rel="noopener noreferrer">Gun Funny — Episode 302: A Different Path</a>
+            
+            <p>Ava Flanell interviews Kadance Konecny, also known as Officer KK, on Gun Funny.</p>
+            
+          </td>
+          <td><time datetime="2023-06-26">June 26, 2023</time></td>
+        </tr>
+        
+        <tr data-presence-entry="podcasts">
+          <td class="online-presence-type">Podcast</td>
+          <td>
+            <a href="https://media.afpd-accountability.com/officer-media/kadance-n-st-peter/audio/2020-10-05-off-duty-podcast-ep-20.mp3" target="_blank" rel="noopener noreferrer">The Off Duty Podcast — Episode 20: I&#39;m Going to Run With It as Far as I Possibly Can — Officer KK</a>
+            
+            <small class="tree-original-source"><a href="https://music.amazon.in/podcasts/b226c42d-3ab7-4a85-bd92-858ae0c731c2/episodes/40d38159-dd7f-45c9-88c8-1f455dc8626c/the-off-duty-podcast---law-enforcement-ep-20---i%27m-going-to-run-with-it-as-far-as-i-possibly-can---officer-kk" target="_blank" rel="noopener noreferrer">Original episode listing (Amazon Music)</a></small>
+            
+            
+            <p>Officer KK discusses entering law enforcement, her personal transformation, and reactions to her social media presence.</p>
+            
+          </td>
+          <td>Date not listed</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  <p data-presence-empty hidden>No entries have been added in this category yet.</p>
+</div>
+
+              
             
           </section>
         
