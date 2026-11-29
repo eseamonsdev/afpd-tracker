@@ -14,6 +14,10 @@
           <td class="online-presence-type">{{ entry.type_label | escape }}</td>
           <td>
             <a href="{{ entry.source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ entry.source.label | escape }}</a>
+            {% if entry.source.originalSource %}
+            <small class="tree-original-source"><a href="{{ entry.source.originalSource.url | escape }}" target="_blank" rel="noopener noreferrer">{{ entry.source.originalSource.label | escape }}</a></small>
+            {% if entry.source.originalSource.note %}<small class="tree-source-note">{{ entry.source.originalSource.note | escape }}</small>{% endif %}
+            {% endif %}
             {% if entry.source.description %}<p>{{ entry.source.description | escape }}</p>{% endif %}
             {% if entry.archive %}
             <p><a href="/records/{{ entry.archive.path | escape }}" target="_blank" rel="noopener noreferrer">Archived PDF</a>{% if entry.archive.archivedDate %} · Saved {{ entry.archive.archivedDate | formatArticleDate | escape }}{% endif %}</p>
