@@ -95,6 +95,7 @@
     {% endmacro %}
 
     {% macro renderTextSegment(segment) -%}
+      {%- if segment.url and segment.format != "link" -%}<a target="{% if segment["same-tab"] == true %}_self{% else %}_blank{% endif %}" rel="noopener noreferrer" href="{{ segment.url | escape }}">{%- endif -%}
       {%- if segment.format == "bold" -%}
         <strong>{{ segment.text | escape }}</strong>
       {%- elseif segment.format == "italic" -%}
@@ -106,6 +107,7 @@
       {%- else -%}
         {{ segment.text | escape }}
       {%- endif -%}
+      {%- if segment.url and segment.format != "link" -%}</a>{%- endif -%}
     {%- endmacro %}
 
     {% macro renderExpandableSection(node) %}
