@@ -1,9 +1,10 @@
-// Expose only named officer portraits and generated thumbnails.
+// Expose only named officer portraits, generated thumbnails, and gallery images.
 export async function r2OfficerPhoto(request, bucket) {
   const path = new URL(request.url).pathname;
   const thumbnail = /^\/officer-photos\/thumbnails\/[a-z0-9]+(?:-[a-z0-9]+)*-thumbnail\.webp$/.test(path);
   const portrait = /^\/officer-photos\/[a-z0-9]+(?:-[a-z0-9]+)*-photo\.(?:jpe?g|png|webp)$/.test(path);
-  if (!bucket || !(thumbnail || portrait)) return null;
+  const gallery = /^\/officer-media\/[a-z0-9]+(?:-[a-z0-9]+)*\/photos\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:jpe?g|png|webp)$/.test(path);
+  if (!bucket || !(thumbnail || portrait || gallery)) return null;
   if (!["GET", "HEAD"].includes(request.method)) return new Response(null, {status: 405, headers: {Allow: "GET, HEAD"}});
   const object = await bucket.get(path.slice(1));
   if (!object) return null;

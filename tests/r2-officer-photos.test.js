@@ -25,3 +25,30 @@ test('serves only generated thumbnails from R2 on the site origin', async () => 
   assert.equal(await r2OfficerPhoto(new Request('https://staging.example.com/officer-photos/private.jpg'), bucket), null);
   assert.equal(await r2OfficerPhoto(new Request('https://staging.example.com/officer-photos/thumbnails/../private.webp'), bucket), null);
 });
+
+test('serves gallery images through the website while keeping other media private', async () => {
+  const path = '/officer-media/kadance-n-st-peter/photos/kadance-n-st-peter-the-chive-gallery-38.jpeg';
+  const galleryBucket = {
+    async get(key) {
+      assert.equal(key, path.slice(1));
+      return {body: 'jpeg', size: 4, httpEtag: '"gallery"'};
+    }
+  };
+  const image = await r2OfficerPhoto(new Request(`https://staging.example.com${path}`), galleryBucket);
+  assert.equal(image.status, 200);
+  assert.equal(image.headers.get('Content-Type'), 'image/jpeg');
+  assert.equal(await image.text(), 'jpeg');
+  const head = await r2OfficerPhoto(new Request(`https://staging.example.com${path}`, {method: 'HEAD'}), galleryBucket);
+  assert.equal(head.body, null);
+  assert.equal(head.headers.get('Content-Length'), '4');
+  assert.equal((await r2OfficerPhoto(new Request(`https://staging.example.com${path}`, {method: 'POST'}), galleryBucket)).status, 405);
+  assert.equal(await r2OfficerPhoto(new Request(`https://staging.example.com${path}`), {get: async () => null}), null);
+  for (const invalid of [
+    '/officer-media/kadance-n-st-peter/private.jpg',
+    '/officer-media/kadance-n-st-peter/photos/private/document.jpg',
+    '/officer-media/kadance-n-st-peter/photos/gallery.pdf',
+    '/officer-media/kadance-n-st-peter/photos/%2e%2e%2fprivate.jpg'
+  ]) {
+    assert.equal(await r2OfficerPhoto(new Request(`https://staging.example.com${invalid}`), galleryBucket), null);
+  }
+});
