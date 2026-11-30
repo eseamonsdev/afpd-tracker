@@ -19,7 +19,7 @@ const descriptions = {
 };
 
 if (filters && description && buttons.length) {
-  let activeFilter = "key";
+  let activeFilter = "all";
 
   function showFilter(filter) {
     if (!Object.hasOwn(descriptions, filter)) {
@@ -70,7 +70,7 @@ if (filters && description && buttons.length) {
     });
   });
 
-  showFilter("key");
+  showFilter("all");
   filters.hidden = false;
   if (searchInput && searchContainer) {
     searchInput.addEventListener("input", () => showFilter(activeFilter));
