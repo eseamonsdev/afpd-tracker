@@ -140,7 +140,7 @@
                   <path d="M2.75 6.5h7l2 2h9.5v11.75H2.75z"/>
                   <path d="M2.75 6.5V4.75h7l2 2h9.5V8.5"/>
                 </svg>
-                {% if node.labelSegments %}{% for segment in node.labelSegments %}{{ renderTextSegment(segment) }}{% endfor %}{% else %}{{ node.label | escape }}{% endif %}
+                {{ node.label | escape }}
               </summary>
 
               <ul>
