@@ -14,12 +14,12 @@ document.querySelectorAll("[data-online-presence]").forEach((container) => {
     let visibleCount = 0;
     entries.forEach((entry) => {
       const categories = entry.dataset.presenceEntry.split(/\s+/);
-      entry.hidden = category !== "all" && !categories.includes(category);
+      entry.hidden = !categories.includes(category);
       if (!entry.hidden) visibleCount += 1;
     });
     if (table) table.hidden = visibleCount === 0;
     if (photos) {
-      photos.hidden = category !== "all" && category !== "photos";
+      photos.hidden = category !== "photos";
       if (!photos.hidden) visibleCount += photoCount;
     }
     buttons.forEach((button) => {
@@ -29,10 +29,20 @@ document.querySelectorAll("[data-online-presence]").forEach((container) => {
     empty.hidden = visibleCount !== 0;
   }
 
-  buttons.forEach((button) => {
+  const availableButtons = [...buttons].filter((button) => {
+    const category = button.dataset.presenceFilter;
+    const hasEntries = [...entries].some((entry) =>
+      entry.dataset.presenceEntry.split(/\s+/).includes(category)
+    );
+    const hasPhotos = category === "photos" && photoCount > 0;
+    button.hidden = !hasEntries && !hasPhotos;
+    return !button.hidden;
+  });
+
+  availableButtons.forEach((button) => {
     button.addEventListener("click", () => showCategory(button.dataset.presenceFilter));
   });
-  showCategory("all");
-  filters.hidden = false;
+  showCategory(availableButtons[0]?.dataset.presenceFilter ?? "photos");
+  filters.hidden = availableButtons.length === 0;
   status.hidden = false;
 });

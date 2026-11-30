@@ -1,7 +1,7 @@
 <div data-online-presence>
   <div class="officer-filters" role="group" aria-label="Filter online presence" data-presence-filters hidden>
-    {% for category in ["All", "Photos", "Podcasts", "Articles", "Documents"] %}
-    <button class="officer-filter" type="button" data-presence-filter="{{ category | lower }}" aria-pressed="{{ 'true' if category == 'All' else 'false' }}" aria-controls="presence-content-{{ section.id | escape }}">{{ category }}</button>
+    {% for category in ["Photos", "Podcasts", "Articles", "Documents"] %}
+    <button class="officer-filter" type="button" data-presence-filter="{{ category | lower }}" aria-pressed="{{ 'true' if category == 'Photos' else 'false' }}" aria-controls="presence-content-{{ section.id | escape }}">{{ category }}</button>
     {% endfor %}
   </div>
   <p role="status" data-presence-status hidden></p>
