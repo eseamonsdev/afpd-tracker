@@ -1,5 +1,5 @@
-{% macro renderMediaCoverage(articles, label) %}
-<ul class="media-coverage-list" aria-label="{{ label | escape }}">
+{% macro renderMediaCoverage(articles, label, isRoot=false) %}
+<ul class="{% if isRoot %}tree {% endif %}media-coverage-list" aria-label="{{ label | escape }}">
   {% for article in articles %}
     {% if article.type == "folder" %}
     <li class="media-coverage-group">
@@ -26,4 +26,4 @@
   {% endfor %}
 </ul>
 {% endmacro %}
-{{ renderMediaCoverage(section.contents, section.title) }}
+{{ renderMediaCoverage(section.contents, section.title, true) }}
