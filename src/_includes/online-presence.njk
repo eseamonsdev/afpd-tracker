@@ -18,10 +18,12 @@
         <a href="{{ photo.src | escape }}" target="_blank" rel="noopener noreferrer" aria-label="View full photo: {{ photo.alt | escape }}">
           <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
         </a>
+        {% if photo.source or photo.source_note %}
         <figcaption>
-          <p>Original source: {% if photo.source.url %}<a href="{{ photo.source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ photo.source.label | escape }}</a>{% else %}{{ photo.source.label | escape }}{% endif %}</p>
+          {% if photo.source %}<p>Original source: {% if photo.source.url %}<a href="{{ photo.source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ photo.source.label | escape }}</a>{% else %}{{ photo.source.label | escape }}{% endif %}</p>{% endif %}
           {% if photo.source_note %}<p>{{ photo.source_note | escape }}</p>{% endif %}
         </figcaption>
+        {% endif %}
       </figure>
       {% endfor %}
     </div>
