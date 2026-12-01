@@ -1,0 +1,737 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796017942.m4a": {
+      "index": 1001,
+      "epoch": 1796017942,
+      "sha256": "be06394e889b54bb87647bbee6aa42af56da3fa58f249bf13d618f8286245b87",
+      "passes": {
+        "original": {
+          "text": "396 south, 170 west, 396 south, 170 west. There's a car parked on 400 south. There's locations and unknown type, possible silver sedan parked in front of the ARP's truck. The light turn on and it looks occupied, but the car alarm is going off every 30 minutes or so.",
+          "prompt": null,
+          "duration_seconds": 19.456,
+          "token_limit": 180,
+          "token_count": 75,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.46,
+              "text": " 396 south, 170 west, 396 south, 170 west.",
+              "avg_logprob": -0.40759424629964325,
+              "no_speech_prob": 0.01142201665788889,
+              "compression_ratio": 1.453551912568306
+            },
+            {
+              "start": 5.46,
+              "end": 8.540000000000001,
+              "text": " There's a car parked on 400 south.",
+              "avg_logprob": -0.40759424629964325,
+              "no_speech_prob": 0.01142201665788889,
+              "compression_ratio": 1.453551912568306
+            },
+            {
+              "start": 8.540000000000001,
+              "end": 11.22,
+              "text": " There's locations and unknown type,",
+              "avg_logprob": -0.40759424629964325,
+              "no_speech_prob": 0.01142201665788889,
+              "compression_ratio": 1.453551912568306
+            },
+            {
+              "start": 11.22,
+              "end": 14.66,
+              "text": " possible silver sedan parked in front of the ARP's truck.",
+              "avg_logprob": -0.40759424629964325,
+              "no_speech_prob": 0.01142201665788889,
+              "compression_ratio": 1.453551912568306
+            },
+            {
+              "start": 14.66,
+              "end": 16.38,
+              "text": " The light turn on and it looks occupied,",
+              "avg_logprob": -0.40759424629964325,
+              "no_speech_prob": 0.01142201665788889,
+              "compression_ratio": 1.453551912568306
+            },
+            {
+              "start": 16.38,
+              "end": 19.86,
+              "text": " but the car alarm is going off every 30 minutes or so.",
+              "avg_logprob": -0.40759424629964325,
+              "no_speech_prob": 0.01142201665788889,
+              "compression_ratio": 1.453551912568306
+            }
+          ]
+        },
+        "filtered": {
+          "text": "396 South, 170 West, 396 South, 170 West, the car parked on 400 Cal, this location is some unknown type, possible silver sedan, parked in front of the ARP's truck, the light you're on and it looks occupied but the car alarm is going off every 30 minutes or so.",
+          "prompt": null,
+          "duration_seconds": 19.456,
+          "token_limit": 180,
+          "token_count": 68,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.24,
+              "text": " 396 South, 170 West, 396 South, 170 West, the car parked on 400 Cal, this location is",
+              "avg_logprob": -0.5024159302314123,
+              "no_speech_prob": 0.01905592903494835,
+              "compression_ratio": 1.300751879699248
+            },
+            {
+              "start": 10.24,
+              "end": 15.0,
+              "text": " some unknown type, possible silver sedan, parked in front of the ARP's truck, the light",
+              "avg_logprob": -0.5024159302314123,
+              "no_speech_prob": 0.01905592903494835,
+              "compression_ratio": 1.300751879699248
+            },
+            {
+              "start": 15.0,
+              "end": 18.92,
+              "text": " you're on and it looks occupied but the car alarm is going off every 30 minutes or so.",
+              "avg_logprob": -0.4012027382850647,
+              "no_speech_prob": 0.003253071801736951,
+              "compression_ratio": 1.0617283950617284
+            }
+          ]
+        },
+        "context": {
+          "text": "396 south, 170 west. 396 south, 170 west. There's a car parked on 400 south. There's locations and unknown type, possible silver sedan, parking from the ARP's truck. The light You're on and it looks occupied, but the car alarm is going off every 30 minutes or so.",
+          "prompt": "5J36, help is suspicious. But",
+          "duration_seconds": 19.456,
+          "token_limit": 180,
+          "token_count": 73,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.88,
+              "text": " 396 south, 170 west. 396 south, 170 west. There's a car parked on 400 south. There's",
+              "avg_logprob": -0.45730450868606565,
+              "no_speech_prob": 0.047599416226148605,
+              "compression_ratio": 1.3358778625954197
+            },
+            {
+              "start": 8.88,
+              "end": 15.0,
+              "text": " locations and unknown type, possible silver sedan, parking from the ARP's truck. The light",
+              "avg_logprob": -0.45730450868606565,
+              "no_speech_prob": 0.047599416226148605,
+              "compression_ratio": 1.3358778625954197
+            },
+            {
+              "start": 15.0,
+              "end": 17.04,
+              "text": " You're on and it looks occupied, but the car alarm",
+              "avg_logprob": -0.3742782255777946,
+              "no_speech_prob": 0.007550722453743219,
+              "compression_ratio": 1.0481927710843373
+            },
+            {
+              "start": 17.04,
+              "end": 20.16,
+              "text": " is going off every 30 minutes or so.",
+              "avg_logprob": -0.3742782255777946,
+              "no_speech_prob": 0.007550722453743219,
+              "compression_ratio": 1.0481927710843373
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796018549.m4a": {
+      "index": 1002,
+      "epoch": 1796018549,
+      "sha256": "bc2179f446c196ed8a489ce94cd3ff182a991da4b485804d97ac1c754794ddb0",
+      "passes": {
+        "original": {
+          "text": "AT&T J23 traffic",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.84,
+              "text": " AT&T J23 traffic",
+              "avg_logprob": -0.9659068849351671,
+              "no_speech_prob": 0.012712751515209675,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "H and J23 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.88,
+              "text": " H and J23 traffic.",
+              "avg_logprob": -0.9384583367241753,
+              "no_speech_prob": 0.014973298646509647,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "AT&T J23 traffic",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.84,
+              "text": " AT&T J23 traffic",
+              "avg_logprob": -0.9659068849351671,
+              "no_speech_prob": 0.012712751515209675,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796018552.m4a": {
+      "index": 1003,
+      "epoch": 1796018552,
+      "sha256": "297490d321fbaa83fb875d63503ef0ab0c9aee096180a55e704ec0d3713a61a6",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.6343998511632284,
+              "no_speech_prob": 0.09877290576696396,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.7439810534318289,
+              "no_speech_prob": 0.10353142768144608,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead",
+          "prompt": "AT&T J23 traffic",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead",
+              "avg_logprob": -0.8207905769348145,
+              "no_speech_prob": 0.05788364261388779,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796018562.m4a": {
+      "index": 1004,
+      "epoch": 1796018562,
+      "sha256": "c7fed092d6ac30e53efa1e817c6444e6a54d68379101ebc008f680d755655b23",
+      "passes": {
+        "original": {
+          "text": "Denver.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Denver.",
+              "avg_logprob": -1.1876495361328125,
+              "no_speech_prob": 0.08421876281499863,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Pembroke.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Pembroke.",
+              "avg_logprob": -1.0077415853738785,
+              "no_speech_prob": 0.051401011645793915,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Denver.",
+          "prompt": "AT&T J23 traffic Go ahead.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Denver.",
+              "avg_logprob": -0.850306510925293,
+              "no_speech_prob": 0.009868755005300045,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796018790.m4a": {
+      "index": 1005,
+      "epoch": 1796018790,
+      "sha256": "81b76aed09fb4a2b1727a4a2f86739789d3dbef7f47efd6b3907ed9a7f0e6897",
+      "passes": {
+        "original": {
+          "text": "18J23 closed up.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 18J23 closed up.",
+              "avg_logprob": -0.8071634504530165,
+              "no_speech_prob": 0.02625897526741028,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J23 first up.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 18J23 first up.",
+              "avg_logprob": -0.825834698147244,
+              "no_speech_prob": 0.019867200404405594,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "18J23 closed up.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 18J23 closed up.",
+              "avg_logprob": -0.8071634504530165,
+              "no_speech_prob": 0.02625897526741028,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796018794.m4a": {
+      "index": 1006,
+      "epoch": 1796018794,
+      "sha256": "3e6a0e13c5334636ac10e274cc4cf1b8cdb014f8f5fde056319dfc7b97791f5e",
+      "passes": {
+        "original": {
+          "text": "10-4",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 10-4",
+              "avg_logprob": -1.2041644255320232,
+              "no_speech_prob": 0.04014290124177933,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Can't work.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can't work.",
+              "avg_logprob": -1.026881320135934,
+              "no_speech_prob": 0.01367245428264141,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4.",
+          "prompt": "18J23 closed up.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.9576057365962437,
+              "no_speech_prob": 0.023431481793522835,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796018907.m4a": {
+      "index": 1007,
+      "epoch": 1796018907,
+      "sha256": "97629ee8b843b258e6aa17bb3d069e0607f2768044f3054f507c594b850424ef",
+      "passes": {
+        "original": {
+          "text": "5J34, copy, trespass in progress.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J34, copy, trespass in progress.",
+              "avg_logprob": -0.46873822579017055,
+              "no_speech_prob": 0.01598172076046467,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G34, copy, trespass in progress.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5G34, copy, trespass in progress.",
+              "avg_logprob": -0.615434481547429,
+              "no_speech_prob": 0.018942072987556458,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        },
+        "context": {
+          "text": "5J34, copy, trespass in progress.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J34, copy, trespass in progress.",
+              "avg_logprob": -0.46873822579017055,
+              "no_speech_prob": 0.01598172076046467,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796018912.m4a": {
+      "index": 1008,
+      "epoch": 1796018912,
+      "sha256": "96c69963a18c82c3d1eeacdaf369f6a288edf4061bb91350eed2b8e21b6c07b6",
+      "passes": {
+        "original": {
+          "text": "Good.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Good.",
+              "avg_logprob": -0.7347251415252686,
+              "no_speech_prob": 0.18283645808696747,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Good.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Good.",
+              "avg_logprob": -0.6790536880493164,
+              "no_speech_prob": 0.10432978719472885,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Good.",
+          "prompt": "5J34, copy, trespass in progress.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Good.",
+              "avg_logprob": -0.5963288307189941,
+              "no_speech_prob": 0.15799033641815186,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796018913.m4a": {
+      "index": 1009,
+      "epoch": 1796018913,
+      "sha256": "5af550fe5d8f4144bd248df28868ee6ac17cdefabe0808dd7215827077a8c79b",
+      "passes": {
+        "original": {
+          "text": "So we hit the 7-11, 109 East Main Street, 109 East Main Street. Our piece of employee said there's a 30-year-old white male that's intoxicated, locked himself in the bathroom, won't come out, he's been in there for over an hour.",
+          "prompt": null,
+          "duration_seconds": 13.824,
+          "token_limit": 135,
+          "token_count": 64,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " So we hit the 7-11, 109 East Main Street, 109 East Main Street.",
+              "avg_logprob": -0.25161373431865985,
+              "no_speech_prob": 0.015928491950035095,
+              "compression_ratio": 1.4074074074074074
+            },
+            {
+              "start": 5.0,
+              "end": 10.0,
+              "text": " Our piece of employee said there's a 30-year-old white male that's intoxicated,",
+              "avg_logprob": -0.25161373431865985,
+              "no_speech_prob": 0.015928491950035095,
+              "compression_ratio": 1.4074074074074074
+            },
+            {
+              "start": 10.0,
+              "end": 13.0,
+              "text": " locked himself in the bathroom, won't come out, he's been in there for over an hour.",
+              "avg_logprob": -0.25161373431865985,
+              "no_speech_prob": 0.015928491950035095,
+              "compression_ratio": 1.4074074074074074
+            }
+          ]
+        },
+        "filtered": {
+          "text": "To be at the 7-11, 109 East Main Street, 109 East Main Street, our piece of employee says there's a 30 year old white male that's intoxicated, locked himself in the bathroom, won't come out, he's been in there for over an hour.",
+          "prompt": null,
+          "duration_seconds": 13.824,
+          "token_limit": 135,
+          "token_count": 58,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 13.0,
+              "text": " To be at the 7-11, 109 East Main Street, 109 East Main Street, our piece of employee says there's a 30 year old white male that's intoxicated, locked himself in the bathroom, won't come out, he's been in there for over an hour.",
+              "avg_logprob": -0.2898975055096513,
+              "no_speech_prob": 0.021091479808092117,
+              "compression_ratio": 1.4367088607594938
+            }
+          ]
+        },
+        "context": {
+          "text": "711, 109 East Main Street, 109 East Main Street. Our piece of employee said there's a 30 year old white male that's intoxicated, locked himself in the bathroom, won't come out, he's been in there for over an hour.",
+          "prompt": "5J34, copy, trespass in progress. Good.",
+          "duration_seconds": 13.824,
+          "token_limit": 135,
+          "token_count": 53,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 13.0,
+              "text": " 711, 109 East Main Street, 109 East Main Street. Our piece of employee said there's a 30 year old white male that's intoxicated, locked himself in the bathroom, won't come out, he's been in there for over an hour.",
+              "avg_logprob": -0.2577759739425447,
+              "no_speech_prob": 0.012626642361283302,
+              "compression_ratio": 1.3831168831168832
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796018928.m4a": {
+      "index": 1010,
+      "epoch": 1796018928,
+      "sha256": "213b77825de2dcae78e13e556dfa58562a9ecf0c5a57c324a73a36b2c0beae95",
+      "passes": {
+        "original": {
+          "text": "Help.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Help.",
+              "avg_logprob": -0.8263130187988281,
+              "no_speech_prob": 0.17734265327453613,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Help.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Help.",
+              "avg_logprob": -0.7218431949615478,
+              "no_speech_prob": 0.1177801713347435,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Help.",
+          "prompt": "5J34, copy, trespass in progress. Good. So we hit the 7-11, 109 East Main Street, 109 East Main Street. Our piece of employee said there's a 30-year-old white male that's intoxicated, locked himself in the bathroom, won't come out, he's been in there for over an hour.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Help.",
+              "avg_logprob": -0.6809419155120849,
+              "no_speech_prob": 0.11775200068950653,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  }
+}
