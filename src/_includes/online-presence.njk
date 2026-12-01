@@ -10,7 +10,7 @@
   <div id="presence-content-{{ section.id | escape }}">
   {% if section.photos and section.photos | length %}
   <section class="presence-photos" data-presence-photos aria-label="Collected photographs">
-    <h3>Photos</h3>
+    {% if section.title != "Photos" %}<h3>Photos</h3>{% endif %}
     <p>{{ section.photos_description | escape }}</p>
     <div class="presence-photo-grid">
       {% for photo in section.photos %}
