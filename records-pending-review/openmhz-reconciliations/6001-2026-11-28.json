@@ -1,0 +1,2319 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-28",
+  "talkgroup": 6001,
+  "method": "Editorial comparison of all original, filtered and context-assisted ASR outputs, segment confidence and neighboring calls, using the saved local vocabulary and reference examples. No direct audio-listening verification or target-clip phonetic embedding comparison. Unresolved alternatives and unintelligible spans remain marked. Existing transcripts, notes and human verification flags preserved.",
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": [
+    {
+      "index": 1,
+      "original_filename": "dcfems-6001-1795849811.m4a",
+      "epoch": 1795849811,
+      "sha256": "6f5e65f4b5f7bdaea69d2fa788f1842e7d77fee0c44b2831b39aca6072079672",
+      "passes": {
+        "original": "I'm going to swing through real quick and make sure we don't have any company. It looks like we have a light SUV at the Quelco, which is in the upper parking, which is across the street from Temple.",
+        "filtered": "Let me swing through real quick and make sure we don't have any company. It looks like we have a light SUV at the Quelco which is in the upper parking which is across the street from the temple.",
+        "context": "I'm going to swing through real quick and make sure we don't have any company. It looks like we have a light SUV at the Quelco, which is in the upper parking, which is across the street from Temple."
+      },
+      "transcript": "I'm going to swing through real quick and make sure we don't have any company. It looks like we have a light SUV at the [unclear], which is in the upper parking, which is across the street from the temple.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 2,
+      "original_filename": "dcfems-6001-1795849824.m4a",
+      "epoch": 1795849824,
+      "sha256": "bd847f7f688900aa2973161c225d01d238b8244c4ed3699a4db19b04516b04a0",
+      "passes": {
+        "original": "It is parked on the south side facing the pavilion.",
+        "filtered": "it is parked on the south side facing the pavilion",
+        "context": "It is parked on the south side facing the pavilion."
+      },
+      "transcript": "It is parked on the south side facing the pavilion.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 3,
+      "original_filename": "dcfems-6001-1795849839.m4a",
+      "epoch": 1795849839,
+      "sha256": "12a7a02c37eb0b11a42dac177c6c795f063629b4a10433a5ced90509ff07c571",
+      "passes": {
+        "original": "And that is unsuspecting, I believe. I don't believe that they're going to be involved at all.",
+        "filtered": "And that is unsuspecting, I believe. I don't believe that they're going to be involved at all.",
+        "context": "And that is unsuspecting, I believe. I don't believe that they're going to be involved at all."
+      },
+      "transcript": "And that is unsuspecting, I believe. I don't believe that they're going to be involved at all.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 4,
+      "original_filename": "dcfems-6001-1795849870.m4a",
+      "epoch": 1795849870,
+      "sha256": "2e4ae7ee99bf356f85385bb1fa809605177ba0ccfffa7776c2e23131ca1a8f44",
+      "passes": {
+        "original": "As for the lower parking, there's no being the parking lot.",
+        "filtered": "As for the lower parking, there's no way in the parking lot.",
+        "context": "As for the lower parking, there's nobody in the parking lot."
+      },
+      "transcript": "As for the lower parking, there's nobody in the parking lot.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 5,
+      "original_filename": "dcfems-6001-1795849931.m4a",
+      "epoch": 1795849931,
+      "sha256": "a01ec689ac4e2cfdfb75a46e7ef23400fb3fa47e99a2f1acb96267ad7ff70cf2",
+      "passes": {
+        "original": "Okay, I'm up on 800 east behind the Ash Building.",
+        "filtered": "Okay, I'm up on 800 east behind the hash building.",
+        "context": "Okay, I'm up on 800 east behind the Ash Building."
+      },
+      "transcript": "Okay, I'm up on 800 East behind the [unclear] building.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 6,
+      "original_filename": "dcfems-6001-1795849937.m4a",
+      "epoch": 1795849937,
+      "sha256": "7de4579721aae8c4f400afa368ca91410f903f59bd18194fdd1010bf31210097",
+      "passes": {
+        "original": "Cool, and there's nobody on the road behind the gas pumps, between the gas pumps and the So it looks like we probably only have that one car employed right now.",
+        "filtered": "Cool, and there's nobody on the road behind the gas pumps, between the gas pumps and the So it looks like we probably only have that one car employed right now.",
+        "context": "Cool, and there's nobody on the road behind the gas pumps, between the gas pumps and the So it looks like we probably only have that one car employed right now."
+      },
+      "transcript": "Cool, and there's nobody on the road behind the gas pumps, between the gas pumps and the [unclear]. So it looks like we probably only have that one car [unclear] right now.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 7,
+      "original_filename": "dcfems-6001-1795850341.m4a",
+      "epoch": 1795850341,
+      "sha256": "c96ec1579a08374b713fa00a67833bbb8ddde54c7d5e40063ad15c637652ad8d",
+      "passes": {
+        "original": "He said he's near.",
+        "filtered": "He said he's near.",
+        "context": "He said he's near."
+      },
+      "transcript": "He said he's near.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 8,
+      "original_filename": "dcfems-6001-1795850368.m4a",
+      "epoch": 1795850368,
+      "sha256": "3687f6e8a11c2ce09a8d013b1644af59c33bf1da0e8a77d41a034923d3f42547",
+      "passes": {
+        "original": "The vehicle just had a T on 7 and a R.",
+        "filtered": "The vehicle just had a key on 7 in the north.",
+        "context": "The vehicle just had a T on 7 and a R."
+      },
+      "transcript": "The vehicle just [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 9,
+      "original_filename": "dcfems-6001-1795850380.m4a",
+      "epoch": 1795850380,
+      "sha256": "d1870a92d2371c1487ca475125939aaa1df5a7f19e9421adfd2520aaa3fb505a",
+      "passes": {
+        "original": "Wasn't very loud.",
+        "filtered": "Wasn't very loud.",
+        "context": "Wasn't very loud."
+      },
+      "transcript": "Wasn't very loud.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 10,
+      "original_filename": "dcfems-6001-1795850460.m4a",
+      "epoch": 1795850460,
+      "sha256": "b3a6c7554f75d9bab2267a6aa4a64e0bb39e94eff1b2701342077f68499315dd",
+      "passes": {
+        "original": "All he gave me was the evening air. I said, I'm leaving my phone now. I'll be there in literally two minutes.",
+        "filtered": "All he gave me was the evening air, and I said, I'm leaving my phone now, I'll be there in literally two minutes.",
+        "context": "All he gave me was the evening air. I said, I'm leaving my phone now. I'll be there in literally two minutes."
+      },
+      "transcript": "All he gave me was [unclear]. I said, I'm leaving my [unclear] now. I'll be there in literally two minutes.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 11,
+      "original_filename": "dcfems-6001-1795850477.m4a",
+      "epoch": 1795850477,
+      "sha256": "8f785ebde86f4f02d7a52d3d6a1762eac14c267ce3883c2ccf122dc67ba32839",
+      "passes": {
+        "original": "A quiet 40 at 350 just passed me, but nothing loud on that at all.",
+        "filtered": "I'm quiet, 4 and at 350 just passed me, but nothing loud on me at all.",
+        "context": "A quiet 40 at 350 just passed me, but nothing loud on that at all."
+      },
+      "transcript": "A quiet [unclear] 350 just passed me, but nothing loud on that at all.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 12,
+      "original_filename": "dcfems-6001-1795850513.m4a",
+      "epoch": 1795850513,
+      "sha256": "31446553e69181682711a4fce218b3d470b931a41fee7ccd6c7e977d792f9448",
+      "passes": {
+        "original": "Can you hear something loud?",
+        "filtered": "Can I hear something loud?",
+        "context": "Can you hear something loud?"
+      },
+      "transcript": "[Can you / I can] hear something loud.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 13,
+      "original_filename": "dcfems-6001-1795850532.m4a",
+      "epoch": 1795850532,
+      "sha256": "286232f7c41f6d5cdf8e1c96515dc3a4843f94ea988c1f074507199bf04c0073",
+      "passes": {
+        "original": "I can hear it.",
+        "filtered": "I can hear it.",
+        "context": "I can hear it."
+      },
+      "transcript": "I can hear it.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 14,
+      "original_filename": "dcfems-6001-1795850534.m4a",
+      "epoch": 1795850534,
+      "sha256": "71647a04b7adba5f781eb27091ebc92389996cbf449a1c2fcbb6753b87c06cc4",
+      "passes": {
+        "original": "Thanks for watching!",
+        "filtered": "Thanks for watching!",
+        "context": "I can hear it."
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 15,
+      "original_filename": "dcfems-6001-1795850575.m4a",
+      "epoch": 1795850575,
+      "sha256": "867b9068fae1bf033b67b9545cf19ce9be2d59bf1f21a5c701e0d13624c415f9",
+      "passes": {
+        "original": "Okay, something is just pulling into the parking lot right now. I heard something, I don't know if you guys heard that, but I heard something rev up pretty good.",
+        "filtered": "Okay, something is just pulling into the parking lot right now. I heard something, I don't know if you guys heard that, but I heard something rev up pretty good.",
+        "context": "Okay, something is just pulling into the parking lot right now. I heard something, I don't know if you guys heard that, but I heard something rev up pretty good."
+      },
+      "transcript": "Okay, something is just pulling into the parking lot right now. I heard something, I don't know if you guys heard that, but I heard something rev up pretty good.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 16,
+      "original_filename": "dcfems-6001-1795850589.m4a",
+      "epoch": 1795850589,
+      "sha256": "49ac997ddade2e2dd542713cfe4fd6f6387ec1209ca1b5e6b0b1841fe6c1b426",
+      "passes": {
+        "original": "I heard what sounded like a backfire from up here, but I don't know.",
+        "filtered": "I heard what sounded like a backfire from up here, but I don't know.",
+        "context": "I heard what sounded like a backfire from up here, but I don't know."
+      },
+      "transcript": "I heard what sounded like a backfire from up here, but I don't know.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 17,
+      "original_filename": "dcfems-6001-1795850598.m4a",
+      "epoch": 1795850598,
+      "sha256": "eac309b08ed0aa2e147142e04ea4ab84aa11bc648c61073d17bb8e99746246f8",
+      "passes": {
+        "original": "That's what I thought I heard too.",
+        "filtered": "That's what I thought I heard too.",
+        "context": "That's what I thought I heard too."
+      },
+      "transcript": "That's what I thought I heard too.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 18,
+      "original_filename": "dcfems-6001-1795850602.m4a",
+      "epoch": 1795850602,
+      "sha256": "d482149284defb0fe73cac254f687715f0fa6a398d01e949ec55d7370ab7c887",
+      "passes": {
+        "original": "Okay, I got one parked. Let me try and get an eye.",
+        "filtered": "Okay, I got one parked. Let me try and get a knife.",
+        "context": "Okay, I got one parked. Let me try and get an eye."
+      },
+      "transcript": "Okay, I got one parked. Let me try and get an eye.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 19,
+      "original_filename": "dcfems-6001-1795864965.m4a",
+      "epoch": 1795864965,
+      "sha256": "da7db8bb6484a87c7ffafe3d68bedccca5572a1586949478b755eb849b121e74",
+      "passes": {
+        "original": "Keep an eye on it.",
+        "filtered": "the icon",
+        "context": "Keep an eye on it."
+      },
+      "transcript": "Keep an eye on it.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 20,
+      "original_filename": "dcfems-6001-1795864973.m4a",
+      "epoch": 1795864973,
+      "sha256": "f3b8fe07a1a8dd590438feed1cc2e526db62c2555c33b70cb890e683288a1db2",
+      "passes": {
+        "original": "again",
+        "filtered": "Again",
+        "context": "Say again."
+      },
+      "transcript": "Say again.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 21,
+      "original_filename": "dcfems-6001-1795864975.m4a",
+      "epoch": 1795864975,
+      "sha256": "434d8269a47b47a297f8defac27a782fbba003a7091813b511fb47910cff8b5d",
+      "passes": {
+        "original": "Flip your lights on.",
+        "filtered": "Flip your lights on.",
+        "context": "Flip your lights on."
+      },
+      "transcript": "Flip your lights on.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 22,
+      "original_filename": "dcfems-6001-1795865007.m4a",
+      "epoch": 1795865007,
+      "sha256": "2d3536daedf50f6b5d1de4d027dd9bb2c52f5b36730abac7d9f2064470c6b3ec",
+      "passes": {
+        "original": "You know what side of the team was on?",
+        "filtered": "You know, it's not anything with them.",
+        "context": "You know what side of your team is on?"
+      },
+      "transcript": "You know what side [unclear] is on?",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 23,
+      "original_filename": "dcfems-6001-1795865012.m4a",
+      "epoch": 1795865012,
+      "sha256": "7ec9db0942ce6b48cc0bce83917b56de426f181833bf62ab86c8641326028f4e",
+      "passes": {
+        "original": "Yeah, it's the second building south on this side.",
+        "filtered": "Yeah, it's the second building south on this side.",
+        "context": "Yeah, it's the second building south on this side."
+      },
+      "transcript": "Yeah, it's the second building south on this side.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 24,
+      "original_filename": "dcfems-6001-1795865034.m4a",
+      "epoch": 1795865034,
+      "sha256": "a604212b960344593f07206787f0d4bb9b3a2c465e7da39159ace110d6a239d8",
+      "passes": {
+        "original": "Which one are you looking for?",
+        "filtered": "Which one are you looking for?",
+        "context": "Which one are you looking for?"
+      },
+      "transcript": "Which one are you looking for?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 25,
+      "original_filename": "dcfems-6001-1795865036.m4a",
+      "epoch": 1795865036,
+      "sha256": "8772f6735ce025daaca43bc3006fdabe795e99da34e6a5297a09af8332477a00",
+      "passes": {
+        "original": "You",
+        "filtered": "You",
+        "context": "You know what side of the team was on? Yeah, it's the second building south on this side."
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 26,
+      "original_filename": "dcfems-6001-1795865041.m4a",
+      "epoch": 1795865041,
+      "sha256": "51af3b41130413cb798138358d95a3f0dedd6186dd7d3f9359478a785098b25f",
+      "passes": {
+        "original": "18",
+        "filtered": "18",
+        "context": "18."
+      },
+      "transcript": "18.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 27,
+      "original_filename": "dcfems-6001-1795865043.m4a",
+      "epoch": 1795865043,
+      "sha256": "683f051f7f01a8845d50a4558368e9369a99095ad919c41e33292db62c345b5d",
+      "passes": {
+        "original": "18's back here.",
+        "filtered": "18 is back here.",
+        "context": "18's back here"
+      },
+      "transcript": "18's back here.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 28,
+      "original_filename": "dcfems-6001-1795887001.m4a",
+      "epoch": 1795887001,
+      "sha256": "8f1d0308c74a0d0b2c96ca3509839e30da1187ffd98255e377d3701328893c89",
+      "passes": {
+        "original": "and 11, we're Andrea's.",
+        "filtered": "1st, and 11th, we're in trios.",
+        "context": "and 11, we're Andrea's."
+      },
+      "transcript": "[Unclear] and 11, [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 29,
+      "original_filename": "dcfems-6001-1795887014.m4a",
+      "epoch": 1795887014,
+      "sha256": "48a96f63261884361a4698718c4eb457058decda3d5af868ac9ca92000485ceb",
+      "passes": {
+        "original": "I have gate 44 clear",
+        "filtered": "I'll be 44 clear",
+        "context": "5J44, clear."
+      },
+      "transcript": "5J44, clear.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 30,
+      "original_filename": "dcfems-6001-1795887065.m4a",
+      "epoch": 1795887065,
+      "sha256": "c2754d603218470ce584de5cbe65e09018b051c7ad0c7fe36d68591d5f5344f9",
+      "passes": {
+        "original": "Did you say it, Robin?",
+        "filtered": "Did you say it wasn't? Yes. Thank you.",
+        "context": "Did you say at the bottom?"
+      },
+      "transcript": "Did you say [unclear]?",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 31,
+      "original_filename": "dcfems-6001-1795887071.m4a",
+      "epoch": 1795887071,
+      "sha256": "12a7588942bdb230406a002bf25632b55607b22814d5ceb1f8083c154ddd1df0",
+      "passes": {
+        "original": "Affirm.",
+        "filtered": "aferb.",
+        "context": "Affirm"
+      },
+      "transcript": "Affirm.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 32,
+      "original_filename": "dcfems-6001-1795887079.m4a",
+      "epoch": 1795887079,
+      "sha256": "f5c2ebcc95ba3378e37c3cebc0fd9cfafa60ae28528299b2afe30e1243181b15",
+      "passes": {
+        "original": "What am I missing?",
+        "filtered": "What am I missing?",
+        "context": "What am I missing?"
+      },
+      "transcript": "What am I missing?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 33,
+      "original_filename": "dcfems-6001-1795887083.m4a",
+      "epoch": 1795887083,
+      "sha256": "f392945a1b462e45a4489d6394d86b487c25d63cc99860aca52f9d0804b12b6b",
+      "passes": {
+        "original": "Go enter it out.",
+        "filtered": "We're going to redo.",
+        "context": "I'm going to redo."
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 34,
+      "original_filename": "dcfems-6001-1795887088.m4a",
+      "epoch": 1795887088,
+      "sha256": "7c9ab3897c7b997e792f78033339cca9a490d24398057c161631bfaa9f7147a9",
+      "passes": {
+        "original": "Right now?",
+        "filtered": "Right on.",
+        "context": "Right now?"
+      },
+      "transcript": "[Unclear: \"Right now\" / \"Right on\".]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 35,
+      "original_filename": "dcfems-6001-1795887090.m4a",
+      "epoch": 1795887090,
+      "sha256": "171411db91b7c9200867cb967f5db89e4a2b4bc331493b52b6ac4f0a75e8846b",
+      "passes": {
+        "original": "I love it.",
+        "filtered": "I love it.",
+        "context": "Eleven."
+      },
+      "transcript": "[Unclear: \"I love it\" / \"Eleven\".]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 36,
+      "original_filename": "dcfems-6001-1795887093.m4a",
+      "epoch": 1795887093,
+      "sha256": "c1678fb8f5af5b823f2734bb825915eebec8d31d444cd2c6545e66e116bf66a4",
+      "passes": {
+        "original": "OK.",
+        "filtered": "Yeah.",
+        "context": "Okay."
+      },
+      "transcript": "Okay.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 37,
+      "original_filename": "dcfems-6001-1795887190.m4a",
+      "epoch": 1795887190,
+      "sha256": "47db72d55e2f401783256b1e801b1c8cc5bce021dc82c37cd056f5101474987f",
+      "passes": {
+        "original": "Where are you guys going for lunch?",
+        "filtered": "Where are you guys going for lunch?",
+        "context": "Where are you guys going for lunch?"
+      },
+      "transcript": "Where are you guys going for lunch?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 38,
+      "original_filename": "dcfems-6001-1795887193.m4a",
+      "epoch": 1795887193,
+      "sha256": "743b8c92ee931fdaa43d81970c144b57bb759796faec8a84c4e7f25bc70a5e7a",
+      "passes": {
+        "original": "We're answering those, and loving.",
+        "filtered": "Rancheritos, and Lovin'.",
+        "context": "We're answering those, and loving."
+      },
+      "transcript": "Rancheritos and [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 39,
+      "original_filename": "dcfems-6001-1795887198.m4a",
+      "epoch": 1795887198,
+      "sha256": "f8ffd5398d517182ed3ed5771d407d5b625a207da59fdf4def912e9a77f5b16c",
+      "passes": {
+        "original": "Thanks.",
+        "filtered": "Oh",
+        "context": "Bye!"
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 40,
+      "original_filename": "dcfems-6001-1795887204.m4a",
+      "epoch": 1795887204,
+      "sha256": "514c92797e32e1bd6b2576168ccf493609c351fd8e2251b28ca1c5530c1eaba9",
+      "passes": {
+        "original": "I'm thinking Popeyes.",
+        "filtered": "I'm thinking Popeyes.",
+        "context": "I'm thinking Popeyes."
+      },
+      "transcript": "I'm thinking Popeyes.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 41,
+      "original_filename": "dcfems-6001-1795895749.m4a",
+      "epoch": 1795895749,
+      "sha256": "7c55dbe8ac142dfe5dd3e10fcbd7147c9420837f58034bfd548e3dc59d2a773f",
+      "passes": {
+        "original": "Hey, I'm going to go get a drink out, Maverick.",
+        "filtered": "Hey, I'm going to go get a drink out, Maverick.",
+        "context": "Hey, I'm going to go get a drink out, Maverick."
+      },
+      "transcript": "Hey, I'm going to go get a drink at Maverik.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 42,
+      "original_filename": "dcfems-6001-1795901484.m4a",
+      "epoch": 1795901484,
+      "sha256": "1bd1027db856f798d56cec35579dee2e7d8918c7bc0ff7af0c965bf2d5e9a36f",
+      "passes": {
+        "original": "Who's on traffic stop at the cemetery?",
+        "filtered": "Who is on traffic, South Baptist Cemetery?",
+        "context": "Who's on traffic stop at the cemetery?"
+      },
+      "transcript": "Who's on traffic stop at the cemetery?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 43,
+      "original_filename": "dcfems-6001-1795906642.m4a",
+      "epoch": 1795906642,
+      "sha256": "a960132920b256620d1230bac63f17f398e594dfb0251e39b86c4bbd1bfec54c",
+      "passes": {
+        "original": "hey let's get two of you guys running code if you guys are closer I'm down at the bow Harbor",
+        "filtered": "Hey, let's get two of you guys running code. If you guys are closer, I'm down at the bow harbor",
+        "context": "hey let's get two of you guys running code if you guys are closer I'm down at the bow Harbor"
+      },
+      "transcript": "Hey, let's get two of you guys running code if you guys are closer. I'm down at the boat harbor.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 44,
+      "original_filename": "dcfems-6001-1795907031.m4a",
+      "epoch": 1795907031,
+      "sha256": "c355ffec51b944ac3ee5ac50dfb95a78cb9d6575ff22cbd845f964bafde007f1",
+      "passes": {
+        "original": "I do not believe so.",
+        "filtered": "I do not believe so.",
+        "context": "I do not believe so."
+      },
+      "transcript": "I do not believe so.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 45,
+      "original_filename": "dcfems-6001-1795907034.m4a",
+      "epoch": 1795907034,
+      "sha256": "fac23a5e167e21841b291ae9bc25e04785407d6f8a48d5c1bd12da068c0a00aa",
+      "passes": {
+        "original": "they're gonna take this we're gonna clear off the ambulance and fire trucks doing most of traffic control",
+        "filtered": "they're gonna take this we're gonna clear off the ambulance and fire trucks doing most of traffic control",
+        "context": "They're gonna take this we're gonna clear off the ambulance and fire trucks doing most of traffic control."
+      },
+      "transcript": "They're going to take this. We're going to clear off. The ambulance and fire truck's doing most of traffic control.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 46,
+      "original_filename": "dcfems-6001-1795907041.m4a",
+      "epoch": 1795907041,
+      "sha256": "12d379798363edb85cac0edf1e7ec0845ab9c925c3e528371982f29c45780396",
+      "passes": {
+        "original": "Got it.",
+        "filtered": "Copy.",
+        "context": "copy"
+      },
+      "transcript": "Copy.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 47,
+      "original_filename": "dcfems-6001-1795907091.m4a",
+      "epoch": 1795907091,
+      "sha256": "f8b37a4405a7ec3f8b470ce625010a573f55109b788e629c19effb91d22795e4",
+      "passes": {
+        "original": "One, zero, two, two, six.",
+        "filtered": "One, zero, two, two, six.",
+        "context": "1-0-2-2-6"
+      },
+      "transcript": "1-0-2-2-6.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 48,
+      "original_filename": "dcfems-6001-1795910349.m4a",
+      "epoch": 1795910349,
+      "sha256": "9e5ad13ed5a74879ffcafd46c8a01eb42a21c6bae3c5bbcb3567a56c6425c79b",
+      "passes": {
+        "original": "0.25 to 0.25. Feels slow, slow, when you're stuck back to the line.",
+        "filtered": "Why did 25 heal slow, slow, or is that guy someone?",
+        "context": "0.25 to 0.25. Feels slow, slow, when you're stuck back to the line."
+      },
+      "transcript": "[Unclear] 25 [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 49,
+      "original_filename": "dcfems-6001-1795910363.m4a",
+      "epoch": 1795910363,
+      "sha256": "3ccc36c69f975ebcd3aab1a08355d243298b729704032fb86dd26ad1668cfe2a",
+      "passes": {
+        "original": "Honestly, I was wondering if that's the whole time I've been behind this during someone.",
+        "filtered": "Honestly, I was wondering that the whole time I've been behind this during someone",
+        "context": "Honestly, I was wondering if that's the whole time I've been behind this during someone."
+      },
+      "transcript": "Honestly, I was wondering that the whole time I've been behind this [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 50,
+      "original_filename": "dcfems-6001-1795910372.m4a",
+      "epoch": 1795910372,
+      "sha256": "cad89911ac06b108354ac84da56756fed136e1c81e393b07feb4b11dc031c502",
+      "passes": {
+        "original": "This floor is focused.",
+        "filtered": "Let's fourth focus.",
+        "context": "This floor is focused."
+      },
+      "transcript": "This Ford Focus.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 51,
+      "original_filename": "dcfems-6001-1795920583.m4a",
+      "epoch": 1795920583,
+      "sha256": "827312e654856f95eb2bd0956e777de78b86e7538aacd4073803485fbb4fad68",
+      "passes": {
+        "original": "I'll be on you.",
+        "filtered": "I'll be on your",
+        "context": "I'll be on you."
+      },
+      "transcript": "I'll be on [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 52,
+      "original_filename": "dcfems-6001-1795920595.m4a",
+      "epoch": 1795920595,
+      "sha256": "268432b21fcd6bbddfdede2515d82752cc449a67e0c292313f02cc83acc2eec6",
+      "passes": {
+        "original": "What are you looking for?",
+        "filtered": "What are you looking for?",
+        "context": "What are you looking for?"
+      },
+      "transcript": "What are you looking for?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 53,
+      "original_filename": "dcfems-6001-1795920597.m4a",
+      "epoch": 1795920597,
+      "sha256": "81193b0e327b147b08ef122afd69548311cc6d807069153363d192b199d52268",
+      "passes": {
+        "original": "Toe.",
+        "filtered": "Toe.",
+        "context": "Toe."
+      },
+      "transcript": "[Unclear: \"Tow\" / \"Toe\".]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 54,
+      "original_filename": "dcfems-6001-1795920602.m4a",
+      "epoch": 1795920602,
+      "sha256": "cbd121acbe86d22fc3fb400f8730d6b1bda014c8bbeffb7fe28b8b5d5f361c0b",
+      "passes": {
+        "original": "But",
+        "filtered": "But",
+        "context": "What?"
+      },
+      "transcript": "[Unclear: \"But\" / \"What\".]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 55,
+      "original_filename": "dcfems-6001-1795920604.m4a",
+      "epoch": 1795920604,
+      "sha256": "a58ff147af5396e20195d3953fe7f1abb0d67534d826122733ae1a63ab741b96",
+      "passes": {
+        "original": "I'm about to pull over this car if you want to head towards me.",
+        "filtered": "I'm about to pull over this car if you want to head towards me.",
+        "context": "I'm about to pull over this car if you want to head towards me."
+      },
+      "transcript": "I'm about to pull over this car if you want to head towards me.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 56,
+      "original_filename": "dcfems-6001-1795920609.m4a",
+      "epoch": 1795920609,
+      "sha256": "1523594b58a92c48a35489c773a72d61769df77595cb8a3aa8c69680db835cb0",
+      "passes": {
+        "original": "How much are 20?",
+        "filtered": "How much are 20?",
+        "context": "Too much required."
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 57,
+      "original_filename": "dcfems-6001-1795920611.m4a",
+      "epoch": 1795920611,
+      "sha256": "99eb307564ec201e73afb2d75fc5c7a129e80c10696046582164fb51931bffc7",
+      "passes": {
+        "original": "The state is part of the reason.",
+        "filtered": "The state is following the reason.",
+        "context": "The state is 500 years old."
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 58,
+      "original_filename": "dcfems-6001-1795921211.m4a",
+      "epoch": 1795921211,
+      "sha256": "e15048a13a556e0e8d0fce7189760726f6e625fe2376614bc1ad0bba976a4197",
+      "passes": {
+        "original": "I'm just passing the hospital four minutes away.",
+        "filtered": "Just passed the hospital, four minutes away.",
+        "context": "I'm just passing the hospital four minutes away."
+      },
+      "transcript": "I'm just passing the hospital four minutes away.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 59,
+      "original_filename": "dcfems-6001-1795921217.m4a",
+      "epoch": 1795921217,
+      "sha256": "f0d3261ef7d2e481116ed69f9d9426b14f3ac7b27bb97277047a20ae71a7cee9",
+      "passes": {
+        "original": "Coming.",
+        "filtered": "Coming.",
+        "context": "Coming."
+      },
+      "transcript": "Coming.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 60,
+      "original_filename": "dcfems-6001-1795921647.m4a",
+      "epoch": 1795921647,
+      "sha256": "a69f6e379df62950b7d402ea0aac7e4db94f134ae8becfa1a6da466e40337560",
+      "passes": {
+        "original": "start engineering will come back.",
+        "filtered": "Heart Engineering will come back.",
+        "context": "start engineering will come back."
+      },
+      "transcript": "[Unclear] will come back.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 61,
+      "original_filename": "dcfems-6001-1795921654.m4a",
+      "epoch": 1795921654,
+      "sha256": "498775a4c957e9f59795e768a3d822b49cf7b9d3532a19fe24476b63697ec775",
+      "passes": {
+        "original": "Negative.",
+        "filtered": "Data.",
+        "context": "Negative."
+      },
+      "transcript": "Negative.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 62,
+      "original_filename": "dcfems-6001-1795922662.m4a",
+      "epoch": 1795922662,
+      "sha256": "9f0fcc6a46812dbaae962cf12833f74c3f4b415655d2fea267806901dcb1c9ab",
+      "passes": {
+        "original": "Y'all see that ETL?",
+        "filtered": "Y'all see that ETL?",
+        "context": "Y'all see that ETL?"
+      },
+      "transcript": "Y'all see that ATL?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 63,
+      "original_filename": "dcfems-6001-1795922681.m4a",
+      "epoch": 1795922681,
+      "sha256": "7d662ad2b8662b8d0060acccf9bd90ed7c9a963dc66ca9b2216b9d2ef942c6d6",
+      "passes": {
+        "original": "Which one?",
+        "filtered": "Which one?",
+        "context": "Which one?"
+      },
+      "transcript": "Which one?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 64,
+      "original_filename": "dcfems-6001-1795922686.m4a",
+      "epoch": 1795922686,
+      "sha256": "248f9fe8ac4332f1157952d63f0fe53ff93b8f206a8153fe445015861ed07561",
+      "passes": {
+        "original": "This is the newer one. It's our rich girl.",
+        "filtered": "It's the newer one, it's our rich girl.",
+        "context": "It's the newer one. It's our rich girl."
+      },
+      "transcript": "It's the newer one. It's our [unclear] girl.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 65,
+      "original_filename": "dcfems-6001-1795922693.m4a",
+      "epoch": 1795922693,
+      "sha256": "c58ff44554b8933ab4282c97a44e9a6c9669dd37cc5dc693bc195896158f5602",
+      "passes": {
+        "original": "Same one.",
+        "filtered": "Same one.",
+        "context": "Same one."
+      },
+      "transcript": "Same one.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 66,
+      "original_filename": "dcfems-6001-1795922934.m4a",
+      "epoch": 1795922934,
+      "sha256": "98d9fdcfc967b51847546e6dc68d69b3058b6e5115be6f30fdbc9c05d00700ce",
+      "passes": {
+        "original": "All her cards do not have hearts left, so it affects her heart rate.",
+        "filtered": "All of her cards do not have hearts left, so I'll reject the hearts rent.",
+        "context": "All her cards do not have hearts left, so it affects her heart rate."
+      },
+      "transcript": "[Unclear] so it affects her heart rate.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 67,
+      "original_filename": "dcfems-6001-1795922959.m4a",
+      "epoch": 1795922959,
+      "sha256": "0a1abc8d16bcefc21a690555dd4f8d1dfa20207bc6579560bd1dac96eeaa3d2d",
+      "passes": {
+        "original": "You",
+        "filtered": "You",
+        "context": "All her cards do not have hearts left, so it affects her heart rate."
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 68,
+      "original_filename": "dcfems-6001-1795923032.m4a",
+      "epoch": 1795923032,
+      "sha256": "710e11c5348ec39427d9b8858d817da904c28feebb8fdd2d41fcfef39cd140a0",
+      "passes": {
+        "original": "All right, that's the parking room.",
+        "filtered": "All right, that's a parking right.",
+        "context": "All right, that's the parking room."
+      },
+      "transcript": "All right, that's the parking [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 69,
+      "original_filename": "dcfems-6001-1795926243.m4a",
+      "epoch": 1795926243,
+      "sha256": "5f96761ea5d8dde0519df9b0fb087e5b69ff60f8e42c8f13a04b3f6a84c330a9",
+      "passes": {
+        "original": "I think you're okay.",
+        "filtered": "I think you're okay.",
+        "context": "I think you're okay."
+      },
+      "transcript": "I think you're okay.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 70,
+      "original_filename": "dcfems-6001-1795926246.m4a",
+      "epoch": 1795926246,
+      "sha256": "907a4bd00b98f62237540b945fe59f229f5b46bbccf1f8b23924cc05088454a8",
+      "passes": {
+        "original": "Turn on the pro.",
+        "filtered": "Turn on the broom.",
+        "context": "I'm not a pro."
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 71,
+      "original_filename": "dcfems-6001-1795926253.m4a",
+      "epoch": 1795926253,
+      "sha256": "f264a61c24264e1afe9a59561b82e7e439ebcea8161d0924811f326753b6d589",
+      "passes": {
+        "original": "I'm showing the swimsuit.",
+        "filtered": "Showing the swims",
+        "context": "Showing the swimsuit."
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 72,
+      "original_filename": "dcfems-6001-1795926256.m4a",
+      "epoch": 1795926256,
+      "sha256": "d721ae75a3ae144fc8a5ef22474c3f515de7b73a7f1209091684016ed4c0d671",
+      "passes": {
+        "original": "Hold it",
+        "filtered": "What was that?",
+        "context": "Hold it."
+      },
+      "transcript": "[Unclear: \"Hold it\" / \"What was that\".]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 73,
+      "original_filename": "dcfems-6001-1795926258.m4a",
+      "epoch": 1795926258,
+      "sha256": "c3773b6cb6755bc472644b54095dade6d82313a0302eec28ea50e544678025ae",
+      "passes": {
+        "original": "We're going to slam chicken",
+        "filtered": "We're going to slam ticket",
+        "context": "We're going to swim ticket"
+      },
+      "transcript": "We're going to [Slim Chickens?].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 74,
+      "original_filename": "dcfems-6001-1795926261.m4a",
+      "epoch": 1795926261,
+      "sha256": "c62e4f515ed1ef6f13f2f60c16255573ccdc896e6e133798d8b644dda13ed702",
+      "passes": {
+        "original": "I'm going to go back to the PDF request. I've got to use a wrapper.",
+        "filtered": "I'm going to go back to the PDF equation and try to use the graph tool.",
+        "context": "I'm going to go back to the PDF request. I've got to use a wrapper."
+      },
+      "transcript": "I'm going to go back to the PD [unclear]. I've got to use [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 75,
+      "original_filename": "dcfems-6001-1795926266.m4a",
+      "epoch": 1795926266,
+      "sha256": "9b7d0af05ebe34263b4303a2e98d9b4fad4e61f695c4ef66b7a55c8b0880200d",
+      "passes": {
+        "original": "Take it away.",
+        "filtered": "Take it away.",
+        "context": "Take it away."
+      },
+      "transcript": "Take it away.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 76,
+      "original_filename": "dcfems-6001-1795926269.m4a",
+      "epoch": 1795926269,
+      "sha256": "9d8884fae88742971fe9eb005afc26a14388293d367655509e2767129a51b03d",
+      "passes": {
+        "original": "You",
+        "filtered": "You",
+        "context": "We're going to go back to the PDF request."
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 77,
+      "original_filename": "dcfems-6001-1795926717.m4a",
+      "epoch": 1795926717,
+      "sha256": "7469352c177011d79084880a5fbc5c73414d77ecaefcc88e30c0d175c2cb03a2",
+      "passes": {
+        "original": "I think that girl is at the overpass now.",
+        "filtered": "I think that girl's at the overpass now.",
+        "context": "I think that girl is at the overpass now."
+      },
+      "transcript": "I think that girl is at the overpass now.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 78,
+      "original_filename": "dcfems-6001-1795926736.m4a",
+      "epoch": 1795926736,
+      "sha256": "4ab9b339aea0b4b6a013b2875f6db37e46d355d9f77f16e420120121b721e1a2",
+      "passes": {
+        "original": "Dava, what's your tone?",
+        "filtered": "Dava, what's your 20th?",
+        "context": "Dava, what's your tone?"
+      },
+      "transcript": "[Unclear name], what's your 20?",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 79,
+      "original_filename": "dcfems-6001-1795926740.m4a",
+      "epoch": 1795926740,
+      "sha256": "df338505b9421a085ca56241f77d2c6dad245062aaeb97a3169924c7163ee6f8",
+      "passes": {
+        "original": "I'm talking PD fucking evidence.",
+        "filtered": "I'm talking PD fucking evidence",
+        "context": "I'm talking PD fucking evidence."
+      },
+      "transcript": "I'm [unclear] PD [unclear] evidence.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 80,
+      "original_filename": "dcfems-6001-1795926744.m4a",
+      "epoch": 1795926744,
+      "sha256": "d2dfa5dc894ef3fa806378985b491f0a315d21b39200c6d26ca571744d3e4ced",
+      "passes": {
+        "original": "Copy. I'll just take this suspicious, especially with that medical that's coming out. It's...",
+        "filtered": "copy I'll just take this suspicious and especially with that medical that's coming up",
+        "context": "Copy. I'll just take this suspicious, especially with that medical that's coming out."
+      },
+      "transcript": "Copy. I'll just take this suspicious, especially with that medical that's coming out. [Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 81,
+      "original_filename": "dcfems-6001-1795926830.m4a",
+      "epoch": 1795926830,
+      "sha256": "509d541b66a36e8da7d69d075009921585d708f922e3a74df4e7b5cba817a0d9",
+      "passes": {
+        "original": "Just finishing up with this top. I can head over there if you want another one, Hawkins.",
+        "filtered": "Just finishing up at the stop. I can head over there if you want another one, Hawkins.",
+        "context": "Just finishing up with this top. I can head over there if you want another one, Hawkins."
+      },
+      "transcript": "Just finishing up with this stop. I can head over there if you want another one, Hawkins.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 82,
+      "original_filename": "dcfems-6001-1795926836.m4a",
+      "epoch": 1795926836,
+      "sha256": "17e918d530419c7d8336e413bfa4f594166e7feac529a8bfec798f6d262d68ec",
+      "passes": {
+        "original": "Yeah, I don't know.",
+        "filtered": "Okay. Okay. Okay. Okay.",
+        "context": "Yeah. I don't know."
+      },
+      "transcript": "Yeah, I don't know.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 83,
+      "original_filename": "dcfems-6001-1795926843.m4a",
+      "epoch": 1795926843,
+      "sha256": "89af823f5889ebbf28618149e471a5a50882b8e4f5b6a094eb54a8805b8521a1",
+      "passes": {
+        "original": "Don't rush it. I'm going with it",
+        "filtered": "Don't rush it. I'm going with it",
+        "context": "Don't rush it. I'm going with it."
+      },
+      "transcript": "Don't rush it. I'm going with it.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 84,
+      "original_filename": "dcfems-6001-1795926855.m4a",
+      "epoch": 1795926855,
+      "sha256": "7e1affccfe5eecdc8a27a233957ba768f30f23fa1053cbbe9c3728a75f184c4d",
+      "passes": {
+        "original": "",
+        "filtered": "Thanks for watching!",
+        "context": "BAM!"
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 85,
+      "original_filename": "dcfems-6001-1795926933.m4a",
+      "epoch": 1795926933,
+      "sha256": "7f256272c59ebb83139d2aa70af46fe413d14982f78eade8e7cee606db3f38a0",
+      "passes": {
+        "original": "To be the West Side, I'd like to be on the...",
+        "filtered": "We know what size it is.",
+        "context": "To be the West Side, I'd like to be on the..."
+      },
+      "transcript": "[Unclear] west side [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 86,
+      "original_filename": "dcfems-6001-1795926937.m4a",
+      "epoch": 1795926937,
+      "sha256": "1c5333b65d83d8f807a597530d0f9c1ae0d9b6176808cd03472197daa964e85d",
+      "passes": {
+        "original": "What?",
+        "filtered": "What?",
+        "context": "What?"
+      },
+      "transcript": "What?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 87,
+      "original_filename": "dcfems-6001-1795926939.m4a",
+      "epoch": 1795926939,
+      "sha256": "d46098d2ce638fddbca5bc76e817010db627ba689488f4dbef1ee1c5a7828049",
+      "passes": {
+        "original": "We know what side of the upper pass is going to be on.",
+        "filtered": "We know what side of the old capacity to go.",
+        "context": "To be the West Side, I'd like to be on the West Side, I'd like to be on the West Side."
+      },
+      "transcript": "Do we know what side of the overpass [unclear]?",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 88,
+      "original_filename": "dcfems-6001-1795926943.m4a",
+      "epoch": 1795926943,
+      "sha256": "1ff62b0a64b8d2587ce337e0abab8c8e6dbacb2015398ccc895b5c1221043db2",
+      "passes": {
+        "original": "Northwest.",
+        "filtered": "Northwest.",
+        "context": "Northwest."
+      },
+      "transcript": "Northwest.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 89,
+      "original_filename": "dcfems-6001-1795926950.m4a",
+      "epoch": 1795926950,
+      "sha256": "47b6b5946d221b78ccb4623ea340f117f90e88eeb824487971bde22313bb67f0",
+      "passes": {
+        "original": "She's usually on the southwest side. If you go like on the southbound I-15, she's kind of just tucked up behind there. I'm leaving the PD right now and I can show you.",
+        "filtered": "she's usually on the southwest side if you go like in the southbound I-15 she kind of just tucked up behind there I'm leaving the PD right now and I can show you",
+        "context": "She's usually on the southwest side. If you go like on the southbound I-15 she's kind of just tucked up behind there. I'm leaving the PD right now and I can show you."
+      },
+      "transcript": "She's usually on the southwest side. If you go like on the southbound I-15, she's kind of just tucked up behind there. I'm leaving the PD right now and I can show you.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 90,
+      "original_filename": "dcfems-6001-1795926983.m4a",
+      "epoch": 1795926983,
+      "sha256": "09283cd349e110e82deb67268d5a13195611fc14929e7dac40f8c5480b8fd2d6",
+      "passes": {
+        "original": "Hey, so is this a different person?",
+        "filtered": "Wait, so is this a different person?",
+        "context": "So is this a different person?"
+      },
+      "transcript": "Hey, so is this a different person?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 91,
+      "original_filename": "dcfems-6001-1795926989.m4a",
+      "epoch": 1795926989,
+      "sha256": "0c94263c3414cdfc4f517baf59ddbea32c934c6750f02c9c96a9dbccd1b0d9d5",
+      "passes": {
+        "original": "Unless she's given a different thing.",
+        "filtered": "Let's just give it a different thing",
+        "context": "Well, she's giving a different thing."
+      },
+      "transcript": "Unless she's giving a different [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 92,
+      "original_filename": "dcfems-6001-1795927021.m4a",
+      "epoch": 1795927021,
+      "sha256": "4c1cee62d73f92293bb5f61d9e8f16b0fd8dd9f6401ce2f9efd6ae7d1e208496",
+      "passes": {
+        "original": "It says east on some then go down, flip around and go on that. East on some.",
+        "filtered": "He says he's found some that go down, flip around and go on that. He's found some.",
+        "context": "It says east on some then go down, flip around and go on that. East downside."
+      },
+      "transcript": "It says east [unclear], then go down, flip around and go on that [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 93,
+      "original_filename": "dcfems-6001-1795927027.m4a",
+      "epoch": 1795927027,
+      "sha256": "bffd63a853e899f6acce112746c388b3d79840d07b1e625b23864fad78ab7999",
+      "passes": {
+        "original": "Thanks for watching!",
+        "filtered": "Thanks for watching!",
+        "context": "You."
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 94,
+      "original_filename": "dcfems-6001-1795927047.m4a",
+      "epoch": 1795927047,
+      "sha256": "8da35c83d4404943080dcd5abf0d95760d0350bf069bd10c9723c6c18cea544f",
+      "passes": {
+        "original": "I'm going to check the westbound.",
+        "filtered": "I'm going to check the voicemail.",
+        "context": "Check what's up."
+      },
+      "transcript": "I'm going to check the [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 95,
+      "original_filename": "dcfems-6001-1795927050.m4a",
+      "epoch": 1795927050,
+      "sha256": "20f72022ad1cd5aaacbf9eb868dbf2fc392ecd84604795322f49b436bb435130",
+      "passes": {
+        "original": "You",
+        "filtered": "You",
+        "context": "Thanks for watching!"
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 96,
+      "original_filename": "dcfems-6001-1795927091.m4a",
+      "epoch": 1795927091,
+      "sha256": "8da146ff47edd0a1339c96ea5acd2cb803b3519ffbd3cb7d601d86bae5768a40",
+      "passes": {
+        "original": "It might be easier if you guys park your guys' cars on the southbound off-ramp, like just right there next to it.",
+        "filtered": "It might be easier if you guys park your guys' cars on the southbound off-ramp like just right there next to it.",
+        "context": "might be easier if you guys parked your guys' cars on the southbound off-ramp like just right there next to it."
+      },
+      "transcript": "It might be easier if you guys park your guys' cars on the southbound off-ramp, like just right there next to it.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 97,
+      "original_filename": "dcfems-6001-1795927142.m4a",
+      "epoch": 1795927142,
+      "sha256": "d82529a74092fc0b90a4f5c363ca63a53171a13ddc52ccd6dedbe84dfc814c4e",
+      "passes": {
+        "original": "Watch your footage of these rocks.",
+        "filtered": "Watch your footage of these rocks!",
+        "context": "Watch your footage of these rocks."
+      },
+      "transcript": "Watch your footing on these rocks.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 98,
+      "original_filename": "dcfems-6001-1795927151.m4a",
+      "epoch": 1795927151,
+      "sha256": "9d449b26b6b2703897fef9349a63e18e33a5563fdda23814bd4b6291ef900397",
+      "passes": {
+        "original": "Say again",
+        "filtered": "Say again.",
+        "context": "Say again."
+      },
+      "transcript": "Say again.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 99,
+      "original_filename": "dcfems-6001-1795927398.m4a",
+      "epoch": 1795927398,
+      "sha256": "627b03a367bada1a6daf74e5369c9301325f0f448071208b20dc63c3a800a474",
+      "passes": {
+        "original": "Prawn to your life",
+        "filtered": "Prawn to your life.",
+        "context": "Prawn to your life"
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 100,
+      "original_filename": "dcfems-6001-1795927402.m4a",
+      "epoch": 1795927402,
+      "sha256": "ff6317cdcf5edbd45647a09bb4fc79cc5afd647168fc248ab0a84f296b627581",
+      "passes": {
+        "original": "I've heard.",
+        "filtered": "I've heard.",
+        "context": "Ahert"
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 101,
+      "original_filename": "dcfems-6001-1795927406.m4a",
+      "epoch": 1795927406,
+      "sha256": "9a02848773c012ad8912c0c1a31dd8e329e28cd7b1227022ecffad6d9f3b7ccf",
+      "passes": {
+        "original": "The best way to get there where you went or what?",
+        "filtered": "The best way to get there where you went or what?",
+        "context": "The best way to get there where you went or what?"
+      },
+      "transcript": "The best way to get there where you went or what?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 102,
+      "original_filename": "dcfems-6001-1795927586.m4a",
+      "epoch": 1795927586,
+      "sha256": "a5ad2775529038dd85523998d1e39a003fcb390147007c40def2ff2215874f69",
+      "passes": {
+        "original": "Do you guys need me over there?",
+        "filtered": "You guys need me over there",
+        "context": "Do you guys need me over there?"
+      },
+      "transcript": "Do you guys need me over there?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 103,
+      "original_filename": "dcfems-6001-1795927591.m4a",
+      "epoch": 1795927591,
+      "sha256": "7a50d131f3c08d09939b133e7ea7f6fa21a75c051c0e9c9e3c41f90c9078d205",
+      "passes": {
+        "original": "No, we're good either renter and I are about to break to go help you out",
+        "filtered": "No, we're good either renter and I are about to break through as well",
+        "context": "No, we're good either rencer and I are about to break to go help you out"
+      },
+      "transcript": "No, we're good. Renter and I are about to break to go help you out.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 104,
+      "original_filename": "dcfems-6001-1795927597.m4a",
+      "epoch": 1795927597,
+      "sha256": "73f9e1dff94a4c002a583fd3cd8b186e5b343938b752dde437fedad2fdacd214",
+      "passes": {
+        "original": "copy I tried calling Rebecca a couple of times just going straight to voicemail so I'll head that way",
+        "filtered": "copy I tried calling Rebecca a couple times just going straight to voicemail so I'll head that way",
+        "context": "copy I tried calling Rebecca a couple of times just going straight to voicemail so I'll head that way"
+      },
+      "transcript": "copy I tried calling Rebecca a couple of times just going straight to voicemail so I'll head that way.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 105,
+      "original_filename": "dcfems-6001-1795927719.m4a",
+      "epoch": 1795927719,
+      "sha256": "41dd1a8ca1a0357d5b629e382aee3668a629cd6f730de43c487d30996a99123e",
+      "passes": {
+        "original": "I'm headed over there with you.",
+        "filtered": "Um, I had her over there with you.",
+        "context": "I'm headed over there with you."
+      },
+      "transcript": "I'm headed over there with you.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 106,
+      "original_filename": "dcfems-6001-1795927734.m4a",
+      "epoch": 1795927734,
+      "sha256": "06189830565730a65322fa68ef4d72523766d12639695e07b9fb7a1f69817f3d",
+      "passes": {
+        "original": "I hope you clear it. Just give me probably six minutes to get over there.",
+        "filtered": "I hope you clear it. Just give me probably 6 minutes to get over there.",
+        "context": "I hope you clear it. Just give me probably six minutes to get over there."
+      },
+      "transcript": "[Unclear] just give me probably six minutes to get over there.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 107,
+      "original_filename": "dcfems-6001-1795927863.m4a",
+      "epoch": 1795927863,
+      "sha256": "bc59ec19cf64897277274f4fb4f0e5e7bd5de26848b22c58d070cebe6360cedc",
+      "passes": {
+        "original": "Rancher, don't worry about coming to the back, we'll just go to that in Sherman's.",
+        "filtered": "Rancher, don't worry about coming to the back, we're just going to let the sermons...",
+        "context": "Rancher, don't worry about coming to the back, we'll just go to that in Sherman's."
+      },
+      "transcript": "Renter, don't worry about coming to the back. We'll just [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 108,
+      "original_filename": "dcfems-6001-1795928004.m4a",
+      "epoch": 1795928004,
+      "sha256": "97a32f6a44be00866a501d576ed2cce87681815474ba6489e970f66bbbc84459",
+      "passes": {
+        "original": "That's right",
+        "filtered": "That's right",
+        "context": "That's right"
+      },
+      "transcript": "That's right.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 109,
+      "original_filename": "dcfems-6001-1795928007.m4a",
+      "epoch": 1795928007,
+      "sha256": "c1e9eff94917157b20bf132b5d1c1380401ce735a927b3a9717f35d4a4bf65e3",
+      "passes": {
+        "original": "Just getting into the area.",
+        "filtered": "which is getting into the area.",
+        "context": "Just getting into the area"
+      },
+      "transcript": "Just getting into the area.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 110,
+      "original_filename": "dcfems-6001-1795928011.m4a",
+      "epoch": 1795928011,
+      "sha256": "0c2b1f073dc6bad6eace52bf6f98ce10ebb6b3da6a57cfa0615a46083d9aaa28",
+      "passes": {
+        "original": "Copy, I'm at 300 East State.",
+        "filtered": "Okay, I'm at 300 East State.",
+        "context": "Copy, I'm at 300 East State."
+      },
+      "transcript": "Copy, I'm at 300 East State.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 111,
+      "original_filename": "dcfems-6001-1795928017.m4a",
+      "epoch": 1795928017,
+      "sha256": "6d481f8f068ca648507c2fa69977aba61f450da666ff603460e35ac5f17a91bd",
+      "passes": {
+        "original": "Copy. I'm still trying to locate them.",
+        "filtered": "Copy. I'm still trying to locate him.",
+        "context": "Copy, I'm still trying to locate them."
+      },
+      "transcript": "Copy. I'm still trying to locate them.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 112,
+      "original_filename": "dcfems-6001-1795928022.m4a",
+      "epoch": 1795928022,
+      "sha256": "84c460bf7f848925373a25227f4866b6e5d63bf5a435963edd376a6327300fc8",
+      "passes": {
+        "original": "Sorry.",
+        "filtered": "The copy.",
+        "context": "Copy."
+      },
+      "transcript": "Copy.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 113,
+      "original_filename": "dcfems-6001-1795928141.m4a",
+      "epoch": 1795928141,
+      "sha256": "0fd010ac0d8395d15732964856ee28865d1bf6cc625b9da6c971a9dd5ce2d4db",
+      "passes": {
+        "original": "Press area.",
+        "filtered": "That's where we are.",
+        "context": "Press area."
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 114,
+      "original_filename": "dcfems-6001-1795928144.m4a",
+      "epoch": 1795928144,
+      "sha256": "4ada410450b808c2123b8be2d55b6fda203387a5ae8e0e87f8311b8d80fca2c9",
+      "passes": {
+        "original": "Hmm, in the parking lot, kind of by the quad coaster, then trying to find them.",
+        "filtered": "In the parking lot, kind of by the club cluster, then trying to find them.",
+        "context": "Mmm, in the parking lot, kind of by the quad coaster, then trying to find them."
+      },
+      "transcript": "[Unclear] in the parking lot, kind of by the [unclear], then trying to find them.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 115,
+      "original_filename": "dcfems-6001-1795928151.m4a",
+      "epoch": 1795928151,
+      "sha256": "e1e0099b45b41956024028fa06a9d21dcc4dccf5b880e74fd0376c73f8046aa7",
+      "passes": {
+        "original": "Well, I see a Rivian with its headlights on. I don't know if it's involved. I'm on 340 South.",
+        "filtered": "Well, I see a Caribbean with its headlights on I don't know if it's involved I'm on 340 south",
+        "context": "Well, I see a Rivian with its headlights on. I don't know if it's involved. I'm on 340 South."
+      },
+      "transcript": "Well, I see a Rivian with its headlights on. I don't know if it's involved. I'm on 340 South.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 116,
+      "original_filename": "dcfems-6001-1795928216.m4a",
+      "epoch": 1795928216,
+      "sha256": "c92a4baedf6e40c633866873ce6fac0a64bcb5d1c4d3d5f4c0721e9bd1a69162",
+      "passes": {
+        "original": "Oh",
+        "filtered": "Oh",
+        "context": "Oh"
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 117,
+      "original_filename": "dcfems-6001-1795928234.m4a",
+      "epoch": 1795928234,
+      "sha256": "9ad7f29a13c50214389ade5ad73ffa128c747b7732fe0657a37c25793107d10d",
+      "passes": {
+        "original": "Are you guys in contact?",
+        "filtered": "Are you guys in contact?",
+        "context": "Are you guys in contact?"
+      },
+      "transcript": "Are you guys in contact?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 118,
+      "original_filename": "dcfems-6001-1795928242.m4a",
+      "epoch": 1795928242,
+      "sha256": "d864592c767075aaf296a078854d003d2dfecc76b95f0962096dd44b1748a1c0",
+      "passes": {
+        "original": "With ERP, yes.",
+        "filtered": "With the RPS.",
+        "context": "With ERP, yes."
+      },
+      "transcript": "With the RP, yes.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 119,
+      "original_filename": "dcfems-6001-1795928247.m4a",
+      "epoch": 1795928247,
+      "sha256": "5a657ec308a83eae5b98f0f9c94bfade85c765336193f694fc03aaa66e176998",
+      "passes": {
+        "original": "I'm on the phone with the RP.",
+        "filtered": "I'm on the phone with the RP.",
+        "context": "I'm on the phone with ERP."
+      },
+      "transcript": "I'm on the phone with the RP.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 120,
+      "original_filename": "dcfems-6001-1795928254.m4a",
+      "epoch": 1795928254,
+      "sha256": "24d2dea910bef171f36e9cab83704231e4f63e467a9b5c19938d7f8a37266c26",
+      "passes": {
+        "original": "there's quite a few people here so it's probably just someone else in the house",
+        "filtered": "There's quite a few people here, so it's probably just someone else in the house.",
+        "context": "There's quite a few people here so it's probably just someone else in the house."
+      },
+      "transcript": "there's quite a few people here so it's probably just someone else in the house.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 121,
+      "original_filename": "dcfems-6001-1795928390.m4a",
+      "epoch": 1795928390,
+      "sha256": "ad0582e20398fc987bd7fb704314a02a0ebc9b670564eda01a29e54b4d6ea1d2",
+      "passes": {
+        "original": "Did you?",
+        "filtered": "Did you?",
+        "context": "Did you?"
+      },
+      "transcript": "Did you?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 122,
+      "original_filename": "dcfems-6001-1795928466.m4a",
+      "epoch": 1795928466,
+      "sha256": "bc210dee4b1fcce39ab912d4d65e72b0a5165c01b871168cdddf4ce732b30627",
+      "passes": {
+        "original": "Good",
+        "filtered": "Go ahead.",
+        "context": "Good"
+      },
+      "transcript": "[Unclear: \"Good\" / \"Go ahead\".]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 123,
+      "original_filename": "dcfems-6001-1795928579.m4a",
+      "epoch": 1795928579,
+      "sha256": "bfa43f5f8a54e658ba2ef959cb353c41266244056d4b93edd5ef292dad4494af",
+      "passes": {
+        "original": "Thanks for watching!",
+        "filtered": "Thanks for watching!",
+        "context": "Thanks for watching!"
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 124,
+      "original_filename": "dcfems-6001-1795928602.m4a",
+      "epoch": 1795928602,
+      "sha256": "ff4529d60ac8e404f8dab6eec61a2950f669c9b41e31f1a1ae4459e73bedb348",
+      "passes": {
+        "original": "Hey Colton lock-ins, are you guys okay if we step this up on this part?",
+        "filtered": "Hey, Colin Loggins, um, are you guys okay if we set this up on this first?",
+        "context": "Hey, Colin Lockens, um, are you guys okay if we step this up on this bird?"
+      },
+      "transcript": "Hey, [Kolten / Colin], Hawkins, are you guys okay if we [step / set] this up on this [unclear]?",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 125,
+      "original_filename": "dcfems-6001-1795928609.m4a",
+      "epoch": 1795928609,
+      "sha256": "b354cedc4311e2fea6e06d9e83c3b0e838aa74f5c4a9875ade0ed97341aa34bf",
+      "passes": {
+        "original": "I'm breaking away from this and I'm going to come help you out.",
+        "filtered": "I'm breaking away from this and I'm going to come help you out.",
+        "context": "I'm breaking away from this and I'm gonna come help you out."
+      },
+      "transcript": "I'm breaking away from this and I'm going to come help you out.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 126,
+      "original_filename": "dcfems-6001-1795928614.m4a",
+      "epoch": 1795928614,
+      "sha256": "3f606e6b08f7dce65595bca67a6d88dc8f34ab23958b2e8fdf99da5d9a258131",
+      "passes": {
+        "original": "I'm right behind you.",
+        "filtered": "Obviously, I feel I'm right behind you.",
+        "context": "I'm right behind you."
+      },
+      "transcript": "I'm right behind you.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 127,
+      "original_filename": "dcfems-6001-1795928712.m4a",
+      "epoch": 1795928712,
+      "sha256": "a8b0dbf1e831335fe7b940708176b32901a553d8e7f3f368bda84f3efaab5369",
+      "passes": {
+        "original": "How can the UHV take it?",
+        "filtered": "How can the UHV take it?",
+        "context": "How can the UHV take it?"
+      },
+      "transcript": "[Unclear] UHP take it?",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 128,
+      "original_filename": "dcfems-6001-1795928716.m4a",
+      "epoch": 1795928716,
+      "sha256": "5153d78fe6bce67aa8ebcf665de6b93999c78cedb80861f96a8d835da17cdede",
+      "passes": {
+        "original": "So they said",
+        "filtered": "So they said",
+        "context": "So they said"
+      },
+      "transcript": "So they said [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 129,
+      "original_filename": "dcfems-6001-1795928722.m4a",
+      "epoch": 1795928722,
+      "sha256": "6d4b894e1c64607f99a8becc6ad493207b61236711f7ce705585347fb7a4ddb4",
+      "passes": {
+        "original": "You",
+        "filtered": "You",
+        "context": "How can the UHV take it? How can the UHV take it? How can the"
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 130,
+      "original_filename": "dcfems-6001-1795928767.m4a",
+      "epoch": 1795928767,
+      "sha256": "ab38ad0b5a8b53b6729547fc2e75770361e0ead197221c4d64df3c98a670f873",
+      "passes": {
+        "original": "Prancer, go along 900 West.",
+        "filtered": "We're at their goal on 900 West.",
+        "context": "Prancer goal on 900 west"
+      },
+      "transcript": "Renter, go along 900 West.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 131,
+      "original_filename": "dcfems-6001-1795928779.m4a",
+      "epoch": 1795928779,
+      "sha256": "9a3032c1d429fed2d5c4ebe1ca1e9a5aa89fbf11b329f11eab567431b890270f",
+      "passes": {
+        "original": "Right there, do you copy?",
+        "filtered": "Director, do you copy?",
+        "context": "Prancer, do you copy?"
+      },
+      "transcript": "Renter, do you copy?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 132,
+      "original_filename": "dcfems-6001-1795928782.m4a",
+      "epoch": 1795928782,
+      "sha256": "ea174b35927920b28318b11abe14954ef1d9387665fd1d4e88b3e23e90440508",
+      "passes": {
+        "original": "I got it.",
+        "filtered": "I got it.",
+        "context": "I got it."
+      },
+      "transcript": "I got it.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 133,
+      "original_filename": "dcfems-6001-1795928804.m4a",
+      "epoch": 1795928804,
+      "sha256": "174c6bc7ecef7e2b73e737f3cf78457752b1403784ec1f59f77f1a6cc9a71036",
+      "passes": {
+        "original": "Tyler, you want to go left here?",
+        "filtered": "Todd, you want to go left here?",
+        "context": "Tyler, you want to go left here?"
+      },
+      "transcript": "[Tyler / Todd], you want to go left here?",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 134,
+      "original_filename": "dcfems-6001-1795928843.m4a",
+      "epoch": 1795928843,
+      "sha256": "3c6c74f2b24473b6729a1ea0fa90c0296b33e9237ecb78ba6cb3106d84b44c5c",
+      "passes": {
+        "original": "Peek it baby, yeah, K-96",
+        "filtered": "Take it baby yeah and ninety-six",
+        "context": "He's got baby hair, he's got 96."
+      },
+      "transcript": "[Unclear] 96.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 135,
+      "original_filename": "dcfems-6001-1795928848.m4a",
+      "epoch": 1795928848,
+      "sha256": "bdc6b66f9eff212d0436779fa714bb6026d054f321e7740fcbf55c6efcf0e81f",
+      "passes": {
+        "original": "The medical role on your way",
+        "filtered": "The medical role on your way",
+        "context": "A medical role on your way?"
+      },
+      "transcript": "[Unclear] medical [unclear] your way?",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 136,
+      "original_filename": "dcfems-6001-1795928850.m4a",
+      "epoch": 1795928850,
+      "sha256": "2acf505abb80701a3807f9c979cc28979973f3b71fc18d0ee69dc0256a9df438",
+      "passes": {
+        "original": "You",
+        "filtered": "You",
+        "context": "Tyler, you want to go left here? Peek it baby, yeah, K-96"
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 137,
+      "original_filename": "dcfems-6001-1795928905.m4a",
+      "epoch": 1795928905,
+      "sha256": "384d35b342722b6fa5938e60dd736b965778869e334ef6c0f5d1bb0d7e9ce078",
+      "passes": {
+        "original": "Okay, we're on turn.",
+        "filtered": "You're on turn.",
+        "context": "You're on turn"
+      },
+      "transcript": "[Unclear] turn.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 138,
+      "original_filename": "dcfems-6001-1795929277.m4a",
+      "epoch": 1795929277,
+      "sha256": "5adf220fcb0176d7442ba2e32869f6044d4d09000f3e0774d1e3f20297b8276f",
+      "passes": {
+        "original": "Hey Rensor, bring to the students with you. Can you come back?",
+        "filtered": "Okay, Rancher, bring to... You'll see us... I'm just getting to the field. So, can you come back?",
+        "context": "Hey Rensor, bring to the students with you. Can you come back?"
+      },
+      "transcript": "Hey, Renter, [unclear]. Can you come back?",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 139,
+      "original_filename": "dcfems-6001-1795929467.m4a",
+      "epoch": 1795929467,
+      "sha256": "ac2a4d9e9835cb1b9d4e562a5d1c5a29b0a56ba7b6c01b1bd3e2c6604270583d",
+      "passes": {
+        "original": "Go ahead.",
+        "filtered": "Go ahead.",
+        "context": "Go ahead."
+      },
+      "transcript": "Go ahead.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 140,
+      "original_filename": "dcfems-6001-1795930341.m4a",
+      "epoch": 1795930341,
+      "sha256": "fd9925b4374f492cc85eba6af40475e252b349ef281aa5d5083720b3f4e7af06",
+      "passes": {
+        "original": "They're falling down, there's 11 hundred left right now.",
+        "filtered": "They're falling down to 1100 West right now.",
+        "context": "They're falling down, there's 11 hundred left right now."
+      },
+      "transcript": "They're [unclear] 1100 West right now.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 141,
+      "original_filename": "dcfems-6001-1795930346.m4a",
+      "epoch": 1795930346,
+      "sha256": "954ed8f93235d9cb5549997efab1e768ac4ac852f670d47c3b8544ad9ccfc27f",
+      "passes": {
+        "original": "Okay, sounds good. She just slipped her cuff. I just wanted another.",
+        "filtered": "Hey, sounds good. She just flipped her cuff. I just wanted another.",
+        "context": "Hey, sounds good. She just slipped her cuff. I just wanted another."
+      },
+      "transcript": "Okay, sounds good. She just slipped her cuff. I just wanted another [unclear].",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 142,
+      "original_filename": "dcfems-6001-1795930353.m4a",
+      "epoch": 1795930353,
+      "sha256": "e5fa966acbc83ee386faa782c37730ff01c324f0447116daea20569e9aecbd1f",
+      "passes": {
+        "original": "Can you make it come back?",
+        "filtered": "Need me to come back?",
+        "context": "And you made it come back?"
+      },
+      "transcript": "Need me to come back?",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 143,
+      "original_filename": "dcfems-6001-1795930356.m4a",
+      "epoch": 1795930356,
+      "sha256": "a2aac48b68daa9990210e5dc0039aab17473a04e89c5dfa7f8354ed91adb1d96",
+      "passes": {
+        "original": "Not if 1G is that close.",
+        "filtered": "Not if 1G is that close.",
+        "context": "Not if 1G is that close."
+      },
+      "transcript": "Not if [unclear] is that close.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 144,
+      "original_filename": "dcfems-6001-1795930367.m4a",
+      "epoch": 1795930367,
+      "sha256": "20a719a558aff92657128ed4dc8c7138ba718a1e27d8b9831ec8ff7561487527",
+      "passes": {
+        "original": "Probably.",
+        "filtered": "Probably.",
+        "context": "Probably."
+      },
+      "transcript": "Probably.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 145,
+      "original_filename": "dcfems-6001-1795930415.m4a",
+      "epoch": 1795930415,
+      "sha256": "1336762b8c595fab5f63232ebf39f1af25d4a34342db107645872f93c468d4fb",
+      "passes": {
+        "original": "If you want, I can just take it.",
+        "filtered": "product you want, I can just take it.",
+        "context": "Try not to do 1G, I can just take it."
+      },
+      "transcript": "If you want, I can just take it.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 146,
+      "original_filename": "dcfems-6001-1795930420.m4a",
+      "epoch": 1795930420,
+      "sha256": "a29687b8e1c1365f0c44d8db07652b3e39645c3f4888cad2d23f69f8fed7d8f9",
+      "passes": {
+        "original": "Okay.",
+        "filtered": "Okay.",
+        "context": "Okay."
+      },
+      "transcript": "Okay.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 147,
+      "original_filename": "dcfems-6001-1795930427.m4a",
+      "epoch": 1795930427,
+      "sha256": "4aaee8f7214a46173756cbf2d26fb72bc4a42b5bdc5be0bedc3b3a14d1f0dc08",
+      "passes": {
+        "original": "I can take it, I don't mind. I was just stopping to wash my hands. I'm almost there.",
+        "filtered": "I can take it, I don't mind. I'll just stop and wash my hands. I'm almost there.",
+        "context": "I can take it. I don't mind. I'll just stop and wash my hands. I'm almost there."
+      },
+      "transcript": "I can take it, I don't mind. I was just stopping to wash my hands. I'm almost there.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 148,
+      "original_filename": "dcfems-6001-1795930435.m4a",
+      "epoch": 1795930435,
+      "sha256": "8f19935239f989fdd2c271bc54baa594702e60efbf86b0e16a55f18724e2495d",
+      "passes": {
+        "original": "Okay, I'm going to just wait for you.",
+        "filtered": "Okay, I'll just wait for you.",
+        "context": "Okay. I'm going to just wait for you."
+      },
+      "transcript": "Okay, I'm going to just wait for you.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 149,
+      "original_filename": "dcfems-6001-1795930528.m4a",
+      "epoch": 1795930528,
+      "sha256": "dec5cab1df943bc83e3d07ad02f15d34dc89b1a5fccbaa4af5dc27b26b7ec624",
+      "passes": {
+        "original": "We'll see you in the next one.",
+        "filtered": "I'm glad you want to talk.",
+        "context": "We'll see you in the next one."
+      },
+      "transcript": "[Unclear.]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 150,
+      "original_filename": "dcfems-6001-1795930532.m4a",
+      "epoch": 1795930532,
+      "sha256": "df3a2d3c84eb442785cfef4eb1e10b773047997090a57a6902595e7d71d1d983",
+      "passes": {
+        "original": "It's on the left side. Buildings to the west.",
+        "filtered": "It's on the left side, buildings to the west.",
+        "context": "It's on the left side. Buildings to the west."
+      },
+      "transcript": "It's on the left side. Buildings to the west.",
+      "needs_review": false,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 151,
+      "original_filename": "dcfems-6001-1795930541.m4a",
+      "epoch": 1795930541,
+      "sha256": "9705d38f64619067c47d976bb3ca0c42fe18136601e5c79f623a405b0690ca3c",
+      "passes": {
+        "original": "Yep.",
+        "filtered": "Thank you.",
+        "context": "Got it."
+      },
+      "transcript": "[Unclear: \"Yep\" / \"Thank you\" / \"Got it\".]",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    },
+    {
+      "index": 152,
+      "original_filename": "dcfems-6001-1795935132.m4a",
+      "epoch": 1795935132,
+      "sha256": "4fe3ae7519d814dc09f1e149003ac74b4158a44c8e50f1a9fc5f5cc87e0313a5",
+      "passes": {
+        "original": "Well, I've tried zero fees and can't make contact with owners, so we're probably taking another call tonight.",
+        "filtered": "Well, I've tried several ways and can't make contact with owners, so we're popping in on their call tonight.",
+        "context": "Well, I've tried zero fees and can't make contact with owners, so we're probably taking another call tonight."
+      },
+      "transcript": "Well, I've tried [unclear] and can't make contact with owners, so we're [unclear] another call tonight.",
+      "needs_review": true,
+      "human_verified": false,
+      "preserved_existing": false
+    }
+  ],
+  "summary": {
+    "total_clips": 152,
+    "reconciled_clips": 152,
+    "needs_review_clips": 71,
+    "preserved_existing_clips": 0,
+    "reconciled_at": "2026-12-01T15:09:11.633087+00:00"
+  }
+}
