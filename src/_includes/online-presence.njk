@@ -1,10 +1,12 @@
 <div data-online-presence>
+  {% if section.contents and section.contents | length %}
   <div class="officer-filters" role="group" aria-label="Filter online presence" data-presence-filters hidden>
     {% for category in ["Photos", "Podcasts", "Articles", "Documents"] %}
     <button class="officer-filter" type="button" data-presence-filter="{{ category | lower }}" aria-pressed="{{ 'true' if category == 'Photos' else 'false' }}" aria-controls="presence-content-{{ section.id | escape }}">{{ category }}</button>
     {% endfor %}
   </div>
   <p role="status" data-presence-status hidden></p>
+  {% endif %}
   <div id="presence-content-{{ section.id | escape }}">
   {% if section.photos and section.photos | length %}
   <section class="presence-photos" data-presence-photos aria-label="Collected photographs">
@@ -25,6 +27,7 @@
     </div>
   </section>
   {% endif %}
+  {% if section.contents and section.contents | length %}
   <div data-presence-table class="csv-table-scroll" tabindex="0" role="region" aria-label="Online presence entries">
     <table class="csv-table online-presence-table" id="presence-table-{{ section.id | escape }}">
       <thead><tr><th scope="col">Type</th><th scope="col">Item</th><th scope="col">Published</th></tr></thead>
@@ -50,6 +53,7 @@
       </tbody>
     </table>
   </div>
+  {% endif %}
   </div>
   <p data-presence-empty hidden>No entries have been added in this category yet.</p>
 </div>
