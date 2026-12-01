@@ -19,7 +19,7 @@
           <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
         </a>
         <figcaption>
-          <p>Original source: <a href="{{ photo.source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ photo.source.label | escape }}</a></p>
+          <p>Original source: {% if photo.source.url %}<a href="{{ photo.source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ photo.source.label | escape }}</a>{% else %}{{ photo.source.label | escape }}{% endif %}</p>
           {% if photo.source_note %}<p>{{ photo.source_note | escape }}</p>{% endif %}
         </figcaption>
       </figure>
