@@ -1,9 +1,9 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help openmhz-browser promote-staging build manual-deploy prod-manual-deploy collect-openmhz wrangler-login db-upload db-reset calls-from-db evidence-from-db evidence-to-db db-sync promote-db
+.PHONY: help openmhz-browser promote-staging build manual-deploy prod-manual-deploy collect-openmhz wrangler-login calls-from-db evidence-from-db evidence-to-db db-sync promote-db
 
 # Reject the removed database selector instead of silently accepting an old command.
-ifneq ($(filter db-upload db-reset calls-from-db evidence-from-db evidence-to-db db-sync promote-db,$(MAKECMDGOALS)),)
+ifneq ($(filter calls-from-db evidence-from-db evidence-to-db db-sync promote-db,$(MAKECMDGOALS)),)
 ifneq ($(origin D1_DATABASE),undefined)
 $(error D1_DATABASE is no longer supported. Working DB commands use staging; promote-db copies staging to production)
 endif
@@ -27,19 +27,13 @@ wrangler-login: ## Sign in to Cloudflare with Wrangler.
 db-sync: ## Pull staging, fill first-time transcripts, export authoritative admin data, commit and push.
 	@python3 db/sync_db.py
 
-db-upload: ## Upload JSON to staging only (afpd-data-staging); no database parameter.
-	@python3 db/upload_d1.py
-
-db-reset: ## Back up staging, then recreate its JSON-managed tables; no database parameter.
-	@python3 db/upload_d1.py --recreate-all
-
 calls-from-db: ## Copy staging transcripts and verified flags to calls.json; no database parameter.
 	@python3 db/calls_from_db.py
 
 evidence-from-db: ## Save all staging evidence reviews to data/db-evidenence-associations.json; no database parameter.
 	@python3 db/evidence_from_db.py
 
-evidence-to-db: ## Back up staging, then reupload the evidence JSON; separate from db-upload, no database parameter.
+evidence-to-db: ## Back up staging, then reupload the evidence JSON; no database parameter.
 	@python3 db/evidence_from_db.py --upload
 
 # This is the only Make command that changes the production database.

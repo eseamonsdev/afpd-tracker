@@ -39,11 +39,11 @@
 <aside class="commands-intro" aria-label="Before running commands">
   <h2>Before you start</h2>
   <p>For routine sync, save browser edits and run <code>make db-sync</code> from your local staging checkout. It pulls, imports first-time text into blank database transcript fields, downloads saved admin data, commits and pushes. Saved database values win; ordinary differences do not need reconciliation. Git problems and missing clip IDs still stop the sync. Unsaved text in an open browser is not visible to the command.</p>
-  <p>Start with a clean working tree. Use the individual workflows below for deliberate JSON uploads, restores and resets. Pause when a step says to edit or review files. The <code>&amp;&amp;</code> between commands stops a copied panel if a command fails; resolve that failure before continuing.</p>
-  <p>Working database commands always use <strong>staging</strong> and accept no database parameter. <code>calls-from-db</code> saves transcripts; <code>evidence-from-db</code> saves evidence reviews. Saved admin database values are authoritative. Completed JSON transcripts are preserved if the database transcript is blank. Download saved admin edits before a deliberate full JSON upload. A Git push saves files in the repository; it does not upload them to the admin database.</p>
+  <p>Start with a clean working tree. Use the individual workflows below to save evidence reviews, restore an evidence snapshot or promote staging to production. Pause when a step says to edit or review files. The <code>&amp;&amp;</code> between commands stops a copied panel if a command fails; resolve that failure before continuing.</p>
+  <p>Working database commands always use <strong>staging</strong> and accept no database parameter. <code>calls-from-db</code> saves transcripts; <code>evidence-from-db</code> saves evidence reviews. Saved admin database values are authoritative. Completed JSON transcripts are preserved if the database transcript is blank. Routine sync covers transcripts, verification flags and evidence reviews; names, sources and source links require a separate incremental update. A Git push saves files in the repository; it does not upload them to the admin database.</p>
 </aside>
 <nav class="command-task-nav" aria-label="Choose a task">
-  <a href="#save-admin-edits">Routine sync: save admin edits and push to Git</a><a href="#upload-json">Upload changed source JSON to the staging database</a><a href="#save-evidence">Save only the evidence review data</a><a href="#restore-evidence">Edit or restore the evidence snapshot to staging</a><a href="#reset-staging">Recreate the JSON-managed staging tables</a><a href="#production-db" class="command-production-link">Promote the staging database to production</a>
+  <a href="#save-admin-edits">Routine sync: save admin edits and push to Git</a><a href="#save-evidence">Save only the evidence review data</a><a href="#restore-evidence">Edit or restore the evidence snapshot to staging</a><a href="#production-db" class="command-production-link">Promote the staging database to production</a>
   <a href="#command-reference">Database Make commands</a>
 </nav>
 <div class="command-workflows">
@@ -59,67 +59,6 @@
 <div class="command-panel">
   <div class="command-panel-heading"><span>Sync saved admin edits</span><button type="button" class="command-copy" data-copy-target="save-admin-edits-step-1" aria-label="Copy commands: Sync saved admin edits" hidden>Copy</button></div>
   <pre tabindex="0" aria-label="Sync saved admin edits commands"><code id="save-admin-edits-step-1">make db-sync</code></pre>
-  <p class="command-copy-status" role="status" aria-live="polite"></p>
-</div>
-</li>
-      
-      </ol>
-    </div>
-  </details>
-
-  <details id="upload-json" class="command-workflow">
-    <summary><span>Upload changed source JSON to the staging database</span></summary>
-    <div class="command-workflow-body">
-      <p class="command-summary">Use after changing roster data, archive settings or other JSON-managed data. Download admin edits before editing the files.</p>
-      <ol class="command-steps">
-      
-        <li><h2>Get the latest staging branch</h2><p>Start with a clean working tree; preserve unfinished local changes first.</p>
-        
-<div class="command-panel">
-  <div class="command-panel-heading"><span>Get the latest staging branch</span><button type="button" class="command-copy" data-copy-target="upload-json-step-1" aria-label="Copy commands: Get the latest staging branch" hidden>Copy</button></div>
-  <pre tabindex="0" aria-label="Get the latest staging branch commands"><code id="upload-json-step-1">git status --short &amp;&amp;
-git switch staging &amp;&amp;
-git pull --ff-only origin staging</code></pre>
-  <p class="command-copy-status" role="status" aria-live="polite"></p>
-</div>
-</li>
-      
-        <li><h2>Preserve the current admin edits</h2><p>Do this before editing source JSON. Saved database values replace local values, except completed JSON transcripts are preserved when the database transcript is blank. Use db-sync to import first-time text into those blank database fields.</p>
-        
-<div class="command-panel">
-  <div class="command-panel-heading"><span>Preserve the current admin edits</span><button type="button" class="command-copy" data-copy-target="upload-json-step-2" aria-label="Copy commands: Preserve the current admin edits" hidden>Copy</button></div>
-  <pre tabindex="0" aria-label="Preserve the current admin edits commands"><code id="upload-json-step-2">make calls-from-db &amp;&amp;
-make evidence-from-db</code></pre>
-  <p class="command-copy-status" role="status" aria-live="polite"></p>
-</div>
-</li>
-      
-        <li><h2>Edit the JSON, then upload to staging</h2><p>Pause here to make your intended JSON changes. db-upload currently recreates the JSON-managed database tables, including transcripts. It preserves the separate evidence tables and does not import the evidence snapshot.</p>
-        
-<div class="command-panel">
-  <div class="command-panel-heading"><span>Edit the JSON, then upload to staging</span><button type="button" class="command-copy" data-copy-target="upload-json-step-3" aria-label="Copy commands: Edit the JSON, then upload to staging" hidden>Copy</button></div>
-  <pre tabindex="0" aria-label="Edit the JSON, then upload to staging commands"><code id="upload-json-step-3">make db-upload</code></pre>
-  <p class="command-copy-status" role="status" aria-live="polite"></p>
-</div>
-</li>
-      
-        <li><h2>Review the changes</h2><p>Check the edited source JSON before continuing. If there are no Git changes, skip the commit and push.</p>
-        
-<div class="command-panel">
-  <div class="command-panel-heading"><span>Review the changes</span><button type="button" class="command-copy" data-copy-target="upload-json-step-4" aria-label="Copy commands: Review the changes" hidden>Copy</button></div>
-  <pre tabindex="0" aria-label="Review the changes commands"><code id="upload-json-step-4">git status --short &amp;&amp;
-git diff --stat</code></pre>
-  <p class="command-copy-status" role="status" aria-live="polite"></p>
-</div>
-</li>
-      
-        <li><h2>Commit and push the reviewed JSON</h2>
-        
-<div class="command-panel">
-  <div class="command-panel-heading"><span>Commit and push the reviewed JSON</span><button type="button" class="command-copy" data-copy-target="upload-json-step-5" aria-label="Copy commands: Commit and push the reviewed JSON" hidden>Copy</button></div>
-  <pre tabindex="0" aria-label="Commit and push the reviewed JSON commands"><code id="upload-json-step-5">git add -- data public/records/openmhz &amp;&amp;
-git commit -m &quot;Update staging source data&quot; &amp;&amp;
-git push origin staging</code></pre>
   <p class="command-copy-status" role="status" aria-live="polite"></p>
 </div>
 </li>
@@ -240,59 +179,6 @@ git push origin staging</code></pre>
     </div>
   </details>
 
-  <details id="reset-staging" class="command-workflow">
-    <summary><span>Recreate the JSON-managed staging tables</span></summary>
-    <div class="command-workflow-body">
-      <p class="command-summary">A repair workflow for staging. Downloads admin edits first; the separate evidence tables are retained.</p>
-      <ol class="command-steps">
-      
-        <li><h2>Get the latest staging branch</h2><p>Start with a clean working tree.</p>
-        
-<div class="command-panel">
-  <div class="command-panel-heading"><span>Get the latest staging branch</span><button type="button" class="command-copy" data-copy-target="reset-staging-step-1" aria-label="Copy commands: Get the latest staging branch" hidden>Copy</button></div>
-  <pre tabindex="0" aria-label="Get the latest staging branch commands"><code id="reset-staging-step-1">git status --short &amp;&amp;
-git switch staging &amp;&amp;
-git pull --ff-only origin staging</code></pre>
-  <p class="command-copy-status" role="status" aria-live="polite"></p>
-</div>
-</li>
-      
-        <li><h2>Preserve edits, then reset</h2><p>db-reset creates a staging backup and recreates JSON-managed rows from the local source files. It retains evidence reviews. The current db-upload policy also recreates all JSON-managed tables.</p>
-        
-<div class="command-panel">
-  <div class="command-panel-heading"><span>Preserve edits, then reset</span><button type="button" class="command-copy" data-copy-target="reset-staging-step-2" aria-label="Copy commands: Preserve edits, then reset" hidden>Copy</button></div>
-  <pre tabindex="0" aria-label="Preserve edits, then reset commands"><code id="reset-staging-step-2">make calls-from-db &amp;&amp;
-make evidence-from-db &amp;&amp;
-make db-reset</code></pre>
-  <p class="command-copy-status" role="status" aria-live="polite"></p>
-</div>
-</li>
-      
-        <li><h2>Review the preserved files</h2><p>If there are no Git changes, skip the commit and push.</p>
-        
-<div class="command-panel">
-  <div class="command-panel-heading"><span>Review the preserved files</span><button type="button" class="command-copy" data-copy-target="reset-staging-step-3" aria-label="Copy commands: Review the preserved files" hidden>Copy</button></div>
-  <pre tabindex="0" aria-label="Review the preserved files commands"><code id="reset-staging-step-3">git status --short &amp;&amp;
-git diff --stat</code></pre>
-  <p class="command-copy-status" role="status" aria-live="polite"></p>
-</div>
-</li>
-      
-        <li><h2>Commit and push the reviewed JSON</h2>
-        
-<div class="command-panel">
-  <div class="command-panel-heading"><span>Commit and push the reviewed JSON</span><button type="button" class="command-copy" data-copy-target="reset-staging-step-4" aria-label="Copy commands: Commit and push the reviewed JSON" hidden>Copy</button></div>
-  <pre tabindex="0" aria-label="Commit and push the reviewed JSON commands"><code id="reset-staging-step-4">git add -- data public/records/openmhz &amp;&amp;
-git commit -m &quot;Preserve staging data before database reset&quot; &amp;&amp;
-git push origin staging</code></pre>
-  <p class="command-copy-status" role="status" aria-live="polite"></p>
-</div>
-</li>
-      
-      </ol>
-    </div>
-  </details>
-
   <details id="production-db" class="command-workflow command-production">
     <summary><span class="command-production-badge">Production</span><span>Promote the staging database to production</span></summary>
     <div class="command-workflow-body">
@@ -328,7 +214,7 @@ git pull --ff-only origin staging</code></pre>
   <h2 id="command-reference-heading">Database Make commands</h2>
   <p>Only the admin database commands are listed here. Their descriptions come directly from the Makefile. Use the workflows above for the full download, upload and Git sequence.</p>
   <div class="command-table-scroll"><table><thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody>
-  <tr><th scope="row"><code>make db-sync</code></th><td>Pull staging, fill first-time transcripts, export authoritative admin data, commit and push.</td></tr><tr><th scope="row"><code>make db-upload</code></th><td>Upload JSON to staging only (afpd-data-staging); no database parameter.</td></tr><tr><th scope="row"><code>make db-reset</code></th><td>Back up staging, then recreate its JSON-managed tables; no database parameter.</td></tr><tr><th scope="row"><code>make calls-from-db</code></th><td>Copy staging transcripts and verified flags to calls.json; no database parameter.</td></tr><tr><th scope="row"><code>make evidence-from-db</code></th><td>Save all staging evidence reviews to data/db-evidenence-associations.json; no database parameter.</td></tr><tr><th scope="row"><code>make evidence-to-db</code></th><td>Back up staging, then reupload the evidence JSON; separate from db-upload, no database parameter.</td></tr><tr><th scope="row"><code>make promote-db</code></th><td>Replace production DB with a staging snapshot, including evidence reviews; no production backup.</td></tr>
+  <tr><th scope="row"><code>make db-sync</code></th><td>Pull staging, fill first-time transcripts, export authoritative admin data, commit and push.</td></tr><tr><th scope="row"><code>make calls-from-db</code></th><td>Copy staging transcripts and verified flags to calls.json; no database parameter.</td></tr><tr><th scope="row"><code>make evidence-from-db</code></th><td>Save all staging evidence reviews to data/db-evidenence-associations.json; no database parameter.</td></tr><tr><th scope="row"><code>make evidence-to-db</code></th><td>Back up staging, then reupload the evidence JSON; no database parameter.</td></tr><tr><th scope="row"><code>make promote-db</code></th><td>Replace production DB with a staging snapshot, including evidence reviews; no production backup.</td></tr>
   </tbody></table></div>
 </section>
 </main>

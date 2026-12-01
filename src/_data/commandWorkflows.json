@@ -13,38 +13,6 @@
     ]
   },
   {
-    "id": "upload-json",
-    "title": "Upload changed source JSON to the staging database",
-    "summary": "Use after changing roster data, archive settings or other JSON-managed data. Download admin edits before editing the files.",
-    "steps": [
-      {
-        "title": "Get the latest staging branch",
-        "note": "Start with a clean working tree; preserve unfinished local changes first.",
-        "commands": "git status --short &&\ngit switch staging &&\ngit pull --ff-only origin staging"
-      },
-      {
-        "title": "Preserve the current admin edits",
-        "note": "Do this before editing source JSON. Saved database values replace local values, except completed JSON transcripts are preserved when the database transcript is blank. Use db-sync to import first-time text into those blank database fields.",
-        "commands": "make calls-from-db &&\nmake evidence-from-db"
-      },
-      {
-        "title": "Edit the JSON, then upload to staging",
-        "note": "Pause here to make your intended JSON changes. db-upload currently recreates the JSON-managed database tables, including transcripts. It preserves the separate evidence tables and does not import the evidence snapshot.",
-        "commands": "make db-upload"
-      },
-      {
-        "title": "Review the changes",
-        "note": "Check the edited source JSON before continuing. If there are no Git changes, skip the commit and push.",
-        "commands": "git status --short &&\ngit diff --stat"
-      },
-      {
-        "title": "Commit and push the reviewed JSON",
-        "commands": "git add -- data public/records/openmhz &&\ngit commit -m \"Update staging source data\" &&\ngit push origin staging",
-        "note": ""
-      }
-    ]
-  },
-  {
     "id": "save-evidence",
     "title": "Save only the evidence review data",
     "summary": "Download reviewed and unreviewed groups, then save the evidence snapshot in Git.",
@@ -99,33 +67,6 @@
       {
         "title": "Commit and push the saved snapshot",
         "commands": "git add -- data/db-evidenence-associations.json &&\ngit commit -m \"Update staging evidence review snapshot\" &&\ngit push origin staging",
-        "note": ""
-      }
-    ]
-  },
-  {
-    "id": "reset-staging",
-    "title": "Recreate the JSON-managed staging tables",
-    "summary": "A repair workflow for staging. Downloads admin edits first; the separate evidence tables are retained.",
-    "steps": [
-      {
-        "title": "Get the latest staging branch",
-        "note": "Start with a clean working tree.",
-        "commands": "git status --short &&\ngit switch staging &&\ngit pull --ff-only origin staging"
-      },
-      {
-        "title": "Preserve edits, then reset",
-        "note": "db-reset creates a staging backup and recreates JSON-managed rows from the local source files. It retains evidence reviews. The current db-upload policy also recreates all JSON-managed tables.",
-        "commands": "make calls-from-db &&\nmake evidence-from-db &&\nmake db-reset"
-      },
-      {
-        "title": "Review the preserved files",
-        "note": "If there are no Git changes, skip the commit and push.",
-        "commands": "git status --short &&\ngit diff --stat"
-      },
-      {
-        "title": "Commit and push the reviewed JSON",
-        "commands": "git add -- data public/records/openmhz &&\ngit commit -m \"Preserve staging data before database reset\" &&\ngit push origin staging",
         "note": ""
       }
     ]

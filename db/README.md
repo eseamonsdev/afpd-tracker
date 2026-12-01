@@ -19,7 +19,7 @@ make wrangler-login
 ```
 
 All database Make commands have fixed targets and take no database parameter.
-`db-sync`, `db-upload`, `db-reset`, `calls-from-db`, `evidence-from-db` and
+`db-sync`, `calls-from-db`, `evidence-from-db` and
 `evidence-to-db` always use **afpd-data-staging**.
 The old `D1_DATABASE` argument has been removed: passing it on the command line
 or in the environment fails before any database operation. `promote-db` is the
@@ -67,20 +67,11 @@ upload; its only automatic database writes fill blank transcript fields.
 values, but only downloads data. Use `make db-sync` to import that protected
 first-time text into the database and push the resulting snapshots.
 
-To rebuild a local SQLite snapshot from tracked JSON, back up staging, and apply
-the per-table policy to the staging database:
-
-```sh
-make db-upload
-```
-
-To back up staging and recreate its JSON-managed tables, replacing edits saved
-only in those tables, use `make db-reset`. This retains database/binding IDs and
-the separate association review tables. An empty staging database can also be
-initialized with either upload command.
-
-Before either upload, run `make calls-from-db` to save staging transcript and
-verification edits into JSON. It does not export association review data.
+Full JSON uploads and database resets are not exposed as Make commands.
+Names, sources and source links require incremental updates that preserve
+existing IDs and saved admin edits; routine `db-sync` does not update them.
+The manual import script `db/upload_d1.py` remains available for deliberate
+database setup or recovery, with its behavior described below.
 
 ### Promote the database
 
@@ -208,8 +199,8 @@ remain in staging. Existing group revisions advance to invalidate old browser
 edit sessions. A natural-key collision with a different stable ID fails the
 rehearsal rather than guessing which group to overwrite.
 
-Neither command accepts a database parameter. Ordinary `db-upload` and
-`db-reset` continue to retain evidence tables and do not read this file.
+Neither command accepts a database parameter. The manual JSON import script
+retains evidence tables and does not read this file.
 Transcripts, transcript verification and audio are not embedded in the evidence
 snapshot: use `make calls-from-db` for transcript edits. Neither evidence
 command changes public associations or promotes production. `make promote-db`

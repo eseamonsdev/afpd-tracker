@@ -102,7 +102,7 @@ class PromotionTests(unittest.TestCase):
                 prepare_promotion(source, [], output)
 
     def test_make_commands_reject_removed_database_selector(self):
-        for name in ('db-upload', 'db-reset', 'calls-from-db', 'promote-db'):
+        for name in ('db-sync', 'calls-from-db', 'evidence-from-db', 'evidence-to-db', 'promote-db'):
             with self.subTest(name=name):
                 normal = subprocess.run(['make', '-n', name], cwd=ROOT, capture_output=True, text=True)
                 self.assertEqual(normal.returncode, 0)
