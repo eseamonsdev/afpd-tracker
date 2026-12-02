@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1796067262.m4a": {
+      "index": 31,
+      "epoch": 1796067262,
+      "sha256": "8e7832691585033ba730986f68ae68a4043f1decc1789d6ce018a8c82b2f896d",
+      "passes": {
+        "original": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.84,
+              "text": " Bye.",
+              "avg_logprob": -0.8465750694274903,
+              "no_speech_prob": 0.5644770860671997,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.84,
+              "text": " Bye.",
+              "avg_logprob": -1.0218433380126952,
+              "no_speech_prob": 0.4449911415576935,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay.",
+          "prompt": "I know everybody's busy on calls, but I guess not really. Yes, just wait for M. Caught to arrive.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.8662721633911132,
+              "no_speech_prob": 0.3912571370601654,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1796067264.m4a": {
+      "index": 32,
+      "epoch": 1796067264,
+      "sha256": "1d4cc250d5a7777af0e4339074f681a30b808c7996fdff9b1d920b2910787bc1",
+      "passes": {
+        "original": {
+          "text": "I'll meet back at the office and we'll start lunch probably like 12.45.1, so I'll see you back there.",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " I'll meet back at the office and we'll start lunch probably like 12.45.1, so I'll see you back there.",
+              "avg_logprob": -0.3430969580527275,
+              "no_speech_prob": 0.14814308285713196,
+              "compression_ratio": 1.10989010989011
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll meet back at the office and we'll start lunch probably like 12.45.1. So, see you back there.",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " I'll meet back at the office and we'll start lunch probably like 12.45.1.",
+              "avg_logprob": -0.4321983475238085,
+              "no_speech_prob": 0.062287915498018265,
+              "compression_ratio": 1.065934065934066
+            },
+            {
+              "start": 7.0,
+              "end": 8.0,
+              "text": " So, see you back there.",
+              "avg_logprob": -0.4321983475238085,
+              "no_speech_prob": 0.062287915498018265,
+              "compression_ratio": 1.065934065934066
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll meet back at the office and we'll start lunch probably like 12.45.1, so I'll see you back there.",
+          "prompt": "I know everybody's busy on calls, but I guess not really. Yes, just wait for M. Caught to arrive. Bye.",
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " I'll meet back at the office and we'll start lunch probably like 12.45.1, so I'll see you back there.",
+              "avg_logprob": -0.265531886008478,
+              "no_speech_prob": 0.015659241005778313,
+              "compression_ratio": 1.10989010989011
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1796068392.m4a": {
+      "index": 33,
+      "epoch": 1796068392,
+      "sha256": "2e470bc75b8f64abc1b66d888baf784726a8414e8580fb072db4b5ad8e65f34f",
+      "passes": {
+        "original": {
+          "text": "Testing.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Testing.",
+              "avg_logprob": -0.5389687061309815,
+              "no_speech_prob": 0.09664282202720642,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Testing.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Testing.",
+              "avg_logprob": -0.6303468227386475,
+              "no_speech_prob": 0.02850431576371193,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Testing.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Testing.",
+              "avg_logprob": -0.5389687061309815,
+              "no_speech_prob": 0.09664282202720642,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1796068401.m4a": {
+      "index": 34,
+      "epoch": 1796068401,
+      "sha256": "55407138ea39ac52517fbc09468ccfd518640281065c92af55471381783d4c82",
+      "passes": {
+        "original": {
+          "text": "That was clear.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That was clear.",
+              "avg_logprob": -0.7360478128705706,
+              "no_speech_prob": 0.12352900952100754,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Well, it's clear.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Well, it's clear.",
+              "avg_logprob": -0.6964863141377767,
+              "no_speech_prob": 0.06743462383747101,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "That was clear.",
+          "prompt": "Testing.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That was clear.",
+              "avg_logprob": -0.75798613684518,
+              "no_speech_prob": 0.07675521820783615,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1796068404.m4a": {
+      "index": 35,
+      "epoch": 1796068404,
+      "sha256": "ee9e2c30bd510d36499fba7282811c1c4ee512865db5fc694013b2e63751c512",
+      "passes": {
+        "original": {
+          "text": "I hope you thanks",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I hope you thanks",
+              "avg_logprob": -0.8641806670597622,
+              "no_speech_prob": 0.05674486979842186,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Tommy, thanks.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Tommy, thanks.",
+              "avg_logprob": -0.9389586108071464,
+              "no_speech_prob": 0.044313956052064896,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy. Thanks.",
+          "prompt": "Testing. That was clear.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Thanks.",
+              "avg_logprob": -0.6788917779922485,
+              "no_speech_prob": 0.00655595725402236,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1796073891.m4a": {
+      "index": 36,
+      "epoch": 1796073891,
+      "sha256": "ce39a504153a48adc2870f7503f94a819dedb0408302b383cab9153c5105ee9f",
+      "passes": {
+        "original": {
+          "text": "I need a copy of the cat.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I need a copy of the cat.",
+              "avg_logprob": -0.8408556201241233,
+              "no_speech_prob": 0.09349605441093445,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Another copy of the cat.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Another copy of the cat.",
+              "avg_logprob": -0.9633240169949002,
+              "no_speech_prob": 0.05252249911427498,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "I need a copy of the cat.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I need a copy of the cat.",
+              "avg_logprob": -0.8408556201241233,
+              "no_speech_prob": 0.09349605441093445,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1796073895.m4a": {
+      "index": 37,
+      "epoch": 1796073895,
+      "sha256": "7565c9f362760a2858e9a0c5b2e95881c0701c1968490fa00bd6708499ee1faa",
+      "passes": {
+        "original": {
+          "text": "Right, Bert.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Right, Bert.",
+              "avg_logprob": -0.8152962582451957,
+              "no_speech_prob": 0.05335493013262749,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Right, Bert.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Right, Bert.",
+              "avg_logprob": -0.8215004886899676,
+              "no_speech_prob": 0.09646394103765488,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "Right, Bert.",
+          "prompt": "I need a copy of the cat.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Right, Bert.",
+              "avg_logprob": -0.6954249654497419,
+              "no_speech_prob": 0.02275903709232807,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1796073901.m4a": {
+      "index": 38,
+      "epoch": 1796073901,
+      "sha256": "948136a2dd9b24516d2300e64dde1d4fed98674b0da25562d89595d65ea41d19",
+      "passes": {
+        "original": {
+          "text": "Jackie Moon, call me.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Jackie Moon, call me.",
+              "avg_logprob": -0.4849473105536567,
+              "no_speech_prob": 0.05628601089119911,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Jackie Moon, call me.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Jackie Moon, call me.",
+              "avg_logprob": -0.5084074338277181,
+              "no_speech_prob": 0.07656968384981155,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "Jackie Moon, call me.",
+          "prompt": "I need a copy of the cat. Right, Bert.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Jackie Moon, call me.",
+              "avg_logprob": -0.38742807176378036,
+              "no_speech_prob": 0.03523484990000725,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1796073913.m4a": {
+      "index": 39,
+      "epoch": 1796073913,
+      "sha256": "0745bea23057b49b12acf85ae9198e8a91a58434a8e4548b42f1b7427c5a409e",
+      "passes": {
+        "original": {
+          "text": "Sorry, who needs a phone call?",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Sorry, who needs a phone call?",
+              "avg_logprob": -0.5338355627926913,
+              "no_speech_prob": 0.02164575085043907,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, who needs a phone call?",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Sorry, who needs a phone call?",
+              "avg_logprob": -0.4477409341118552,
+              "no_speech_prob": 0.018703415989875793,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, didn't use the phone call.",
+          "prompt": "I need a copy of the cat. Right, Bert. Jackie Moon, call me.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Sorry, didn't use the phone call.",
+              "avg_logprob": -0.49672241508960724,
+              "no_speech_prob": 0.012515997514128685,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1796073917.m4a": {
+      "index": 40,
+      "epoch": 1796073917,
+      "sha256": "b57384f165b1010996fce30d1bb8223351b5014964462ee7d9fc25fbc1c6d7e4",
+      "passes": {
+        "original": {
+          "text": "J-Coby!",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " J-Coby!",
+              "avg_logprob": -0.9462564289569855,
+              "no_speech_prob": 0.02893860824406147,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, Kobe.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, Kobe.",
+              "avg_logprob": -1.0024887493678503,
+              "no_speech_prob": 0.04289999604225159,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "Jacoby.",
+          "prompt": "Right, Bert. Jackie Moon, call me. Sorry, who needs a phone call?",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Jacoby.",
+              "avg_logprob": -0.6395149230957031,
+              "no_speech_prob": 0.004467737395316362,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    }
+  }
+}
