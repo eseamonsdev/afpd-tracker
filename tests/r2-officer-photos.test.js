@@ -52,3 +52,21 @@ test('serves gallery images through the website while keeping other media privat
     assert.equal(await r2OfficerPhoto(new Request(`https://staging.example.com${invalid}`), galleryBucket), null);
   }
 });
+
+test('serves shared group photographs and restricts the group path', async () => {
+  const path = '/officer-photos/group/afpd-four-officers-formal-uniform.png';
+  const groupBucket = {async get(key) {
+    assert.equal(key, path.slice(1));
+    return {body: 'png', size: 3, httpEtag: '"group"'};
+  }};
+  const response = await r2OfficerPhoto(new Request(`https://staging.example.com${path}`), groupBucket);
+  assert.equal(response.headers.get('Content-Type'), 'image/png');
+  assert.equal(await response.text(), 'png');
+  const head = await r2OfficerPhoto(new Request(`https://staging.example.com${path}`, {method: 'HEAD'}), groupBucket);
+  assert.equal(head.body, null);
+  assert.equal(head.headers.get('Content-Length'), '3');
+  assert.equal((await r2OfficerPhoto(new Request(`https://staging.example.com${path}`, {method: 'POST'}), groupBucket)).status, 405);
+  for (const invalid of ['/officer-photos/group/private/file.png', '/officer-photos/group/document.pdf', '/officer-photos/group/%2e%2e%2fprivate.png']) {
+    assert.equal(await r2OfficerPhoto(new Request(`https://staging.example.com${invalid}`), groupBucket), null);
+  }
+});

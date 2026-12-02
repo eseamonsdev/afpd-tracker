@@ -15,7 +15,12 @@ workflow on staging after adding photos, or wait for its daily schedule once
 the workflow is on the default branch. Changes to the workflow or script on
 staging also run it automatically.
 
-Other career photographs belong under `officer-photos/additional/`, with
-descriptive names and source information recorded on the relevant profile.
-They are not automatically turned into profile thumbnails. The generator
-does not move or delete existing objects.
+Individual gallery photographs belong under
+`officer-media/<officer-slug>/photos/`, with descriptive filenames and source
+information recorded on the relevant profile. A historical name may be used
+in the filename, while the folder uses the officer's stable profile slug.
+
+Shared group photographs belong under `officer-photos/group/`, for example
+`afpd-four-officers-formal-uniform.png`. Each relevant profile references the
+same object rather than uploading duplicate copies. Both gallery paths are
+served by the website Worker and are excluded from thumbnail generation.
