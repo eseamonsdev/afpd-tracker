@@ -19,10 +19,10 @@
         <a href="{{ photo.src | escape }}" target="_blank" rel="noopener noreferrer" aria-label="View full photo: {{ photo.alt | escape }}">
           <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
         </a>
-        {% if photo.source or photo.source_note or photo.copy_source %}
+        {% if photo.source or photo.source_note or photo.copy_source or photo.post %}
         <figcaption>
           {% if photo.source %}<p>Original source: {% if photo.source.url %}<a href="{{ photo.source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ photo.source.label | escape }}</a>{% else %}{{ photo.source.label | escape }}{% endif %}</p>{% endif %}
-          {% if photo.source_note %}<p>{{ photo.source_note | escape }}</p>{% endif %}
+          {% if photo.source_note %}<p>{{ photo.source_note | escape }}</p>{% endif %}{% if photo.post %}<p>Post date: <a href="{{ photo.post.url | escape }}" target="_blank" rel="noopener noreferrer">{{ photo.post.label | escape }}</a></p>{% endif %}
           {% if photo.copy_source %}<p>Copy obtained from <a href="{{ photo.copy_source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ photo.copy_source.label | escape }}</a>.</p>{% endif %}
         </figcaption>
         {% endif %}
