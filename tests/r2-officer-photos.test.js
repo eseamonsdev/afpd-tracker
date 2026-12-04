@@ -70,3 +70,22 @@ test('serves shared group photographs and restricts the group path', async () =>
     assert.equal(await r2OfficerPhoto(new Request(`https://staging.example.com${invalid}`), groupBucket), null);
   }
 });
+
+test('serves the four Hager oath photographs on the site origin', async () => {
+  for (let i = 1; i <= 4; i++) {
+    const path = '/jacob-w-hager/photos/jacob-w-hager-ceremonial-oath-of-office-0' + i + '.jpeg';
+    const bucket = {async get(key) {
+      assert.equal(key, path.slice(1));
+      return {body: 'jpeg', size: 4, httpEtag: '"hager"'};
+    }};
+    const response = await r2OfficerPhoto(new Request('https://staging.example.com' + path), bucket);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Content-Type'), 'image/jpeg');
+    assert.equal(await response.text(), 'jpeg');
+    const head = await r2OfficerPhoto(new Request('https://staging.example.com' + path, {method: 'HEAD'}), bucket);
+    assert.equal(head.body, null);
+  }
+  for (const path of ['/jacob-w-hager/photos/private.jpeg', '/jacob-w-hager/photos/jacob-w-hager-ceremonial-oath-of-office-05.jpeg']) {
+    assert.equal(await r2OfficerPhoto(new Request('https://staging.example.com' + path), {get: async () => {throw new Error('Unexpected R2 read');}}), null);
+  }
+});
