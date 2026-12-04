@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796263902.m4a": {
+      "index": 991,
+      "epoch": 1796263902,
+      "sha256": "dbb2f4fe8c4683bf8687920734c85c12d7bd4f5153fbacfaf8cf94138ad640d5",
+      "passes": {
+        "original": {
+          "text": "300 East State, local Zulu 314, Echo Kilo.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.68,
+              "text": " 300 East State, local Zulu 314, Echo Kilo.",
+              "avg_logprob": -0.6917723268270493,
+              "no_speech_prob": 0.053944170475006104,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "filtered": {
+          "text": "300 East State, local Lulu, 314, Echo Kilo.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 300 East State, local Lulu, 314, Echo Kilo.",
+              "avg_logprob": -0.7163536408368278,
+              "no_speech_prob": 0.07101153582334518,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "context": {
+          "text": "Three hundred East State, local Zulu, three one four, Echo Kilo.",
+          "prompt": "Go ahead.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.68,
+              "text": " Three hundred East State, local Zulu, three one four, Echo Kilo.",
+              "avg_logprob": -0.6457111656665802,
+              "no_speech_prob": 0.01775454729795456,
+              "compression_ratio": 0.927536231884058
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796264206.m4a": {
+      "index": 999,
+      "epoch": 1796264206,
+      "sha256": "64aeb41784a1b53bd07da2f1bc2f64582d67d3b67c56cfce5b7cc0488a549a40",
+      "passes": {
+        "original": {
+          "text": "Five-year, forty-seven clear.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Five-year, forty-seven clear.",
+              "avg_logprob": -0.7340778360764185,
+              "no_speech_prob": 0.022433197125792503,
+              "compression_ratio": 0.8055555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Five-year, forty-seven clear.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Five-year, forty-seven clear.",
+              "avg_logprob": -0.618752141793569,
+              "no_speech_prob": 0.017529042437672615,
+              "compression_ratio": 0.8055555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Five-year, forty-seven clear.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Five-year, forty-seven clear.",
+              "avg_logprob": -0.7340778360764185,
+              "no_speech_prob": 0.022433197125792503,
+              "compression_ratio": 0.8055555555555556
+            }
+          ]
+        }
+      }
+    }
+  }
+}

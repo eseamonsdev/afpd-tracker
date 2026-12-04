@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796264490.m4a": {
+      "index": 1005,
+      "epoch": 1796264490,
+      "sha256": "d53d1cde395540c613c9afedb77fc8bd865f4f6603f96b821dc95b1c30c2a373",
+      "passes": {
+        "original": {
+          "text": "5G49, Code 4.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G49, Code 4.",
+              "avg_logprob": -0.5266382217407226,
+              "no_speech_prob": 0.0075424411334097385,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796264496.m4a": {
+      "index": 1006,
+      "epoch": 1796264496,
+      "sha256": "08881ffc7f4775685c6732188c55ae98b294fdcebf17ec49351c35ad418de4f5",
+      "passes": {
+        "original": {
+          "text": "Coach Warren clear",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Coach Warren clear",
+              "avg_logprob": -0.636276106039683,
+              "no_speech_prob": 0.00845247507095337,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go for one please",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go for one please",
+              "avg_logprob": -0.5039231095995221,
+              "no_speech_prob": 0.014159915037453175,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "Code 4 and clear.",
+          "prompt": "5G49, Code 4.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Code 4 and clear.",
+              "avg_logprob": -0.4661588668823242,
+              "no_speech_prob": 0.0050653028301894665,
+              "compression_ratio": 0.68
+            }
+          ]
+        }
+      }
+    }
+  }
+}
