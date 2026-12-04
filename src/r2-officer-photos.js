@@ -5,8 +5,9 @@ export async function r2OfficerPhoto(request, bucket) {
   const portrait = /^\/officer-photos\/[a-z0-9]+(?:-[a-z0-9]+)*-photo\.(?:jpe?g|png|webp)$/.test(path);
   const gallery = /^\/officer-media\/[a-z0-9]+(?:-[a-z0-9]+)*\/photos\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:jpe?g|png|webp)$/.test(path);
   const hagerGallery = /^\/jacob-w-hager\/photos\/jacob-w-hager-ceremonial-oath-of-office-0[1-4]\.jpeg$/.test(path);
+  const marrottAward = path === "/kirienn-a-marrott/photos/kirienn-a-marrott-north-valley-pd-award.jpg";
   const group = /^\/officer-photos\/group\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:jpe?g|png|webp)$/.test(path);
-  if (!bucket || !(thumbnail || portrait || gallery || hagerGallery || group)) return null;
+  if (!bucket || !(thumbnail || portrait || gallery || hagerGallery || marrottAward || group)) return null;
   if (!["GET", "HEAD"].includes(request.method)) return new Response(null, {status: 405, headers: {Allow: "GET, HEAD"}});
   const object = await bucket.get(path.slice(1));
   if (!object) return null;
