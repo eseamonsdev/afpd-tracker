@@ -85,6 +85,7 @@ test("every existing observed IDs panel renders only its existing identifier sec
     const expected = [];
     if (html.includes('aria-label="Call sign assignments')) expected.push("call-sign");
     if (html.includes('aria-label="Radio ID observations')) expected.push("radio-id");
+    if (html.includes('aria-label="POST IDs and sources')) expected.push("post-id");
     assert.doesNotMatch(html, /UCJIS User ID|identifier-(?:tab|panel)-ucjis-user-id/);
     const tabs = [...html.matchAll(/data-identifier-tab="([^"]+)"/g)].map(match => match[1]);
     const panels = [...html.matchAll(/id="identifier-panel-([^"]+)"/g)].map(match => match[1]);

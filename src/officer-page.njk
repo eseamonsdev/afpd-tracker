@@ -95,21 +95,31 @@ permalink: "{{ officerPage.url }}"
               {%- set callSignAssignments = officerPage.call_sign_assignments or [] -%}
               <div data-identifier-sections>
                 <div class="officer-section-tabs identifier-tabs" data-identifier-tabs hidden>
-                  {%- for identifierType in ["call-sign", "radio-id"] -%}
+                  {%- for identifierType in ["call-sign", "radio-id", "post-id"] -%}
                     {%- set observations = callSignAssignments -%}
-                    {%- if (identifierType == "radio-id" and (officerPage.radio_identifiers | length) > 0) or (identifierType != "radio-id" and (observations | length) > 0) -%}
-                      <button class="officer-section-tab" id="identifier-tab-{{ identifierType }}" type="button" data-identifier-tab="{{ identifierType }}" aria-controls="identifier-panel-{{ identifierType }}">{% if identifierType == "call-sign" %}Call Signs{% else %}Radio IDs{% endif %}</button>
+                    {%- if (identifierType == "radio-id" and (officerPage.radio_identifiers | length) > 0) or (identifierType == "call-sign" and (observations | length) > 0) or (identifierType == "post-id" and (officerPage.post_identifiers | length) > 0) -%}
+                      <button class="officer-section-tab" id="identifier-tab-{{ identifierType }}" type="button" data-identifier-tab="{{ identifierType }}" aria-controls="identifier-panel-{{ identifierType }}">{% if identifierType == "call-sign" %}Call Signs{% elif identifierType == "radio-id" %}Radio IDs{% else %}POST IDs{% endif %}</button>
                     {%- endif -%}
                   {%- endfor -%}
                 </div>
-              {%- for identifierType in ["call-sign", "radio-id"] -%}
+              {%- for identifierType in ["call-sign", "radio-id", "post-id"] -%}
                 {%- set observations = callSignAssignments -%}
-                {%- if (identifierType == "radio-id" and (officerPage.radio_identifiers | length) > 0) or (identifierType != "radio-id" and (observations | length) > 0) -%}
+                {%- if (identifierType == "radio-id" and (officerPage.radio_identifiers | length) > 0) or (identifierType == "call-sign" and (observations | length) > 0) or (identifierType == "post-id" and (officerPage.post_identifiers | length) > 0) -%}
                   {%- if identifierType == "call-sign" -%}{%- set identifierTitle = "Call Sign" -%}
-                  {%- else -%}{%- set identifierTitle = "Radio ID" -%}{%- endif -%}
+                  {%- elif identifierType == "radio-id" -%}{%- set identifierTitle = "Radio ID" -%}
+                  {%- else -%}{%- set identifierTitle = "POST ID" -%}{%- endif -%}
                   <section class="identifier-panel" id="identifier-panel-{{ identifierType }}" data-identifier-panel aria-labelledby="identifier-heading-{{ identifierType }}">
                   <h3 id="identifier-heading-{{ identifierType }}">{{ identifierTitle | escape }}</h3>
-                  {%- if identifierType == "radio-id" -%}
+                  {%- if identifierType == "post-id" -%}
+                  <p>POST stands for Peace Officer Standards and Training. Utah POST oversees peace officer certification and training. A POST ID identifies an officer’s state training and certification record.</p>
+                  <div class="csv-table-scroll" tabindex="0" role="region" aria-label="POST IDs and sources">
+                    <table class="csv-table"><thead><tr><th scope="col">POST ID</th><th scope="col">Source</th></tr></thead><tbody>
+                    {%- for identifier in officerPage.post_identifiers -%}
+                      <tr><th scope="row"><code>{{ identifier.id | escape }}</code></th><td>{% for source in identifier.sources %}<a href="{% if source.type == 'file' %}/records/{{ source.path | escape }}{% else %}{{ source.url | escape }}{% endif %}">{{ source.label | escape }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>
+                    {%- endfor -%}
+                    </tbody></table>
+                  </div>
+                  {%- elif identifierType == "radio-id" -%}
                   <div class="csv-table-scroll" tabindex="0" role="region" aria-label="Radio ID observations and supporting evidence">
                     <table class="csv-table"><thead><tr><th scope="col">Radio ID</th><th scope="col">Evidence days</th><th scope="col">Association</th><th scope="col">Supporting evidence</th></tr></thead><tbody>
                     {%- for radio in officerPage.radio_identifiers -%}

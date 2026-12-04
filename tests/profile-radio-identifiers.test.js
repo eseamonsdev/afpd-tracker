@@ -81,3 +81,21 @@ test('all twelve profile radio observations survive in canonical evidence and ma
   assert.ok(!(officer.observed_officer_ids??[]).some(row=>row.type==='radio-id'),file);
  }
 });
+
+test('POST identifiers alone keep the observed IDs section visible',()=>{
+ const page={type:'officer-page',url:'/officers/example/',sections:[{id:'overview'}],post_identifiers:[{id:'5354-5304'}]};
+ const result=withProfileRadioIdentifiers(page,{});
+ assert.deepEqual(result.sections.map(section=>section.id),['overview','observed-agency-ids']);
+ assert.deepEqual(result.post_identifiers,page.post_identifiers);
+ assert.equal(withProfileRadioIdentifiers(result,{}).sections.length,2);
+});
+
+test('Hager POST ID includes both linked sources in the built identifiers panel',()=>{
+ const html=fs.readFileSync('public/officers/jacob-w-hager/index.html','utf8');
+ const panel=html.match(/id="identifier-panel-post-id"[\s\S]*?<\/section>/)?.[0];
+ assert.ok(panel);
+ assert.match(panel,/<code>5354-5304<\/code>/);
+ assert.match(panel,/href="https:\/\/national.cpdp.co\/officers\/utah\/utah_5354-5304\/hager-jacob"/);
+ assert.match(panel,/href="\/records\/utah-post\/jacob-w-hager-training-history-report-redacted.pdf"/);
+ assert.ok(!panel.includes('href=""'));
+});
