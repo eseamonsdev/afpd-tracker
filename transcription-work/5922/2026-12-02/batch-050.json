@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796243286.m4a": {
+      "index": 494,
+      "epoch": 1796243286,
+      "sha256": "b0eec7960d9449983a6039cafd3d229d51b54b0e42886261690049839a6fd556",
+      "passes": {
+        "original": {
+          "text": "5G, 40, you're the same in the front.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " 5G, 40, you're the same in the front.",
+              "avg_logprob": -0.6680277921259403,
+              "no_speech_prob": 0.05832136794924736,
+              "compression_ratio": 0.9024390243902439
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G, 40, you're the same as a prod.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5G, 40, you're the same as a prod.",
+              "avg_logprob": -0.7070796936750412,
+              "no_speech_prob": 0.04886564239859581,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "context": {
+          "text": "5G, 40, you're the same in the front.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " 5G, 40, you're the same in the front.",
+              "avg_logprob": -0.6680277921259403,
+              "no_speech_prob": 0.05832136794924736,
+              "compression_ratio": 0.9024390243902439
+            }
+          ]
+        }
+      }
+    }
+  }
+}
