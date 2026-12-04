@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796269768.m4a": {
+      "index": 1131,
+      "epoch": 1796269768,
+      "sha256": "c2cdc8d4dedf82ecab5116678d1770e1abe3f31f43fff25635618c87cea7c0e5",
+      "passes": {
+        "original": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bye.",
+              "avg_logprob": -0.7941620826721192,
+              "no_speech_prob": 0.022787433117628098,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796269771.m4a": {
+      "index": 1132,
+      "epoch": 1796269771,
+      "sha256": "228b65a4fc17fa11de4d81a808f45d052b117f95aea24333af22dafc591bcbac",
+      "passes": {
+        "original": {
+          "text": "We'll be pulling into the Lowe's parking lot in AJ on a local 2 Sierra 2 Whiskey Romeo.",
+          "prompt": null,
+          "duration_seconds": 7.936,
+          "token_limit": 88,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.36,
+              "text": " We'll be pulling into the Lowe's parking lot in AJ on a local 2 Sierra 2 Whiskey Romeo.",
+              "avg_logprob": -0.41829829216003417,
+              "no_speech_prob": 0.016932697966694832,
+              "compression_ratio": 1.0235294117647058
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We pull into the Lowe's parking lot and AJ on a local to Sierra to Whiskey Romeo",
+          "prompt": null,
+          "duration_seconds": 7.936,
+          "token_limit": 88,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.12,
+              "text": " We pull into the Lowe's parking lot and AJ on a local to Sierra to Whiskey Romeo",
+              "avg_logprob": -0.3704583780332045,
+              "no_speech_prob": 0.013051144778728485,
+              "compression_ratio": 0.9876543209876543
+            }
+          ]
+        },
+        "context": {
+          "text": "We'll be pulling into the Lowe's parking lot in AJ on a local to Sierra to Whiskey Romeo.",
+          "prompt": "Happy. 5J48 traffic. Bye.",
+          "duration_seconds": 7.936,
+          "token_limit": 88,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.36,
+              "text": " We'll be pulling into the Lowe's parking lot in AJ on a local to Sierra to Whiskey Romeo.",
+              "avg_logprob": -0.4062743854522705,
+              "no_speech_prob": 0.03583589196205139,
+              "compression_ratio": 1.0348837209302326
+            }
+          ]
+        }
+      }
+    }
+  }
+}
