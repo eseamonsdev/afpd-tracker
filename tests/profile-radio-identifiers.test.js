@@ -99,3 +99,29 @@ test('Hager POST ID includes both linked sources in the built identifiers panel'
  assert.match(panel,/href="\/records\/utah-post\/jacob-w-hager-training-history-report-redacted.pdf"/);
  assert.ok(!panel.includes('href=""'));
 });
+
+test('every National Police Index officer profile renders its matching POST ID and source',()=>{
+ const sources=JSON.parse(fs.readFileSync('data/sources/external/national-police-index.json')).resources;
+ const people=new Map(fs.readdirSync('data/entities/people/officers').flatMap(file=>JSON.parse(fs.readFileSync(`data/entities/people/officers/${file}`)).entities).map(person=>[person.id,person]));
+ const seen=new Set();
+ for(const file of fs.readdirSync('data/entities/pages/officer-pages')) {
+  const page=JSON.parse(fs.readFileSync(`data/entities/pages/officer-pages/${file}`)).entities[0];
+  const person=people.get(page.name?.$ref);
+  const references=JSON.stringify([page,person]);
+  for(const source of sources.filter(source=>references.includes(`"$ref":"${source.id}"`))) {
+   const id=/\/utah_(\d{4}-\d{4})\//.exec(source.url)?.[1];
+   assert.ok(id,source.id);
+   const identifier=page.post_identifiers.find(row=>row.id===id);
+   assert.ok(identifier,page.url);
+   assert.ok(identifier.sources.some(row=>row.$ref===source.id),page.url);
+   const html=fs.readFileSync(`public${page.url}index.html`,'utf8');
+   const panel=html.match(/id="identifier-panel-post-id"[\s\S]*?<\/section>/)?.[0];
+   assert.ok(panel,page.url);
+   assert.ok(panel.includes(`<code>${id}</code>`),page.url);
+   assert.ok(panel.includes(`href="${source.url}"`),page.url);
+   assert.ok(panel.includes('Peace Officer Standards and Training'),page.url);
+   seen.add(source.id);
+  }
+ }
+ assert.equal(seen.size,sources.length);
+});
