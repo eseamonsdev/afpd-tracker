@@ -11,7 +11,7 @@
   {% if section.photos and section.photos | length %}
   <section class="presence-photos" data-presence-photos aria-label="Collected photographs">
     {% if section.title != "Photos" %}<h3>Photos</h3>{% endif %}
-    <p>{{ section.photos_description | escape }}</p>{% if section.photos_attribution %}
+    {% if section.photos_description %}<p>{{ section.photos_description | escape }}</p>{% endif %}{% if section.photos_attribution %}
     <p>The photographs from <a href="{{ section.photos_attribution.source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ section.photos_attribution.source.label | escape }}</a> below were retrieved from that website, which credited <a href="{{ section.photos_attribution.original_source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ section.photos_attribution.original_source.label | escape }}</a>. {{ section.photos_attribution.note | escape }}</p>{% endif %}
     <div class="presence-photo-grid">
       {% for photo in section.photos %}
