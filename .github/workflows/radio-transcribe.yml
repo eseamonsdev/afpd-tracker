@@ -40,6 +40,14 @@ name: Generate radio transcription passes
         required: false
         default: staging
         type: string
+      selection:
+        required: false
+        default: all
+        type: string
+      untouched_only:
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: write
 jobs:
@@ -63,6 +71,7 @@ jobs:
         INPUT_DAY: ${{ inputs.day }}
         INPUT_TALKGROUP: ${{ inputs.talkgroup }}
         INPUT_BRANCH: ${{ inputs.target_branch }}
+        INPUT_SELECTION: ${{ inputs.selection }}
         INPUT_MODE: ${{ inputs.mode }}
         INPUT_PROOF: ${{ inputs.proof }}
   transcribe:
@@ -89,6 +98,7 @@ jobs:
       TALKGROUP: ${{ matrix.talkgroup }}
       TARGET_BRANCH: ${{ matrix.target_branch }}
       SELECTION: ${{ matrix.selection || 'all' }}
+      UNTOUCHED_ONLY: ${{ inputs.untouched_only || false }}
       PYTHONUNBUFFERED: '1'
     steps:
     - uses: actions/checkout@v4
@@ -115,7 +125,15 @@ jobs:
         path: ${{ runner.temp }}/radio-models
         key: radio-whisper-${{ runner.os }}-${{ hashFiles('scripts/radio-transcription-settings.json') }}
     - name: Generate original, filtered and context passes; checkpoint selected clips
-      run: 'git config user.name "github-actions[bot]"
+      run: 'if [ "$UNTOUCHED_ONLY" = true ]; then
+
+        python3 scripts/schedule_radio_transcription.py --check --day "$DAY" --talkgroup "$TALKGROUP" && ready=true || { code=$?; if [ "$code" -ne 3 ]; then exit "$code"; fi; ready=false; }
+
+        if [ "$ready" = false ]; then echo "Day already addressed or no eligible audio; skipping."; exit 0; fi
+
+        fi
+
+        git config user.name "github-actions[bot]"
 
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 

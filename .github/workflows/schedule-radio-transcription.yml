@@ -1,0 +1,69 @@
+name: Schedule untouched radio transcription days
+
+'on':
+  workflow_dispatch:
+    inputs:
+      day:
+        description: Optional date (YYYY-MM-DD); blank scans all archived days
+        required: false
+        type: string
+      talkgroup:
+        description: Talkgroups to scan
+        default: all
+        type: choice
+        options:
+          - all
+          - '6001'
+          - '5922'
+  schedule:
+    - cron: '0 22 * * *'
+      timezone: America/Denver
+
+permissions:
+  contents: write
+
+concurrency:
+  group: schedule-radio-transcription-staging
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      has_work: ${{ steps.plan.outputs.has_work }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Find days without any published transcripts
+        id: plan
+        env:
+          INPUT_DAY: ${{ inputs.day }}
+          INPUT_TALKGROUP: ${{ inputs.talkgroup }}
+        run: |
+          args=()
+          if [[ -n "$INPUT_DAY" ]]; then args+=(--day "$INPUT_DAY"); fi
+          if [[ -n "$INPUT_TALKGROUP" && "$INPUT_TALKGROUP" != all ]]; then
+            args+=(--talkgroup "$INPUT_TALKGROUP")
+          fi
+          python3 scripts/schedule_radio_transcription.py "${args[@]}"
+
+  transcribe:
+    needs: plan
+    if: ${{ needs.plan.outputs.has_work == 'true' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    uses: ./.github/workflows/radio-transcribe.yml
+    with:
+      day: ${{ matrix.day }}
+      talkgroup: ${{ matrix.talkgroup }}
+      target_branch: staging
+      selection: ${{ matrix.selection }}
+      untouched_only: true
+    secrets: inherit

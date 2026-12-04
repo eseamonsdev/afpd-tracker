@@ -62,7 +62,8 @@ def resolve(root, kind, env):
         return requests({'day': env.get('INPUT_DAY'), 'talkgroup': env.get('INPUT_TALKGROUP') or 6001,
                          'target_branch': env.get('INPUT_BRANCH') or 'staging',
                          'mode': env.get('INPUT_MODE') or 'download', 'proof': env.get('INPUT_PROOF') or '',
-                         'pause_ms': env.get('INPUT_PAUSE_MS') or DEFAULT_PAUSE_MS})
+                         'pause_ms': env.get('INPUT_PAUSE_MS') or DEFAULT_PAUSE_MS,
+                         **({'selection': env['INPUT_SELECTION']} if env.get('INPUT_SELECTION') else {})})
     event = json.loads(Path(env['GITHUB_EVENT_PATH']).read_text())
     changed = changed_paths(root, event)
     request_file = REQUEST_FILES[kind]
