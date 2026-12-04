@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796226156.m4a": {
+      "index": 186,
+      "epoch": 1796226156,
+      "sha256": "acf5524b0d541c90baed98e19e60786b1955886b95a5149db5867a973ed6eedc",
+      "passes": {
+        "original": {
+          "text": "A.J. 44, go ahead.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " A.J. 44, go ahead.",
+              "avg_logprob": -0.6613037884235382,
+              "no_speech_prob": 0.06420300900936127,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796226160.m4a": {
+      "index": 187,
+      "epoch": 1796226160,
+      "sha256": "45783b2fb55b0597ed0bb6cb54dde3d11a45f84234dbdf836ea285d321365a76",
+      "passes": {
+        "original": {
+          "text": "the 5j44 I'll be on North County Boulevard 900 North on 73 Echo Bravo 6",
+          "prompt": null,
+          "duration_seconds": 10.752,
+          "token_limit": 111,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 12.3,
+              "text": " the 5j44 I'll be on North County Boulevard 900 North on 73 Echo Bravo 6",
+              "avg_logprob": -0.4640813668568929,
+              "no_speech_prob": 0.035409826785326004,
+              "compression_ratio": 0.9726027397260274
+            }
+          ]
+        },
+        "filtered": {
+          "text": "the 5j44 I'll be on North County Boulevard 900 North on 73 Echo Bravo 6",
+          "prompt": null,
+          "duration_seconds": 10.752,
+          "token_limit": 111,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 12.32,
+              "text": " the 5j44 I'll be on North County Boulevard 900 North on 73 Echo Bravo 6",
+              "avg_logprob": -0.44768077986580984,
+              "no_speech_prob": 0.04376678168773651,
+              "compression_ratio": 0.9726027397260274
+            }
+          ]
+        },
+        "context": {
+          "text": "A.J. 44, I'll be on North County Boulevard, 900 North on 73 Echo Bravo 6.",
+          "prompt": "A.J. 44, go ahead.",
+          "duration_seconds": 10.752,
+          "token_limit": 111,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.28,
+              "text": " A.J. 44, I'll be on North County Boulevard, 900 North on 73 Echo Bravo 6.",
+              "avg_logprob": -0.306855411529541,
+              "no_speech_prob": 0.010296868160367012,
+              "compression_ratio": 0.9733333333333334
+            }
+          ]
+        }
+      }
+    }
+  }
+}
