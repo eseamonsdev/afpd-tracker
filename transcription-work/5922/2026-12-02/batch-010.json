@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796211892.m4a": {
+      "index": 91,
+      "epoch": 1796211892,
+      "sha256": "afd2c6dbf49b01525107d0d699baf9510a11853f58e2bee40f338d33b9fcaa1c",
+      "passes": {
+        "original": {
+          "text": "Do you have your RBA landline? Is that code 4 to transfer?",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Do you have your RBA landline? Is that code 4 to transfer?",
+              "avg_logprob": -0.5667128186476859,
+              "no_speech_prob": 0.015583563596010208,
+              "compression_ratio": 0.9206349206349206
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796211914.m4a": {
+      "index": 92,
+      "epoch": 1796211914,
+      "sha256": "6db94bd0371f735e4857a463392e1c3b4cc5426450d91b929ed1ddf2b28fa7f3",
+      "passes": {
+        "original": {
+          "text": "Just stand by, I'll reach back out to him.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Just stand by, I'll reach back out to him.",
+              "avg_logprob": -0.4205493728319804,
+              "no_speech_prob": 0.05377359315752983,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Just stand by, I'll reach back out to him.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.76,
+              "text": " Just stand by, I'll reach back out to him.",
+              "avg_logprob": -0.4659200429916382,
+              "no_speech_prob": 0.026918534189462662,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "context": {
+          "text": "Just stand by. I'll reach back out to him.",
+          "prompt": "Great copy. 5J51 Do you have your RBA landline? Is that code 4 to transfer?",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Just stand by. I'll reach back out to him.",
+              "avg_logprob": -0.3390244205792745,
+              "no_speech_prob": 0.019925260916352272,
+              "compression_ratio": 0.84
+            }
+          ]
+        }
+      }
+    }
+  }
+}
