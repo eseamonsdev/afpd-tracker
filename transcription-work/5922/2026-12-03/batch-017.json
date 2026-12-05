@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796302543.m4a": {
+      "index": 163,
+      "epoch": 1796302543,
+      "sha256": "0a9738b33b4a38fec781037444569dff8d42d45c6e52ec49051d20df2b7525ec",
+      "passes": {
+        "original": {
+          "text": "7J12, 1042.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J12, 1042.",
+              "avg_logprob": -0.6205235302448273,
+              "no_speech_prob": 0.15547819435596466,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796302546.m4a": {
+      "index": 164,
+      "epoch": 1796302546,
+      "sha256": "5e509a1944b4f2e43a1f69e79b2affa7c27b9b8c1636412533fb892a070fb72c",
+      "passes": {
+        "original": {
+          "text": "Semper.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Semper.",
+              "avg_logprob": -1.1513020594914753,
+              "no_speech_prob": 0.05703645199537277,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796302551.m4a": {
+      "index": 165,
+      "epoch": 1796302551,
+      "sha256": "55732c5b7959d3b262bd9659e8d72355693019546142e23a24ce471a75ec2673",
+      "passes": {
+        "original": {
+          "text": "5J36, not 42. Okay, next.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J36, not 42. Okay, next.",
+              "avg_logprob": -0.6270195671490261,
+              "no_speech_prob": 0.03003290481865406,
+              "compression_ratio": 0.8064516129032258
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J36, not 42. Okay, next.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J36, not 42. Okay, next.",
+              "avg_logprob": -0.7450916298798153,
+              "no_speech_prob": 0.044452473521232605,
+              "compression_ratio": 0.8064516129032258
+            }
+          ]
+        },
+        "context": {
+          "text": "5J36, 942. Okay, good night.",
+          "prompt": "7J12, 1042. Semper.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J36, 942. Okay, good night.",
+              "avg_logprob": -0.5279542843500773,
+              "no_speech_prob": 0.014565357007086277,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    }
+  }
+}
