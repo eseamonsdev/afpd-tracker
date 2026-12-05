@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796289700.m4a": {
+      "index": 94,
+      "epoch": 1796289700,
+      "sha256": "f75694efe1baa0207187c48fdf4c5e057dad09ecf427815648d1834b6d46ac4c",
+      "passes": {
+        "original": {
+          "text": "Go ahead, Jay, go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead, Jay, go ahead.",
+              "avg_logprob": -0.7847432114861228,
+              "no_speech_prob": 0.029135117307305336,
+              "compression_ratio": 0.9230769230769231
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796289703.m4a": {
+      "index": 95,
+      "epoch": 1796289703,
+      "sha256": "e6ab3c650d24b0eefe5ea2322aa64750ce9b25a827c72a53221075f3b49aefd9",
+      "passes": {
+        "original": {
+          "text": "The American Fork Amphitheater, one male in a dark blue Tacoma.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " The American Fork Amphitheater, one male in a dark blue Tacoma.",
+              "avg_logprob": -0.6122326056162516,
+              "no_speech_prob": 0.031600289046764374,
+              "compression_ratio": 0.9264705882352942
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's the American Pork Apotheater, one male and a dark blue Tacoma.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " It's the American Pork Apotheater, one male and a dark blue Tacoma.",
+              "avg_logprob": -0.7856775969266891,
+              "no_speech_prob": 0.03763611242175102,
+              "compression_ratio": 0.9305555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "It's the American Fork Amphitheater, one male and a dark blue Tacoma.",
+          "prompt": "Go ahead, Jay, go ahead.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " It's the American Fork Amphitheater, one male and a dark blue Tacoma.",
+              "avg_logprob": -0.5701504170894622,
+              "no_speech_prob": 0.015120215713977814,
+              "compression_ratio": 0.9452054794520548
+            }
+          ]
+        }
+      }
+    }
+  }
+}
