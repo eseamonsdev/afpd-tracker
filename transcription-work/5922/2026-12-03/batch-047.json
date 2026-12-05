@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796318626.m4a": {
+      "index": 461,
+      "epoch": 1796318626,
+      "sha256": "3a296e00ab96bc6aa8fb83073b8942d7446a525b044034a472c3753352d10869",
+      "passes": {
+        "original": {
+          "text": "350 south 1160 west, native checks.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.88,
+              "text": " 350 south 1160 west, native checks.",
+              "avg_logprob": -0.6839189430077871,
+              "no_speech_prob": 0.02284952625632286,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "filtered": {
+          "text": "350 south 1160 west negative check",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.88,
+              "text": " 350 south 1160 west negative check",
+              "avg_logprob": -0.40206044912338257,
+              "no_speech_prob": 0.013367213308811188,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "context": {
+          "text": "350 south, 1160 west, native checks.",
+          "prompt": "5G, one seventy-four 5J170, go ahead.",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.88,
+              "text": " 350 south, 1160 west, native checks.",
+              "avg_logprob": -0.5816206015073336,
+              "no_speech_prob": 0.004816122818738222,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        }
+      }
+    }
+  }
+}
