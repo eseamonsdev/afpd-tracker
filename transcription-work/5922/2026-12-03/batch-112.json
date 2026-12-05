@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796348577.m4a": {
+      "index": 1113,
+      "epoch": 1796348577,
+      "sha256": "969b0723a8bed9e3c38498122ce6ca5c7df76645c67ee7d1577f6848562c6abf",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5603013435999552,
+              "no_speech_prob": 0.1002972349524498,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796348579.m4a": {
+      "index": 1114,
+      "epoch": 1796348579,
+      "sha256": "4afe754ebf68e0bd24ee184d2467b718e5172c6c61e494cf967cd244a695839d",
+      "passes": {
+        "original": {
+          "text": "300 West in May on local 9-kilo-2 F.O. Tengo",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.9,
+              "text": " 300 West in May on local 9-kilo-2 F.O. Tengo",
+              "avg_logprob": -0.684248767115853,
+              "no_speech_prob": 0.023549575358629227,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        },
+        "filtered": {
+          "text": "300 west of man on local 9 kilo to echo Tango",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.92,
+              "text": " 300 west of man on local 9 kilo to echo Tango",
+              "avg_logprob": -0.7584118098020554,
+              "no_speech_prob": 0.021681616082787514,
+              "compression_ratio": 0.8490566037735849
+            }
+          ]
+        },
+        "context": {
+          "text": "Three hundred west and main on local nine kilo to echo Tango.",
+          "prompt": "Go ahead.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.92,
+              "text": " Three hundred west and main on local nine kilo to echo Tango.",
+              "avg_logprob": -0.6461475590864817,
+              "no_speech_prob": 0.014853413216769695,
+              "compression_ratio": 0.9838709677419355
+            }
+          ]
+        }
+      }
+    }
+  }
+}
