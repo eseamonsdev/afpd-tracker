@@ -76,11 +76,20 @@ class SchedulerTests(unittest.TestCase):
         self.write(path, data)
         self.assertEqual(len(self.plan()), 1)
 
-    def test_reusable_workflow_preserves_law2_scope(self):
+    def test_law2_includes_calls_without_afpd_radio_ids(self):
+        for call in self.calls:
+            storage = call['audio_storage']
+            storage['key'] = storage['key'].replace('afpd-car-to-car', 'afpd-law-2')
+        self.write('public/records/openmhz/openmhz-afpd-law-2-2026-12-02/calls.json',
+                   {'date': '2026-12-02', 'talkgroup': 5922, 'calls': self.calls})
+        self.assertEqual(scheduler.plan(self.root), [
+            {'day': '2026-12-02', 'talkgroup': '5922', 'selection': 'missing'}])
+
+    def test_reusable_workflow_preserves_full_law2_scope(self):
         jobs = resolve(self.root, 'transcribe', {'GITHUB_EVENT_NAME': 'schedule',
             'INPUT_DAY': '2026-12-02', 'INPUT_TALKGROUP': '5922',
-            'INPUT_SELECTION': 'afpd_missing', 'INPUT_BRANCH': 'staging'})
-        self.assertEqual(jobs[0]['selection'], 'afpd_missing')
+            'INPUT_SELECTION': 'missing', 'INPUT_BRANCH': 'staging'})
+        self.assertEqual(jobs[0]['selection'], 'missing')
 
 
 if __name__ == '__main__':
