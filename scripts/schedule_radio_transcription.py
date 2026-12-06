@@ -29,7 +29,7 @@ def plan(root=ROOT, day=None, talkgroup=None):
                any(isinstance(c.get(k), str) and c[k].strip()
                    for k in ('transcript', 'original_transcript')) for c in calls):
             continue
-        selection = 'afpd_missing' if group == 5922 else 'missing'
+        selection = 'missing'
         directory = root / 'transcription-work' / str(group) / date
         clips = batches.restore(directory, data, signature)
         targets = batches.selected_indices(data, selection)
