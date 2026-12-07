@@ -1,0 +1,19 @@
+<details class="expandable-section photo-gallery">
+  <summary>
+    <span class="expandable-section-collapsed">{{ node.label | escape }}</span>
+    <span class="expandable-section-expanded">{{ (node.expandedLabel or node.label) | escape }}</span>
+  </summary>
+  <div class="photo-gallery-content">
+    {% if node.description %}<p class="photo-gallery-description">{{ node.description | escape }}</p>{% endif %}
+    <div class="photo-gallery-grid">
+      {% for photo in node.photos %}
+        <figure class="photo-gallery-item">
+          <a href="{{ photo.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ('Open full-size photo: ' ~ photo.caption) | escape }}">
+            <img src="{{ (photo.src or photo.url) | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
+          </a>
+          <figcaption>{{ photo.caption | escape }}</figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </div>
+</details>
