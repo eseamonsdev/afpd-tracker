@@ -48,12 +48,13 @@ permalink: /lawsuits/
   {%- endif -%}
 {%- endmacro %}
 
-{% macro lawsuit(name, url, status, description, note, docketNexusUrl="") %}
+{% macro lawsuit(name, url, status, description, note, docketNexusUrl="", recordUrl="", recordLabel="") %}
   <li class="lawsuit-entry">
     <h3>{% if url %}<a href="{{ url | escape }}">{{ name | escape }}</a>{% else %}{{ name | escape }}{% endif %}</h3>
     <p><strong>Case Status:</strong> {{ status | escape }}</p>
     <p>{{ lawsuitText(description, docketNexusUrl or url) }}</p>
     {% if note %}<p>{{ lawsuitText(note, docketNexusUrl or url) }}</p>{% endif %}
+    {% if recordUrl %}<p><a href="{{ recordUrl | escape }}">{{ recordLabel | escape }}</a></p>{% endif %}
   </li>
 {% endmacro %}
 
@@ -109,14 +110,20 @@ permalink: /lawsuits/
         "/police-encounters/joseph-ferreri/?tab=lawsuit",
         "Settled; dismissed with prejudice by stipulation (agreement of the parties)",
         "Joseph Ferreri sued American Fork City and Officer Shawn Lott over his arrest and prosecution. The March 17, 2025 settlement-conference docket entry explicitly records that the matter was resolved and sets deadlines for the settlement agreement and dismissal documents.",
-        "The case closed on May 13, 2025. The available records do not disclose the settlement amount."
+        "The case closed on May 13, 2025. The agreement specifies $300,000 payable by Zurich-American Insurance Company, without an admission of liability.",
+        "",
+        "/records/american-fork-city/settlement-docs/ferreri-executed-settlement-agreement.pdf",
+        "Ferreri settlement agreement"
       ) }}
       {{ lawsuit(
         "Roy v. Howell et al.",
         "/police-encounters/michael-anthony-roy/?tab=civil-lawsuit",
         "Settled; dismissed with prejudice",
         "Michael Anthony Roy alleged unlawful seizure and excessive force during a mistaken-identity arrest. A settlement agreement with Utah County, American Fork City, and Spanish Fork City confirms a combined payment of $93,000 without an admission of liability. Case No. 2:22-cv-00421-DBP.",
-        "The case was dismissed with prejudice on December 8, 2022. The $93,000 is the combined settlement, not an amount attributed solely to American Fork City."
+        "The case was dismissed with prejudice on December 8, 2022. The $93,000 is the combined settlement; the agreement does not specify the allocation among defendants.",
+        "",
+        "/records/american-fork-city/settlement-docs/roy-signed-settlement-agreement.pdf",
+        "Roy settlement agreement"
       ) }}
       {{ lawsuit(
         "Mosby v. American Fork City et al.",
@@ -131,7 +138,10 @@ permalink: /lawsuits/
         "/police-encounters/nancy-boldt/?tab=lawsuit",
         "Dismissed with prejudice by stipulation (agreement of the parties); settlement unconfirmed",
         "Nancy Boldt and Canary Garden sued American Fork City, the American Fork Police Department, and Officer Jay M. Christensen over alleged malicious and retaliatory prosecution and other constitutional violations following a business-license citation. Case No. 2:20-cv-00817-TC.",
-        "The court granted the stipulated motion for dismissal and closed the case on April 24, 2023. The dismissal documents do not establish whether a settlement or payment occurred."
+        "The court granted the stipulated motion for dismissal and closed the case on April 24, 2023. The city could not locate the settlement agreement. Its records list a $15,000 insurance deductible invoice associated with Boldt’s case, which does not establish a settlement or its amount.",
+        "",
+        "/records/american-fork-city/settlement-docs/insurance-deductible-payments.pdf",
+        "Insurance deductible records"
       ) }}
     </ul>
   </section>
