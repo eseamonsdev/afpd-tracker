@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796536278.m4a": {
+      "index": 1241,
+      "epoch": 1796536278,
+      "sha256": "346f7a7cef90f9b14787c32077d6134d52980aef0de620ac3c41a4bd046e4aff",
+      "passes": {
+        "original": {
+          "text": "100 East. Copy, 100 East.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 100 East.",
+              "avg_logprob": -0.5430879592895508,
+              "no_speech_prob": 0.04057243466377258,
+              "compression_ratio": 0.9615384615384616
+            },
+            {
+              "start": 2.0,
+              "end": 4.0,
+              "text": " Copy, 100 East.",
+              "avg_logprob": -0.5430879592895508,
+              "no_speech_prob": 0.04057243466377258,
+              "compression_ratio": 0.9615384615384616
+            }
+          ]
+        },
+        "filtered": {
+          "text": "One hundred east. Copy. One hundred east.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " One hundred east.",
+              "avg_logprob": -0.482215142250061,
+              "no_speech_prob": 0.030504753813147545,
+              "compression_ratio": 1.1714285714285715
+            },
+            {
+              "start": 2.0,
+              "end": 4.0,
+              "text": " Copy. One hundred east.",
+              "avg_logprob": -0.482215142250061,
+              "no_speech_prob": 0.030504753813147545,
+              "compression_ratio": 1.1714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "100 east, copy, 100 east.",
+          "prompt": "200 South, 100 East, Washington, Charlie, Charlie, uniform 5032. Just confirming 200 south, 400 east. 1798, confirming 200,400 east.",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 100 east, copy, 100 east.",
+              "avg_logprob": -0.6539702415466309,
+              "no_speech_prob": 0.0012992169940844178,
+              "compression_ratio": 0.9259259259259259
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796536284.m4a": {
+      "index": 1242,
+      "epoch": 1796536284,
+      "sha256": "c74c5400493c2dec886ae7a3d13b1e639da8d8dc78e66ceb1abe13446616a9de",
+      "passes": {
+        "original": {
+          "text": "18, you're 16.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18, you're 16.",
+              "avg_logprob": -0.9604316287570529,
+              "no_speech_prob": 0.16006718575954437,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18-16",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18-16",
+              "avg_logprob": -0.8562900622685751,
+              "no_speech_prob": 0.22420595586299896,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "18, J16.",
+          "prompt": "Just confirming 200 south, 400 east. 1798, confirming 200,400 east. 100 East. Copy, 100 East.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18, J16.",
+              "avg_logprob": -0.6551615968346596,
+              "no_speech_prob": 0.009038944728672504,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796536289.m4a": {
+      "index": 1243,
+      "epoch": 1796536289,
+      "sha256": "0d39545fec12197c74f84671299441ff47936d5ec7c1a81b413f1109dd897c64",
+      "passes": {
+        "original": {
+          "text": "I get medical records to respond to 10H5 alpha females, just one gets checked out.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.44,
+              "text": " I get medical records to respond to 10H5 alpha females, just one gets checked out.",
+              "avg_logprob": -0.4750023755160245,
+              "no_speech_prob": 0.0075708492659032345,
+              "compression_ratio": 1.0379746835443038
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I get medical risk to respond to 10H5 alpha females, just one gets checked out.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.44,
+              "text": " I get medical risk to respond to 10H5 alpha females, just one gets checked out.",
+              "avg_logprob": -0.5308101637796923,
+              "no_speech_prob": 0.005973129067569971,
+              "compression_ratio": 1.0128205128205128
+            }
+          ]
+        },
+        "context": {
+          "text": "I get medical risk to respond to 10H5 alpha females, just one can get checked out.",
+          "prompt": "1798, confirming 200,400 east. 100 East. Copy, 100 East. 18, you're 16.",
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.44,
+              "text": " I get medical risk to respond to 10H5 alpha females, just one can get checked out.",
+              "avg_logprob": -0.4770714329636615,
+              "no_speech_prob": 0.014583623968064785,
+              "compression_ratio": 1.025
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796536298.m4a": {
+      "index": 1244,
+      "epoch": 1796536298,
+      "sha256": "d8cd39ef7c06cb8782191f54de177d87f690a195c53aab9445c41c8b95d12ec7",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6392577171325684,
+              "no_speech_prob": 0.04234064370393753,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.5905894279479981,
+              "no_speech_prob": 0.02105800062417984,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "100 East. Copy, 100 East. 18, you're 16. I get medical records to respond to 10H5 alpha females, just one gets checked out.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4649343967437744,
+              "no_speech_prob": 0.004571888595819473,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796536525.m4a": {
+      "index": 1245,
+      "epoch": 1796536525,
+      "sha256": "9071eefbd6e5fb4faad57b7f8b756464cb1bf45b15b25c21e90f757eb410e84f",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5675533910592397,
+              "no_speech_prob": 0.08899751305580139,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.7804868121941885,
+              "no_speech_prob": 0.09457453340291977,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5675533910592397,
+              "no_speech_prob": 0.08899751305580139,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796536526.m4a": {
+      "index": 1246,
+      "epoch": 1796536526,
+      "sha256": "4322e8a4912db6b2bd314e7c4c7174d8e3777ce87c80db3c3ebfd931ee0d3e73",
+      "passes": {
+        "original": {
+          "text": "The reviewlet apartment, 449 South 860 East, possibly unit Charlie 301, loud music, or peaceful like a sign.",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.84,
+              "text": " The reviewlet apartment, 449 South 860 East, possibly unit Charlie 301, loud music, or",
+              "avg_logprob": -0.5660744444016488,
+              "no_speech_prob": 0.034576043486595154,
+              "compression_ratio": 1.0384615384615385
+            },
+            {
+              "start": 7.84,
+              "end": 8.64,
+              "text": " peaceful like a sign.",
+              "avg_logprob": -0.5660744444016488,
+              "no_speech_prob": 0.034576043486595154,
+              "compression_ratio": 1.0384615384615385
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The Reveal It Apartments, 449 South 860 East, possibly unit Charlie 301, loud music or peacefully This way.",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.24,
+              "text": " The Reveal It Apartments, 449 South 860 East, possibly unit Charlie 301, loud music or peacefully",
+              "avg_logprob": -0.532906898745784,
+              "no_speech_prob": 0.03284050151705742,
+              "compression_ratio": 0.9897959183673469
+            },
+            {
+              "start": 8.24,
+              "end": 10.24,
+              "text": " This way.",
+              "avg_logprob": -1.1135387420654297,
+              "no_speech_prob": 0.2453690618276596,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "The reviewlet apartment, 449 South 860 East, possibly unit Charlie 301, loud music or peaceful decide.",
+          "prompt": "Go ahead.",
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.24,
+              "text": " The reviewlet apartment, 449 South 860 East, possibly unit Charlie 301, loud music or peaceful",
+              "avg_logprob": -0.5337902641296387,
+              "no_speech_prob": 0.05731673166155815,
+              "compression_ratio": 0.9894736842105263
+            },
+            {
+              "start": 8.24,
+              "end": 10.24,
+              "text": " decide.",
+              "avg_logprob": -1.2286691665649414,
+              "no_speech_prob": 0.1929410845041275,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796536537.m4a": {
+      "index": 1247,
+      "epoch": 1796536537,
+      "sha256": "708d9fe76a8960ac5db62029858090ba69d4f0bcea5fbdaaedb5ec32ae30390c",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.8915587663650513,
+              "no_speech_prob": 0.08681529015302658,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.8638523519039154,
+              "no_speech_prob": 0.03294651210308075,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Go ahead. The reviewlet apartment, 449 South 860 East, possibly unit Charlie 301, loud music, or peaceful like a sign.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5765849590301514,
+              "no_speech_prob": 0.05462806299328804,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796536541.m4a": {
+      "index": 1248,
+      "epoch": 1796536541,
+      "sha256": "054947504582bacd176ff6f539950763d97544cc23bb86ad585dc015a46e8a71",
+      "passes": {
+        "original": {
+          "text": "5K51 in units. Code for it.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5K51 in units. Code for it.",
+              "avg_logprob": -0.6325829029083252,
+              "no_speech_prob": 0.005117116961628199,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Five, three, fifty-one in units. Code four.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Five, three, fifty-one in units. Code four.",
+              "avg_logprob": -0.6349117867648602,
+              "no_speech_prob": 0.007088514044880867,
+              "compression_ratio": 0.8775510204081632
+            }
+          ]
+        },
+        "context": {
+          "text": "5J51 in units, code 4.",
+          "prompt": "Go ahead. The reviewlet apartment, 449 South 860 East, possibly unit Charlie 301, loud music, or peaceful like a sign. copy",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " 5J51 in units, code 4.",
+              "avg_logprob": -0.6618631680806478,
+              "no_speech_prob": 0.02101532369852066,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796536545.m4a": {
+      "index": 1249,
+      "epoch": 1796536545,
+      "sha256": "2fe27da09fff73fa39c6f7ee933d562b98129d634d33bec2353b126cdda00ebb",
+      "passes": {
+        "original": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.6295444454465594,
+              "no_speech_prob": 0.021510617807507515,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.6289190564836774,
+              "no_speech_prob": 0.042470261454582214,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Code for it.",
+          "prompt": "The reviewlet apartment, 449 South 860 East, possibly unit Charlie 301, loud music, or peaceful like a sign. copy 5K51 in units. Code for it.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Code for it.",
+              "avg_logprob": -0.5544303825923375,
+              "no_speech_prob": 0.014630884863436222,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796536547.m4a": {
+      "index": 1250,
+      "epoch": 1796536547,
+      "sha256": "a51d7e371c638774b531cbea63c72a0fd071228f48a1deac514bf39ccf197ef9",
+      "passes": {
+        "original": {
+          "text": "Copy code for it, 2256.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy code for it, 2256.",
+              "avg_logprob": -0.5491240458054976,
+              "no_speech_prob": 0.003611763473600149,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. Code for it. 2256.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Code for it. 2256.",
+              "avg_logprob": -0.6639514168103536,
+              "no_speech_prob": 0.0044305939227342606,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy. Code for it. 2256.",
+          "prompt": "copy 5K51 in units. Code for it. Go for it.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Code for it. 2256.",
+              "avg_logprob": -0.41057005276282627,
+              "no_speech_prob": 0.0026379097253084183,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    }
+  }
+}
