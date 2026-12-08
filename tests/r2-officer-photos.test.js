@@ -89,3 +89,28 @@ test('serves the four Hager oath photographs on the site origin', async () => {
     assert.equal(await r2OfficerPhoto(new Request('https://staging.example.com' + path), {get: async () => {throw new Error('Unexpected R2 read');}}), null);
   }
 });
+
+
+test('serves the published Choates graduation photo and résumé on the site origin', async () => {
+  for (const [path, type] of [
+    ['/officer-media/delton-l-choates/photos/delton-l-choates-uvu-police-academy-graduation_2026-05-14.jpg', 'image/jpeg'],
+    ['/officer-media/delton-l-choates/delton-l-choates-bold-pro-resume-snapshot-2026-12-08.pdf', 'application/pdf']
+  ]) {
+    const bucket = {async get(key) {
+      assert.equal(key, path.slice(1));
+      return {body: 'file', size: 4, httpEtag: '"choates"'};
+    }};
+    const url = 'https://staging.example.com' + path;
+    const response = await r2OfficerPhoto(new Request(url), bucket);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Content-Type'), type);
+    assert.equal(await response.text(), 'file');
+    const head = await r2OfficerPhoto(new Request(url, {method: 'HEAD'}), bucket);
+    assert.equal(head.body, null);
+    assert.equal(head.headers.get('Content-Length'), '4');
+    assert.equal((await r2OfficerPhoto(new Request(url, {method: 'POST'}), bucket)).status, 405);
+  }
+  assert.equal(await r2OfficerPhoto(new Request('https://staging.example.com/officer-media/delton-l-choates/unpublished.pdf'), {
+    get: async () => {throw new Error('Unexpected R2 read');}
+  }), null);
+});
