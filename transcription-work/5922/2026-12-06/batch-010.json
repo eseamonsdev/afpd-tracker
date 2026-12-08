@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796560283.m4a": {
+      "index": 91,
+      "epoch": 1796560283,
+      "sha256": "671275bca1793f0f7d9b1251d93276b76a2153a7c70ddc0fba25e53c6318a781",
+      "passes": {
+        "original": {
+          "text": "7, 8, 24, 24, 25, 26, 28, 29, 30, 31, 32, 33,",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.81,
+              "text": " 7, 8, 24, 24, 25, 26, 28, 29, 30, 31, 32, 33,",
+              "avg_logprob": -0.6215234215442951,
+              "no_speech_prob": 0.06360568851232529,
+              "compression_ratio": 1.1842105263157894
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7, 8, 9, 4, 6, 7, 8, 9, 4, 7, 8, 9,",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.81,
+              "text": " 7, 8, 9, 4, 6, 7, 8, 9, 4, 7, 8, 9,",
+              "avg_logprob": -0.4889132311710945,
+              "no_speech_prob": 0.04580621048808098,
+              "compression_ratio": 1.2962962962962963
+            }
+          ]
+        },
+        "context": {
+          "text": "7G, 24, 24, 24.",
+          "prompt": "7, 8, 10, 10, 42. 7G test.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G, 24, 24, 24.",
+              "avg_logprob": -0.5919097314278284,
+              "no_speech_prob": 0.013086386024951935,
+              "compression_ratio": 0.9375
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796560286.m4a": {
+      "index": 92,
+      "epoch": 1796560286,
+      "sha256": "7b6292c2db975f0b0804e93db1ae99f1db0801506b4fb91e3f15207f6583f6b6",
+      "passes": {
+        "original": {
+          "text": "7G24",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7G24",
+              "avg_logprob": -0.4920711616675059,
+              "no_speech_prob": 0.06747385859489441,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G, 2, 3, 4.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7G, 2, 3, 4.",
+              "avg_logprob": -0.640278751651446,
+              "no_speech_prob": 0.03996143490076065,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "27, 7G, 24.",
+          "prompt": "7, 8, 10, 10, 42. 7G test. 7, 8, 24, 24, 25, 26, 28, 29, 30, 31, 32, 33,",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 27, 7G, 24.",
+              "avg_logprob": -0.5271642565727234,
+              "no_speech_prob": 0.006951401475816965,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796560290.m4a": {
+      "index": 93,
+      "epoch": 1796560290,
+      "sha256": "dffe1b1eceb280f544850b5c05ab06777f89e1b9a97864a503169506c17b3c40",
+      "passes": {
+        "original": {
+          "text": "7, 8, 20, 10, 40 feet.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7, 8, 20, 10, 40 feet.",
+              "avg_logprob": -0.5197054445743561,
+              "no_speech_prob": 0.051361627876758575,
+              "compression_ratio": 0.7857142857142857
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7, 8, 20, 10, 40 feet.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7, 8, 20, 10, 40 feet.",
+              "avg_logprob": -0.5091414962496076,
+              "no_speech_prob": 0.0333988256752491,
+              "compression_ratio": 0.7857142857142857
+            }
+          ]
+        },
+        "context": {
+          "text": "7G, 20, 10, 42",
+          "prompt": "7G test. 7, 8, 24, 24, 25, 26, 28, 29, 30, 31, 32, 33, 7G24",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G, 20, 10, 42",
+              "avg_logprob": -0.4713072560050271,
+              "no_speech_prob": 0.012232547625899315,
+              "compression_ratio": 0.7
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796560294.m4a": {
+      "index": 94,
+      "epoch": 1796560294,
+      "sha256": "127c125c974f8d4b20c7c2c94d6a0be4f8a1b51ca9a04817aef5bb694552e143",
+      "passes": {
+        "original": {
+          "text": "1720.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 1720.",
+              "avg_logprob": -0.7987084488073984,
+              "no_speech_prob": 0.029174745082855225,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7020.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7020.",
+              "avg_logprob": -0.7935417691866556,
+              "no_speech_prob": 0.04281258583068848,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "7, 8, 20.",
+          "prompt": "7, 8, 24, 24, 25, 26, 28, 29, 30, 31, 32, 33, 7G24 7, 8, 20, 10, 40 feet.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7, 8, 20.",
+              "avg_logprob": -0.5637732611762153,
+              "no_speech_prob": 0.04353276640176773,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796560296.m4a": {
+      "index": 95,
+      "epoch": 1796560296,
+      "sha256": "b28d016c0b25a1903cc4d42a6b767b468e1dab8240d3e19ab783fad9dffb47ea",
+      "passes": {
+        "original": {
+          "text": "7823, send your help in.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7823, send your help in.",
+              "avg_logprob": -1.2340356003154407,
+              "no_speech_prob": 0.009002827107906342,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7823 Central.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.14,
+              "text": " 7823 Central.",
+              "avg_logprob": -0.9720737252916608,
+              "no_speech_prob": 0.008602583780884743,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "7G23, center of it.",
+          "prompt": "7G24 7, 8, 20, 10, 40 feet. 1720.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2600000000000002,
+              "text": " 7G23, center of it.",
+              "avg_logprob": -0.7082806934009899,
+              "no_speech_prob": 0.015689771622419357,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796560300.m4a": {
+      "index": 96,
+      "epoch": 1796560300,
+      "sha256": "f9cd49340b16ae6736d5d7297b3e436ab8cd4b87f78d8950513ae93e5c0a72d0",
+      "passes": {
+        "original": {
+          "text": "723.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 723.",
+              "avg_logprob": -0.9548439582188925,
+              "no_speech_prob": 0.07214818894863129,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Test utility free.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Test utility free.",
+              "avg_logprob": -1.0087087154388428,
+              "no_speech_prob": 0.010535386390984058,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "1723.",
+          "prompt": "7, 8, 20, 10, 40 feet. 1720. 7823, send your help in.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 1723.",
+              "avg_logprob": -0.6277265648047129,
+              "no_speech_prob": 0.01169418916106224,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796561270.m4a": {
+      "index": 97,
+      "epoch": 1796561270,
+      "sha256": "22ec356ad018f85f422f672679ae3cf022f91e3c125c36fcea909abf37076cac",
+      "passes": {
+        "original": {
+          "text": "APJ-21, 10-41",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " APJ-21, 10-41",
+              "avg_logprob": -0.908449346368963,
+              "no_speech_prob": 0.02063891664147377,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "J-21, J-41",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " J-21, J-41",
+              "avg_logprob": -0.7048248231410981,
+              "no_speech_prob": 0.06633885949850082,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "APJ-21, 10-41",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " APJ-21, 10-41",
+              "avg_logprob": -0.908449346368963,
+              "no_speech_prob": 0.02063891664147377,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796561274.m4a": {
+      "index": 98,
+      "epoch": 1796561274,
+      "sha256": "7f52ea8f0e60eda5aa8adbcc592c4a771149ae97eff9ff53375c7add7fc1c91b",
+      "passes": {
+        "original": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.9499107088361468,
+              "no_speech_prob": 0.4056324064731598,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "All right.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.68,
+              "text": " All right.",
+              "avg_logprob": -1.2053897976875305,
+              "no_speech_prob": 0.3621441125869751,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "APJ-21, 10-41",
+          "prompt": "APJ-21, 10-41",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.6400000000000001,
+              "text": " APJ-21, 10-41",
+              "avg_logprob": -0.6410859389738603,
+              "no_speech_prob": 0.4631940424442291,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796561284.m4a": {
+      "index": 99,
+      "epoch": 1796561284,
+      "sha256": "667e190fc19a2dde79f8ae7ca63a4ec1d9da74e5127ac78ccb593f367b300737",
+      "passes": {
+        "original": {
+          "text": "Copy, E.T. Drew, document.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, E.T. Drew, document.",
+              "avg_logprob": -1.065558726970966,
+              "no_speech_prob": 0.012997311539947987,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy, A.P. 2.1.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, A.P. 2.1.",
+              "avg_logprob": -0.9609094399672288,
+              "no_speech_prob": 0.011516639031469822,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, APJ-21",
+          "prompt": "APJ-21, 10-41 Thanks for watching!",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, APJ-21",
+              "avg_logprob": -0.4491594102647569,
+              "no_speech_prob": 0.050194043666124344,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796561443.m4a": {
+      "index": 100,
+      "epoch": 1796561443,
+      "sha256": "3aba108a57982f1dd09306e6fb2f99117bc227fe680d4a492318e129ef071e3a",
+      "passes": {
+        "original": {
+          "text": "5J32 on duty.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J32 on duty.",
+              "avg_logprob": -0.45979685253567165,
+              "no_speech_prob": 0.02321908064186573,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J32 on duty.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J32 on duty.",
+              "avg_logprob": -0.47223631540934247,
+              "no_speech_prob": 0.019630759954452515,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "5J32 on duty.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J32 on duty.",
+              "avg_logprob": -0.45979685253567165,
+              "no_speech_prob": 0.02321908064186573,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    }
+  }
+}
