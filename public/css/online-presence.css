@@ -60,3 +60,18 @@
 .presence-photo figcaption p + p {
   margin-top: .5rem;
 }
+
+/* Optional layouts for galleries that explicitly request them. */
+.presence-photo-grid-two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.presence-photo-full-width {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 580px) {
+  .presence-photo-grid-two-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

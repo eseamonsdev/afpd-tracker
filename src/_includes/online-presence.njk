@@ -13,9 +13,9 @@
     {% if section.title != "Photos" %}<h3>Photos</h3>{% endif %}
     {% if section.photos_description %}<p>{{ section.photos_description | escape }}</p>{% endif %}{% if section.photos_attribution %}
     <p>The photographs from <a href="{{ section.photos_attribution.source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ section.photos_attribution.source.label | escape }}</a> below were retrieved from that website, which credited <a href="{{ section.photos_attribution.original_source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ section.photos_attribution.original_source.label | escape }}</a>. {{ section.photos_attribution.note | escape }}</p>{% endif %}
-    <div class="presence-photo-grid">
+    <div class="presence-photo-grid{% if section.photo_columns == 2 %} presence-photo-grid-two-columns{% endif %}">
       {% for photo in section.photos %}
-      <figure class="presence-photo" data-presence-photo>
+      <figure class="presence-photo{% if photo.full_width %} presence-photo-full-width{% endif %}" data-presence-photo>
         <a href="{{ photo.src | escape }}" target="_blank" rel="noopener noreferrer" aria-label="View full photo: {{ photo.alt | escape }}">
           <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}"{% if photo.max_width %} style="max-width: min(100%, {{ photo.max_width | escape }}px);"{% elif photo.max_width_percent %} style="max-width: {{ photo.max_width_percent | escape }}%;"{% endif %} loading="lazy" decoding="async">
         </a>
