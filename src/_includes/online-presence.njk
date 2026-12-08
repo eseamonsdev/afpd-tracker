@@ -17,7 +17,7 @@
       {% for photo in section.photos %}
       <figure class="presence-photo" data-presence-photo>
         <a href="{{ photo.src | escape }}" target="_blank" rel="noopener noreferrer" aria-label="View full photo: {{ photo.alt | escape }}">
-          <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}"{% if photo.max_width %} style="max-width: {{ photo.max_width | escape }}px;"{% elif photo.max_width_percent %} style="max-width: {{ photo.max_width_percent | escape }}%;"{% endif %} loading="lazy" decoding="async">
+          <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}"{% if photo.max_width %} style="max-width: min(100%, {{ photo.max_width | escape }}px);"{% elif photo.max_width_percent %} style="max-width: {{ photo.max_width_percent | escape }}%;"{% endif %} loading="lazy" decoding="async">
         </a>
         {% if photo.caption or photo.source or photo.source_note or photo.copy_source or photo.post %}
         <figcaption>
