@@ -41,6 +41,20 @@
               <path d="M21 12s0-4-1-5-2.5-1-8-1-7 0-8 1-1 5-1 5 0 4 1 5 2.5 1 8 1 7 0 8-1 1-5 1-5z"/>
               <path d="m10 9 5 3-5 3z"/>
             </svg>
+      {% elseif type == "video" %}
+            <svg
+              class="icon video-icon"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="m10 9 5 3-5 3z"/>
+            </svg>
       {% elseif type == "news" %}
             <svg
               class="icon news-icon"
@@ -170,7 +184,7 @@
           <li class="csv-tree-item">
             {{ renderCsvTable(node) }}
           </li>
-        {% elseif node.type == "file" or node.type == "youtube" or node.type == "news" or node.type == "external" or node.type == "audio" or node.type == "profile" %}
+        {% elseif node.type == "file" or node.type == "youtube" or node.type == "video" or node.type == "news" or node.type == "external" or node.type == "audio" or node.type == "profile" %}
           <li class="tree-row">
             {{ renderIcon(node.type) }}
 
