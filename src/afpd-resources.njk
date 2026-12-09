@@ -22,8 +22,8 @@ permalink: /afpd-resources/
     </div>
 
     {% for section in entities.all["entity-page-afpd-resources"].sections %}
-      <section{% if section.anchor %} id="{{ section.anchor | escape }}"{% endif %} aria-labelledby="resource-heading-{{ loop.index }}">
-        <h2 id="resource-heading-{{ loop.index }}">{{ section.title | escape }}</h2>
+      <section aria-labelledby="{{ section.anchor | escape }}">
+        <h2 id="{{ section.anchor | escape }}">{{ section.title | escape }}</h2>
         {% for description in section.descriptions %}
           <p>{{ description | escape }}</p>
         {% endfor %}
