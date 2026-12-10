@@ -148,7 +148,7 @@ permalink: "{{ officerPage.url }}"
               </div>{% endif %}{% if section.descriptions and section.descriptions | length %}
               <div class="officer-section-descriptions">
                 {% for description in section.descriptions %}
-                  <p>{% if description.parts %}{% for part in description.parts %}{% if part.url %}<a href="{{ part.url | escape }}">{{ part.text | escape }}</a>{% else %}{{ part | escape }}{% endif %}{% endfor %}{% else %}{{ description | escape }}{% endif %}</p>
+                  <p>{% if description.parts %}{% for part in description.parts %}{% if part.url %}<a href="{{ part.url | escape }}"{% if part["new-tab"] == true %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ part.text | escape }}</a>{% else %}{{ part | escape }}{% endif %}{% endfor %}{% else %}{{ description | escape }}{% endif %}</p>
                 {% endfor %}
               </div>
             {% endif %}
