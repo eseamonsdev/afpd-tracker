@@ -1,0 +1,769 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796922781.m4a": {
+      "index": 261,
+      "epoch": 1796922781,
+      "sha256": "28cd23729f2e492b8658df26a954222a507fa9ac041e66691062db87137362d6",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Copy.",
+              "avg_logprob": -0.845710563659668,
+              "no_speech_prob": 0.10236953943967819,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry. Bye.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Sorry.",
+              "avg_logprob": -0.8691256841023763,
+              "no_speech_prob": 0.04212621971964836,
+              "compression_ratio": 0.5789473684210527
+            },
+            {
+              "start": 1.0,
+              "end": 1.5,
+              "text": " Bye.",
+              "avg_logprob": -0.8691256841023763,
+              "no_speech_prob": 0.04212621971964836,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, bye.",
+          "prompt": "5J37, code 4. Coach, where's his phone?",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy, bye.",
+              "avg_logprob": -0.7300864117486137,
+              "no_speech_prob": 0.01678798720240593,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796922810.m4a": {
+      "index": 262,
+      "epoch": 1796922810,
+      "sha256": "81e2b523c98ebe3cf55a9344da3ac0850c10d822a40187e967a9ce0b5c18a509",
+      "passes": {
+        "original": {
+          "text": "Sorry, K-9, Law 2, 250J.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Sorry, K-9, Law 2, 250J.",
+              "avg_logprob": -0.5789027134577434,
+              "no_speech_prob": 0.025930332019925117,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "OK. 9-1-1-2-2-5-2-J. This is T.J.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " OK.",
+              "avg_logprob": -0.5010766100000452,
+              "no_speech_prob": 0.019623488187789917,
+              "compression_ratio": 0.9117647058823529
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " 9-1-1-2-2-5-2-J.",
+              "avg_logprob": -0.5010766100000452,
+              "no_speech_prob": 0.019623488187789917,
+              "compression_ratio": 0.9117647058823529
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " This is T.J.",
+              "avg_logprob": -0.6719914542304145,
+              "no_speech_prob": 0.03015805408358574,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, K-9, Law 2, 250J.",
+          "prompt": "5J37, code 4. Coach, where's his phone? Copy.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Sorry, K-9, Law 2, 250J.",
+              "avg_logprob": -0.5017934163411458,
+              "no_speech_prob": 0.008834009990096092,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796923175.m4a": {
+      "index": 263,
+      "epoch": 1796923175,
+      "sha256": "574e7dd77293774d61142da02991e8c5ac9f7428b8dafa839041f9cb39c18e8b",
+      "passes": {
+        "original": {
+          "text": "7J17, go to first floor now.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " 7J17, go to first floor now.",
+              "avg_logprob": -0.5901989386631892,
+              "no_speech_prob": 0.02734995074570179,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J17, cut first for now.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " 7J17, cut first for now.",
+              "avg_logprob": -0.6978707065184911,
+              "no_speech_prob": 0.017853952944278717,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "7J17, go to first floor now.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " 7J17, go to first floor now.",
+              "avg_logprob": -0.5901989386631892,
+              "no_speech_prob": 0.02734995074570179,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796923188.m4a": {
+      "index": 264,
+      "epoch": 1796923188,
+      "sha256": "bdc94f13bae3e5bc72ff13cca6db7a2767eb8c3ca2ffebf23755e01530656405",
+      "passes": {
+        "original": {
+          "text": "7J17, go personal now.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J17, go personal now.",
+              "avg_logprob": -0.538607889955694,
+              "no_speech_prob": 0.02265075035393238,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J17, call 4th Hall now.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J17, call 4th Hall now.",
+              "avg_logprob": -0.8060914553128756,
+              "no_speech_prob": 0.03142165392637253,
+              "compression_ratio": 0.8275862068965517
+            }
+          ]
+        },
+        "context": {
+          "text": "7J17, go first floor now.",
+          "prompt": "7J17, go to first floor now.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.56,
+              "text": " 7J17, go first floor now.",
+              "avg_logprob": -0.35383497923612595,
+              "no_speech_prob": 0.06343936920166016,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796923197.m4a": {
+      "index": 265,
+      "epoch": 1796923197,
+      "sha256": "7b9f2e00135ebbafa9dc79dfb359e8e893a0d32f72638369b581a9a34db5179c",
+      "passes": {
+        "original": {
+          "text": "7J17 from Central.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J17 from Central.",
+              "avg_logprob": -0.5896225505405002,
+              "no_speech_prob": 0.021267898380756378,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J17 from Central.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.72,
+              "text": " 7J17 from Central.",
+              "avg_logprob": -0.5584767659505209,
+              "no_speech_prob": 0.01766257919371128,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "7J17 from Central.",
+          "prompt": "7J17, go to first floor now. 7J17, go personal now.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.68,
+              "text": " 7J17 from Central.",
+              "avg_logprob": -0.5139262411329482,
+              "no_speech_prob": 0.007844780571758747,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796923202.m4a": {
+      "index": 266,
+      "epoch": 1796923202,
+      "sha256": "e0a8a6647cfcffbc6958059451e95db10830fdd5a076d684264fee2a0500f552",
+      "passes": {
+        "original": {
+          "text": "Code for a still nut.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Code for a still nut.",
+              "avg_logprob": -0.6765092213948568,
+              "no_speech_prob": 0.07941091060638428,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Cut for a still nut.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Cut for a still nut.",
+              "avg_logprob": -0.9550344679090712,
+              "no_speech_prob": 0.07905467599630356,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Code for a still net.",
+          "prompt": "7J17, go to first floor now. 7J17, go personal now. 7J17 from Central.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.2,
+              "text": " Code for a still net.",
+              "avg_logprob": -0.655600282880995,
+              "no_speech_prob": 0.03562754765152931,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796923203.m4a": {
+      "index": 267,
+      "epoch": 1796923203,
+      "sha256": "2943c546031c23a770acb594ac51b821521163ad9e0b2863cbfe022e34cf6653",
+      "passes": {
+        "original": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Happy.",
+              "avg_logprob": -0.6358867168426514,
+              "no_speech_prob": 0.015483727678656578,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.6457372665405273,
+              "no_speech_prob": 0.00965025369077921,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7J17, go personal now. 7J17 from Central. Code for a still nut.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5783781051635742,
+              "no_speech_prob": 0.009718756191432476,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796923511.m4a": {
+      "index": 268,
+      "epoch": 1796923511,
+      "sha256": "fa455de47e789a58eb17c3de9f66a55ce8fadb641a7818b9b3810700864f6db0",
+      "passes": {
+        "original": {
+          "text": "5263 West, 11100 North, 5263 West, 11100 North.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 5263 West, 11100 North, 5263 West, 11100 North.",
+              "avg_logprob": -0.40453240118528666,
+              "no_speech_prob": 0.08977411687374115,
+              "compression_ratio": 1.3055555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5263 West, 11100 North, 5263 West, 11100 North.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.42,
+              "text": " 5263 West, 11100 North, 5263 West, 11100 North.",
+              "avg_logprob": -0.29638861355028656,
+              "no_speech_prob": 0.03733507916331291,
+              "compression_ratio": 1.3055555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "5263 West, 11100 North, 5263 West, 11100 North.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 5263 West, 11100 North, 5263 West, 11100 North.",
+              "avg_logprob": -0.40453240118528666,
+              "no_speech_prob": 0.08977411687374115,
+              "compression_ratio": 1.3055555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796923519.m4a": {
+      "index": 269,
+      "epoch": 1796923519,
+      "sha256": "6007df84c8abc7d662d3bf244cb01b4ca1e690a076cf42215bceffb4f5fec9a2",
+      "passes": {
+        "original": {
+          "text": "So, female on the line saying she called 911 but wasn't responding to dispatch after that. And advised that they were at mile mark before going into Alpine. Female witnessed a female attempting to dodge another vehicle and ran for vehicle into some trees. crushed is a gray Tesla Model S off Alpine Highway not blocking.",
+          "prompt": null,
+          "duration_seconds": 27.52,
+          "token_limit": 220,
+          "token_count": 74,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.36,
+              "text": " So, female on the line saying she called 911 but wasn't responding to dispatch after",
+              "avg_logprob": -0.2996225923788352,
+              "no_speech_prob": 0.0038617413956671953,
+              "compression_ratio": 1.4825581395348837
+            },
+            {
+              "start": 6.36,
+              "end": 7.36,
+              "text": " that.",
+              "avg_logprob": -0.2996225923788352,
+              "no_speech_prob": 0.0038617413956671953,
+              "compression_ratio": 1.4825581395348837
+            },
+            {
+              "start": 7.36,
+              "end": 12.64,
+              "text": " And advised that they were at mile mark before going into Alpine.",
+              "avg_logprob": -0.2996225923788352,
+              "no_speech_prob": 0.0038617413956671953,
+              "compression_ratio": 1.4825581395348837
+            },
+            {
+              "start": 12.64,
+              "end": 19.6,
+              "text": " Female witnessed a female attempting to dodge another vehicle and ran for vehicle into some",
+              "avg_logprob": -0.2996225923788352,
+              "no_speech_prob": 0.0038617413956671953,
+              "compression_ratio": 1.4825581395348837
+            },
+            {
+              "start": 19.6,
+              "end": 20.6,
+              "text": " trees.",
+              "avg_logprob": -0.2996225923788352,
+              "no_speech_prob": 0.0038617413956671953,
+              "compression_ratio": 1.4825581395348837
+            },
+            {
+              "start": 20.6,
+              "end": 27.6,
+              "text": " crushed is a gray Tesla Model S off Alpine Highway not blocking.",
+              "avg_logprob": -0.46647573821246624,
+              "no_speech_prob": 0.00941415410488844,
+              "compression_ratio": 0.9014084507042254
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So, female, on the line saying she called 911 but wasn't responding to dispatch after that, and advised that they were at mile mark before going into Alpine. Female witnessed a female attempting to dodge another vehicle and ran for vehicle into some trees. is a gray Tesla Model S off Alpine Highway, not blocking.",
+          "prompt": null,
+          "duration_seconds": 27.52,
+          "token_limit": 220,
+          "token_count": 73,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.4,
+              "text": " So, female, on the line saying she called 911 but wasn't responding to dispatch after",
+              "avg_logprob": -0.30083965410788854,
+              "no_speech_prob": 0.01713785156607628,
+              "compression_ratio": 1.4797687861271676
+            },
+            {
+              "start": 6.4,
+              "end": 12.64,
+              "text": " that, and advised that they were at mile mark before going into Alpine.",
+              "avg_logprob": -0.30083965410788854,
+              "no_speech_prob": 0.01713785156607628,
+              "compression_ratio": 1.4797687861271676
+            },
+            {
+              "start": 12.64,
+              "end": 19.48,
+              "text": " Female witnessed a female attempting to dodge another vehicle and ran for vehicle into some",
+              "avg_logprob": -0.30083965410788854,
+              "no_speech_prob": 0.01713785156607628,
+              "compression_ratio": 1.4797687861271676
+            },
+            {
+              "start": 19.48,
+              "end": 20.48,
+              "text": " trees.",
+              "avg_logprob": -0.30083965410788854,
+              "no_speech_prob": 0.01713785156607628,
+              "compression_ratio": 1.4797687861271676
+            },
+            {
+              "start": 20.48,
+              "end": 26.48,
+              "text": " is a gray Tesla Model S off Alpine Highway, not blocking.",
+              "avg_logprob": -0.5170510523021221,
+              "no_speech_prob": 0.011924920603632927,
+              "compression_ratio": 0.8769230769230769
+            }
+          ]
+        },
+        "context": {
+          "text": "So, female on the line saying she called 911, but wasn't responding to dispatch after that. And advised that they were at mile mark before going into Alpine. Female witnessed a female attempting to dodge another vehicle and ran for vehicle into some trees. crushed is a gray Tesla Model S off Alpine Highway not blocking.",
+          "prompt": "5263 West, 11100 North, 5263 West, 11100 North.",
+          "duration_seconds": 27.52,
+          "token_limit": 220,
+          "token_count": 73,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "text": " So, female on the line saying she called 911, but wasn't responding to dispatch after that.",
+              "avg_logprob": -0.3051700572172801,
+              "no_speech_prob": 0.0037401155568659306,
+              "compression_ratio": 1.4883720930232558
+            },
+            {
+              "start": 6.8,
+              "end": 12.64,
+              "text": " And advised that they were at mile mark before going into Alpine.",
+              "avg_logprob": -0.3051700572172801,
+              "no_speech_prob": 0.0037401155568659306,
+              "compression_ratio": 1.4883720930232558
+            },
+            {
+              "start": 12.64,
+              "end": 19.6,
+              "text": " Female witnessed a female attempting to dodge another vehicle and ran for vehicle into some",
+              "avg_logprob": -0.3051700572172801,
+              "no_speech_prob": 0.0037401155568659306,
+              "compression_ratio": 1.4883720930232558
+            },
+            {
+              "start": 19.6,
+              "end": 20.6,
+              "text": " trees.",
+              "avg_logprob": -0.3051700572172801,
+              "no_speech_prob": 0.0037401155568659306,
+              "compression_ratio": 1.4883720930232558
+            },
+            {
+              "start": 20.6,
+              "end": 27.6,
+              "text": " crushed is a gray Tesla Model S off Alpine Highway not blocking.",
+              "avg_logprob": -0.46647573821246624,
+              "no_speech_prob": 0.00941415410488844,
+              "compression_ratio": 0.9014084507042254
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796923550.m4a": {
+      "index": 270,
+      "epoch": 1796923550,
+      "sha256": "ecc52937dd2f5d7ebd664443f59ae69cbb8f5e753b04a152cc187ae134e82d28",
+      "passes": {
+        "original": {
+          "text": "Got a beer?",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Got a beer?",
+              "avg_logprob": -1.085294212613787,
+              "no_speech_prob": 0.07823293656110764,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.9999897003173828,
+              "no_speech_prob": 0.07998800277709961,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5263 West, 11100 North, 5263 West, 11100 North. So, female on the line saying she called 911 but wasn't responding to dispatch after that. And advised that they were at mile mark before going into Alpine. Female witnessed a female attempting to dodge another vehicle and ran for vehicle into some trees. crushed is a gray Tesla Model S off Alpine Highway not blocking.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.9552925109863282,
+              "no_speech_prob": 0.15678444504737854,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  }
+}
