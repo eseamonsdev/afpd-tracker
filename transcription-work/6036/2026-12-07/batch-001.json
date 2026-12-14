@@ -1,0 +1,721 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "talkgroup": 6036,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6036-1796684637.m4a": {
+      "index": 1,
+      "epoch": 1796684637,
+      "sha256": "d52a629dd8df7054eecbaeffc091c97c6adb46fafa95c7908dee7a8cc8ad448a",
+      "passes": {
+        "original": {
+          "text": "The black truck is pretty heavy tint. The white truck is a possible standby. He's looking away. It's kind of far away.",
+          "prompt": null,
+          "duration_seconds": 9.856,
+          "token_limit": 103,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " The black truck is pretty heavy tint. The white truck is a possible standby. He's looking away. It's kind of far away.",
+              "avg_logprob": -0.2742439316165063,
+              "no_speech_prob": 0.024931088089942932,
+              "compression_ratio": 1.2040816326530612
+            }
+          ]
+        },
+        "filtered": {
+          "text": "black truck is pretty heavy tin the white truck is a possible standby he's looking away it's kind of far away",
+          "prompt": null,
+          "duration_seconds": 9.856,
+          "token_limit": 103,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.48,
+              "text": " black truck is pretty heavy tin the white truck is a possible standby he's",
+              "avg_logprob": -0.3122539318033627,
+              "no_speech_prob": 0.01601453125476837,
+              "compression_ratio": 1.2674418604651163
+            },
+            {
+              "start": 7.48,
+              "end": 10.96,
+              "text": " looking away it's kind of far away",
+              "avg_logprob": -0.3122539318033627,
+              "no_speech_prob": 0.01601453125476837,
+              "compression_ratio": 1.2674418604651163
+            }
+          ]
+        },
+        "context": {
+          "text": "The black truck is pretty heavy tint. The white truck is a possible standby. He's looking away. It's kind of far away.",
+          "prompt": null,
+          "duration_seconds": 9.856,
+          "token_limit": 103,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " The black truck is pretty heavy tint. The white truck is a possible standby. He's looking away. It's kind of far away.",
+              "avg_logprob": -0.2742439316165063,
+              "no_speech_prob": 0.024931088089942932,
+              "compression_ratio": 1.2040816326530612
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796684670.m4a": {
+      "index": 2,
+      "epoch": 1796684670,
+      "sha256": "538eabe689a861a8fab9201df54eb4077373b08c453ca2910351f1f61f229770",
+      "passes": {
+        "original": {
+          "text": "Tom, do you have that south exit in case he takes off?",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Tom, do you have that south exit in case he takes off?",
+              "avg_logprob": -0.522827428929946,
+              "no_speech_prob": 0.04423094168305397,
+              "compression_ratio": 0.8852459016393442
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So on to the other side of the exit in case he takes off.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " So on to the other side of the exit in case he takes off.",
+              "avg_logprob": -0.6283305684725443,
+              "no_speech_prob": 0.04353680834174156,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "It's all on. Do you have that south exit in case he takes off?",
+          "prompt": "The black truck is pretty heavy tint. The white truck is a possible standby. He's looking away. It's kind of far away.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " It's all on. Do you have that south exit in case he takes off?",
+              "avg_logprob": -0.4804414361715317,
+              "no_speech_prob": 0.03776370733976364,
+              "compression_ratio": 0.9117647058823529
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796684681.m4a": {
+      "index": 3,
+      "epoch": 1796684681,
+      "sha256": "b485840d98e5eb0dc945afa0f9f70b1b85a8c02b1856bc408c64c7026560833d",
+      "passes": {
+        "original": {
+          "text": "Do you have that south exit in case he takes off? Just hit him and I or both on the north side.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.08,
+              "text": " Do you have that south exit in case he takes off?",
+              "avg_logprob": -0.3424714392629163,
+              "no_speech_prob": 0.01245160773396492,
+              "compression_ratio": 1.0919540229885059
+            },
+            {
+              "start": 3.08,
+              "end": 5.08,
+              "text": " Just hit him and I or both on the north side.",
+              "avg_logprob": -0.3424714392629163,
+              "no_speech_prob": 0.01245160773396492,
+              "compression_ratio": 1.0919540229885059
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Do you have that south exit in case he takes off? Just hit him and I or both on the north side.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Do you have that south exit in case he takes off?",
+              "avg_logprob": -0.28155382337241336,
+              "no_speech_prob": 0.016499055549502373,
+              "compression_ratio": 1.0919540229885059
+            },
+            {
+              "start": 3.0,
+              "end": 5.0,
+              "text": " Just hit him and I or both on the north side.",
+              "avg_logprob": -0.28155382337241336,
+              "no_speech_prob": 0.016499055549502373,
+              "compression_ratio": 1.0919540229885059
+            }
+          ]
+        },
+        "context": {
+          "text": "Let's get him and I, or both, on the north side.",
+          "prompt": "The black truck is pretty heavy tint. The white truck is a possible standby. He's looking away. It's kind of far away. Tom, do you have that south exit in case he takes off?",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Let's get him and I, or both, on the north side.",
+              "avg_logprob": -0.3946386327346166,
+              "no_speech_prob": 0.0051573230884969234,
+              "compression_ratio": 0.8888888888888888
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796684735.m4a": {
+      "index": 4,
+      "epoch": 1796684735,
+      "sha256": "928288c60a06b64a5e56e007f260cbf114e35b44f6e6971d308d55f0b62fc84c",
+      "passes": {
+        "original": {
+          "text": "Wasn't able to get a plate",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Wasn't able to get a plate",
+              "avg_logprob": -0.2803956920450384,
+              "no_speech_prob": 0.015744246542453766,
+              "compression_ratio": 0.8125
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Wasn't able to get a plate",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Wasn't able to get a plate",
+              "avg_logprob": -0.3694315932013772,
+              "no_speech_prob": 0.01404983177781105,
+              "compression_ratio": 0.8125
+            }
+          ]
+        },
+        "context": {
+          "text": "I wasn't able to get a plate.",
+          "prompt": "Do you have that south exit in case he takes off? Just hit him and I or both on the north side.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I wasn't able to get a plate.",
+              "avg_logprob": -0.3315475136041641,
+              "no_speech_prob": 0.009135331958532333,
+              "compression_ratio": 0.8285714285714286
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796684738.m4a": {
+      "index": 5,
+      "epoch": 1796684738,
+      "sha256": "ea364e768340c05698a728f98c9c36c6cfc88097d4f9de433632072fa6213c65",
+      "passes": {
+        "original": {
+          "text": "Okay, I got an eye on him.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, I got an eye on him.",
+              "avg_logprob": -0.465358962615331,
+              "no_speech_prob": 0.0330074205994606,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, I got an eye on him.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, I got an eye on him.",
+              "avg_logprob": -0.5470750530560812,
+              "no_speech_prob": 0.022996049374341965,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "okay I got an eye on him",
+          "prompt": "Do you have that south exit in case he takes off? Just hit him and I or both on the north side. Wasn't able to get a plate",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.3200000000000003,
+              "text": " okay I got an eye on him",
+              "avg_logprob": -0.4637178361415863,
+              "no_speech_prob": 0.0225570909678936,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796684748.m4a": {
+      "index": 6,
+      "epoch": 1796684748,
+      "sha256": "e674baf927e03683bd7f8c9bc393558a4d45745c65fe8ccdc73d33c551c1c8a1",
+      "passes": {
+        "original": {
+          "text": "He might be able to see through his windshield there.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He might be able to see through his windshield there.",
+              "avg_logprob": -0.4137353450059891,
+              "no_speech_prob": 0.04196196794509888,
+              "compression_ratio": 0.9137931034482759
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You might be able to see there is windshield there.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " You might be able to see there is windshield there.",
+              "avg_logprob": -0.5100331945078713,
+              "no_speech_prob": 0.027134452015161514,
+              "compression_ratio": 0.9622641509433962
+            }
+          ]
+        },
+        "context": {
+          "text": "He might be able to see through his windshield there.",
+          "prompt": "Wasn't able to get a plate Okay, I got an eye on him.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He might be able to see through his windshield there.",
+              "avg_logprob": -0.4075050801038742,
+              "no_speech_prob": 0.0027036855462938547,
+              "compression_ratio": 0.9137931034482759
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796684758.m4a": {
+      "index": 7,
+      "epoch": 1796684758,
+      "sha256": "acf5ee60e30eb2825f73a41848e3ed680f54fcaf448ec2002cb3a3aa6e001a2f",
+      "passes": {
+        "original": {
+          "text": "It is super dark. It looks like a younger guy. It doesn't look like the guy he's talking to, but I can't say positive anyway.",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " It is super dark. It looks like a younger guy. It doesn't look like the guy he's talking to, but I can't say positive anyway.",
+              "avg_logprob": -0.23770648666790553,
+              "no_speech_prob": 0.020010894164443016,
+              "compression_ratio": 1.2626262626262625
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It is super dark. It looks like a younger guy. It doesn't look like the guy he's talking to, but I can't say positive anyway.",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " It is super dark. It looks like a younger guy. It doesn't look like the guy he's talking to, but I can't say positive anyway.",
+              "avg_logprob": -0.2767686656543187,
+              "no_speech_prob": 0.030179977416992188,
+              "compression_ratio": 1.2626262626262625
+            }
+          ]
+        },
+        "context": {
+          "text": "It is super dark. It looks like a younger guy. It doesn't look like the guy he's talking to, but I can't say positive anyway.",
+          "prompt": "Wasn't able to get a plate Okay, I got an eye on him. He might be able to see through his windshield there.",
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " It is super dark. It looks like a younger guy. It doesn't look like the guy he's talking to, but I can't say positive anyway.",
+              "avg_logprob": -0.198198653118951,
+              "no_speech_prob": 0.0008171151857823133,
+              "compression_ratio": 1.2626262626262625
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796684786.m4a": {
+      "index": 8,
+      "epoch": 1796684786,
+      "sha256": "7de8071a14247deae4c6eb6f96bfaae4ec0b92929ecd95c0f4c45e1d577304b1",
+      "passes": {
+        "original": {
+          "text": "Okay, dude, just text me back. If you're leaving soon, I cannot wait.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Okay, dude, just text me back. If you're leaving soon, I cannot wait.",
+              "avg_logprob": -0.258725568652153,
+              "no_speech_prob": 0.0628729909658432,
+              "compression_ratio": 0.9452054794520548
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, dude, just text me back. If you're leaving soon, I cannot wait.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Okay, dude, just text me back. If you're leaving soon, I cannot wait.",
+              "avg_logprob": -0.2876739759336818,
+              "no_speech_prob": 0.03191486373543739,
+              "compression_ratio": 0.9452054794520548
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay, dude, just text me back. If you're leaving soon, I cannot wait.",
+          "prompt": "Okay, I got an eye on him. He might be able to see through his windshield there. It is super dark. It looks like a younger guy. It doesn't look like the guy he's talking to, but I can't say positive anyway.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Okay, dude, just text me back. If you're leaving soon, I cannot wait.",
+              "avg_logprob": -0.2432571757923473,
+              "no_speech_prob": 0.022204410284757614,
+              "compression_ratio": 0.9452054794520548
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796684826.m4a": {
+      "index": 9,
+      "epoch": 1796684826,
+      "sha256": "e961c61bcb6dd7a8658d3cf856a55f25d395101eef5def5a5f6e3a973cf84995",
+      "passes": {
+        "original": {
+          "text": "Do you feel good about going through and getting a license plate on it?",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Do you feel good about going through",
+              "avg_logprob": -0.23253507241606713,
+              "no_speech_prob": 0.03164122626185417,
+              "compression_ratio": 1.0441176470588236
+            },
+            {
+              "start": 4.04,
+              "end": 8.040000000000001,
+              "text": " and getting a license plate on it?",
+              "avg_logprob": -0.23253507241606713,
+              "no_speech_prob": 0.03164122626185417,
+              "compression_ratio": 1.0441176470588236
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Do you feel good about going through and getting a license plate on it?",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Do you feel good about going through and getting a license plate on it?",
+              "avg_logprob": -0.28216244445906746,
+              "no_speech_prob": 0.01792551577091217,
+              "compression_ratio": 1.0441176470588236
+            }
+          ]
+        },
+        "context": {
+          "text": "Do you feel good about going through and getting a license plate on it?",
+          "prompt": "Okay, dude, just text me back. If you're leaving soon, I cannot wait.",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Do you feel good about going through and getting a license plate on it?",
+              "avg_logprob": -0.15428779357009464,
+              "no_speech_prob": 0.014740150421857834,
+              "compression_ratio": 1.0441176470588236
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796684835.m4a": {
+      "index": 10,
+      "epoch": 1796684835,
+      "sha256": "7e845c77b1028553c0e49056e3d6d756f1ff3c89023c93bbc0627ec911acaad0",
+      "passes": {
+        "original": {
+          "text": "I think it would be better bet to try to figure out a way to text him and see if that's him. If that is him, he's already moving around quite a bit and I'll likely spook him.",
+          "prompt": null,
+          "duration_seconds": 12.928,
+          "token_limit": 128,
+          "token_count": 51,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.24,
+              "text": " I think it would be better bet to try to figure out a way to text him and see if",
+              "avg_logprob": -0.1450278555544523,
+              "no_speech_prob": 0.022815855219960213,
+              "compression_ratio": 1.3700787401574803
+            },
+            {
+              "start": 5.24,
+              "end": 10.68,
+              "text": " that's him. If that is him, he's already moving around quite a bit and I'll",
+              "avg_logprob": -0.1450278555544523,
+              "no_speech_prob": 0.022815855219960213,
+              "compression_ratio": 1.3700787401574803
+            },
+            {
+              "start": 10.68,
+              "end": 13.52,
+              "text": " likely spook him.",
+              "avg_logprob": -0.1450278555544523,
+              "no_speech_prob": 0.022815855219960213,
+              "compression_ratio": 1.3700787401574803
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I think it would be better bet to try to figure out a way to text him and see if that's him. If that is him, he's already moving around quite a bit and I'll likely spook him.",
+          "prompt": null,
+          "duration_seconds": 12.928,
+          "token_limit": 128,
+          "token_count": 51,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.28,
+              "text": " I think it would be better bet to try to figure out a way to text him and see if",
+              "avg_logprob": -0.14885501019083536,
+              "no_speech_prob": 0.015636702999472618,
+              "compression_ratio": 1.3700787401574803
+            },
+            {
+              "start": 5.28,
+              "end": 10.68,
+              "text": " that's him. If that is him, he's already moving around quite a bit and I'll",
+              "avg_logprob": -0.14885501019083536,
+              "no_speech_prob": 0.015636702999472618,
+              "compression_ratio": 1.3700787401574803
+            },
+            {
+              "start": 10.68,
+              "end": 13.56,
+              "text": " likely spook him.",
+              "avg_logprob": -0.14885501019083536,
+              "no_speech_prob": 0.015636702999472618,
+              "compression_ratio": 1.3700787401574803
+            }
+          ]
+        },
+        "context": {
+          "text": "I think it would be better bet to try to figure out a way to text him and see if that's him. If that is him, he's already moving around quite a bit and I'll likely spook him.",
+          "prompt": "Okay, dude, just text me back. If you're leaving soon, I cannot wait. Do you feel good about going through and getting a license plate on it?",
+          "duration_seconds": 12.928,
+          "token_limit": 128,
+          "token_count": 51,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.24,
+              "text": " I think it would be better bet to try to figure out a way to text him and see if",
+              "avg_logprob": -0.10992842282240207,
+              "no_speech_prob": 0.0011594785610213876,
+              "compression_ratio": 1.3700787401574803
+            },
+            {
+              "start": 5.24,
+              "end": 10.68,
+              "text": " that's him. If that is him, he's already moving around quite a bit and I'll",
+              "avg_logprob": -0.10992842282240207,
+              "no_speech_prob": 0.0011594785610213876,
+              "compression_ratio": 1.3700787401574803
+            },
+            {
+              "start": 10.68,
+              "end": 13.52,
+              "text": " likely spook him.",
+              "avg_logprob": -0.10992842282240207,
+              "no_speech_prob": 0.0011594785610213876,
+              "compression_ratio": 1.3700787401574803
+            }
+          ]
+        }
+      }
+    }
+  }
+}
