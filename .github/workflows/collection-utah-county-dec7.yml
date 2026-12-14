@@ -1,0 +1,60 @@
+name: Collect Utah County December 7 baseline
+run-name: Utah County / 73 groups / December 7 / metadata-only
+'on':
+  push:
+    branches: [staging]
+    paths: [data/collection-requests/utah-county-dec7-a.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: utah-county-openmhz-archive
+  cancel-in-progress: false
+  queue: max
+env:
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+jobs:
+  collect:
+    runs-on: [self-hosted, Linux, ARM64, openmhz]
+    timeout-minutes: 360
+    concurrency:
+      group: openmhz-pi-collection
+      cancel-in-progress: false
+      queue: max
+    defaults:
+      run:
+        shell: bash
+        working-directory: utah-county-candidate-collector
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: utah-county-candidate-collector
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/utah_county_openmhz.py
+            /scripts/utah_county_candidate_batch.py
+            /scripts/openmhz-browser-test/
+            /data/collection-requests/utah-county-dec7-a.json
+            /data/collection-requests/utah-county-dec7-b.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated dependencies
+        run: |
+          set -euo pipefail
+          npm ci --prefix scripts/openmhz-browser-test --no-audit --no-fund
+          python3 -m pip install --target "$RUNNER_TEMP/utah-county-candidate-python" 'boto3>=1.40,<2'
+          echo "PYTHONPATH=$RUNNER_TEMP/utah-county-candidate-python" >> "$GITHUB_ENV"
+      - name: Collect metadata only and checkpoint every candidate day in R2
+        run: |
+          result=0
+          UTAH_COUNTY_METADATA_REQUEST=data/collection-requests/utah-county-dec7-a.json python3 -u scripts/utah_county_candidate_batch.py || result=$?
+          UTAH_COUNTY_METADATA_REQUEST=data/collection-requests/utah-county-dec7-b.json python3 -u scripts/utah_county_candidate_batch.py || result=$?
+          exit "$result"
+      - name: Remove isolated dependencies
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/utah-county-candidate-python"
