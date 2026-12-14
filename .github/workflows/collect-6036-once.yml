@@ -1,0 +1,49 @@
+name: Collect 6036 metadata through present on Pi
+on:
+  push:
+    branches: [staging]
+    paths: [.github/workflows/collect-6036-once.yml]
+permissions:
+  contents: write
+jobs:
+  collect:
+    if: github.event.head_commit.message == 'Collect 6036 metadata through present on Pi'
+    runs-on: [self-hosted, Linux, ARM64, openmhz]
+    timeout-minutes: 20
+    concurrency:
+      group: openmhz-pi-collection
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          path: metadata-6036
+          sparse-checkout: |
+            scripts/collect_6036_range.py
+            records-pending-review/openmhz-metadata/6036
+          sparse-checkout-cone-mode: false
+      - name: Collect and cross-check metadata in both directions
+        working-directory: metadata-6036
+        run: python3 scripts/collect_6036_range.py
+      - name: Preserve diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: metadata-6036-${{ github.run_id }}
+          path: metadata-6036/records-pending-review/openmhz-metadata/6036/collection-2026-12-14.json
+          retention-days: 7
+      - name: Save retrieved metadata to staging
+        working-directory: metadata-6036
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add records-pending-review/openmhz-metadata/6036/collection-2026-12-14.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Preserve 6036 source metadata through December 14 cutoff'
+          for attempt in 1 2 3; do
+            git fetch origin staging
+            git rebase origin/staging
+            if git push origin HEAD:staging; then exit 0; fi
+          done
+          exit 1
