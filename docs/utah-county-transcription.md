@@ -18,6 +18,10 @@ token limits and context settings are reused without changing AFPD behavior.
 
 County audio requests use an atomic R2 reservation to permit at most one request
 start per second across all county workers. HTTP429 saves a shared cooldown.
+HTTP401/403 saves `locks/county-source-audio-halt.json` and stops all new county
+source requests, including future preparation jobs. The halt must be reviewed
+and explicitly cleared after source access is resolved; it never expires or
+retries a denial automatically. Already verified audio and passes remain saved.
 This reservation coordinates this county workflow; it does not alter unrelated
 existing AFPD jobs. Audio is validated by ffprobe and verified after uploading by
 SHA256 and size. Temporary audio is removed per target clip, including failures.

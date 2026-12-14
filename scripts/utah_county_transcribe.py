@@ -21,6 +21,17 @@ from transcribe_afpd_radio import context_indices
 SETTINGS = Path(__file__).with_name('radio-transcription-settings.json')
 REQUEST = Path('data/collection-requests/utah-county-transcription.json')
 KINDS = {'original', 'filtered', 'context'}
+SOURCE_HALT_KEY = 'locks/county-source-audio-halt.json'
+
+
+class SourceAccessDenied(RuntimeError):
+    """Stop the whole county download batch after a source access denial."""
+
+
+def check_source_access(s3):
+    halt, _ = archive.read_json(s3, SOURCE_HALT_KEY)
+    if halt and halt.get('blocked'):
+        raise SourceAccessDenied('County source downloads paused: '+halt.get('reason', 'access denied'))
 
 
 def config():
@@ -97,6 +108,7 @@ def split_jobs(days, size=200):
 
 
 def prepare(s3, root):
+    check_source_access(s3)
     existing, _ = archive.read_json(s3, root+'/plan.json')
     if existing:
         plan = existing
@@ -135,6 +147,7 @@ def reserve_download(s3):
     # Atomic reservation paces all county workers together, including 429 cooldowns.
     key = 'locks/county-source-audio-rate.json'
     while True:
+        check_source_access(s3)
         state, etag = archive.read_json(s3, key)
         now = time.time()
         wait = (state or {}).get('next_request_at', 0)-now
@@ -173,6 +186,11 @@ def audio(s3, call, day, group, folder):
         try:
             content, duration = archive.fetch_audio(call, group)
         except urllib.error.HTTPError as e:
+            if e.code in (401, 403):
+                save(s3, SOURCE_HALT_KEY, {'blocked': True, 'status': e.code,
+                    'reason': f'OpenMHz audio returned HTTP {e.code}; review source access before resuming',
+                    'updated_at': datetime.now(timezone.utc).isoformat()})
+                raise SourceAccessDenied(f'OpenMHz audio returned HTTP {e.code}') from e
             if e.code == 429:
                 retry = e.headers.get('Retry-After', '60') if e.headers else '60'
                 cooldown(s3, max(60, int(retry) if retry.isdigit() else 60))
@@ -291,6 +309,8 @@ def worker(s3, root, part, model_dir):
                 except Exception as error:
                     errors.append({'call_id':call['id'],'index':i+1,'error':str(error)[:500]})
                     print(f"Part {part} call {i+1}: {type(error).__name__}: {error}",flush=True)
+                    if isinstance(error, SourceAccessDenied):
+                        raise
             status('running')
             # Context needs only a few preceding originals, not a day-sized cache.
             if len(cache)>20:cache={k:v for k,v in list(cache.items())[-10:]}

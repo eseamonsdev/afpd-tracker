@@ -3,6 +3,8 @@ import importlib.util
 import json
 import sys
 import unittest
+import tempfile
+from urllib.error import HTTPError
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
@@ -63,5 +65,18 @@ class CountyTranscriptionTests(unittest.TestCase):
         self.assertEqual(out['text'],'test');self.assertEqual(out['token_count'],2)
         self.assertEqual(model.kwargs['initial_prompt'],'previous context')
         self.assertFalse(model.kwargs['condition_on_previous_text']);self.assertEqual(out['segments'][0]['no_speech_prob'],.2)
+
+    def test_access_denial_stops_all_future_source_requests(self):
+        raw,_=fixture();call=county.merge_documents([('partial',raw)])[0]['calls'][0]
+        s3=FakeR2()
+        with tempfile.TemporaryDirectory() as tmp, patch.object(county.archive,'fetch_audio',side_effect=HTTPError(call['media_url'],403,'Forbidden',{},None)) as fetch:
+            with self.assertRaises(county.SourceAccessDenied):
+                county.audio(s3,call,raw['date'],raw['talkgroup'],Path(tmp))
+            with self.assertRaises(county.SourceAccessDenied):
+                county.reserve_download(s3)
+            self.assertEqual(fetch.call_count,1)
+        halt,_=county.archive.read_json(s3,county.SOURCE_HALT_KEY)
+        self.assertTrue(halt['blocked']);self.assertEqual(halt['status'],403)
+        with self.assertRaises(county.SourceAccessDenied):county.prepare(s3,'new-request')
 
 if __name__=='__main__':unittest.main()
