@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "talkgroup": 6036,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6036-1793253579.m4a": {
+      "index": 41,
+      "epoch": 1793253579,
+      "sha256": "85b23f8cb2ed2cd07012d17a0efc6d09db5bd76235b71337b0757ddfae24ef6c",
+      "passes": {
+        "original": {
+          "text": "Okay, so I was going to say the long train is coming, so good luck.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Okay, so I was going to say the long train is coming, so good luck.",
+              "avg_logprob": -0.34726108823503765,
+              "no_speech_prob": 0.04030688479542732,
+              "compression_ratio": 0.9852941176470589
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, so as you can see the long train is coming so good luck",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.86,
+              "text": " Okay, so as you can see the long train is coming so good luck",
+              "avg_logprob": -0.357445412211948,
+              "no_speech_prob": 0.025208955630660057,
+              "compression_ratio": 0.9384615384615385
+            }
+          ]
+        },
+        "context": {
+          "text": "Ok, so I was going to say the long train is coming, so good luck",
+          "prompt": "I'll make my way over with you Do you pass the tracks yet, Cole? Affirm I'm tuna west on main",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Ok, so I was going to say the long train is coming, so good luck",
+              "avg_logprob": -0.3043347284197807,
+              "no_speech_prob": 0.018689120188355446,
+              "compression_ratio": 0.9846153846153847
+            }
+          ]
+        }
+      }
+    }
+  }
+}
