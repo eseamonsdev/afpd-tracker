@@ -2,13 +2,14 @@
 """Explicit candidate request; metadata only. Every outcome is checkpointed in R2."""
 import json
 import os
+import re
 import subprocess
 import tempfile
 from datetime import date, timedelta
 from pathlib import Path
 import utah_county_openmhz as archive
 
-REQUEST = Path('data/collection-requests/utah-county-candidates.json')
+REQUEST = Path(os.environ.get('UTAH_COUNTY_METADATA_REQUEST', 'data/collection-requests/utah-county-candidates.json'))
 
 def combinations(request):
     start, end = date.fromisoformat(request['from']), date.fromisoformat(request['through'])
@@ -26,7 +27,7 @@ def main():
     request = json.loads(REQUEST.read_text())
     # Validate the complete request before performing any work.
     targets = list(combinations(request))
-    if request['id'] != 'afpd-candidates-2026-12-14':
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,79}', request['id']):
         raise ValueError('Unexpected request identifier')
     s3 = archive.client()
     s3.head_bucket(Bucket=archive.BUCKET)
