@@ -17,8 +17,19 @@ function midnight(date) {
 }
 function nextDate(d) {return new Date(Date.parse(d+'T00:00:00Z')+86400000).toISOString().slice(0,10)}
 function validateDate(d) { if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d+'T00:00:00Z'))||new Date(d+'T00:00:00Z').toISOString().slice(0,10)!==d) throw Error('Invalid calendar date: '+d);return d }
+function collectionTimeouts(options={}) {
+  function milliseconds(key, fallback) {
+    if(options[key] === undefined)return fallback;
+    const value=Number(options[key]);
+    if(typeof options[key] === 'boolean'||!Number.isInteger(value)||value<1||value>600000)
+      throw Error(`--${key} must be an integer from 1 to 600000 milliseconds`);
+    return value;
+  }
+  return {firstCallMs:milliseconds('first-call-timeout-ms',null),paginationMs:milliseconds('pagination-timeout-ms',45000)};
+}
 async function collect(date) {
   validateDate(date);
+  const timeouts=collectionTimeouts(args);
   const start=midnight(date),end=midnight(nextDate(date));
   if(end>Date.now())throw Error('Only finished calendar days may be audited');
   const system=String(args.system||'dcfems'),tg=Number(args.talkgroup||6001),gap=Number(args['buffer-ms']||500);
@@ -54,7 +65,7 @@ async function collect(date) {
   const bounds=()=>{const t=[...calls.values()].map(c=>Date.parse(c.time));return {oldest:Math.min(...t),newest:Math.max(...t)}};
   const selected=()=>[...calls.values()].filter(c=>Date.parse(c.time)>=start&&Date.parse(c.time)<end).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)||a._id.localeCompare(b._id));
   async function checkpoint(){const dest=path.join(out,'calls.json');await fs.writeFile(dest,JSON.stringify({date,timezone:zone,system,talkgroup:tg,calls:selected()},null,2)+'\n')}
-  async function waitFor(pred){const deadline=Date.now()+45000;while(!pred()){check();if(Date.now()>deadline)throw Error('Pagination stalled; completeness has NOT been established');await sleep(100)}check()}
+  async function waitFor(pred,timeoutMs=45000,message='Pagination stalled; completeness has NOT been established'){const deadline=Date.now()+timeoutMs;while(!pred()){check();if(Date.now()>deadline)throw Error(message);await sleep(100)}check()}
   try {
     phase=args['launch-browser']?'launching browser':'attaching to Chromium';
     session=await openSession(chromium,args,zone);page=session.page;
@@ -116,7 +127,11 @@ async function collect(date) {
       }catch(e){console.error('Could not capture navigation screenshot:',e.message)}
       throw Error(`Navigation HTTP ${nav.status()}`);
     }
-    await waitFor(()=>batches.length>0);await page.locator('#calls tbody tr[data-callid]').first().waitFor({timeout:15000});
+    // Discovery uses one shared deadline for the initial response and first row.
+    // Without an override, retain the regular 45s response + 15s row defaults.
+    const firstDeadline=timeouts.firstCallMs===null?null:Date.now()+timeouts.firstCallMs;
+    await waitFor(()=>batches.length>0,timeouts.firstCallMs??45000,'Timed out waiting for call-list data; completeness has NOT been established');
+    await page.locator('#calls tbody tr[data-callid]').first().waitFor({timeout:firstDeadline===null?15000:Math.max(1,firstDeadline-Date.now())});
     const autoplay=page.locator('.button-item.active').filter({hasText:'Autoplay'});if(await autoplay.count())await autoplay.click();
     for(const direction of ['older','newer']){
       phase=`scrolling ${direction}`;log(phase);
@@ -126,7 +141,7 @@ async function collect(date) {
         const before=calls.size;
         await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight/2));await sleep(100);
         await page.evaluate(d=>window.scrollTo(0,d==='older'?document.documentElement.scrollHeight:0),direction);
-        await waitFor(()=>calls.size>before);
+        await waitFor(()=>calls.size>before,timeouts.paginationMs);
       }
       if(!reached())throw Error(`Did not cross ${direction} midnight boundary`);
       log(`${direction} midnight boundary reached`);
@@ -136,10 +151,10 @@ async function collect(date) {
     closing=true;clearInterval(progressTimer);if(progressTask)await progressTask;phase='saving results';if(session){if(failure&&session.attached&&page&&!page.isClosed())log('Leaving the collection tab open for manual inspection and disconnecting Playwright.');try{await session.close({keepPage:!!failure})}catch(e){fail(`Browser cleanup failed: ${e.message}`)}}await Promise.allSettled([...pending]);await checkpoint();
     await fs.writeFile(path.join(out,'network-diagnostics.json'),JSON.stringify({date,talkgroup:tg,startedAt:begun,events:networkDiagnostics},null,2)+'\n');
     await fs.writeFile(path.join(out,'browser-batches.json'),JSON.stringify(batches,null,2)+'\n');
-    const b=bounds();const summary={date,timezone:zone,system,talkgroup:tg,pageUrl,startedAt:begun,finishedAt:new Date().toISOString(),status:failure?'incomplete':'complete',error:failure,count:selected().length,listRequests:requests,bufferAfterResponseMs:gap,olderBoundaryReached:b.oldest<start,newerBoundaryReached:b.newest>=end,audioDownloaded:false};
+    const b=bounds();const summary={date,timezone:zone,system,talkgroup:tg,pageUrl,startedAt:begun,finishedAt:new Date().toISOString(),status:failure?'incomplete':'complete',error:failure,count:selected().length,listRequests:requests,bufferAfterResponseMs:gap,firstCallTimeoutMs:timeouts.firstCallMs,paginationTimeoutMs:timeouts.paginationMs,olderBoundaryReached:b.oldest<start,newerBoundaryReached:b.newest>=end,audioDownloaded:false};
     await fs.writeFile(path.join(out,'summary.json'),JSON.stringify(summary,null,2)+'\n');log(`${failure?'INCOMPLETE':'COMPLETE'} | ${summary.count} unique calls | ${requests} requests | both midnight boundaries ${summary.olderBoundaryReached&&summary.newerBoundaryReached?'reached':'not reached'} | results: ${out}`);
   }
   if(failure)throw Error(failure);
 }
-module.exports={midnight,nextDate,validateDate};
+module.exports={midnight,nextDate,validateDate,collectionTimeouts};
 if(require.main===module)(async()=>{const start=String(args.date||args.from||'2026-10-29'),end=String(args.to||start);validateDate(start);validateDate(end);if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||!/^\d{4}-\d{2}-\d{2}$/.test(end)||start>end)throw Error('Use --date=YYYY-MM-DD or --from=... --to=...');for(let d=start;d<=end;d=nextDate(d))await collect(d)})().catch(e=>{console.error(`ERROR: ${e.message.split('\n')[0]}`);process.exitCode=1});

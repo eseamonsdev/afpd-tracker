@@ -62,3 +62,12 @@ test('network failures preserve exact URL and challenge response evidence',()=>{
  const response=failedResponse({url:()=>url,status:()=>403,headers:()=>({'cf-mitigated':'challenge','content-type':'text/html','set-cookie':'private'})});
  assert.equal(response.status,403);assert.equal(response.headers['cf-mitigated'],'challenge');assert.equal(response.headers['set-cookie'],undefined);
 });
+
+const {collectionTimeouts}=require('./collect-openmhz.cjs');
+test('discovery timeouts are opt-in and regular collector defaults stay unchanged',()=>{
+ assert.deepEqual(collectionTimeouts(),{firstCallMs:null,paginationMs:45000});
+ assert.deepEqual(collectionTimeouts({'first-call-timeout-ms':'10000','pagination-timeout-ms':'15000'}),{firstCallMs:10000,paginationMs:15000});
+ assert.deepEqual(collectionTimeouts({'pagination-timeout-ms':'15000'}),{firstCallMs:null,paginationMs:15000});
+ for(const key of ['first-call-timeout-ms','pagination-timeout-ms'])
+  for(const value of ['0','-1','NaN','1.5','600001',true])assert.throws(()=>collectionTimeouts({[key]:value}),/milliseconds/);
+});

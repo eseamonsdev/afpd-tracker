@@ -44,7 +44,8 @@ def main():
                 try:
                     subprocess.run(['node', 'scripts/openmhz-browser-test/collect-openmhz.cjs',
                         '--date='+day, '--talkgroup='+str(group), '--system=dcfems',
-                        '--timezone=America/Denver', '--output='+tmp], check=True, timeout=360)
+                        '--timezone=America/Denver', '--first-call-timeout-ms=10000',
+                        '--pagination-timeout-ms=15000', '--output='+tmp], check=True, timeout=360)
                     subprocess.run(['python3', 'scripts/utah_county_openmhz.py', 'metadata',
                         '--date', day, '--talkgroup', str(group), '--input', f'{tmp}/{day}/calls.json',
                         '--summary', f'{tmp}/{day}/summary.json'], check=True, timeout=90)

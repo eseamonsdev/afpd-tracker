@@ -92,3 +92,15 @@ publication and at the end of audio processing.
 Public access is controlled by the bucket's Cloudflare configuration. This
 workflow does not change the bucket's audience or configure a public domain.
 
+
+### Discovery search timeouts
+
+The candidate batch runner passes `--first-call-timeout-ms=10000` and
+`--pagination-timeout-ms=15000`. The first limit is one shared 10-second deadline
+for the initial call-list response and first visible call row, after navigation.
+Pagination stops after 15 seconds without an additional call. Navigation and
+manual verification retain their existing limits. Timeout observations remain
+incomplete and their partial metadata is retained for follow-up; they are never
+published as verified empty days. The regular collector, without these flags,
+retains its 45-second initial-response wait, 15-second first-row wait and
+45-second pagination wait.

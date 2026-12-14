@@ -37,6 +37,9 @@ class CandidateBatchTests(unittest.TestCase):
             with patch.object(batch, 'REQUEST', path), patch.object(batch.archive, 'client'), patch.object(batch.archive, 'read_json', return_value=(None, None)), patch.object(batch.archive, 'write_json', side_effect=lambda s,k,d,e: saved.update({k:d})), patch.object(batch.subprocess, 'run', side_effect=collect) as run:
                 with self.assertRaises(SystemExit): batch.main()
         self.assertEqual(run.call_count, 1)
+        command = run.call_args.args[0]
+        self.assertIn('--first-call-timeout-ms=10000', command)
+        self.assertIn('--pagination-timeout-ms=15000', command)
         self.assertFalse(any(k.startswith('dcfems/') for k in saved))
         report = saved['investigations/afpd-candidates-2026-12-14/status.json']
         self.assertTrue(report['finished'])
