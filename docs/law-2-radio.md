@@ -73,3 +73,16 @@ Explicit agency corrections in `data/radio-agency-corrections.json` override
 and includes its identifier in `agencyRadioIds`. The player shows that identifier
 in clip rows, accessible labels and the current clip. Original call metadata
 and the observed-radio inventory remain intact.
+# Public date cutoff
+
+Public playback for both Law 2 (5922) and Car to Car (6001) ends on
+December 8, 2026, inclusive, using the archive's America/Denver date.
+`lib/public-radio-publication.js` controls this policy for staging and production.
+The index builders omit later days even when their audio and transcripts are
+complete. Generated transcript downloads for later dates are removed, and the
+website Worker returns 404 for direct requests to their dated archive paths.
+
+Collection, source manifests, transcription checkpoints, admin database access,
+and stored R2 recordings remain intact. This is a website publication limit;
+it does not make files in the public GitHub repository or public media bucket
+private. Promotion of staging carries the same policy to production.

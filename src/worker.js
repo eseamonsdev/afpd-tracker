@@ -4,6 +4,7 @@ import { authenticatedAdminEmail } from "./admin-access.js";
 import { radioTranscripts } from "./admin-radio-transcripts.js";
 import { associationEvidence } from "./admin-association-evidence.js";
 import { radioEvidence } from "./admin-radio-evidence.js";
+import { unpublishedRadioPath } from "../lib/public-radio-publication.js";
 
 const OLD_PRODUCTION_HOST =
   "afpd-tracker.ericseamonsdeveloper.workers.dev";
@@ -66,6 +67,10 @@ export default {
     if (isOldGreenlandPath) {
       url.pathname = pathname;
       return Response.redirect(url, 301);
+    }
+
+    if (unpublishedRadioPath(url.pathname)) {
+      return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
     }
 
     const statusKeys = new Map([
