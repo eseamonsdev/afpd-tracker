@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -20,6 +21,10 @@ class FakeR2:
     def __init__(self):
         self.objects = {}
         self.writes = []
+
+    def head_bucket(self, Bucket):
+        if Bucket != archive.BUCKET:
+            raise AssertionError('Unexpected bucket')
 
     def get_object(self, Bucket, Key):
         if Key not in self.objects:
@@ -72,8 +77,43 @@ class UtahCountyArchiveTests(unittest.TestCase):
         raw['calls'][0]['talkgroupNum'] = 6001
         with self.assertRaises(ValueError):
             archive.normalize(raw, summary, raw['date'], 6018)
-        with self.assertRaises(ValueError):
-            archive.identity('2026-11-01', 6001)
+        for group in (0, -1, 65536, True, '6001', 6018.0):
+            with self.subTest(group=group), self.assertRaises(ValueError):
+                archive.identity('2026-11-01', group)
+
+    def test_additional_and_unidentified_groups_preserve_ids_and_paths(self):
+        for group in (1, 5922, 6001, 6002, 6036, 6227, 65535):
+            with self.subTest(group=group):
+                raw, summary = fixture()
+                raw['talkgroup'] = summary['talkgroup'] = group
+                call = raw['calls'][0]
+                call['talkgroupNum'] = group
+                call['url'] = call['url'].replace('6018', str(group))
+                data = archive.normalize(raw, summary, raw['date'], group)
+                self.assertEqual(data['talkgroup_name'], f'Unidentified Talkgroup {group}')
+                self.assertEqual(data['calls'][0]['radio_ids'], ['14750139'])
+                self.assertEqual(data['calls'][0]['original_filename'], f'dcfems-{group}-1793523600.m4a')
+                self.assertEqual(archive.identity(raw['date'], group)[2], f'dcfems/{group}/2026-11-01')
+
+    def test_metadata_command_saves_new_group_without_fetching_audio(self):
+        raw, summary = fixture()
+        raw['talkgroup'] = summary['talkgroup'] = 6002
+        raw['calls'][0]['talkgroupNum'] = 6002
+        raw['calls'][0]['url'] = raw['calls'][0]['url'].replace('6018', '6002')
+        s3 = FakeR2()
+        with tempfile.TemporaryDirectory() as temp:
+            source, report = Path(temp) / 'calls.json', Path(temp) / 'summary.json'
+            source.write_text(json.dumps(raw))
+            report.write_text(json.dumps(summary))
+            argv = ['archive', 'metadata', '--date', raw['date'], '--talkgroup', '6002',
+                    '--input', str(source), '--summary', str(report)]
+            with patch.object(sys, 'argv', argv), patch.object(archive, 'client', return_value=s3), \
+                    patch.object(archive, 'fetch_audio', side_effect=AssertionError('No audio')), \
+                    patch.object(archive, 'download', side_effect=AssertionError('No downloads')):
+                archive.main()
+        self.assertEqual(set(s3.objects), {'dcfems/6002/2026-11-01/calls.json', 'index.json'})
+        saved = json.loads(s3.objects['dcfems/6002/2026-11-01/calls.json'])
+        self.assertEqual(saved['calls'][0]['audio_status'], 'pending')
 
     def test_source_url_and_day_boundary_rejected(self):
         raw, summary = fixture()
@@ -143,3 +183,4 @@ class UtahCountyArchiveTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+

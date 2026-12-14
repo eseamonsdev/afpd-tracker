@@ -1,5 +1,5 @@
 name: Collect Utah County OpenMHz on Pi
-run-name: Utah County ${{ inputs.day }} / TG ${{ inputs.talkgroup }} / ${{ inputs.mode }}
+run-name: Utah County ${{ inputs.day }} / TG ${{ inputs.talkgroup }} / ${{ inputs.collect_only && 'collect-only' || inputs.mode }}
 
 'on':
   workflow_dispatch:
@@ -9,13 +9,15 @@ run-name: Utah County ${{ inputs.day }} / TG ${{ inputs.talkgroup }} / ${{ input
         required: true
         type: string
       talkgroup:
-        description: 6012 Lone Peak / 6018 Pleasant Grove
+        description: Utah County OpenMHz talkgroup ID (1-65535, including unidentified groups)
         required: true
         default: '6018'
-        type: choice
-        options:
-          - '6012'
-          - '6018'
+        type: string
+      collect_only:
+        description: Collect and save metadata only; overrides mode and skips all audio downloads
+        required: false
+        default: false
+        type: boolean
       mode:
         description: Collect metadata and download, or resume stored metadata's audio
         required: true
@@ -45,7 +47,7 @@ env:
 
 jobs:
   collect:
-    if: inputs.mode == 'collect-and-download'
+    if: inputs.collect_only || inputs.mode == 'collect-and-download'
     runs-on: [self-hosted, Linux, ARM64, openmhz]
     timeout-minutes: 120
     # Same Pi and Chromium as AFPD: share its lock, but none of its output paths.
@@ -101,7 +103,7 @@ jobs:
   download:
     name: Download audio to utah-county-radio
     needs: collect
-    if: ${{ always() && !cancelled() && (needs.collect.result == 'success' || inputs.mode == 'download-only') }}
+    if: ${{ always() && !cancelled() && !inputs.collect_only && (needs.collect.result == 'success' || inputs.mode == 'download-only') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     # Honor the existing source-download lock to avoid competing with AFPD requests.
@@ -128,3 +130,4 @@ jobs:
           fi
       - name: Download, verify, and checkpoint audio and metadata in R2
         run: python scripts/utah_county_openmhz.py download --date "$DATE" --talkgroup "$TALKGROUP" --pause-ms 1000
+

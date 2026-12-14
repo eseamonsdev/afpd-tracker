@@ -4,10 +4,12 @@ Workflow: `collection-utah-county-openmhz-pi.yml` / **Collect Utah County OpenMH
 It has only `workflow_dispatch`: no cron, push trigger, or automatic chaining
 from the AFPD pipeline. No run is started by adding this workflow.
 
-Initial channels are Lone Peak Police Car-to-Car (6012) and Pleasant Grove
-Police Car-to-Car (6018). Supply one finished America/Denver date per run.
-Adding channels requires updating both the workflow choices and `GROUPS` in
-`scripts/utah_county_openmhz.py`.
+Enter any Utah County talkgroup's numeric OpenMHz ID (1-65535), including
+unidentified groups. Supply one talkgroup and one finished America/Denver date
+per run. The source remains the `dcfems` OpenMHz system; entering an ID does not
+establish its agency or whether this contributor recorded it. The existing
+Lone Peak (6012) and Pleasant Grove (6018) labels are preserved. Other groups
+use an unidentified talkgroup label rather than guessing an agency.
 
 ## Settings
 
@@ -30,12 +32,29 @@ GitHub runner, releasing the Pi after metadata publication.
 
 ## Manual use
 
-Choose **Run workflow**, enter `day`, select `talkgroup`, and choose:
+Choose **Run workflow**, enter `day` and the numeric `talkgroup`, and choose:
 
 - `collect-and-download`: collect and validate both source date boundaries,
   publish `calls.json`, then download the audio.
 - `download-only`: resume from `calls.json` already in the bucket, without
   recollecting metadata or using the Pi browser.
+
+`collect_only` is a boolean checkbox, default **false**. When checked (`true`),
+it overrides either mode: collect and save validated metadata, then skip the
+entire audio-download job. The browser collector blocks audio requests, so no
+source audio is downloaded in this mode. Metadata retains timestamps, talkgroup
+IDs, source radio IDs, durations, and audio URLs for later comparison. Existing
+download progress is preserved when recollecting a previously saved day.
+
+For example, `day=2026-12-08`, `talkgroup=6002`, `collect_only=true` collects
+that day's metadata only. To download it later, uncheck `collect_only` and
+select `download-only`. This is one talkgroup/day per run, not an automatic
+enumeration of all county groups or a date-range scan.
+
+A quiet or absent group may fail to cross both source date boundaries; the
+collector then reports incomplete coverage rather than publishing an empty
+day as complete. Successful collection only covers calls exposed by OpenMHz,
+not every transmission or encrypted/unrecorded activity.
 
 The new workflow shares the existing Pi browser and source-download concurrency
 locks to avoid simultaneous browser use or overlapping source downloads. Its
@@ -72,3 +91,4 @@ publication and at the end of audio processing.
 
 Public access is controlled by the bucket's Cloudflare configuration. This
 workflow does not change the bucket's audience or configure a public domain.
+

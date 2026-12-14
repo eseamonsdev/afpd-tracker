@@ -23,7 +23,7 @@ ZONE = ZoneInfo('America/Denver')
 
 def identity(day, group):
     parsed = date.fromisoformat(day)
-    if str(parsed) != day or group not in GROUPS:
+    if (str(parsed) != day or type(group) is not int or not 1 <= group <= 65535):
         raise ValueError('Unsupported date or talkgroup')
     start = datetime.combine(parsed, day_time(), ZONE)
     end = datetime.combine(parsed + timedelta(days=1), day_time(), ZONE)
@@ -72,7 +72,9 @@ def normalize(raw, summary, day, group):
                      c.get('srcList', []) if str(s.get('src', '')).isdigit()
                      and int(s['src']) > 1}), audio_status='pending')
         calls.append(c)
-    agency, channel = GROUPS[group]
+    # Accept unidentified IDs without inventing an agency assignment. Known
+    # channel labels remain useful, but are not an allowlist for collection.
+    agency, channel = GROUPS.get(group, ('Unidentified', f'Talkgroup {group}'))
     return dict(schema_version=1, system='dcfems', date=day,
                 timezone='America/Denver', talkgroup=group, agency=agency,
                 talkgroup_name=f'{agency} {channel}', coverage='complete',
@@ -252,7 +254,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('mode', choices=['check', 'metadata', 'download'])
     p.add_argument('--date', required=True)
-    p.add_argument('--talkgroup', type=int, choices=GROUPS, required=True)
+    p.add_argument('--talkgroup', type=int, required=True,
+                   help='OpenMHz talkgroup ID, 1-65535 (unidentified IDs accepted)')
     p.add_argument('--input', type=Path)
     p.add_argument('--summary', type=Path)
     p.add_argument('--pause-ms', type=int, default=1000)
@@ -285,3 +288,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
