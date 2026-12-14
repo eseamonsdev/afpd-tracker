@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""Three-pass county ASR. Inputs, audio and every checkpoint stay in utah-county-radio."""
+import argparse
+import copy
+import hashlib
+import importlib.metadata
+import json
+import math
+import os
+from pathlib import Path
+import random
+import re
+import subprocess
+import tempfile
+import time
+import urllib.error
+from datetime import datetime, timezone
+import utah_county_openmhz as archive
+from transcribe_afpd_radio import context_indices
+
+SETTINGS = Path(__file__).with_name('radio-transcription-settings.json')
+REQUEST = Path('data/collection-requests/utah-county-transcription.json')
+KINDS = {'original', 'filtered', 'context'}
+
+
+def config():
+    cfg = json.loads(SETTINGS.read_text())
+    return cfg, hashlib.sha256(SETTINGS.read_bytes()).hexdigest()
+
+
+def save(s3, key, data):
+    _, etag = archive.read_json(s3, key)
+    return archive.write_json(s3, key, data, etag)
+
+
+def normalize_call(call, day, group):
+    c = copy.deepcopy(call)
+    stamp = c.get('timestamp_utc') or c.get('time')
+    dt = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+    start, end, _ = archive.identity(day, group)
+    if dt.tzinfo is None or not start <= dt < end:
+        raise ValueError('Call outside requested Mountain day')
+    epoch = int(dt.timestamp())
+    if c.get('talkgroup', c.get('talkgroupNum', group)) != group:
+        raise ValueError('Call talkgroup mismatch')
+    url = c.get('media_url', c.get('url'))
+    name = archive.source_url(url, group, epoch)
+    cid = c.get('id', c.get('_id'))
+    if not isinstance(cid, str) or not re.fullmatch(r'[A-Za-z0-9_-]+', cid):
+        raise ValueError('Invalid source call identifier')
+    seconds = c.get('displayed_seconds', c.get('len'))
+    if not isinstance(seconds, (float, int)) or not 0 <= seconds < 86400:
+        raise ValueError('Invalid displayed duration')
+    c.update(id=cid, epoch=epoch, talkgroup=group, media_url=url,
+             original_filename=name, displayed_seconds=seconds,
+             timestamp_mountain=dt.astimezone(archive.ZONE).isoformat(),
+             radio_ids=sorted({str(v) for v in (c.get('radio_ids',[]) + [x.get('src') for x in c.get('srcList',[])]) if str(v).isdigit() and int(v)>1}))
+    return c
+
+
+def merge_documents(documents):
+    days = {}
+    for key, data in documents:
+        day, group = data['date'], data['talkgroup']
+        if data.get('system') != 'dcfems':
+            raise ValueError('Unexpected source system')
+        archive.identity(day, group)
+        entry = days.setdefault((day, group), {'date': day, 'talkgroup': group,
+            'system': 'dcfems', 'sources': [], 'coverage': 'incomplete', 'calls': {}})
+        entry['sources'].append(key)
+        if data.get('coverage') == 'complete':
+            entry['coverage'] = 'complete'
+        for raw in data['calls']:
+            c = normalize_call(raw, day, group)
+            prior = entry['calls'].get(c['id'])
+            if prior and (prior['epoch'], prior['original_filename'], prior['media_url'], prior['displayed_seconds']) != (c['epoch'], c['original_filename'], c['media_url'], c['displayed_seconds']):
+                raise ValueError('Conflicting source call identity')
+            if not prior or c.get('audio_status') == 'downloaded':
+                entry['calls'][c['id']] = c
+    for entry in days.values():
+        entry['calls'] = sorted(entry['calls'].values(), key=lambda c:(c['epoch'], c['id']))
+        # Distinct OpenMHz call IDs can reference the same second/audio URL.
+        # Preserve both metadata entries; verified audio objects can be shared.
+        entry['count'] = len(entry['calls'])
+    return list(days.values())
+
+
+def split_jobs(days, size=200):
+    jobs = []
+    for data in sorted(days, key=lambda d:(d['date'], d['talkgroup'])):
+        for start in range(0, len(data['calls']), size):
+            jobs.append({'part': len(jobs), 'date': data['date'], 'talkgroup': data['talkgroup'],
+                         'start': start, 'end': min(start+size, len(data['calls']))})
+    if len(jobs) > 256:
+        raise ValueError('Request exceeds GitHub matrix limit; split request explicitly')
+    return jobs
+
+
+def prepare(s3, root):
+    existing, _ = archive.read_json(s3, root+'/plan.json')
+    if existing:
+        plan = existing
+    else:
+        documents = []
+        for prefix in ('dcfems/', 'investigations/'):
+            for page in s3.get_paginator('list_objects_v2').paginate(Bucket=archive.BUCKET, Prefix=prefix):
+                for item in page.get('Contents', []):
+                    key = item['Key']
+                    if key.endswith('/calls.json'):
+                        data, _ = archive.read_json(s3, key)
+                        documents.append((key, data))
+        days = merge_documents(documents)
+        cfg, signature = config()
+        jobs = split_jobs(days)
+        for data in days:
+            save(s3, f"{root}/inputs/{data['talkgroup']}/{data['date']}.json", data)
+        plan = {'schema_version': 1, 'bucket': archive.BUCKET, 'settings': cfg,
+                'settings_sha256': signature, 'jobs': jobs, 'days': len(days),
+                'total_calls': sum(d['count'] for d in days),
+                'created_at': datetime.now(timezone.utc).isoformat()}
+        save(s3, root+'/plan.json', plan)
+    _, signature = config()
+    if plan['settings_sha256'] != signature:
+        raise ValueError('Request settings changed; use a new explicit request')
+    matrix = {'include': plan['jobs']}
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+            f.write('matrix='+json.dumps(matrix, separators=(',', ':'))+'\n')
+            f.write('has_work='+str(bool(plan['jobs'])).lower()+'\n')
+    print(json.dumps({'days':plan['days'],'calls':plan['total_calls'],'jobs':len(plan['jobs'])}), flush=True)
+    return plan
+
+
+def reserve_download(s3):
+    # Atomic reservation paces all county workers together, including 429 cooldowns.
+    key = 'locks/county-source-audio-rate.json'
+    while True:
+        state, etag = archive.read_json(s3, key)
+        now = time.time()
+        wait = (state or {}).get('next_request_at', 0)-now
+        if wait > 0:
+            time.sleep(min(wait, 30)+random.uniform(.02,.15))
+            continue
+        try:
+            archive.write_json(s3, key, {'next_request_at':now+1}, etag)
+            return
+        except Exception as e:
+            if getattr(e,'response',{}).get('Error',{}).get('Code') not in ('PreconditionFailed','ConditionalRequestConflict','412'):
+                raise
+            time.sleep(random.uniform(.1,.5))
+
+
+def cooldown(s3, seconds):
+    key = 'locks/county-source-audio-rate.json'
+    for _ in range(50):
+        old, etag = archive.read_json(s3, key)
+        try:
+            archive.write_json(s3, key, {'next_request_at':max(time.time()+seconds,(old or {}).get('next_request_at',0))}, etag)
+            return
+        except Exception as e:
+            if getattr(e,'response',{}).get('Error',{}).get('Code') not in ('PreconditionFailed','ConditionalRequestConflict','412'):
+                raise
+    raise RuntimeError('Could not save source cooldown')
+
+
+def audio(s3, call, day, group, folder):
+    prefix = archive.identity(day, group)[2]
+    key = prefix+'/'+call['original_filename']
+    metadata_key = prefix+'/audio-metadata/'+call['id']+'.json'
+    saved, _ = archive.read_json(s3, metadata_key)
+    if not saved:
+        reserve_download(s3)
+        try:
+            content, duration = archive.fetch_audio(call, group)
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                retry = e.headers.get('Retry-After', '60') if e.headers else '60'
+                cooldown(s3, max(60, int(retry) if retry.isdigit() else 60))
+            raise
+        digest = hashlib.sha256(content).hexdigest()
+        try:
+            s3.put_object(Bucket=archive.BUCKET, Key=key, Body=content,
+                ContentType='audio/mp4', Metadata={'sha256':digest}, IfNoneMatch='*')
+        except Exception as e:
+            if getattr(e,'response',{}).get('Error',{}).get('Code') not in ('PreconditionFailed','412'):
+                raise
+        archive.verify_object(s3,key,digest,len(content))
+        saved = {'call_id':call['id'],'epoch':call['epoch'],'bucket':archive.BUCKET,'key':key,
+                 'sha256':digest,'size_bytes':len(content),'duration_seconds':duration,'verified':True}
+        try:
+            save(s3, metadata_key, saved)
+        except Exception as e:
+            if getattr(e,'response',{}).get('Error',{}).get('Code') not in ('PreconditionFailed','ConditionalRequestConflict','412'):
+                raise
+            other,_=archive.read_json(s3,metadata_key)
+            if not other or any(other.get(k)!=saved[k] for k in ('call_id','epoch','key','sha256','size_bytes')):
+                raise ValueError('Concurrent audio identity conflict')
+            saved=other
+    if (saved['call_id'],saved['epoch'],saved['bucket'],saved['key'],saved['verified']) != (call['id'],call['epoch'],archive.BUCKET,key,True):
+        raise ValueError('Stored audio identity mismatch')
+    path = folder/call['original_filename']
+    if not path.exists():
+        response = s3.get_object(Bucket=archive.BUCKET,Key=key)
+        with response['Body'] as body:content=body.read(saved['size_bytes']+1)
+        if len(content)!=saved['size_bytes'] or hashlib.sha256(content).hexdigest()!=saved['sha256']:
+            raise ValueError('Stored audio failed checksum verification')
+        path.write_bytes(content)
+    return path,saved
+
+
+def result_key(data, call, signature):
+    return f"dcfems/{data['talkgroup']}/{data['date']}/transcription/{signature}/{call['id']}.json"
+
+
+def validate_result(saved, call, signature):
+    if saved and (saved.get('call_id'),saved.get('epoch'),saved.get('settings_sha256')) != (call['id'],call['epoch'],signature):
+        raise ValueError('Transcript identity/settings mismatch')
+    if saved and not set(saved.get('passes',{})) <= KINDS:
+        raise ValueError('Unexpected transcription pass')
+
+
+def asr(model, source, cfg, duration, prompt=None):
+    limit=min(cfg['token_limit_max'],max(cfg['token_limit_base'],math.ceil(cfg['token_limit_base']+cfg['token_limit_per_second']*duration)))
+    segments,_=model.transcribe(str(source),language=cfg['language'],beam_size=cfg['beam_size'],
+        temperature=cfg['temperature'],condition_on_previous_text=cfg['condition_on_previous_text'],
+        vad_filter=cfg['vad_filter'],initial_prompt=prompt,max_new_tokens=limit)
+    segments=list(segments);tokens=sum(len(s.tokens) for s in segments)
+    return {'text':' '.join(s.text.strip() for s in segments).strip(),'prompt':prompt,
+        'duration_seconds':duration,'token_limit':limit,'token_count':tokens,'token_cap_reached':tokens>=limit,
+        'segments':[{'start':s.start,'end':s.end,'text':s.text,'avg_logprob':s.avg_logprob,
+            'no_speech_prob':s.no_speech_prob,'compression_ratio':s.compression_ratio} for s in segments]}
+
+
+def worker(s3, root, part, model_dir):
+    from faster_whisper import WhisperModel
+    plan,_=archive.read_json(s3,root+'/plan.json')
+    cfg,signature=config()
+    if plan['settings_sha256']!=signature or importlib.metadata.version('faster-whisper')!=cfg['engine_version']:
+        raise ValueError('Pinned ASR settings/engine mismatch')
+    job=plan['jobs'][part]
+    if job['part']!=part:raise ValueError('Wrong shard')
+    data,_=archive.read_json(s3,f"{root}/inputs/{job['talkgroup']}/{job['date']}.json")
+    calls=data['calls'];status_key=f'{root}/shards/{part:03d}.json'
+    model=None;cache={};done=0;errors=[]
+    def get_model():
+        nonlocal model
+        if model is None:
+            model=WhisperModel(cfg['model'],device=cfg['device'],compute_type=cfg['compute_type'],cpu_threads=cfg['cpu_threads'],download_root=model_dir)
+        return model
+    def status(state):
+        save(s3,status_key,dict(job,state=state,completed=done,target=job['end']-job['start'],errors=errors,
+            settings_sha256=signature,updated_at=datetime.now(timezone.utc).isoformat(),reconciled=False))
+    status('running')
+    try:
+        for i in range(job['start'],job['end']):
+            call=calls[i];key=result_key(data,call,signature);record,_=archive.read_json(s3,key)
+            validate_result(record,call,signature)
+            if record and set(record['passes'])==KINDS:
+                done+=1;status('running');continue
+            with tempfile.TemporaryDirectory(prefix='county-radio-audio-') as tmp:
+                folder=Path(tmp)
+                try:
+                    source,identity=audio(s3,call,data['date'],data['talkgroup'],folder)
+                    record=record or {'call_id':call['id'],'epoch':call['epoch'],'index':i+1,'radio_ids':call.get('radio_ids',[str(s['src']) for s in call.get('srcList',[])]),
+                        'settings_sha256':signature,'audio':identity,'passes':{},'reconciled':False,'human_validated':False}
+                    if record['audio']['sha256']!=identity['sha256']:raise ValueError('Audio changed since checkpoint')
+                    for kind in ['original','filtered','context']:
+                        if kind in record['passes']:continue
+                        prompt=None;current=source
+                        if kind=='filtered':
+                            current=folder/'filtered.wav'
+                            subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(source),'-af',cfg['filter'],'-ar',str(cfg['sample_rate']),'-ac','1',str(current)],check=True,timeout=90)
+                        elif kind=='context':
+                            previous=[]
+                            for j in context_indices(calls,i,cfg):
+                                prior=calls[j];prior_record,_=archive.read_json(s3,result_key(data,prior,signature));validate_result(prior_record,prior,signature)
+                                if prior_record and 'original' in prior_record['passes']:
+                                    text=prior_record['passes']['original']['text']
+                                elif prior['id'] in cache:text=cache[prior['id']]
+                                else:
+                                    path,aid=audio(s3,prior,data['date'],data['talkgroup'],folder)
+                                    text=asr(get_model(),path,cfg,aid['duration_seconds'])['text']
+                                    cache[prior['id']]=text
+                                previous.append(text)
+                            prompt=' '.join(t for t in previous if t).strip()[-cfg['context_max_characters']:] or None
+                        record['passes'][kind]=asr(get_model(),current,cfg,identity['duration_seconds'],prompt)
+                        save(s3,key,record)
+                        if kind=='original':cache[call['id']]=record['passes'][kind]['text']
+                        print(f"Part {part} call {i+1}/{len(calls)} {kind} checkpointed",flush=True)
+                    done+=1
+                except Exception as error:
+                    errors.append({'call_id':call['id'],'index':i+1,'error':str(error)[:500]})
+                    print(f"Part {part} call {i+1}: {type(error).__name__}: {error}",flush=True)
+            status('running')
+            # Context needs only a few preceding originals, not a day-sized cache.
+            if len(cache)>20:cache={k:v for k,v in list(cache.items())[-10:]}
+    finally:
+        status('complete' if done==job['end']-job['start'] else 'incomplete')
+    if errors:raise SystemExit('Some clips remain incomplete; existing passes are saved in R2')
+
+
+def report(s3, root):
+    plan,_=archive.read_json(s3,root+'/plan.json');rows=[]
+    for job in plan['jobs']:
+        state,_=archive.read_json(s3,f"{root}/shards/{job['part']:03d}.json")
+        rows.append(state or dict(job,state='not_started',completed=0))
+    # This final reporting job holds the county archive/index lock.
+    # Update existing canonical manifests only; partial source days stay partial.
+    for day,group in sorted({(j['date'],j['talkgroup']) for j in plan['jobs']}):
+        key=f'dcfems/{group}/{day}/calls.json';data,etag=archive.read_json(s3,key)
+        if data is None:continue
+        changed=False
+        for call in data['calls']:
+            aid,_=archive.read_json(s3,f'dcfems/{group}/{day}/audio-metadata/{call["id"]}.json')
+            if aid and aid.get('verified') is True and aid['epoch']==call['epoch']:
+                call.update(audio_status='downloaded',audio_downloaded=True,sha256=aid['sha256'],size_bytes=aid['size_bytes'],audio_duration_seconds=aid['duration_seconds'],source_duration_matches=True,
+                    audio_storage={'provider':'r2','bucket':archive.BUCKET,'key':aid['key'],'sha256':aid['sha256'],'size_bytes':aid['size_bytes'],'verified':True})
+                changed=True
+        if changed:
+            archive.write_json(s3,key,data,etag);archive.update_index(s3,data)
+    result={'total_calls':plan['total_calls'],'three_pass_clips':sum(r['completed'] for r in rows),
+            'shards':rows,'reconciled':False,'audio_bucket':archive.BUCKET,'results_bucket':archive.BUCKET}
+    save(s3,root+'/status.json',result)
+    text=f"County three-pass candidates: {result['three_pass_clips']}/{result['total_calls']}; audio and results in {archive.BUCKET}. Reconciliation remains separate."
+    print(text)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:f.write(text+'\n')
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['prepare','worker','report']);p.add_argument('--part',type=int);p.add_argument('--model-dir',default=os.environ.get('RUNNER_TEMP','/tmp')+'/county-radio-models');args=p.parse_args()
+    request=json.loads(REQUEST.read_text());identifier=request['id']
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,79}',identifier):raise ValueError('Invalid request ID')
+    root='transcription-runs/'+identifier;s3=archive.client();s3.head_bucket(Bucket=archive.BUCKET)
+    if args.mode=='prepare':prepare(s3,root)
+    elif args.mode=='worker':worker(s3,root,args.part,args.model_dir)
+    else:report(s3,root)
+
+if __name__=='__main__':main()

@@ -1,0 +1,67 @@
+import copy
+import importlib.util
+import json
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+import utah_county_transcribe as county
+from test_utah_county_openmhz import fixture, FakeR2
+
+class CountyTranscriptionTests(unittest.TestCase):
+    def test_union_deduplicates_call_identity_and_keeps_partial_context(self):
+        raw,summary=fixture();complete=county.archive.normalize(raw,summary,raw['date'],raw['talkgroup'])
+        merged=county.merge_documents([('partial',raw),('complete',complete),('retry',raw)])
+        self.assertEqual(len(merged),1);self.assertEqual(merged[0]['count'],1)
+        self.assertEqual(merged[0]['coverage'],'complete');self.assertEqual(len(merged[0]['sources']),3)
+        self.assertEqual(merged[0]['calls'][0]['radio_ids'],['14750139'])
+
+    def test_distinct_calls_sharing_audio_are_preserved(self):
+        raw,_=fixture();second=copy.deepcopy(raw['calls'][0]);second['_id']='second-id';raw['calls'].append(second)
+        merged=county.merge_documents([('source',raw)])
+        self.assertEqual(merged[0]['count'],2)
+        self.assertEqual(len({c['original_filename'] for c in merged[0]['calls']}),1)
+
+    def test_partial_metadata_stays_partial(self):
+        raw,_=fixture();merged=county.merge_documents([('partial',raw)])
+        self.assertEqual(merged[0]['coverage'],'incomplete')
+        self.assertEqual(merged[0]['calls'][0]['original_filename'],'dcfems-6018-1793523600.m4a')
+
+    def test_conflicting_identity_and_source_urls_are_rejected(self):
+        raw,_=fixture();other=copy.deepcopy(raw);other['calls'][0]['len']=10
+        with self.assertRaises(ValueError):county.merge_documents([('a',raw),('b',other)])
+        raw['calls'][0]['url']='https://example.com/other.m4a'
+        with self.assertRaises(ValueError):county.merge_documents([('bad',raw)])
+
+    def test_shards_cover_each_target_once_without_slicing_context_input(self):
+        data={'date':'2026-11-01','talkgroup':6018,'calls':[{}]*401}
+        jobs=county.split_jobs([data]);self.assertEqual([(j['start'],j['end']) for j in jobs],[(0,200),(200,400),(400,401)])
+        self.assertEqual(sum(j['end']-j['start'] for j in jobs),401)
+        with self.assertRaises(ValueError):county.split_jobs([{'date':'2026-11-01','talkgroup':6018,'calls':[{}]*257}],1)
+
+    def test_resume_rejects_different_audio_identity_or_settings(self):
+        c={'id':'a','epoch':123}
+        county.validate_result({'call_id':'a','epoch':123,'settings_sha256':'cfg','passes':{'original':{}}},c,'cfg')
+        for saved in [{'call_id':'b','epoch':123,'settings_sha256':'cfg'}, {'call_id':'a','epoch':124,'settings_sha256':'cfg'}, {'call_id':'a','epoch':123,'settings_sha256':'other'}, {'call_id':'a','epoch':123,'settings_sha256':'cfg','passes':{'bogus':{}}}]:
+            with self.assertRaises(ValueError):county.validate_result(saved,c,'cfg')
+
+    def test_county_rate_reservation_and_cooldown_share_bucket(self):
+        s3=FakeR2()
+        with patch.object(county.time,'time',return_value=100):county.reserve_download(s3)
+        state,_=county.archive.read_json(s3,'locks/county-source-audio-rate.json');self.assertEqual(state['next_request_at'],101)
+        with patch.object(county.time,'time',return_value=100):county.cooldown(s3,60)
+        state,_=county.archive.read_json(s3,'locks/county-source-audio-rate.json');self.assertEqual(state['next_request_at'],160)
+        self.assertTrue(all(bucket=='utah-county-radio' for bucket,key in s3.writes))
+
+    def test_asr_uses_existing_context_settings_and_preserves_quality_signals(self):
+        class Segment:
+            text=' test ';tokens=[1,2];start=0;end=1;avg_logprob=-.1;no_speech_prob=.2;compression_ratio=1
+        class Model:
+            def transcribe(self,path,**kwargs):self.kwargs=kwargs;return iter([Segment()]),None
+        cfg,_=county.config();model=Model();out=county.asr(model,Path('clip.m4a'),cfg,1,'previous context')
+        self.assertEqual(out['text'],'test');self.assertEqual(out['token_count'],2)
+        self.assertEqual(model.kwargs['initial_prompt'],'previous context')
+        self.assertFalse(model.kwargs['condition_on_previous_text']);self.assertEqual(out['segments'][0]['no_speech_prob'],.2)
+
+if __name__=='__main__':unittest.main()

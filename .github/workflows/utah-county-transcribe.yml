@@ -1,0 +1,102 @@
+name: Transcribe Utah County audio to R2
+run-name: Utah County saved audio / three passes / R2 only
+'on':
+  push:
+    branches: [staging]
+    paths: [data/collection-requests/utah-county-transcription.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: utah-county-three-pass-transcription
+  cancel-in-progress: false
+  queue: max
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PYTHONUNBUFFERED: '1'
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      has_work: ${{ steps.plan.outputs.has_work }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tests/test_utah_county*.py
+            /data/collection-requests/utah-county-transcription.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Verify bucket isolation, source identity and checkpoint safeguards
+        run: python -m unittest discover -s tests -p 'test_utah_county*.py'
+      - name: Freeze and deduplicate all saved county metadata in R2
+        id: plan
+        run: python -u scripts/utah_county_transcribe.py prepare
+  transcribe:
+    needs: prepare
+    if: needs.prepare.outputs.has_work == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    name: ${{ matrix.date }} / TG ${{ matrix.talkgroup }} / shard ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /data/collection-requests/utah-county-transcription.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned transcription engine and audio verifier
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r scripts/requirements-radio.txt 'boto3>=1.40,<2'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/county-radio-models
+          key: county-whisper-${{ runner.os }}-${{ hashFiles('scripts/radio-transcription-settings.json') }}
+      - name: Download verified audio and checkpoint all three passes to R2
+        run: python -u scripts/utah_county_transcribe.py worker --part "${{ matrix.part }}" --model-dir "$RUNNER_TEMP/county-radio-models"
+  report:
+    needs: [prepare, transcribe]
+    if: ${{ always() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    # Serialize the final canonical audio metadata/index update with collectors.
+    concurrency:
+      group: utah-county-openmhz-archive
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /data/collection-requests/utah-county-transcription.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Save final progress and verified audio metadata in R2
+        run: python -u scripts/utah_county_transcribe.py report
