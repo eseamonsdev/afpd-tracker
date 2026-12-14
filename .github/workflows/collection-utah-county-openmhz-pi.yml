@@ -40,8 +40,8 @@ concurrency:
 env:
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
   UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
-  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID }}
-  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
   DATE: ${{ inputs.day }}
   TALKGROUP: ${{ inputs.talkgroup }}
 
@@ -75,17 +75,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+      - name: Use the Pi's installed Python
+        run: |
+          set -euo pipefail
+          python3 -c 'import sys; assert sys.version_info >= (3, 11), "Python 3.11+ required"'
+          python3 -m pip --version
       - name: Install isolated collector dependencies
         run: |
           set -euo pipefail
           npm ci --prefix scripts/openmhz-browser-test --no-audit --no-fund
-          python -m pip install --target "$RUNNER_TEMP/utah-county-python" 'boto3>=1.40,<2'
+          python3 -m pip install --target "$RUNNER_TEMP/utah-county-python" 'boto3>=1.40,<2'
           echo "PYTHONPATH=$RUNNER_TEMP/utah-county-python" >> "$GITHUB_ENV"
       - name: Validate date and new bucket access before collection
-        run: python scripts/utah_county_openmhz.py check --date "$DATE" --talkgroup "$TALKGROUP"
+        run: python3 scripts/utah_county_openmhz.py check --date "$DATE" --talkgroup "$TALKGROUP"
       - name: Collect metadata using existing Pi Chromium
         run: |
           node scripts/openmhz-browser-test/collect-openmhz.cjs \
@@ -93,7 +95,7 @@ jobs:
             --timezone=America/Denver --output="$RUNNER_TEMP/utah-county-openmhz"
       - name: Publish validated calls.json directly to new bucket
         run: |
-          python scripts/utah_county_openmhz.py metadata --date "$DATE" --talkgroup "$TALKGROUP" \
+          python3 scripts/utah_county_openmhz.py metadata --date "$DATE" --talkgroup "$TALKGROUP" \
             --input "$RUNNER_TEMP/utah-county-openmhz/$DATE/calls.json" \
             --summary "$RUNNER_TEMP/utah-county-openmhz/$DATE/summary.json"
       - name: Remove temporary browser results and Python dependencies
