@@ -27,16 +27,31 @@ function collectionTimeouts(options={}) {
   }
   return {firstCallMs:milliseconds('first-call-timeout-ms',null),paginationMs:milliseconds('pagination-timeout-ms',45000)};
 }
+
+function collectionTarget(options,system,start,end) {
+  const all=options['all-talkgroups']===true||options['all-talkgroups']==='true';
+  if(all&&options.talkgroup!==undefined)throw Error('Choose --talkgroup or --all-talkgroups, not both');
+  const talkgroup=all?null:Number(options.talkgroup||6001);
+  if(!all&&(!Number.isInteger(talkgroup)||talkgroup<1||talkgroup>65535))throw Error('Invalid talkgroup');
+  const query=new URLSearchParams({time:String(Math.floor((start+end)/2))});
+  if(!all){query.set('filter-type','talkgroup');query.set('filter-code',String(talkgroup));}
+  return {talkgroup,pageUrl:'https://openmhz.com/system/'+encodeURIComponent(system)+'?'+query};
+}
+function validCallTalkgroup(value,target) {
+  return Number.isInteger(Number(value))&&Number(value)>=1&&Number(value)<=65535&&(target===null||Number(value)===target);
+}
+
 async function collect(date) {
   validateDate(date);
   const timeouts=collectionTimeouts(args);
   const start=midnight(date),end=midnight(nextDate(date));
   if(end>Date.now())throw Error('Only finished calendar days may be audited');
-  const system=String(args.system||'dcfems'),tg=Number(args.talkgroup||6001),gap=Number(args['buffer-ms']||500);
-  if(!Number.isFinite(start)||(!Number.isInteger(tg)||tg<1||tg>65535)||!Number.isFinite(gap)||gap<0)throw Error('Invalid arguments');
+  const system=String(args.system||'dcfems'),gap=Number(args['buffer-ms']||500);
+  const target=collectionTarget(args,system,start,end),tg=target.talkgroup;
+  if(!Number.isFinite(start)||!Number.isFinite(gap)||gap<0)throw Error('Invalid arguments');
   const out=path.resolve(String(args.output||'openmhz-results'),date);await fs.mkdir(out,{recursive:true});
   await clearDiagnostics(out);
-  const pageUrl=`https://openmhz.com/system/${encodeURIComponent(system)}?filter-type=talkgroup&filter-code=${tg}&time=${Math.floor((start+end)/2)}`;
+  const pageUrl=target.pageUrl;
   const calls=new Map(),batches=[],networkDiagnostics=[],pending=new Set();let failure=null,session,page,requests=0,queue=Promise.resolve(),closing=false;
   const begun=new Date().toISOString();
   const progressMs=Number(args['progress-seconds']||10)*1000;
@@ -62,7 +77,7 @@ async function collect(date) {
   const isList=u=>{const x=new URL(u);return (x.hostname==='openmhz.com'||x.hostname.endsWith('.openmhz.com'))&&x.pathname.startsWith(`/${system}/calls`)};
   const fail=e=>{failure ||= String(e)};
   const check=()=>{if(failure)throw Error(failure)};
-  const bounds=()=>{const t=[...calls.values()].map(c=>Date.parse(c.time));return {oldest:Math.min(...t),newest:Math.max(...t)}};
+  const bounds=()=>{let oldest=Infinity,newest=-Infinity;for(const c of calls.values()){const t=Date.parse(c.time);oldest=Math.min(oldest,t);newest=Math.max(newest,t);}return {oldest,newest}};
   const selected=()=>[...calls.values()].filter(c=>Date.parse(c.time)>=start&&Date.parse(c.time)<end).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)||a._id.localeCompare(b._id));
   async function checkpoint(){const dest=path.join(out,'calls.json');await fs.writeFile(dest,JSON.stringify({date,timezone:zone,system,talkgroup:tg,calls:selected()},null,2)+'\n')}
   async function waitFor(pred,timeoutMs=45000,message='Pagination stalled; completeness has NOT been established'){const deadline=Date.now()+timeoutMs;while(!pred()){check();if(Date.now()>deadline)throw Error(message);await sleep(100)}check()}
@@ -91,7 +106,7 @@ async function collect(date) {
         if(!response.ok()){networkDiagnostics.push(failedResponse(response));throw Error(`HTTP ${response.status()} on call list ${response.url()}; stopped. Retry-After: ${response.headers()['retry-after']||'none'}`);}
         const data=await response.json();if(!Array.isArray(data.calls))throw Error('Unexpected call-list response');
         const beforeCount=calls.size;
-        for(const c of data.calls){if(Number(c.talkgroupNum)!==tg||!c._id||!Number.isFinite(Date.parse(c.time)))throw Error('Unexpected call metadata');calls.set(c._id,c)}
+        for(const c of data.calls){if(!validCallTalkgroup(c.talkgroupNum,tg)||!c._id||!Number.isFinite(Date.parse(c.time)))throw Error('Unexpected call metadata');calls.set(c._id,c)}
         batches.push({url:response.url(),status:response.status(),receivedAt:new Date().toISOString(),calls:data.calls});
         lastDataAt=Date.now();if(calls.size>beforeCount)lastGrowthAt=lastDataAt;
       })().catch(e=>fail(e.message));pending.add(task);task.finally(()=>pending.delete(task));
@@ -156,5 +171,5 @@ async function collect(date) {
   }
   if(failure)throw Error(failure);
 }
-module.exports={midnight,nextDate,validateDate,collectionTimeouts};
+module.exports={midnight,nextDate,validateDate,collectionTimeouts,collectionTarget,validCallTalkgroup};
 if(require.main===module)(async()=>{const start=String(args.date||args.from||'2026-10-29'),end=String(args.to||start);validateDate(start);validateDate(end);if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||!/^\d{4}-\d{2}-\d{2}$/.test(end)||start>end)throw Error('Use --date=YYYY-MM-DD or --from=... --to=...');for(let d=start;d<=end;d=nextDate(d))await collect(d)})().catch(e=>{console.error(`ERROR: ${e.message.split('\n')[0]}`);process.exitCode=1});

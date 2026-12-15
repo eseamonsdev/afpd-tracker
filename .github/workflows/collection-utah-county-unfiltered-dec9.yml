@@ -1,0 +1,60 @@
+name: Inventory all Utah County feed talkgroups
+run-name: Unfiltered Utah County feed / December 9 / metadata-only
+'on':
+  push:
+    branches: [staging]
+    paths: [data/collection-requests/utah-county-unfiltered-dec9.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: utah-county-openmhz-archive
+  cancel-in-progress: false
+  queue: max
+env:
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+jobs:
+  collect:
+    runs-on: [self-hosted, Linux, ARM64, openmhz]
+    timeout-minutes: 180
+    concurrency:
+      group: openmhz-pi-collection
+      cancel-in-progress: false
+      queue: max
+    defaults:
+      run:
+        shell: bash
+        working-directory: utah-county-unfiltered-collector
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: utah-county-unfiltered-collector
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/utah_county_openmhz.py
+            /scripts/utah_county_unfiltered_inventory.py
+            /tests/test_utah_county_unfiltered_inventory.py
+            /scripts/openmhz-browser-test/
+            /data/collection-requests/utah-county-unfiltered-dec9.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated dependencies
+        run: |
+          set -euo pipefail
+          npm ci --prefix scripts/openmhz-browser-test --no-audit --no-fund
+          python3 -m pip install --target "$RUNNER_TEMP/utah-county-candidate-python" 'boto3>=1.40,<2'
+          echo "PYTHONPATH=$RUNNER_TEMP/utah-county-candidate-python" >> "$GITHUB_ENV"
+      - name: Verify collector behavior
+        run: |
+          npm test --prefix scripts/openmhz-browser-test
+          python3 -m unittest discover -s tests -p test_utah_county_unfiltered_inventory.py
+      - name: Enumerate all observed groups and watch IDs without audio
+        run: python3 -u scripts/utah_county_unfiltered_inventory.py
+      - name: Remove isolated dependencies
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/utah-county-candidate-python"

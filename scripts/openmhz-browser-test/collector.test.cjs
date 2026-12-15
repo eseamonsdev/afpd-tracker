@@ -71,3 +71,19 @@ test('discovery timeouts are opt-in and regular collector defaults stay unchange
  for(const key of ['first-call-timeout-ms','pagination-timeout-ms'])
   for(const value of ['0','-1','NaN','1.5','600001',true])assert.throws(()=>collectionTimeouts({[key]:value}),/milliseconds/);
 });
+
+const {collectionTarget,validCallTalkgroup}=require('./collect-openmhz.cjs');
+test('unfiltered inventory keeps all valid groups without changing regular group filtering',()=>{
+ const start=midnight('2026-12-09'),end=midnight('2026-12-10');
+ const regular=collectionTarget({},'dcfems',start,end);
+ assert.equal(regular.talkgroup,6001);
+ assert.equal(new URL(regular.pageUrl).searchParams.get('filter-code'),'6001');
+ assert.equal(validCallTalkgroup(5922,regular.talkgroup),false);
+ const all=collectionTarget({'all-talkgroups':true},'dcfems',start,end);
+ assert.equal(all.talkgroup,null);
+ assert.equal(new URL(all.pageUrl).searchParams.has('filter-type'),false);
+ assert.equal(new URL(all.pageUrl).searchParams.has('filter-code'),false);
+ for(const n of [1,5922,63767,65535])assert.equal(validCallTalkgroup(n,all.talkgroup),true);
+ for(const n of [0,-1,65536,1.2,'bad'])assert.equal(validCallTalkgroup(n,all.talkgroup),false);
+ assert.throws(()=>collectionTarget({'all-talkgroups':true,talkgroup:'6001'},'dcfems',start,end),/not both/);
+});
