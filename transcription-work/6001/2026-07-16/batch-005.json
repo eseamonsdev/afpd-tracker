@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-16",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1784207841.m4a": {
+      "index": 41,
+      "epoch": 1784207841,
+      "sha256": "475d202ea11472446785f13e81c46cf9eb587b49776166e7ac12ac88aa8d190c",
+      "passes": {
+        "original": {
+          "text": "negative I found a vehicle try to contact the RO and knocked on a few doors but no contact with anybody in",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " negative I found a vehicle try to contact the RO and knocked on a few doors",
+              "avg_logprob": -0.3178126304237931,
+              "no_speech_prob": 0.06767861545085907,
+              "compression_ratio": 1.2183908045977012
+            },
+            {
+              "start": 4.64,
+              "end": 9.36,
+              "text": " but no contact with anybody in",
+              "avg_logprob": -0.3178126304237931,
+              "no_speech_prob": 0.06767861545085907,
+              "compression_ratio": 1.2183908045977012
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Negative I found a vehicle try to contact the RO and knocked on a few doors, but no contact anybody",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.2,
+              "text": " Negative I found a vehicle try to contact the RO and knocked on a few doors, but no contact anybody",
+              "avg_logprob": -0.33191967755556107,
+              "no_speech_prob": 0.014275230467319489,
+              "compression_ratio": 1.1511627906976745
+            }
+          ]
+        },
+        "context": {
+          "text": "Negative. I found a vehicle, tried to contact the RO and knocked on a few doors but no contact with anybody in.",
+          "prompt": "Did you find your runner?",
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " Negative. I found a vehicle, tried to contact the RO and knocked on a few doors but no contact with anybody in.",
+              "avg_logprob": -0.3593842333980969,
+              "no_speech_prob": 0.02156013809144497,
+              "compression_ratio": 1.168421052631579
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784207859.m4a": {
+      "index": 42,
+      "epoch": 1784207859,
+      "sha256": "d769c9af2e59791f5344bd2c3aef6abe5ba943eb0d2c0e2261ed5dcd3cc48047",
+      "passes": {
+        "original": {
+          "text": "I'm gonna clear your hair in just a second.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'm gonna clear your hair in just a second.",
+              "avg_logprob": -0.47140695793288095,
+              "no_speech_prob": 0.03710291162133217,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm going to clear your hair and do it for a second.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " I'm going to clear your hair and do it for a second.",
+              "avg_logprob": -0.5000723670510685,
+              "no_speech_prob": 0.013443531468510628,
+              "compression_ratio": 0.896551724137931
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm gonna clear your hand just a second",
+          "prompt": "Did you find your runner? negative I found a vehicle try to contact the RO and knocked on a few doors but no contact with anybody in",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " I'm gonna clear your hand just a second",
+              "avg_logprob": -0.39710450917482376,
+              "no_speech_prob": 0.02150866575539112,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784208591.m4a": {
+      "index": 43,
+      "epoch": 1784208591,
+      "sha256": "48e3db377a09377310cf538e22d038bfbf6928258a3b364b04811adb54bbdcd9",
+      "passes": {
+        "original": {
+          "text": "Anybody want drinks?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Anybody want drinks?",
+              "avg_logprob": -0.5199485346674919,
+              "no_speech_prob": 0.011466377414762974,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Anybody want drinks?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Anybody want drinks?",
+              "avg_logprob": -0.4328481964766979,
+              "no_speech_prob": 0.0058518704026937485,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Anybody want drinks?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Anybody want drinks?",
+              "avg_logprob": -0.5199485346674919,
+              "no_speech_prob": 0.011466377414762974,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784208603.m4a": {
+      "index": 44,
+      "epoch": 1784208603,
+      "sha256": "bfac640f48e8ef2b255984ce6984e249e7a3f34922d27013a032306bfc427858",
+      "passes": {
+        "original": {
+          "text": "We're all pow-wowing at the base.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.88,
+              "text": " We're all pow-wowing at the base.",
+              "avg_logprob": -0.45700332735266,
+              "no_speech_prob": 0.021337751299142838,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We're all pow-wowing at the base.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " We're all pow-wowing at the base.",
+              "avg_logprob": -0.6524944305419922,
+              "no_speech_prob": 0.037755466997623444,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "We're all pow-wowing at the base.",
+          "prompt": "Anybody want drinks?",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.84,
+              "text": " We're all pow-wowing at the base.",
+              "avg_logprob": -0.44748516380786896,
+              "no_speech_prob": 0.013032163493335247,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784208611.m4a": {
+      "index": 45,
+      "epoch": 1784208611,
+      "sha256": "170cfa3c21f0b655407492e5916e2bebf74e093173a8edb0a0430237d9afd375",
+      "passes": {
+        "original": {
+          "text": "copy 17",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.72,
+              "text": " copy 17",
+              "avg_logprob": -0.9701848030090332,
+              "no_speech_prob": 0.025422636419534683,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy 17",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy 17",
+              "avg_logprob": -1.0258358001708985,
+              "no_speech_prob": 0.0166484322398901,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy 17.",
+          "prompt": "Anybody want drinks? We're all pow-wowing at the base.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy 17.",
+              "avg_logprob": -0.5539000034332275,
+              "no_speech_prob": 0.0034955020528286695,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784214788.m4a": {
+      "index": 46,
+      "epoch": 1784214788,
+      "sha256": "60cf55d8e7f46953053981c46b4a557eb8aca7332cd77dde37fdb0a777743a03",
+      "passes": {
+        "original": {
+          "text": "Now that they've changed that road so you can't do left turns or U-turns on it, it's kind of a pain in the ass for people to get to the freeway from there.",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 45,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.96,
+              "text": " Now that they've changed that road so you can't do left turns or U-turns on it,",
+              "avg_logprob": -0.1312663179376851,
+              "no_speech_prob": 0.017016872763633728,
+              "compression_ratio": 1.3135593220338984
+            },
+            {
+              "start": 4.96,
+              "end": 10.44,
+              "text": " it's kind of a pain in the ass for people to get to the freeway from there.",
+              "avg_logprob": -0.1312663179376851,
+              "no_speech_prob": 0.017016872763633728,
+              "compression_ratio": 1.3135593220338984
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Now that they've changed that road so you can't do left turns or U-turns on it, it's kind of a pain in the ass for people to get to the freeway from there.",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 45,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Now that they've changed that road so you can't do left turns or U-turns on it,",
+              "avg_logprob": -0.15887008251055426,
+              "no_speech_prob": 0.014759409241378307,
+              "compression_ratio": 1.3135593220338984
+            },
+            {
+              "start": 5.0,
+              "end": 9.0,
+              "text": " it's kind of a pain in the ass for people to get to the freeway from there.",
+              "avg_logprob": -0.15887008251055426,
+              "no_speech_prob": 0.014759409241378307,
+              "compression_ratio": 1.3135593220338984
+            }
+          ]
+        },
+        "context": {
+          "text": "Now that they've changed that road so you can't do left turns or U-turns on it, it's kind of a pain in the ass for people to get to the freeway from there.",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 45,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.96,
+              "text": " Now that they've changed that road so you can't do left turns or U-turns on it,",
+              "avg_logprob": -0.1312663179376851,
+              "no_speech_prob": 0.017016872763633728,
+              "compression_ratio": 1.3135593220338984
+            },
+            {
+              "start": 4.96,
+              "end": 10.44,
+              "text": " it's kind of a pain in the ass for people to get to the freeway from there.",
+              "avg_logprob": -0.1312663179376851,
+              "no_speech_prob": 0.017016872763633728,
+              "compression_ratio": 1.3135593220338984
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784215310.m4a": {
+      "index": 47,
+      "epoch": 1784215310,
+      "sha256": "8c3e389707365089971d4fb69cbf4fbd1eb0641ba2b87cb344e4c25c2a34ea21",
+      "passes": {
+        "original": {
+          "text": "can anyone on eastbound or closer to the PD look out on Main Street for a Toyota Tacoma white with maybe some front-end damage this is gonna be hit and run",
+          "prompt": null,
+          "duration_seconds": 11.52,
+          "token_limit": 117,
+          "token_count": 38,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.24,
+              "text": " can anyone on eastbound or closer to the PD look out on Main Street for a Toyota",
+              "avg_logprob": -0.22672677575013575,
+              "no_speech_prob": 0.011773275211453438,
+              "compression_ratio": 1.2704918032786885
+            },
+            {
+              "start": 6.24,
+              "end": 12.96,
+              "text": " Tacoma white with maybe some front-end damage this is gonna be hit and run",
+              "avg_logprob": -0.22672677575013575,
+              "no_speech_prob": 0.011773275211453438,
+              "compression_ratio": 1.2704918032786885
+            }
+          ]
+        },
+        "filtered": {
+          "text": "can anyone on eastbound or closer to the PD look out on Main Street for a Toyota Tacoma white with maybe some front-end damage this is gonna be a hit and run",
+          "prompt": null,
+          "duration_seconds": 11.52,
+          "token_limit": 117,
+          "token_count": 39,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.24,
+              "text": " can anyone on eastbound or closer to the PD look out on Main Street for a Toyota",
+              "avg_logprob": -0.22022089473903178,
+              "no_speech_prob": 0.0067464252933859825,
+              "compression_ratio": 1.2868852459016393
+            },
+            {
+              "start": 6.24,
+              "end": 13.0,
+              "text": " Tacoma white with maybe some front-end damage this is gonna be a hit and run",
+              "avg_logprob": -0.22022089473903178,
+              "no_speech_prob": 0.0067464252933859825,
+              "compression_ratio": 1.2868852459016393
+            }
+          ]
+        },
+        "context": {
+          "text": "can anyone on eastbound or closer to the PD look out on Main Street for a Toyota Tacoma white with maybe some front-end damage this is gonna be hit and run",
+          "prompt": null,
+          "duration_seconds": 11.52,
+          "token_limit": 117,
+          "token_count": 38,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.24,
+              "text": " can anyone on eastbound or closer to the PD look out on Main Street for a Toyota",
+              "avg_logprob": -0.22672677575013575,
+              "no_speech_prob": 0.011773275211453438,
+              "compression_ratio": 1.2704918032786885
+            },
+            {
+              "start": 6.24,
+              "end": 12.96,
+              "text": " Tacoma white with maybe some front-end damage this is gonna be hit and run",
+              "avg_logprob": -0.22672677575013575,
+              "no_speech_prob": 0.011773275211453438,
+              "compression_ratio": 1.2704918032786885
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784215946.m4a": {
+      "index": 48,
+      "epoch": 1784215946,
+      "sha256": "aea0f523bcbc820fc835c23a846a3ee460a535bf60c0eb92310d7c89d396dbd6",
+      "passes": {
+        "original": {
+          "text": "Hey, you can",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, you can",
+              "avg_logprob": -0.707048841885158,
+              "no_speech_prob": 0.03780351206660271,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm glad you can make the best of the most. I'm almost done. Thanks.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm glad you can make the best of the most.",
+              "avg_logprob": -0.7628286687227396,
+              "no_speech_prob": 0.21342550218105316,
+              "compression_ratio": 0.9855072463768116
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " I'm almost done.",
+              "avg_logprob": -0.7628286687227396,
+              "no_speech_prob": 0.21342550218105316,
+              "compression_ratio": 0.9855072463768116
+            },
+            {
+              "start": 4.0,
+              "end": 5.0,
+              "text": " Thanks.",
+              "avg_logprob": -0.7628286687227396,
+              "no_speech_prob": 0.21342550218105316,
+              "compression_ratio": 0.9855072463768116
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, you can",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, you can",
+              "avg_logprob": -0.707048841885158,
+              "no_speech_prob": 0.03780351206660271,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784215998.m4a": {
+      "index": 49,
+      "epoch": 1784215998,
+      "sha256": "2383eabd81347e365cac0b8d6dfefa38c2e081311a272c8e2eef78391d4078c0",
+      "passes": {
+        "original": {
+          "text": "Sorry miss, does anybody code to that?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry miss, does anybody code to that?",
+              "avg_logprob": -0.5338080078363419,
+              "no_speech_prob": 0.018715359270572662,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, miss, does anybody code to that?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, miss, does anybody code to that?",
+              "avg_logprob": -0.6160841538355901,
+              "no_speech_prob": 0.016374196857213974,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry miss, does anybody code to that?",
+          "prompt": "Hey, you can",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry miss, does anybody code to that?",
+              "avg_logprob": -0.5077555477619171,
+              "no_speech_prob": 0.008894910104572773,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784216496.m4a": {
+      "index": 50,
+      "epoch": 1784216496,
+      "sha256": "6dc8f8ae2ac969f78961cc6130d3f9e28b39e192388f45cea2a5ea6e5a32c5ca",
+      "passes": {
+        "original": {
+          "text": "Hey Talbot, do you guys need me to bring anything over there?",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hey Talbot, do you guys need me to bring anything over there?",
+              "avg_logprob": -0.4904860125647651,
+              "no_speech_prob": 0.02242351695895195,
+              "compression_ratio": 0.9242424242424242
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Talbot, do you guys need me to bring anything over there?",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hey Talbot, do you guys need me to bring anything over there?",
+              "avg_logprob": -0.5161583920319875,
+              "no_speech_prob": 0.016035929322242737,
+              "compression_ratio": 0.9242424242424242
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Talbot, do you guys need me to bring anything over there?",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hey Talbot, do you guys need me to bring anything over there?",
+              "avg_logprob": -0.4904860125647651,
+              "no_speech_prob": 0.02242351695895195,
+              "compression_ratio": 0.9242424242424242
+            }
+          ]
+        }
+      }
+    }
+  }
+}
