@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-01",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1785615760.m4a": {
+      "index": 261,
+      "epoch": 1785615760,
+      "sha256": "29898c4220c1c82c5a80830a209ccf579d708edc8c5ac992cbfdc8dc96ae57c7",
+      "passes": {
+        "original": {
+          "text": "I just went west off the first north, I'll go over to third west.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I just went west off the first north, I'll go over to third west.",
+              "avg_logprob": -0.610934829711914,
+              "no_speech_prob": 0.021355513483285904,
+              "compression_ratio": 1.015625
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I just went west off the First North over to Third West.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I just went west off the First North over to Third West.",
+              "avg_logprob": -0.5586083605885506,
+              "no_speech_prob": 0.02243073098361492,
+              "compression_ratio": 0.9655172413793104
+            }
+          ]
+        },
+        "context": {
+          "text": "I just went west off to First North, I'll go over to Third West.",
+          "prompt": "Do you have a new group? Yeah, you should be on it. I can make sure you're at it. At 10.14 I'm westbound on Main Street from Center Street.",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.84,
+              "text": " I just went west off to First North, I'll go over to Third West.",
+              "avg_logprob": -0.548290902376175,
+              "no_speech_prob": 0.0027415372896939516,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785615767.m4a": {
+      "index": 262,
+      "epoch": 1785615767,
+      "sha256": "464cb279083fdba3f2bf3fb91bea6e8636a0da5d266a534a59af1395ad0b5ac5",
+      "passes": {
+        "original": {
+          "text": "I checked all the eastbound. I'm at 600 east of Maine.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I checked all the eastbound. I'm at 600 east of Maine.",
+              "avg_logprob": -0.5192196766535441,
+              "no_speech_prob": 0.004953186493366957,
+              "compression_ratio": 0.9152542372881356
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I checked all the eastbound, I'm at 600 east of Maine.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I checked all the eastbound, I'm at 600 east of Maine.",
+              "avg_logprob": -0.517733140124215,
+              "no_speech_prob": 0.006154890172183514,
+              "compression_ratio": 0.9152542372881356
+            }
+          ]
+        },
+        "context": {
+          "text": "I checked all eastbound, I'm at 600 east of Main Street.",
+          "prompt": "Yeah, you should be on it. I can make sure you're at it. At 10.14 I'm westbound on Main Street from Center Street. I just went west off the first north, I'll go over to third west.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I checked all eastbound, I'm at 600 east of Main Street.",
+              "avg_logprob": -0.2581164340178172,
+              "no_speech_prob": 0.011034750379621983,
+              "compression_ratio": 0.9180327868852459
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785615774.m4a": {
+      "index": 263,
+      "epoch": 1785615774,
+      "sha256": "08e3da40b94e07b9d39d94d441f9c519bf2720d1788357b7d2e95c08470de2b1",
+      "passes": {
+        "original": {
+          "text": "Pull on pet protein, I put it out on signal as well.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Pull on pet protein, I put it out on signal as well.",
+              "avg_logprob": -0.6098148121553308,
+              "no_speech_prob": 0.041246190667152405,
+              "compression_ratio": 0.9122807017543859
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hold on 10-14 and I'll put it out on signal as well.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hold on 10-14 and I'll put it out on signal as well.",
+              "avg_logprob": -0.5238550148512188,
+              "no_speech_prob": 0.032661329954862595,
+              "compression_ratio": 0.9122807017543859
+            }
+          ]
+        },
+        "context": {
+          "text": "Pull on 10.14, I put it out on signal as well.",
+          "prompt": "I can make sure you're at it. At 10.14 I'm westbound on Main Street from Center Street. I just went west off the first north, I'll go over to third west. I checked all the eastbound. I'm at 600 east of Maine.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Pull on 10.14, I put it out on signal as well.",
+              "avg_logprob": -0.392909190720982,
+              "no_speech_prob": 0.009780626744031906,
+              "compression_ratio": 0.9019607843137255
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785615809.m4a": {
+      "index": 264,
+      "epoch": 1785615809,
+      "sha256": "1eb8d3a949ae18d8223f613e826bb76391db2e2ea47495321e7b412e0050a705",
+      "passes": {
+        "original": {
+          "text": "If anyone wants a good traffic stop, I have a revoked registration.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " If anyone wants a good traffic stop, I have a revoked registration.",
+              "avg_logprob": -0.2455006206736845,
+              "no_speech_prob": 0.008513560518622398,
+              "compression_ratio": 0.9436619718309859
+            }
+          ]
+        },
+        "filtered": {
+          "text": "If anyone wants a good traffic stop, I have a revoked registration.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.28,
+              "text": " If anyone wants a good traffic stop, I have a revoked registration.",
+              "avg_logprob": -0.2860875129699707,
+              "no_speech_prob": 0.013456998392939568,
+              "compression_ratio": 0.9436619718309859
+            }
+          ]
+        },
+        "context": {
+          "text": "If anyone wants a good traffic stop, I have a revoked registration.",
+          "prompt": "I just went west off the first north, I'll go over to third west. I checked all the eastbound. I'm at 600 east of Maine. Pull on pet protein, I put it out on signal as well.",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " If anyone wants a good traffic stop, I have a revoked registration.",
+              "avg_logprob": -0.2005916623508229,
+              "no_speech_prob": 0.004105723928660154,
+              "compression_ratio": 0.9436619718309859
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785615947.m4a": {
+      "index": 265,
+      "epoch": 1785615947,
+      "sha256": "d5b97e3adbd23c4937d4e349ec635796624405ce2536b9a322b2248f7caa60b2",
+      "passes": {
+        "original": {
+          "text": "I did think the music was really hot.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I did think the music was really hot.",
+              "avg_logprob": -0.655309334397316,
+              "no_speech_prob": 0.05891192704439163,
+              "compression_ratio": 0.8604651162790697
+            }
+          ]
+        },
+        "filtered": {
+          "text": "These are really hot.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " These are really hot.",
+              "avg_logprob": -0.6800640150904655,
+              "no_speech_prob": 0.014641051180660725,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "I did think the music was really hot.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I did think the music was really hot.",
+              "avg_logprob": -0.655309334397316,
+              "no_speech_prob": 0.05891192704439163,
+              "compression_ratio": 0.8604651162790697
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785615998.m4a": {
+      "index": 266,
+      "epoch": 1785615998,
+      "sha256": "dd2392befd7128dc39e3ef262c2a4d6de067d2f3a2ea3ce668b4ddd7e4f148bd",
+      "passes": {
+        "original": {
+          "text": "Hey, I've got eyes on my sister from the left suspect. She's behind out the bank.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Hey, I've got eyes on my sister from the left suspect. She's behind out the bank.",
+              "avg_logprob": -0.5517283653219541,
+              "no_speech_prob": 0.13316558301448822,
+              "compression_ratio": 1.0125
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, I've got eyes on my front of that suspect. He's behind the house bank.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Hey, I've got eyes on my front of that suspect. He's behind the house bank.",
+              "avg_logprob": -0.629349164340807,
+              "no_speech_prob": 0.11444374918937683,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, I've got eyes on my sister from the left suspect. She's behind out the bank.",
+          "prompt": "I did think the music was really hot.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Hey, I've got eyes on my sister from the left suspect. She's behind out the bank.",
+              "avg_logprob": -0.5625179732839266,
+              "no_speech_prob": 0.09581170231103897,
+              "compression_ratio": 1.0125
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785616011.m4a": {
+      "index": 267,
+      "epoch": 1785616011,
+      "sha256": "7eab76c10731a6618efc239332e2be5d3cfddfb5e725e9b6095899c1268df0da",
+      "passes": {
+        "original": {
+          "text": "I'm right behind me. Where are you at? So I can sit around and help you out.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I'm right behind me. Where are you at? So I can sit around and help you out.",
+              "avg_logprob": -0.5273714636762937,
+              "no_speech_prob": 0.07940933853387833,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm right behind me. Where are you at? So I can sit around and help you out.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I'm right behind me. Where are you at? So I can sit around and help you out.",
+              "avg_logprob": -0.5835300336281458,
+              "no_speech_prob": 0.07203549891710281,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm right behind me. Where are you at? So I can sit around and help you out.",
+          "prompt": "Hey, I've got eyes on my sister from the left suspect. She's behind out the bank.",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I'm right behind me. Where are you at? So I can sit around and help you out.",
+              "avg_logprob": -0.4159686043858528,
+              "no_speech_prob": 0.03493160381913185,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785616017.m4a": {
+      "index": 268,
+      "epoch": 1785616017,
+      "sha256": "4ec2a5a9c7a97415561f3c0fdd8614bb50cfa2776f302798a0fc67bb567c3e38",
+      "passes": {
+        "original": {
+          "text": "Sounds like we have confirmed that for today some belly items and energy drinks.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " Sounds like we have confirmed that for today some belly items and energy drinks.",
+              "avg_logprob": -0.40095355610052746,
+              "no_speech_prob": 0.0021563146729022264,
+              "compression_ratio": 1.0666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sounds like we have confirmed that for today some deli items and energy drinks",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " Sounds like we have confirmed that for today some deli items and energy drinks",
+              "avg_logprob": -0.448475354247623,
+              "no_speech_prob": 0.0017171447398141026,
+              "compression_ratio": 1.0985915492957747
+            }
+          ]
+        },
+        "context": {
+          "text": "Sounds like we have confirmed that for today, some belly items and some energy drinks.",
+          "prompt": "Hey, I've got eyes on my sister from the left suspect. She's behind out the bank. I'm right behind me. Where are you at? So I can sit around and help you out.",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " Sounds like we have confirmed that for today, some belly items and some energy drinks.",
+              "avg_logprob": -0.33925633430480956,
+              "no_speech_prob": 0.0001265529717784375,
+              "compression_ratio": 1.075
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785616040.m4a": {
+      "index": 269,
+      "epoch": 1785616040,
+      "sha256": "1ac3d14171c68e9bbe945ef84685084dcd12867df84165a71c28222315da010f",
+      "passes": {
+        "original": {
+          "text": "I'm becoming South on merger",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.56,
+              "text": " I'm becoming South on merger",
+              "avg_logprob": -0.6668096118503146,
+              "no_speech_prob": 0.014872794039547443,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm becoming South on merger",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.58,
+              "text": " I'm becoming South on merger",
+              "avg_logprob": -0.5922118822733561,
+              "no_speech_prob": 0.00717490678653121,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm becoming South on murder.",
+          "prompt": "Hey, I've got eyes on my sister from the left suspect. She's behind out the bank. I'm right behind me. Where are you at? So I can sit around and help you out. Sounds like we have confirmed that for today some belly items and energy drinks.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " I'm becoming South on murder.",
+              "avg_logprob": -0.687843382358551,
+              "no_speech_prob": 0.0071528758853673935,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785616052.m4a": {
+      "index": 270,
+      "epoch": 1785616052,
+      "sha256": "16964b32ca8afb0f93a347c3ac4acf1553f6bc7aa3f1c6c0e00aa50800579bf5",
+      "passes": {
+        "original": {
+          "text": "Sorry, I don't know if you were reading towards me. You came through like a robot, but I'm on my way over to you. and we do have to have charges from today.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 44,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Sorry, I don't know if you were reading towards me. You came through like a robot, but I'm on my way over to you.",
+              "avg_logprob": -0.2739025978154914,
+              "no_speech_prob": 0.06527263671159744,
+              "compression_ratio": 1.24
+            },
+            {
+              "start": 5.0,
+              "end": 7.0,
+              "text": " and we do have to have charges from today.",
+              "avg_logprob": -0.318703293800354,
+              "no_speech_prob": 0.007826737128198147,
+              "compression_ratio": 0.9767441860465116
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, I don't know if you were ready towards me. You came through like a robot. But I'm on my way over to you, and we do have to have charges from today.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 44,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.3200000000000003,
+              "text": " Sorry, I don't know if you were ready towards me. You came through like a robot.",
+              "avg_logprob": -0.27875772880953414,
+              "no_speech_prob": 0.027329793199896812,
+              "compression_ratio": 1.2439024390243902
+            },
+            {
+              "start": 3.3200000000000003,
+              "end": 6.68,
+              "text": " But I'm on my way over to you, and we do have to have charges from today.",
+              "avg_logprob": -0.24087178707122803,
+              "no_speech_prob": 0.003995824139565229,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, I don't know if you were waiting towards me. You came through like a robot. But I'm on my way over to you and we do have to have charges from today.",
+          "prompt": "I'm right behind me. Where are you at? So I can sit around and help you out. Sounds like we have confirmed that for today some belly items and energy drinks. I'm becoming South on merger",
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 43,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.3000000000000003,
+              "text": " Sorry, I don't know if you were waiting towards me. You came through like a robot.",
+              "avg_logprob": -0.26220139590176667,
+              "no_speech_prob": 0.014003025367856026,
+              "compression_ratio": 1.24
+            },
+            {
+              "start": 3.3000000000000003,
+              "end": 8.6,
+              "text": " But I'm on my way over to you and we do have to have charges from today.",
+              "avg_logprob": -0.26220139590176667,
+              "no_speech_prob": 0.014003025367856026,
+              "compression_ratio": 1.24
+            }
+          ]
+        }
+      }
+    }
+  }
+}
