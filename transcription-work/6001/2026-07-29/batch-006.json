@@ -1,0 +1,688 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-29",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1785375427.m4a": {
+      "index": 51,
+      "epoch": 1785375427,
+      "sha256": "8c2fb9556afc3d103f16515861192d83fe5bf235d23cbe0520f91e4f810b3eae",
+      "passes": {
+        "original": {
+          "text": "Sorta, what's up?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorta, what's up?",
+              "avg_logprob": -0.49891330003738404,
+              "no_speech_prob": 0.06295392662286758,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorta, what's up?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorta, what's up?",
+              "avg_logprob": -0.5420828640460968,
+              "no_speech_prob": 0.050473012030124664,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorta, what's up?",
+          "prompt": "I know how mainstream it is.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorta, what's up?",
+              "avg_logprob": -0.334291809797287,
+              "no_speech_prob": 0.011174564249813557,
+              "compression_ratio": 0.68
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785375432.m4a": {
+      "index": 52,
+      "epoch": 1785375432,
+      "sha256": "c0f32453055df1cac0138db9d02f9b0fb16fe4549d56f5f6568093046b5f9f25",
+      "passes": {
+        "original": {
+          "text": "It's a white Chrysler 300 or older model. East Mount, that's a 108. It looks like a car. I was trying to catch up to it.",
+          "prompt": null,
+          "duration_seconds": 9.728,
+          "token_limit": 102,
+          "token_count": 37,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " It's a white Chrysler 300 or older model. East Mount, that's a 108.",
+              "avg_logprob": -0.5730806181305333,
+              "no_speech_prob": 0.10870364308357239,
+              "compression_ratio": 1.1009174311926606
+            },
+            {
+              "start": 7.0,
+              "end": 10.0,
+              "text": " It looks like a car. I was trying to catch up to it.",
+              "avg_logprob": -0.5730806181305333,
+              "no_speech_prob": 0.10870364308357239,
+              "compression_ratio": 1.1009174311926606
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's a white, Chrysler 300, older model, Eastmount. That's a 100E. This looks like a car. I'm just trying to catch up to it.",
+          "prompt": null,
+          "duration_seconds": 9.728,
+          "token_limit": 102,
+          "token_count": 40,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " It's a white, Chrysler 300, older model, Eastmount. That's a 100E.",
+              "avg_logprob": -0.6178541299773426,
+              "no_speech_prob": 0.0833149254322052,
+              "compression_ratio": 1.117117117117117
+            },
+            {
+              "start": 7.0,
+              "end": 9.0,
+              "text": " This looks like a car. I'm just trying to catch up to it.",
+              "avg_logprob": -0.6178541299773426,
+              "no_speech_prob": 0.0833149254322052,
+              "compression_ratio": 1.117117117117117
+            }
+          ]
+        },
+        "context": {
+          "text": "It's a white Chrysler 300 or older model. East mount, that's a 108. This looks like a car. I was trying to catch up to it.",
+          "prompt": "I know how mainstream it is. Sorta, what's up?",
+          "duration_seconds": 9.728,
+          "token_limit": 102,
+          "token_count": 37,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " It's a white Chrysler 300 or older model. East mount, that's a 108.",
+              "avg_logprob": -0.503505024470781,
+              "no_speech_prob": 0.049376100301742554,
+              "compression_ratio": 1.1192660550458715
+            },
+            {
+              "start": 7.0,
+              "end": 9.0,
+              "text": " This looks like a car. I was trying to catch up to it.",
+              "avg_logprob": -0.503505024470781,
+              "no_speech_prob": 0.049376100301742554,
+              "compression_ratio": 1.1192660550458715
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785375465.m4a": {
+      "index": 53,
+      "epoch": 1785375465,
+      "sha256": "38820446df21db14b91b506c1bc33d3ace4d0fb415485d4b755d838bd56286b6",
+      "passes": {
+        "original": {
+          "text": "Hey Tanner, do you want me to take this?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Tanner, do you want me to take this?",
+              "avg_logprob": -0.5566106608935765,
+              "no_speech_prob": 0.1530284732580185,
+              "compression_ratio": 0.8695652173913043
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Tana do you want me to take this?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Tana do you want me to take this?",
+              "avg_logprob": -0.5920880309173039,
+              "no_speech_prob": 0.17925789952278137,
+              "compression_ratio": 0.8604651162790697
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Tanner, do you want me to take this?",
+          "prompt": "I know how mainstream it is. Sorta, what's up? It's a white Chrysler 300 or older model. East Mount, that's a 108. It looks like a car. I was trying to catch up to it.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Tanner, do you want me to take this?",
+              "avg_logprob": -0.4283381977251598,
+              "no_speech_prob": 0.02499638870358467,
+              "compression_ratio": 0.8695652173913043
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785375475.m4a": {
+      "index": 54,
+      "epoch": 1785375475,
+      "sha256": "5db7e3a837c0ec6dcbb97f1b34fe9254661ae1dbc3ff2e2348de157eacf9201c",
+      "passes": {
+        "original": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.8829716614314488,
+              "no_speech_prob": 0.9347564578056335,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.9406730788094657,
+              "no_speech_prob": 0.8879624605178833,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "",
+          "prompt": "Sorta, what's up? It's a white Chrysler 300 or older model. East Mount, that's a 108. It looks like a car. I was trying to catch up to it. Hey Tanner, do you want me to take this?",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 0,
+          "token_cap_reached": false,
+          "segments": []
+        }
+      }
+    },
+    "dcfems-6001-1785375480.m4a": {
+      "index": 55,
+      "epoch": 1785375480,
+      "sha256": "74f4e5d57d9b408a9331a4fecbcd913eaa52d17b464143bf5049fe8e3c267206",
+      "passes": {
+        "original": {
+          "text": "I'm going to let you get over there.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'm going to let you get over there.",
+              "avg_logprob": -0.5840539015256442,
+              "no_speech_prob": 0.13703446090221405,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "filtered": {
+          "text": "there you go over there",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.84,
+              "text": " there you go over there",
+              "avg_logprob": -0.7645273655653,
+              "no_speech_prob": 0.07108263671398163,
+              "compression_ratio": 0.7931034482758621
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm going to let you get over there.",
+          "prompt": "It's a white Chrysler 300 or older model. East Mount, that's a 108. It looks like a car. I was trying to catch up to it. Hey Tanner, do you want me to take this? Thanks for watching!",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm going to let you get over there.",
+              "avg_logprob": -0.5250139419849102,
+              "no_speech_prob": 0.03394050896167755,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785375484.m4a": {
+      "index": 56,
+      "epoch": 1785375484,
+      "sha256": "c2a2a6057e9bc230c19ca4068577e0dbd401737348480835f493e20d2d8a5514",
+      "passes": {
+        "original": {
+          "text": "Everything's all good. They're not really blocking. I'm out with the RP now.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.12,
+              "text": " Everything's all good. They're not really blocking. I'm out with the RP now.",
+              "avg_logprob": -0.39170784977349365,
+              "no_speech_prob": 0.020498856902122498,
+              "compression_ratio": 0.95
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Everything's all good. They're not really blocking. I'm out with RP now.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.16,
+              "text": " Everything's all good. They're not really blocking. I'm out with RP now.",
+              "avg_logprob": -0.3463789111091977,
+              "no_speech_prob": 0.03558167815208435,
+              "compression_ratio": 0.935064935064935
+            }
+          ]
+        },
+        "context": {
+          "text": "Everything's all good, they're not really blocking. I'm out with the RP now.",
+          "prompt": "Hey Tanner, do you want me to take this? Thanks for watching! I'm going to let you get over there.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.12,
+              "text": " Everything's all good, they're not really blocking. I'm out with the RP now.",
+              "avg_logprob": -0.29605448923327704,
+              "no_speech_prob": 0.012376737780869007,
+              "compression_ratio": 0.9620253164556962
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785375490.m4a": {
+      "index": 57,
+      "epoch": 1785375490,
+      "sha256": "4ed032a1b5f5da3309651be73e7b8a41d1f5ddfb3fb123c1033e543ef213d6bb",
+      "passes": {
+        "original": {
+          "text": "Cool, and now if you want to take it, that'll be great.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Cool, and now if you want to take it, that'll be great.",
+              "avg_logprob": -0.3768941007162395,
+              "no_speech_prob": 0.09202774614095688,
+              "compression_ratio": 0.8870967741935484
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Cool, and yeah, if you want to take it, that would be great.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Cool, and yeah, if you want to take it, that would be great.",
+              "avg_logprob": -0.4118820697069168,
+              "no_speech_prob": 0.0334024541079998,
+              "compression_ratio": 0.9523809523809523
+            }
+          ]
+        },
+        "context": {
+          "text": "Cool, and now if you want to take it, that'll be great.",
+          "prompt": "Thanks for watching! I'm going to let you get over there. Everything's all good. They're not really blocking. I'm out with the RP now.",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Cool, and now if you want to take it, that'll be great.",
+              "avg_logprob": -0.3712750139989351,
+              "no_speech_prob": 0.02117934077978134,
+              "compression_ratio": 0.8870967741935484
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785376398.m4a": {
+      "index": 58,
+      "epoch": 1785376398,
+      "sha256": "d4c5b8291a3dd8a3b3c47c9412a87d2a930169b342d2bfcf29eaded983b3ed69",
+      "passes": {
+        "original": {
+          "text": "Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8521880344911055,
+              "no_speech_prob": 0.4587627351284027,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 1.4000000000000001,
+              "text": " Thank you.",
+              "avg_logprob": -0.8521880344911055,
+              "no_speech_prob": 0.4587627351284027,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.4000000000000001,
+              "text": " Thank you.",
+              "avg_logprob": -0.9362175067265829,
+              "no_speech_prob": 0.3896259665489197,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8521880344911055,
+              "no_speech_prob": 0.4587627351284027,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 1.4000000000000001,
+              "text": " Thank you.",
+              "avg_logprob": -0.8521880344911055,
+              "no_speech_prob": 0.4587627351284027,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785376402.m4a": {
+      "index": 59,
+      "epoch": 1785376402,
+      "sha256": "5b212405705b4fb0bcd8fc22e003203a91951ba54470ac9a1b739ad82036c722",
+      "passes": {
+        "original": {
+          "text": "It's a Mazda CX-5. I didn't know it was from that user. He looked a little bit tweaked out.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " It's a Mazda CX-5. I didn't know it was from that user.",
+              "avg_logprob": -0.5569738429039717,
+              "no_speech_prob": 0.011261297389864922,
+              "compression_ratio": 1.0224719101123596
+            },
+            {
+              "start": 4.0,
+              "end": 8.0,
+              "text": " He looked a little bit tweaked out.",
+              "avg_logprob": -0.5569738429039717,
+              "no_speech_prob": 0.011261297389864922,
+              "compression_ratio": 1.0224719101123596
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's a mouse with the X5, but I didn't know it was for a mouse user. I feel it's a little tweaked out.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " It's a mouse with the X5, but I didn't know it was for a mouse user.",
+              "avg_logprob": -0.6276140451431275,
+              "no_speech_prob": 0.03585308790206909,
+              "compression_ratio": 1.146067415730337
+            },
+            {
+              "start": 4.0,
+              "end": 6.0,
+              "text": " I feel it's a little tweaked out.",
+              "avg_logprob": -0.6276140451431275,
+              "no_speech_prob": 0.03585308790206909,
+              "compression_ratio": 1.146067415730337
+            }
+          ]
+        },
+        "context": {
+          "text": "Some masks with the X5. I didn't know it was from that user. He looked a little bit tweaked out.",
+          "prompt": "Thank you. Thank you.",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Some masks with the X5. I didn't know it was from that user. He looked a little bit tweaked out.",
+              "avg_logprob": -0.5523966933999743,
+              "no_speech_prob": 0.1014191061258316,
+              "compression_ratio": 1.0909090909090908
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785376417.m4a": {
+      "index": 60,
+      "epoch": 1785376417,
+      "sha256": "0ac2b454d1725201fc019ebc5edd9d92e27af8c98cab9e9d025aeab3369ecb64",
+      "passes": {
+        "original": {
+          "text": "I'm talking to you guys, I'm going to ask you for a glass.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm talking to you guys, I'm going to ask you for a glass.",
+              "avg_logprob": -0.9274936646223069,
+              "no_speech_prob": 0.25583186745643616,
+              "compression_ratio": 1.0357142857142858
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll have to finish five, and then I'll push the clock.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'll have to finish five, and then I'll push the clock.",
+              "avg_logprob": -0.999535408284929,
+              "no_speech_prob": 0.24917787313461304,
+              "compression_ratio": 0.9649122807017544
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you. Thank you. Thank you. Thank you. Thank you. Thank you.",
+          "prompt": "Thank you. Thank you. It's a Mazda CX-5. I didn't know it was from that user. He looked a little bit tweaked out.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0700000000000003,
+              "text": " Thank you. Thank you. Thank you. Thank you. Thank you. Thank you.",
+              "avg_logprob": -0.67793408036232,
+              "no_speech_prob": 0.14566905796527863,
+              "compression_ratio": 2.9545454545454546
+            }
+          ]
+        }
+      }
+    }
+  }
+}
