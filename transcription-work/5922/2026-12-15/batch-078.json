@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1797375054.m4a": {
+      "index": 771,
+      "epoch": 1797375054,
+      "sha256": "5362d4617080bcd77573c54f6f5e8ece3ec286441af66d7c323ede2dcdf15cdf",
+      "passes": {
+        "original": {
+          "text": "I'll leave 250 West, 1120 North, Local 8, Papa 9, Charlie Whiskey.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.8,
+              "text": " I'll leave 250 West, 1120 North, Local 8, Papa 9, Charlie Whiskey.",
+              "avg_logprob": -0.39606542690940527,
+              "no_speech_prob": 0.0031129177659749985,
+              "compression_ratio": 0.8918918918918919
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be 250 West, 1120 North, Local 8, Papa 9, Charlie Whiskey.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.8,
+              "text": " I'll be 250 West, 1120 North, Local 8, Papa 9, Charlie Whiskey.",
+              "avg_logprob": -0.41125902922257135,
+              "no_speech_prob": 0.007001050747931004,
+              "compression_ratio": 0.8873239436619719
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll be 250 West, 1120 North, Local 8, Papa 9, Charlie Whiskey.",
+          "prompt": "In for it. Five day forty-three traffic. Friday, 43.",
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.7,
+              "text": " I'll be 250 West, 1120 North, Local 8, Papa 9, Charlie Whiskey.",
+              "avg_logprob": -0.47216511031855707,
+              "no_speech_prob": 0.015321942046284676,
+              "compression_ratio": 0.8873239436619719
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797375063.m4a": {
+      "index": 772,
+      "epoch": 1797375063,
+      "sha256": "bff2fde390836790a8f0b1109038934d9a45f60f036f4d469b671e28cef82f10",
+      "passes": {
+        "original": {
+          "text": "Happy 11th and 20th North. 3, 2, 1.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Happy 11th and 20th North. 3, 2, 1.",
+              "avg_logprob": -0.6958471186020795,
+              "no_speech_prob": 0.09349510073661804,
+              "compression_ratio": 0.8536585365853658
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy 11th and 20th North. Three should do that.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy 11th and 20th North.",
+              "avg_logprob": -0.6069570249981351,
+              "no_speech_prob": 0.03662445768713951,
+              "compression_ratio": 0.8888888888888888
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Three should do that.",
+              "avg_logprob": -0.6069570249981351,
+              "no_speech_prob": 0.03662445768713951,
+              "compression_ratio": 0.8888888888888888
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy 11th and 20th North, 360 West.",
+          "prompt": "Five day forty-three traffic. Friday, 43. I'll leave 250 West, 1120 North, Local 8, Papa 9, Charlie Whiskey.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Happy 11th and 20th North, 360 West.",
+              "avg_logprob": -0.6749459547655923,
+              "no_speech_prob": 0.00271218572743237,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797375120.m4a": {
+      "index": 773,
+      "epoch": 1797375120,
+      "sha256": "a783f6b7cfd45c208abcbaa475f5acd5a8f76d8431f1a07cdd0bc36cfc484c5a",
+      "passes": {
+        "original": {
+          "text": "5J46, central copy, I'll follow up by 10-21 after catch.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.4,
+              "text": " 5J46, central copy, I'll follow up by 10-21 after catch.",
+              "avg_logprob": -0.7726089727310907,
+              "no_speech_prob": 0.019664527848362923,
+              "compression_ratio": 0.875
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J46 Central, copy us, followed by 10-21 off the test.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.4,
+              "text": " 5J46 Central, copy us, followed by 10-21 off the test.",
+              "avg_logprob": -0.7902570962905884,
+              "no_speech_prob": 0.05341199040412903,
+              "compression_ratio": 0.8709677419354839
+            }
+          ]
+        },
+        "context": {
+          "text": "5J46, central copy. Followed by 1021 off the catch.",
+          "prompt": "Happy 11th and 20th North. 3, 2, 1.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.4,
+              "text": " 5J46, central copy. Followed by 1021 off the catch.",
+              "avg_logprob": -0.674333603758561,
+              "no_speech_prob": 0.040041953325271606,
+              "compression_ratio": 0.864406779661017
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797375126.m4a": {
+      "index": 774,
+      "epoch": 1797375126,
+      "sha256": "71c8cf7880ab7ff6b659281880370145da17cd4265e944ddafb810f48a2ffb45",
+      "passes": {
+        "original": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.89765625,
+              "no_speech_prob": 0.017811523750424385,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Coffee.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Coffee.",
+              "avg_logprob": -0.9504051208496094,
+              "no_speech_prob": 0.032335348427295685,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5J46, central copy, I'll follow up by 10-21 after catch.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6255567073822021,
+              "no_speech_prob": 0.040911365300416946,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797375138.m4a": {
+      "index": 775,
+      "epoch": 1797375138,
+      "sha256": "4a4aa627cfe184b564fb93a0f901bd8070e70657defed9d1589b2216a9f634a8",
+      "passes": {
+        "original": {
+          "text": "5J32, copy, fire assist.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J32, copy, fire assist.",
+              "avg_logprob": -0.6885210673014323,
+              "no_speech_prob": 0.04781462624669075,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J32, copy your fire assist.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J32, copy your fire assist.",
+              "avg_logprob": -0.7605676700671514,
+              "no_speech_prob": 0.043569181114435196,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "5J32, copy, I'll fire assist.",
+          "prompt": "5J46, central copy, I'll follow up by 10-21 after catch. Happy.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J32, copy, I'll fire assist.",
+              "avg_logprob": -0.31986831554344725,
+              "no_speech_prob": 0.003926838748157024,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797375143.m4a": {
+      "index": 776,
+      "epoch": 1797375143,
+      "sha256": "03053171954e5e96a9ecba69c5ed037dafb61e550b4b3ee70fa3576fa27a1ef7",
+      "passes": {
+        "original": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.7679962813854218,
+              "no_speech_prob": 0.6813980340957642,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.6609756946563721,
+              "no_speech_prob": 0.6906685829162598,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you.",
+          "prompt": "5J46, central copy, I'll follow up by 10-21 after catch. Happy. 5J32, copy, fire assist.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Thank you.",
+              "avg_logprob": -0.8953263362248739,
+              "no_speech_prob": 0.7607036232948303,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797375144.m4a": {
+      "index": 777,
+      "epoch": 1797375144,
+      "sha256": "22c4c68571fda4e40de7a2d8191ed80a04b72bd91ff9d37d9d10d2f4ac1b0c2f",
+      "passes": {
+        "original": {
+          "text": "30 east, 200 north. 30 east, 200 north, have a part of a power line lane on the sidewalk on the south side of the road. Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 41,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 30 east, 200 north. 30 east, 200 north, have a part of a power line",
+              "avg_logprob": -0.3400348006068049,
+              "no_speech_prob": 0.03696758300065994,
+              "compression_ratio": 1.3522727272727273
+            },
+            {
+              "start": 4.0200000000000005,
+              "end": 8.02,
+              "text": " lane on the sidewalk on the south side of the road.",
+              "avg_logprob": -0.3400348006068049,
+              "no_speech_prob": 0.03696758300065994,
+              "compression_ratio": 1.3522727272727273
+            },
+            {
+              "start": 8.02,
+              "end": 10.02,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.9745303222111293,
+              "no_speech_prob": 0.8462478518486023,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "30 east, 200 north. 30 east, 200 north, have a part of a power line lane on the sidewalk on the south side of the road. It's not parking or it's parking.",
+          "prompt": null,
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 44,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 30 east, 200 north. 30 east, 200 north, have a part of a power line lane on the sidewalk on the south side of the road.",
+              "avg_logprob": -0.34449050691392685,
+              "no_speech_prob": 0.05365210399031639,
+              "compression_ratio": 1.4299065420560748
+            },
+            {
+              "start": 6.0,
+              "end": 8.0,
+              "text": " It's not parking or it's parking.",
+              "avg_logprob": -0.34449050691392685,
+              "no_speech_prob": 0.05365210399031639,
+              "compression_ratio": 1.4299065420560748
+            }
+          ]
+        },
+        "context": {
+          "text": "30 east, 200 north. 30 east, 200 north, have a part of a power line lane on the sidewalk on the south side of the road. It's not working or it's working.",
+          "prompt": "Happy. 5J32, copy, fire assist. But",
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 44,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.8,
+              "text": " 30 east, 200 north. 30 east, 200 north, have a part of a power line lane on the sidewalk",
+              "avg_logprob": -0.3551073922051324,
+              "no_speech_prob": 0.03943910449743271,
+              "compression_ratio": 1.4433962264150944
+            },
+            {
+              "start": 4.8,
+              "end": 7.8,
+              "text": " on the south side of the road. It's not working or it's working.",
+              "avg_logprob": -0.3551073922051324,
+              "no_speech_prob": 0.03943910449743271,
+              "compression_ratio": 1.4433962264150944
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797375161.m4a": {
+      "index": 778,
+      "epoch": 1797375161,
+      "sha256": "f45afc5d081ae38ed121362f02195bbd24aa9208412b2ab47b2ae4ab799b726a",
+      "passes": {
+        "original": {
+          "text": "You can show me arriving on the fire.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " You can show me arriving on the fire.",
+              "avg_logprob": -0.5432873020569483,
+              "no_speech_prob": 0.03230491280555725,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You can show me arriving on the fire.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.84,
+              "text": " You can show me arriving on the fire.",
+              "avg_logprob": -0.5117311427990595,
+              "no_speech_prob": 0.04611579328775406,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "context": {
+          "text": "5J12, you can show me arriving on the fire assist.",
+          "prompt": "5J32, copy, fire assist. But 30 east, 200 north. 30 east, 200 north, have a part of a power line lane on the sidewalk on the south side of the road. Thanks for watching!",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " 5J12, you can show me arriving on the fire assist.",
+              "avg_logprob": -0.43741585226619945,
+              "no_speech_prob": 0.06705880910158157,
+              "compression_ratio": 0.8771929824561403
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797375165.m4a": {
+      "index": 779,
+      "epoch": 1797375165,
+      "sha256": "b523f8de13c6f6a517d2c2ce8c0937e91ea0d6eb89d18c8a90b9681c0fc3e0f6",
+      "passes": {
+        "original": {
+          "text": "Sorry, would you know what's that?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, would you know what's that?",
+              "avg_logprob": -0.4501667891939481,
+              "no_speech_prob": 0.022683806717395782,
+              "compression_ratio": 0.85
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, which unit was that?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, which unit was that?",
+              "avg_logprob": -0.4111098736524582,
+              "no_speech_prob": 0.01740245893597603,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, what'd you know about that?",
+          "prompt": "But 30 east, 200 north. 30 east, 200 north, have a part of a power line lane on the sidewalk on the south side of the road. Thanks for watching! You can show me arriving on the fire.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, what'd you know about that?",
+              "avg_logprob": -0.3721294477581978,
+              "no_speech_prob": 0.04812481254339218,
+              "compression_ratio": 0.8292682926829268
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797375167.m4a": {
+      "index": 780,
+      "epoch": 1797375167,
+      "sha256": "0ee74708d53de38faaa6512f31455551d56924e9c1381aa580dd87bc4e0a9b8d",
+      "passes": {
+        "original": {
+          "text": "5k 1 7 1",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5k 1 7 1",
+              "avg_logprob": -0.7501806691288948,
+              "no_speech_prob": 0.1581590473651886,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5k, one second more.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5k, one second more.",
+              "avg_logprob": -0.8522755622863769,
+              "no_speech_prob": 0.24836160242557526,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "5k, one second more.",
+          "prompt": "30 east, 200 north. 30 east, 200 north, have a part of a power line lane on the sidewalk on the south side of the road. Thanks for watching! You can show me arriving on the fire. Sorry, would you know what's that?",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5k, one second more.",
+              "avg_logprob": -0.7060519337654114,
+              "no_speech_prob": 0.1517477184534073,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    }
+  }
+}
