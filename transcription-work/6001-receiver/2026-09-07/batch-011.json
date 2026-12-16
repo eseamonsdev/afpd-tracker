@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-07",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1788818322.m4a": {
+      "index": 101,
+      "epoch": 1788818322,
+      "sha256": "91818629a9f38ea0e179ea39497af8958975941a58e114a5b5fe988b4fdb9d66",
+      "passes": {
+        "original": {
+          "text": "Okay, I'll stop there",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, I'll stop there",
+              "avg_logprob": -0.3533257643381755,
+              "no_speech_prob": 0.010194460861384869,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, I'll stop there.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, I'll stop there.",
+              "avg_logprob": -0.4527091920375824,
+              "no_speech_prob": 0.011217125691473484,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay, I'll stop there.",
+          "prompt": "Hey, Jonathan. Jay, which house is the Gunther's? Other ones with like the horses and all the sheep and everything. It's the one as you're going up. Merry Poli Hill on the northwest side",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, I'll stop there.",
+              "avg_logprob": -0.28110719919204713,
+              "no_speech_prob": 0.009434269741177559,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788818327.m4a": {
+      "index": 102,
+      "epoch": 1788818327,
+      "sha256": "98319d40ed5eb82b48294e1bb19a44eeeee08130dfde804238eef0dbc9fad995",
+      "passes": {
+        "original": {
+          "text": "I've never seen longhorns there, but if they're not theirs, they probably know whose they are.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5200000000000005,
+              "text": " I've never seen longhorns there, but if they're not theirs, they probably know whose they are.",
+              "avg_logprob": -0.28829136146948886,
+              "no_speech_prob": 0.005019860807806253,
+              "compression_ratio": 1.1325301204819278
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I've never seen longhorns there, but if they're not theirs, they probably know whose they are.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.44,
+              "text": " I've never seen longhorns there, but if they're not theirs, they probably know whose they are.",
+              "avg_logprob": -0.2883096727041098,
+              "no_speech_prob": 0.008771874941885471,
+              "compression_ratio": 1.1325301204819278
+            }
+          ]
+        },
+        "context": {
+          "text": "I've never seen Longhorns there, but if they're not theirs, they probably know who's they are",
+          "prompt": "Jay, which house is the Gunther's? Other ones with like the horses and all the sheep and everything. It's the one as you're going up. Merry Poli Hill on the northwest side Okay, I'll stop there",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.28,
+              "text": " I've never seen Longhorns there, but if they're not theirs, they probably know who's they are",
+              "avg_logprob": -0.213003888130188,
+              "no_speech_prob": 0.0009458520798943937,
+              "compression_ratio": 1.1204819277108433
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788818339.m4a": {
+      "index": 103,
+      "epoch": 1788818339,
+      "sha256": "1ea45920cb306840977e480c8756764c1e08c3c605c57a39bb104ba474ebcb88",
+      "passes": {
+        "original": {
+          "text": "I'm officially buying a waffle.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm officially buying a waffle.",
+              "avg_logprob": -0.5385099215940996,
+              "no_speech_prob": 0.06045129895210266,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm officially buying a waffle.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm officially buying a waffle.",
+              "avg_logprob": -0.5464304035360162,
+              "no_speech_prob": 0.07197009772062302,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm officially buying a waffle.",
+          "prompt": "Other ones with like the horses and all the sheep and everything. It's the one as you're going up. Merry Poli Hill on the northwest side Okay, I'll stop there I've never seen longhorns there, but if they're not theirs, they probably know whose they are.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm officially buying a waffle.",
+              "avg_logprob": -0.4346140948208896,
+              "no_speech_prob": 0.010691964998841286,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788818378.m4a": {
+      "index": 104,
+      "epoch": 1788818378,
+      "sha256": "7fde466f200b06a19380780aba1d1d3c19a1f69ca6358868cdcdf15d1221493c",
+      "passes": {
+        "original": {
+          "text": "I think we need an on-call cowboy.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2800000000000002,
+              "text": " I think we need an on-call cowboy.",
+              "avg_logprob": -0.34368126208965594,
+              "no_speech_prob": 0.021324224770069122,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I think we need an on-call cowboy.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2800000000000002,
+              "text": " I think we need an on-call cowboy.",
+              "avg_logprob": -0.3766850049679096,
+              "no_speech_prob": 0.015279854647815228,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "context": {
+          "text": "I think we need an on-call cowboy.",
+          "prompt": "Okay, I'll stop there I've never seen longhorns there, but if they're not theirs, they probably know whose they are. I'm officially buying a waffle.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " I think we need an on-call cowboy.",
+              "avg_logprob": -0.23783342654888445,
+              "no_speech_prob": 0.003850576002150774,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788818384.m4a": {
+      "index": 105,
+      "epoch": 1788818384,
+      "sha256": "e4dd8bea9a8b39eca6f7336c41d2b89b41b0409260b666c4c55fc7de7c5e6e60",
+      "passes": {
+        "original": {
+          "text": "Sounds like you really want that position.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sounds like you really want that position.",
+              "avg_logprob": -0.3791673345999284,
+              "no_speech_prob": 0.006696980446577072,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sounds like you really want that position.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sounds like you really want that position.",
+              "avg_logprob": -0.397487689148296,
+              "no_speech_prob": 0.018915869295597076,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "context": {
+          "text": "Sounds like you really want that position.",
+          "prompt": "I've never seen longhorns there, but if they're not theirs, they probably know whose they are. I'm officially buying a waffle. I think we need an on-call cowboy.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " Sounds like you really want that position.",
+              "avg_logprob": -0.306773456660184,
+              "no_speech_prob": 0.006202095653861761,
+              "compression_ratio": 0.84
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788818390.m4a": {
+      "index": 106,
+      "epoch": 1788818390,
+      "sha256": "a02bd943e67955a2319c8f73cf3a807ff35f228ee61e40d360bae94178290fb4",
+      "passes": {
+        "original": {
+          "text": "I fear large animals.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I fear large animals.",
+              "avg_logprob": -0.49888961017131805,
+              "no_speech_prob": 0.026087479665875435,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I fear large animals.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I fear large animals.",
+              "avg_logprob": -0.4886530190706253,
+              "no_speech_prob": 0.011026817373931408,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "I fear large animals.",
+          "prompt": "I'm officially buying a waffle. I think we need an on-call cowboy. Sounds like you really want that position.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I fear large animals.",
+              "avg_logprob": -0.41567375883460045,
+              "no_speech_prob": 0.007290182169526815,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788818436.m4a": {
+      "index": 107,
+      "epoch": 1788818436,
+      "sha256": "eadbf994e409887ed8908ab87477bc68f35f0cc3c38f94b7dd8c10d24e7a2908",
+      "passes": {
+        "original": {
+          "text": "Do you think it'll land my controller car?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Do you think it'll land my controller car?",
+              "avg_logprob": -0.5751558450552133,
+              "no_speech_prob": 0.044406045228242874,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Do you think it'll die on my controller?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Do you think it'll die on my controller?",
+              "avg_logprob": -0.6642269171201266,
+              "no_speech_prob": 0.06450756639242172,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "Do you think it'll land like a truck car?",
+          "prompt": "I think we need an on-call cowboy. Sounds like you really want that position. I fear large animals.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Do you think it'll land like a truck car?",
+              "avg_logprob": -0.526355905192239,
+              "no_speech_prob": 0.02056923508644104,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788818443.m4a": {
+      "index": 108,
+      "epoch": 1788818443,
+      "sha256": "4f57098f38cb3d42d8549650b61acbaed6d6dd5a2b5e91a8e9783685bbdbdfc9",
+      "passes": {
+        "original": {
+          "text": "Go find him.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go find him.",
+              "avg_logprob": -1.001399312700544,
+              "no_speech_prob": 0.1936751902103424,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go fight now.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go fight now.",
+              "avg_logprob": -1.0679289272853307,
+              "no_speech_prob": 0.21166835725307465,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "I don't know.",
+          "prompt": "Sounds like you really want that position. I fear large animals. Do you think it'll land my controller car?",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I don't know.",
+              "avg_logprob": -0.6610108837485313,
+              "no_speech_prob": 0.04758330434560776,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788818445.m4a": {
+      "index": 109,
+      "epoch": 1788818445,
+      "sha256": "98d087fcbc7ed2da5303ca0600879af95d724f0e04cac6cba19ec2aa817c5af9",
+      "passes": {
+        "original": {
+          "text": "Is it bigger than your car?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Is it bigger than your car?",
+              "avg_logprob": -0.37308532297611235,
+              "no_speech_prob": 0.05320454761385918,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Is it bigger than your car?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Is it bigger than your car?",
+              "avg_logprob": -0.4480798602104187,
+              "no_speech_prob": 0.047476302832365036,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "Is it bigger than your car?",
+          "prompt": "I fear large animals. Do you think it'll land my controller car? Go find him.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Is it bigger than your car?",
+              "avg_logprob": -0.19890814125537873,
+              "no_speech_prob": 0.0013851710828021169,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788818449.m4a": {
+      "index": 110,
+      "epoch": 1788818449,
+      "sha256": "a8924d182b96e4d6b1039ad5628330bafee7d9ec1a55c29e759b51caedd7aa15",
+      "passes": {
+        "original": {
+          "text": "I don't know, I haven't found it yet.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I don't know, I haven't found it yet.",
+              "avg_logprob": -0.2989042321840922,
+              "no_speech_prob": 0.04971751570701599,
+              "compression_ratio": 0.8809523809523809
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I don't know what I'm trying to get.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I don't know what I'm trying to get.",
+              "avg_logprob": -0.3946104347705841,
+              "no_speech_prob": 0.0472322553396225,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "I don't know, I haven't found it yet.",
+          "prompt": "Do you think it'll land my controller car? Go find him. Is it bigger than your car?",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I don't know, I haven't found it yet.",
+              "avg_logprob": -0.2248111089070638,
+              "no_speech_prob": 0.004650885239243507,
+              "compression_ratio": 0.8809523809523809
+            }
+          ]
+        }
+      }
+    }
+  }
+}
