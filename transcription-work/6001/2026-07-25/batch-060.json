@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-25",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1785045224.m4a": {
+      "index": 591,
+      "epoch": 1785045224,
+      "sha256": "34ff50d1d437817a0814f985986a843c7628eefadae56b3bb11ea693c16ee023",
+      "passes": {
+        "original": {
+          "text": "I'm used to it.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm used to it.",
+              "avg_logprob": -0.643705791897244,
+              "no_speech_prob": 0.09877674281597137,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's amazing.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It's amazing.",
+              "avg_logprob": -0.7472481557301113,
+              "no_speech_prob": 0.15410216152668,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm used to it.",
+          "prompt": "Sorry, holiday. Hi Paul. Yeah, I can do that. We just got done. I had to get Jonah and someone else out here to help. Yeah, I don't care what you're doing up there. Just stay up there.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm used to it.",
+              "avg_logprob": -0.6642426384819878,
+              "no_speech_prob": 0.10408853739500046,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785045234.m4a": {
+      "index": 592,
+      "epoch": 1785045234,
+      "sha256": "c314f201c3a453c8907061e6d449c8d14bfb492acd492c4979b0b2b32260e222",
+      "passes": {
+        "original": {
+          "text": "He's got something in his back pocket.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " He's got something in his back pocket.",
+              "avg_logprob": -0.6976584394772848,
+              "no_speech_prob": 0.17709773778915405,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "filtered": {
+          "text": "He left one in his back pocket.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " He left one in his back pocket.",
+              "avg_logprob": -0.7541904666207053,
+              "no_speech_prob": 0.32737961411476135,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "context": {
+          "text": "He's got something in his back.",
+          "prompt": "Hi Paul. Yeah, I can do that. We just got done. I had to get Jonah and someone else out here to help. Yeah, I don't care what you're doing up there. Just stay up there. I'm used to it.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " He's got something in his back.",
+              "avg_logprob": -0.6779695640910756,
+              "no_speech_prob": 0.04320362210273743,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    }
+  }
+}
