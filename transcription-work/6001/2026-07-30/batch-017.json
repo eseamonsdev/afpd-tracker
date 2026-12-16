@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-30",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1785453717.m4a": {
+      "index": 161,
+      "epoch": 1785453717,
+      "sha256": "8cecaf010c8575a387a50e008b704b5c6ce8f419167668b9b446e1e640417ed5",
+      "passes": {
+        "original": {
+          "text": "Yeah, I'll be stand by.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, I'll be stand by.",
+              "avg_logprob": -0.6423847783695568,
+              "no_speech_prob": 0.0316142812371254,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, I'll just stand by.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, I'll just stand by.",
+              "avg_logprob": -0.6591363928534768,
+              "no_speech_prob": 0.06058035045862198,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I can stand by.",
+          "prompt": "That's where the RP lives, the actual address is 29 North, 29 North. Copy. Waggly, can you send me the owner's info for this trailer?",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, I can stand by.",
+              "avg_logprob": -0.5581178069114685,
+              "no_speech_prob": 0.018925169482827187,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785453723.m4a": {
+      "index": 162,
+      "epoch": 1785453723,
+      "sha256": "b7515e25c1dc1d198ecadfe6386c9c50a0d13c610f16e90db805519dbb1f1b25",
+      "passes": {
+        "original": {
+          "text": "Sorry, toilets. 129 West, 104th is the actual address. It's not a bad house, just south of Pacific and the railroad tracks.",
+          "prompt": null,
+          "duration_seconds": 9.856,
+          "token_limit": 103,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " Sorry, toilets. 129 West, 104th is the actual address. It's not a bad house, just south of Pacific and the railroad tracks.",
+              "avg_logprob": -0.39301485003847064,
+              "no_speech_prob": 0.023370718583464622,
+              "compression_ratio": 1.1081081081081081
+            }
+          ]
+        },
+        "filtered": {
+          "text": "sorry toilets 129 West 100 North is the actual address it's that abandoned house just south of Pacific in the railroad tracks",
+          "prompt": null,
+          "duration_seconds": 9.856,
+          "token_limit": 103,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.92,
+              "text": " sorry toilets 129 West 100 North is the actual address it's that abandoned house",
+              "avg_logprob": -0.4218525556581361,
+              "no_speech_prob": 0.015005416236817837,
+              "compression_ratio": 1.1682242990654206
+            },
+            {
+              "start": 5.92,
+              "end": 11.0,
+              "text": " just south of Pacific in the railroad tracks",
+              "avg_logprob": -0.4218525556581361,
+              "no_speech_prob": 0.015005416236817837,
+              "compression_ratio": 1.1682242990654206
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, toilets. 129 West, 100 North is the actual address. It's not a bad house, just south of Pacific and the railroad tracks.",
+          "prompt": "Copy. Waggly, can you send me the owner's info for this trailer? Yeah, I'll be stand by.",
+          "duration_seconds": 9.856,
+          "token_limit": 103,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " Sorry, toilets. 129 West, 100 North is the actual address. It's not a bad house, just south of Pacific and the railroad tracks.",
+              "avg_logprob": -0.3423700043649385,
+              "no_speech_prob": 0.0064664846286177635,
+              "compression_ratio": 1.1238938053097345
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785453739.m4a": {
+      "index": 163,
+      "epoch": 1785453739,
+      "sha256": "2410764765e1479ede1322ae8bd2b83fbaaf7c29c26c364020f68444400b1673",
+      "passes": {
+        "original": {
+          "text": "Are you guys there now?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Are you guys there now?",
+              "avg_logprob": -0.3130793571472168,
+              "no_speech_prob": 0.06973792612552643,
+              "compression_ratio": 0.7931034482758621
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Are you guys there now?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Are you guys there now?",
+              "avg_logprob": -0.30765896373324925,
+              "no_speech_prob": 0.060023896396160126,
+              "compression_ratio": 0.7931034482758621
+            }
+          ]
+        },
+        "context": {
+          "text": "Are you guys there now?",
+          "prompt": "Waggly, can you send me the owner's info for this trailer? Yeah, I'll be stand by. Sorry, toilets. 129 West, 104th is the actual address. It's not a bad house, just south of Pacific and the railroad tracks.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Are you guys there now?",
+              "avg_logprob": -0.29082292980617946,
+              "no_speech_prob": 0.048073168843984604,
+              "compression_ratio": 0.7931034482758621
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785453761.m4a": {
+      "index": 164,
+      "epoch": 1785453761,
+      "sha256": "a0d67f5f6905ea72fe7b52133c3c271d8b290bee5131d72bb8553ffeb96e4622",
+      "passes": {
+        "original": {
+          "text": "Copy, thanks.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, thanks.",
+              "avg_logprob": -0.6236256020409721,
+              "no_speech_prob": 0.023654870688915253,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy, thanks.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, thanks.",
+              "avg_logprob": -0.6608979872294835,
+              "no_speech_prob": 0.030902348458766937,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, thanks.",
+          "prompt": "Yeah, I'll be stand by. Sorry, toilets. 129 West, 104th is the actual address. It's not a bad house, just south of Pacific and the railroad tracks. Are you guys there now?",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, thanks.",
+              "avg_logprob": -0.42051338297980173,
+              "no_speech_prob": 0.016236716881394386,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785453778.m4a": {
+      "index": 165,
+      "epoch": 1785453778,
+      "sha256": "230299d3209f03cebb58f899ef32718f7d6937ab9e798a82a7bd8bde07bf3e34",
+      "passes": {
+        "original": {
+          "text": "Kalepi, where are you?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " Kalepi, where are you?",
+              "avg_logprob": -0.834486267783425,
+              "no_speech_prob": 0.06108113005757332,
+              "compression_ratio": 0.7857142857142857
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Kalefi, where are you?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Kalefi, where are you?",
+              "avg_logprob": -0.7536373355171897,
+              "no_speech_prob": 0.03590056300163269,
+              "compression_ratio": 0.7857142857142857
+            }
+          ]
+        },
+        "context": {
+          "text": "Come up here. Where are you?",
+          "prompt": "Sorry, toilets. 129 West, 104th is the actual address. It's not a bad house, just south of Pacific and the railroad tracks. Are you guys there now? Copy, thanks.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.12,
+              "text": " Come up here. Where are you?",
+              "avg_logprob": -0.6329886479811235,
+              "no_speech_prob": 0.0037096275482326746,
+              "compression_ratio": 0.875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785453788.m4a": {
+      "index": 166,
+      "epoch": 1785453788,
+      "sha256": "c2b5d5d195c8ff878ebc193532abedcebe8f603b100fef7f5a7ce2f73cdac480",
+      "passes": {
+        "original": {
+          "text": "I'm currently at 200 E, 300 South.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.4,
+              "text": " I'm currently at 200 E, 300 South.",
+              "avg_logprob": -0.7040002529437726,
+              "no_speech_prob": 0.005411332007497549,
+              "compression_ratio": 0.85
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm currently at 200 east, 300 south.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.44,
+              "text": " I'm currently at 200 east, 300 south.",
+              "avg_logprob": -0.5717683388636663,
+              "no_speech_prob": 0.0078727463260293,
+              "compression_ratio": 0.8604651162790697
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm currently at 200E, 300C.",
+          "prompt": "Are you guys there now? Copy, thanks. Kalepi, where are you?",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.44,
+              "text": " I'm currently at 200E, 300C.",
+              "avg_logprob": -0.6335836007044866,
+              "no_speech_prob": 0.001229704124853015,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785453814.m4a": {
+      "index": 167,
+      "epoch": 1785453814,
+      "sha256": "d1f9ba6e11b2f9a315cf8236a849c022b2a66b65d1c8d35849882d4230c8952a",
+      "passes": {
+        "original": {
+          "text": "toll are you seeing an incident location with Halliday",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.04,
+              "text": " toll are you seeing an incident location with Halliday",
+              "avg_logprob": -0.47915895168597883,
+              "no_speech_prob": 0.008292553015053272,
+              "compression_ratio": 0.9473684210526315
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Toll, are you staying at incident location with Halliday?",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.3200000000000003,
+              "text": " Toll, are you staying at incident location with Halliday?",
+              "avg_logprob": -0.4558502197265625,
+              "no_speech_prob": 0.006032039411365986,
+              "compression_ratio": 0.8769230769230769
+            }
+          ]
+        },
+        "context": {
+          "text": "Toll, are you staying at incident location with Halliday?",
+          "prompt": "Copy, thanks. Kalepi, where are you? I'm currently at 200 E, 300 South.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.04,
+              "text": " Toll, are you staying at incident location with Halliday?",
+              "avg_logprob": -0.319068968296051,
+              "no_speech_prob": 0.0009470919612795115,
+              "compression_ratio": 0.8769230769230769
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785453824.m4a": {
+      "index": 168,
+      "epoch": 1785453824,
+      "sha256": "d51703e55b418bb978d7b4dde7da824d754663caa63020f45d40fdc6699ea57b",
+      "passes": {
+        "original": {
+          "text": "Yeah, we're up. We're up.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Yeah, we're up. We're up.",
+              "avg_logprob": -0.47357847140385556,
+              "no_speech_prob": 0.12856993079185486,
+              "compression_ratio": 0.9615384615384616
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, we're up. We're up.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Yeah, we're up. We're up.",
+              "avg_logprob": -0.4593533002413236,
+              "no_speech_prob": 0.107679583132267,
+              "compression_ratio": 0.9615384615384616
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, we're at it. We're at it.",
+          "prompt": "Kalepi, where are you? I'm currently at 200 E, 300 South. toll are you seeing an incident location with Halliday",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, we're at it. We're at it.",
+              "avg_logprob": -0.5541707277297974,
+              "no_speech_prob": 0.022952090948820114,
+              "compression_ratio": 1.0333333333333334
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785453837.m4a": {
+      "index": 169,
+      "epoch": 1785453837,
+      "sha256": "5df93becdbbc4ed84c1b3faa8e3d3a99fe800cc99e2be4f1d666c1554634e122",
+      "passes": {
+        "original": {
+          "text": "Philadelphia gave me contact with the R.P. et al.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Philadelphia gave me contact with the R.P. et al.",
+              "avg_logprob": -0.7303718291223049,
+              "no_speech_prob": 0.03845544159412384,
+              "compression_ratio": 0.8596491228070176
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Philadelphia gave me contact with the RFP at all.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Philadelphia gave me contact with the RFP at all.",
+              "avg_logprob": -0.5343413949012756,
+              "no_speech_prob": 0.020444894209504128,
+              "compression_ratio": 0.8596491228070176
+            }
+          ]
+        },
+        "context": {
+          "text": "So, I'll be at meet and meet contact with the R.P.L.",
+          "prompt": "I'm currently at 200 E, 300 South. toll are you seeing an incident location with Halliday Yeah, we're up. We're up.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0700000000000003,
+              "text": " So, I'll be at meet and meet contact with the R.P.L.",
+              "avg_logprob": -0.7570825517177582,
+              "no_speech_prob": 0.018725913017988205,
+              "compression_ratio": 0.9454545454545454
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785453841.m4a": {
+      "index": 170,
+      "epoch": 1785453841,
+      "sha256": "3624ecbebdf8e96172dcb49066e121028e6f610e4ed0310b3704cfbab0a9a374",
+      "passes": {
+        "original": {
+          "text": "I'll miss that, I love you.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll miss that, I love you.",
+              "avg_logprob": -0.5341958254575729,
+              "no_speech_prob": 0.00593008054420352,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Don't miss that. I love you.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't miss that. I love you.",
+              "avg_logprob": -0.4484603479504585,
+              "no_speech_prob": 0.0032972570043057203,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "Don't miss that. I love you.",
+          "prompt": "toll are you seeing an incident location with Halliday Yeah, we're up. We're up. Philadelphia gave me contact with the R.P. et al.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't miss that. I love you.",
+              "avg_logprob": -0.5242852220932642,
+              "no_speech_prob": 0.042699508368968964,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    }
+  }
+}
