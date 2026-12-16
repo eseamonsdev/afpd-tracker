@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-19",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1787183019.m4a": {
+      "index": 371,
+      "epoch": 1787183019,
+      "sha256": "42cfe6dfdd6aa745b8a8834fc1fb067226419115904f35eab92aa90d81ac9088",
+      "passes": {
+        "original": {
+          "text": "Hey, if anyone on night crew wants to come up here, there are a ton of people that are driving past these barricades",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.16,
+              "text": " Hey, if anyone on night crew wants to come up here, there are a ton of people that are driving past these barricades",
+              "avg_logprob": -0.2351318721113534,
+              "no_speech_prob": 0.010660774074494839,
+              "compression_ratio": 1.2473118279569892
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, if anyone a night crew wants to come up here, there are a ton of people that are driving past these barricades",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.2,
+              "text": " Hey, if anyone a night crew wants to come up here, there are a ton of people that are driving past these barricades",
+              "avg_logprob": -0.16264854217397756,
+              "no_speech_prob": 0.005790986120700836,
+              "compression_ratio": 1.2365591397849462
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, if anyone on night crew wants to come up here, there are a ton of people that are driving past these barricades.",
+          "prompt": "This traffic on I-15 is going to be the death of me.",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.16,
+              "text": " Hey, if anyone on night crew wants to come up here, there are a ton of people that are driving past these barricades.",
+              "avg_logprob": -0.2603604813416799,
+              "no_speech_prob": 0.005866719409823418,
+              "compression_ratio": 1.21875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787183032.m4a": {
+      "index": 372,
+      "epoch": 1787183032,
+      "sha256": "c402ef243b6fabe2291ce6303e722f817e66b8fac2c4997efe2ea08f5fda32f9",
+      "passes": {
+        "original": {
+          "text": "I'll head up that way. Let me grab my body cam",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.16,
+              "text": " I'll head up that way. Let me grab my body cam",
+              "avg_logprob": -0.3132356610149145,
+              "no_speech_prob": 0.009421568363904953,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll head up that way. Let me grab my body cam",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.18,
+              "text": " I'll head up that way. Let me grab my body cam",
+              "avg_logprob": -0.2826693467795849,
+              "no_speech_prob": 0.0037575778551399708,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll head up that way. Let me grab my body cam",
+          "prompt": "This traffic on I-15 is going to be the death of me. Hey, if anyone on night crew wants to come up here, there are a ton of people that are driving past these barricades",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.16,
+              "text": " I'll head up that way. Let me grab my body cam",
+              "avg_logprob": -0.17199610825628042,
+              "no_speech_prob": 0.012436150573194027,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787183089.m4a": {
+      "index": 373,
+      "epoch": 1787183089,
+      "sha256": "77ced472d278676f16f269f8d60aab03e7e5abe0a3d0ebfb9361b5cfb082609d",
+      "passes": {
+        "original": {
+          "text": "If you could, also bring caution tips. I don't seem to have any.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " If you could, also bring caution tips. I don't seem to have any.",
+              "avg_logprob": -0.35549879223108294,
+              "no_speech_prob": 0.0507250651717186,
+              "compression_ratio": 0.9411764705882353
+            }
+          ]
+        },
+        "filtered": {
+          "text": "And if you could, also bring caution tapes. I don't seem to have any.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " And if you could, also bring caution tapes.",
+              "avg_logprob": -0.38947063166162244,
+              "no_speech_prob": 0.03155849501490593,
+              "compression_ratio": 0.9583333333333334
+            },
+            {
+              "start": 3.0,
+              "end": 5.0,
+              "text": " I don't seem to have any.",
+              "avg_logprob": -0.38947063166162244,
+              "no_speech_prob": 0.03155849501490593,
+              "compression_ratio": 0.9583333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "And if you could also bring caution tapes. I don't seem to have any",
+          "prompt": "I'll head up that way. Let me grab my body cam",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.98,
+              "text": " And if you could also bring caution tapes. I don't seem to have any",
+              "avg_logprob": -0.4043272545463161,
+              "no_speech_prob": 0.018715903162956238,
+              "compression_ratio": 0.9571428571428572
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787183096.m4a": {
+      "index": 374,
+      "epoch": 1787183096,
+      "sha256": "431a86b49bbc46d7bfe7916a7256d2dc8a5d3783e95a0016e02accf3f87c95c6",
+      "passes": {
+        "original": {
+          "text": "Okay, I'll grab some. I think I have some, but I'll grab some, just in case.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Okay, I'll grab some. I think I have some, but I'll grab some, just in case.",
+              "avg_logprob": -0.33353188863167393,
+              "no_speech_prob": 0.05238260701298714,
+              "compression_ratio": 1.1515151515151516
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, I'll grab some. I think I have some, but I'll grab some, please.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Okay, I'll grab some. I think I have some, but I'll grab some, please.",
+              "avg_logprob": -0.31974413990974426,
+              "no_speech_prob": 0.023655595257878304,
+              "compression_ratio": 1.1666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "OK, I'll grab some. I think I have some, but I'll grab some, just in case.",
+          "prompt": "If you could, also bring caution tips. I don't seem to have any.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " OK, I'll grab some. I think I have some, but I'll grab some, just in case.",
+              "avg_logprob": -0.31712379019994,
+              "no_speech_prob": 0.028552280738949776,
+              "compression_ratio": 1.15625
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787183234.m4a": {
+      "index": 375,
+      "epoch": 1787183234,
+      "sha256": "151357f6ed43ffdd46a553d21fca2cdcbb84c8212671b796d5f3be1f1a4f3041",
+      "passes": {
+        "original": {
+          "text": "Yeah, I just had like four more people pass through this barricade, so...",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " Yeah, I just had like four more people pass through this barricade, so...",
+              "avg_logprob": -0.3963719353079796,
+              "no_speech_prob": 0.027823487296700478,
+              "compression_ratio": 1.0138888888888888
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, I just had like four more people pass through this barricade, so",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Yeah, I just had like four more people pass through this barricade, so",
+              "avg_logprob": -0.40378801759920624,
+              "no_speech_prob": 0.015486729331314564,
+              "compression_ratio": 1.0144927536231885
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I just had like four more people pass through this barricade, so...",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " Yeah, I just had like four more people pass through this barricade, so...",
+              "avg_logprob": -0.3963719353079796,
+              "no_speech_prob": 0.027823487296700478,
+              "compression_ratio": 1.0138888888888888
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787183242.m4a": {
+      "index": 376,
+      "epoch": 1787183242,
+      "sha256": "63d68edacb1a8bfd5e35a09ba1f2fb409aefc48864b1f723af04532dffba99f2",
+      "passes": {
+        "original": {
+          "text": "I'm running it right now. I'll grab some tape and my camera will be right there.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.3200000000000003,
+              "text": " I'm running it right now. I'll grab some tape and my camera will be right there.",
+              "avg_logprob": -0.29303875176802924,
+              "no_speech_prob": 0.031150665134191513,
+              "compression_ratio": 1.0526315789473684
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm running it right now. I'll grab some tape and my camera",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7800000000000002,
+              "text": " I'm running it right now. I'll grab some tape and my camera",
+              "avg_logprob": -0.32919105721844566,
+              "no_speech_prob": 0.027841944247484207,
+              "compression_ratio": 0.9076923076923077
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm running in right now. I'll grab some tape and my camera will be right there.",
+          "prompt": "Yeah, I just had like four more people pass through this barricade, so...",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.3200000000000003,
+              "text": " I'm running in right now. I'll grab some tape and my camera will be right there.",
+              "avg_logprob": -0.24466150739918585,
+              "no_speech_prob": 0.017487933859229088,
+              "compression_ratio": 1.0526315789473684
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787183540.m4a": {
+      "index": 377,
+      "epoch": 1787183540,
+      "sha256": "1988601974f27122c496e6fe62d051dbe5d5669362db6ef98e03d99ca0cfd012",
+      "passes": {
+        "original": {
+          "text": "Hey, I think your box truck's leaving right now.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " Hey, I think your box truck's leaving right now.",
+              "avg_logprob": -0.37248916625976564,
+              "no_speech_prob": 0.03707767277956009,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, I think your box truck's leaving right now.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hey, I think your box truck's leaving right now.",
+              "avg_logprob": -0.3457576354344686,
+              "no_speech_prob": 0.02481718920171261,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, I think your box truck's leaving right now.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " Hey, I think your box truck's leaving right now.",
+              "avg_logprob": -0.37248916625976564,
+              "no_speech_prob": 0.03707767277956009,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787183544.m4a": {
+      "index": 378,
+      "epoch": 1787183544,
+      "sha256": "cdeb07937c6decf2d4f837fb0823a9845356d7ac686a1ec1ec3db197ff0e35c0",
+      "passes": {
+        "original": {
+          "text": "Bobby, I'm going to ways out. Your best judgment if you can stop or not up to you. I'm going to head towards ERP.",
+          "prompt": null,
+          "duration_seconds": 9.728,
+          "token_limit": 102,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " Bobby, I'm going to ways out. Your best judgment if you can stop or not up to you. I'm going to head towards ERP.",
+              "avg_logprob": -0.48168956006274505,
+              "no_speech_prob": 0.12641747295856476,
+              "compression_ratio": 1.153061224489796
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bobby, I'm always out. You're best judgment if you can stop or not. I'll help you. I'll be in a head towards ERP.",
+          "prompt": null,
+          "duration_seconds": 9.728,
+          "token_limit": 102,
+          "token_count": 37,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.96,
+              "text": " Bobby, I'm always out. You're best judgment if you can stop or not. I'll help you. I'll",
+              "avg_logprob": -0.5728738935370195,
+              "no_speech_prob": 0.06557347625494003,
+              "compression_ratio": 1.107843137254902
+            },
+            {
+              "start": 7.96,
+              "end": 9.040000000000001,
+              "text": " be in a head towards ERP.",
+              "avg_logprob": -0.5728738935370195,
+              "no_speech_prob": 0.06557347625494003,
+              "compression_ratio": 1.107843137254902
+            }
+          ]
+        },
+        "context": {
+          "text": "Bobby, I'm a ways out. Your best judgment if you can stop or not up to you. I'm going to head towards ERP.",
+          "prompt": "Hey, I think your box truck's leaving right now.",
+          "duration_seconds": 9.728,
+          "token_limit": 102,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " Bobby, I'm a ways out. Your best judgment if you can stop or not up to you. I'm going to head towards ERP.",
+              "avg_logprob": -0.45084294405850495,
+              "no_speech_prob": 0.013724985532462597,
+              "compression_ratio": 1.06
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787183554.m4a": {
+      "index": 379,
+      "epoch": 1787183554,
+      "sha256": "d0b91a0e6fc1dd98bd2879bb28786c82336907df721258839e2b65c26212d9dd",
+      "passes": {
+        "original": {
+          "text": "Hi, copy. It's still here. I am looking at him driving away right now.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Hi, copy. It's still here. I am looking at him driving away right now.",
+              "avg_logprob": -0.39232155138796027,
+              "no_speech_prob": 0.06382864713668823,
+              "compression_ratio": 0.9722222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hi, copy. It's still here. I am looking at him driving away right now.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Hi, copy. It's still here. I am looking at him driving away right now.",
+              "avg_logprob": -0.39108478887514636,
+              "no_speech_prob": 0.0527009591460228,
+              "compression_ratio": 0.9722222222222222
+            }
+          ]
+        },
+        "context": {
+          "text": "Hi, copy. It's still here. I am looking at him driving away right now.",
+          "prompt": "Hey, I think your box truck's leaving right now. Bobby, I'm going to ways out. Your best judgment if you can stop or not up to you. I'm going to head towards ERP.",
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Hi, copy. It's still here. I am looking at him driving away right now.",
+              "avg_logprob": -0.35042646662755444,
+              "no_speech_prob": 0.005571980029344559,
+              "compression_ratio": 0.9722222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787183564.m4a": {
+      "index": 380,
+      "epoch": 1787183564,
+      "sha256": "0a8855521abbfc21d8351c3202a688403c218777fadd42559af922bce794e212",
+      "passes": {
+        "original": {
+          "text": "Got it.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Got it.",
+              "avg_logprob": -0.6436667342980703,
+              "no_speech_prob": 0.08065345883369446,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Got it.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Got it.",
+              "avg_logprob": -0.7317862411340078,
+              "no_speech_prob": 0.20137789845466614,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Got it.",
+          "prompt": "Hey, I think your box truck's leaving right now. Bobby, I'm going to ways out. Your best judgment if you can stop or not up to you. I'm going to head towards ERP. Hi, copy. It's still here. I am looking at him driving away right now.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Got it.",
+              "avg_logprob": -0.5108425517876943,
+              "no_speech_prob": 0.03449830785393715,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    }
+  }
+}
