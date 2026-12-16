@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-19",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1784479019.m4a": {
+      "index": 131,
+      "epoch": 1784479019,
+      "sha256": "36f98dac1cf17fdcae7428f1c2a73edcaf3d8b1015016a05cb6747e70a694191",
+      "passes": {
+        "original": {
+          "text": "Did I hear you say you're going to Taco Bell for lunch or Del Taco?",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Did I hear you say you're going to Taco Bell for lunch or Del Taco?",
+              "avg_logprob": -0.23266479894518852,
+              "no_speech_prob": 0.010654265061020851,
+              "compression_ratio": 0.9852941176470589
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Did I hear you say you're going to Taco Bell for lunch or Del Taco?",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.4,
+              "text": " Did I hear you say you're going to Taco Bell for lunch or Del Taco?",
+              "avg_logprob": -0.271759694814682,
+              "no_speech_prob": 0.005384543910622597,
+              "compression_ratio": 0.9852941176470589
+            }
+          ]
+        },
+        "context": {
+          "text": "Did I hear you say you're going to Taco Bell for lunch, or Del Taco?",
+          "prompt": "Midge, did you say you're going to Taco Bell for lunch? Goodnight",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Did I hear you say you're going to Taco Bell for lunch, or Del Taco?",
+              "avg_logprob": -0.2173340462502979,
+              "no_speech_prob": 0.004180859308689833,
+              "compression_ratio": 0.9855072463768116
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784479029.m4a": {
+      "index": 132,
+      "epoch": 1784479029,
+      "sha256": "3b2dc22a854f250a607d368bd327e48968827d664507087851eeb73eec8862b6",
+      "passes": {
+        "original": {
+          "text": "Alright, I'm hungry, so whenever you guys are ready, I'll go grab food.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Alright, I'm hungry, so whenever you guys are ready, I'll go grab food.",
+              "avg_logprob": -0.2598102214661511,
+              "no_speech_prob": 0.047216132283210754,
+              "compression_ratio": 0.9594594594594594
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Alright, I'm hungry, so whenever you guys are ready, I'll go grab food.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Alright, I'm hungry, so whenever you guys are ready, I'll go grab food.",
+              "avg_logprob": -0.27369982546026056,
+              "no_speech_prob": 0.02500489167869091,
+              "compression_ratio": 0.9594594594594594
+            }
+          ]
+        },
+        "context": {
+          "text": "Alright, I'm hungry so whenever you guys are ready I'll go grab food",
+          "prompt": "Midge, did you say you're going to Taco Bell for lunch? Goodnight Did I hear you say you're going to Taco Bell for lunch or Del Taco?",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Alright, I'm hungry so whenever you guys are ready I'll go grab food",
+              "avg_logprob": -0.20712486693733617,
+              "no_speech_prob": 0.01928269863128662,
+              "compression_ratio": 0.9577464788732394
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784479321.m4a": {
+      "index": 133,
+      "epoch": 1784479321,
+      "sha256": "7b06fd3ee964345b03da6d64c4a7541882e4f6633e31b7102aae359d9f9c8c61",
+      "passes": {
+        "original": {
+          "text": "Greg, you good over there?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Greg, you good over there?",
+              "avg_logprob": -0.4379675298929214,
+              "no_speech_prob": 0.02546747215092182,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Greg, you good over there?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Greg, you good over there?",
+              "avg_logprob": -0.3896227240562439,
+              "no_speech_prob": 0.020662924274802208,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "Greg, you good over there?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Greg, you good over there?",
+              "avg_logprob": -0.4379675298929214,
+              "no_speech_prob": 0.02546747215092182,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784480234.m4a": {
+      "index": 134,
+      "epoch": 1784480234,
+      "sha256": "e24dcc4589bed96efec1f6b7e8e86511eba1be04f73c5c915d04a24f37836830",
+      "passes": {
+        "original": {
+          "text": "or a",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " or a",
+              "avg_logprob": -0.7933797836303711,
+              "no_speech_prob": 0.14418978989124298,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Or, uh...",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Or, uh...",
+              "avg_logprob": -0.7995337588446481,
+              "no_speech_prob": 0.21044866740703583,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "or a",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " or a",
+              "avg_logprob": -0.7933797836303711,
+              "no_speech_prob": 0.14418978989124298,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784480289.m4a": {
+      "index": 135,
+      "epoch": 1784480289,
+      "sha256": "a25162159971b500136d5caf13f6b07e7a52438635b800344c0ff6e0cbb46e38",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.6787258883317312,
+              "no_speech_prob": 0.2884466350078583,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.6575062870979309,
+              "no_speech_prob": 0.5680222511291504,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "or",
+          "prompt": "or a",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " or",
+              "avg_logprob": -1.5026355385780334,
+              "no_speech_prob": 0.16860851645469666,
+              "compression_ratio": 0.2
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784482679.m4a": {
+      "index": 136,
+      "epoch": 1784482679,
+      "sha256": "94ca67bbaa29986da7c0b80b009cf756b2623b1de556231661fc1191c518298f",
+      "passes": {
+        "original": {
+          "text": "Where you guys at?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Where you guys at?",
+              "avg_logprob": -0.4060652330517769,
+              "no_speech_prob": 0.014451049268245697,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Where are you guys at?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Where are you guys at?",
+              "avg_logprob": -0.6274876064724393,
+              "no_speech_prob": 0.042532965540885925,
+              "compression_ratio": 0.7857142857142857
+            }
+          ]
+        },
+        "context": {
+          "text": "Where you guys at?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Where you guys at?",
+              "avg_logprob": -0.4060652330517769,
+              "no_speech_prob": 0.014451049268245697,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784482683.m4a": {
+      "index": 137,
+      "epoch": 1784482683,
+      "sha256": "57bf9286828a9d5801c1b2eeb2bd8fa4a60b151a477ce516a7c6a3e5f9ad14fd",
+      "passes": {
+        "original": {
+          "text": "Driving around, trying to decide where I'm going to get.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " Driving around, trying to decide where I'm going to get.",
+              "avg_logprob": -0.4301037546247244,
+              "no_speech_prob": 0.024356581270694733,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Driving around trying to decide where I'm gonna get",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.4,
+              "text": " Driving around trying to decide where I'm gonna get",
+              "avg_logprob": -0.45388563779684216,
+              "no_speech_prob": 0.008034007623791695,
+              "compression_ratio": 0.9107142857142857
+            }
+          ]
+        },
+        "context": {
+          "text": "Driving around trying to decide where I'm going to get.",
+          "prompt": "Where you guys at?",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.4,
+              "text": " Driving around trying to decide where I'm going to get.",
+              "avg_logprob": -0.31729178031285604,
+              "no_speech_prob": 0.009542488493025303,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784482688.m4a": {
+      "index": 138,
+      "epoch": 1784482688,
+      "sha256": "929017ab3a3138f7f1f0eae15d5a41cff2af8f30c8d4a9de688d94b5adce17ac",
+      "passes": {
+        "original": {
+          "text": "I think I'm going to go to Wendy's if you want to go to Wendy's.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " I think I'm going to go to Wendy's if you want to go to Wendy's.",
+              "avg_logprob": -0.24793567982586948,
+              "no_speech_prob": 0.004897035658359528,
+              "compression_ratio": 1.2075471698113207
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I think I'm going to go to Wendy's if you want to go to Wendy's.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " I think I'm going to go to Wendy's if you want to go to Wendy's.",
+              "avg_logprob": -0.2144654867323962,
+              "no_speech_prob": 0.006409469060599804,
+              "compression_ratio": 1.2075471698113207
+            }
+          ]
+        },
+        "context": {
+          "text": "I think I'm going to go to Wendy's if you want to go to Wendy's.",
+          "prompt": "Where you guys at? Driving around, trying to decide where I'm going to get.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I think I'm going to go to Wendy's if you want to go to Wendy's.",
+              "avg_logprob": -0.19628567519513043,
+              "no_speech_prob": 0.003251621499657631,
+              "compression_ratio": 1.2075471698113207
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784482692.m4a": {
+      "index": 139,
+      "epoch": 1784482692,
+      "sha256": "c0924cc160348e7e1c780f8c00b62e47929dcbe5fc30325d2d7d455249797575",
+      "passes": {
+        "original": {
+          "text": "these are",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " these are",
+              "avg_logprob": -0.9270833969116211,
+              "no_speech_prob": 0.09898121654987335,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "These are...",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " These are...",
+              "avg_logprob": -0.6498260299364725,
+              "no_speech_prob": 0.0554441399872303,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "Here we are.",
+          "prompt": "Where you guys at? Driving around, trying to decide where I'm going to get. I think I'm going to go to Wendy's if you want to go to Wendy's.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Here we are.",
+              "avg_logprob": -0.7628278051103864,
+              "no_speech_prob": 0.041611526161432266,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784482695.m4a": {
+      "index": 140,
+      "epoch": 1784482695,
+      "sha256": "460053d44111b060a99828a568ed68ecf7473da7dceffeac2592f495679ae081",
+      "passes": {
+        "original": {
+          "text": "I'm in and out, surprisingly.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm in and out, surprisingly.",
+              "avg_logprob": -0.39136100899089465,
+              "no_speech_prob": 0.041706718504428864,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm in and out, surprisingly.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " I'm in and out, surprisingly.",
+              "avg_logprob": -0.37671788172288373,
+              "no_speech_prob": 0.01619620993733406,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm in and out surprisingly.",
+          "prompt": "Driving around, trying to decide where I'm going to get. I think I'm going to go to Wendy's if you want to go to Wendy's. these are",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " I'm in and out surprisingly.",
+              "avg_logprob": -0.5081565678119659,
+              "no_speech_prob": 0.026863614097237587,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    }
+  }
+}
