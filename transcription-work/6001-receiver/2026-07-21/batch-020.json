@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-21",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1784685079.m4a": {
+      "index": 191,
+      "epoch": 1784685079,
+      "sha256": "632f205f77937a29c944be4b11fc0f652a9a08e658092680be7f9c32bd384371",
+      "passes": {
+        "original": {
+          "text": "Burgers and barley, probably the best burger place in American Fork, aside from In-N-Out.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Burgers and barley, probably the best burger place in American Fork, aside from In-N-Out.",
+              "avg_logprob": -0.31876004219055176,
+              "no_speech_prob": 0.03208258002996445,
+              "compression_ratio": 1.0229885057471264
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Burgers and Barley, probably the best burger place in American Fork, aside from In-N-Out.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Burgers and Barley, probably the best burger place in American Fork, aside from In-N-Out.",
+              "avg_logprob": -0.3699816190279447,
+              "no_speech_prob": 0.015339442528784275,
+              "compression_ratio": 1.0229885057471264
+            }
+          ]
+        },
+        "context": {
+          "text": "Burgers and Barley. Probably the best burger place in American Fork, aside from In-N-Out.",
+          "prompt": "You may be down, but is your Uber down to take you? I just checked the hours, it says 9 o'clock, so I'm good with whatever. What is this place you guys want to tell us about?",
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "text": " Burgers and Barley. Probably the best burger place in American Fork, aside from In-N-Out.",
+              "avg_logprob": -0.24699224875523493,
+              "no_speech_prob": 0.013462617062032223,
+              "compression_ratio": 1.0113636363636365
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784685087.m4a": {
+      "index": 192,
+      "epoch": 1784685087,
+      "sha256": "f1ec2184ac75283fcb6c9ee31deb1085a09fb980b7c4aa582c841f9cfed5e3b3",
+      "passes": {
+        "original": {
+          "text": "I said her name earlier, but I agree.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I said her name earlier, but I agree.",
+              "avg_logprob": -0.5958427465879,
+              "no_speech_prob": 0.11667163670063019,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I chose her name earlier, but I agree.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I chose her name earlier, but I agree.",
+              "avg_logprob": -0.6533370384803185,
+              "no_speech_prob": 0.10072994977235794,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "context": {
+          "text": "I said her name earlier, but I agree with you.",
+          "prompt": "I just checked the hours, it says 9 o'clock, so I'm good with whatever. What is this place you guys want to tell us about? Burgers and barley, probably the best burger place in American Fork, aside from In-N-Out.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I said her name earlier, but I agree with you.",
+              "avg_logprob": -0.5008254925409953,
+              "no_speech_prob": 0.020575301721692085,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784685091.m4a": {
+      "index": 193,
+      "epoch": 1784685091,
+      "sha256": "2b63ed8b906780eafc616c601b57589b03c12293d4f30813fda708e9b651b7dc",
+      "passes": {
+        "original": {
+          "text": "But you also said you weren't confident.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " But you also said you weren't confident.",
+              "avg_logprob": -0.4244691456357638,
+              "no_speech_prob": 0.0427422896027565,
+              "compression_ratio": 0.9090909090909091
+            }
+          ]
+        },
+        "filtered": {
+          "text": "But you also said you weren't confident.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " But you also said you weren't confident.",
+              "avg_logprob": -0.3888634939988454,
+              "no_speech_prob": 0.027904972434043884,
+              "compression_ratio": 0.9090909090909091
+            }
+          ]
+        },
+        "context": {
+          "text": "But you also said you weren't confident.",
+          "prompt": "What is this place you guys want to tell us about? Burgers and barley, probably the best burger place in American Fork, aside from In-N-Out. I said her name earlier, but I agree.",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " But you also said you weren't confident.",
+              "avg_logprob": -0.3229575827717781,
+              "no_speech_prob": 0.005046935752034187,
+              "compression_ratio": 0.9090909090909091
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784685098.m4a": {
+      "index": 194,
+      "epoch": 1784685098,
+      "sha256": "4389e076d5787f5e699fac7535c4684b6107210973b576489ca448b729e006ae",
+      "passes": {
+        "original": {
+          "text": "Yeah, like 99% though, confident, but 1% you know.",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.92,
+              "text": " Yeah, like 99% though, confident, but 1% you know.",
+              "avg_logprob": -0.6170997785197364,
+              "no_speech_prob": 0.07487074285745621,
+              "compression_ratio": 0.8771929824561403
+            }
+          ]
+        },
+        "filtered": {
+          "text": "yeah like 99% though confident but 1% you know",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.94,
+              "text": " yeah like 99% though confident but 1% you know",
+              "avg_logprob": -0.5175174048968724,
+              "no_speech_prob": 0.06085106357932091,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, like 99% though, confident, but 1% you know.",
+          "prompt": "Burgers and barley, probably the best burger place in American Fork, aside from In-N-Out. I said her name earlier, but I agree. But you also said you weren't confident.",
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.92,
+              "text": " Yeah, like 99% though, confident, but 1% you know.",
+              "avg_logprob": -0.5203816261556413,
+              "no_speech_prob": 0.03064609505236149,
+              "compression_ratio": 0.8771929824561403
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784685117.m4a": {
+      "index": 195,
+      "epoch": 1784685117,
+      "sha256": "9e809a60aeba639373aed24c7b0b5967412dddbd50ab0bafa0844df32d005be4",
+      "passes": {
+        "original": {
+          "text": "anyway if you haven't tried it waggly it's actually really good",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.36,
+              "text": " anyway if you haven't tried it waggly it's actually really good",
+              "avg_logprob": -0.29824988047281903,
+              "no_speech_prob": 0.01370922476053238,
+              "compression_ratio": 0.9692307692307692
+            }
+          ]
+        },
+        "filtered": {
+          "text": "anyways if you haven't tried it waggly it's actually really good",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.36,
+              "text": " anyways if you haven't tried it waggly it's actually really good",
+              "avg_logprob": -0.37208568884266746,
+              "no_speech_prob": 0.014483790844678879,
+              "compression_ratio": 0.9846153846153847
+            }
+          ]
+        },
+        "context": {
+          "text": "Anyway, if you haven't tried it waggly, it's actually really good.",
+          "prompt": "I said her name earlier, but I agree. But you also said you weren't confident. Yeah, like 99% though, confident, but 1% you know.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.36,
+              "text": " Anyway, if you haven't tried it waggly, it's actually really good.",
+              "avg_logprob": -0.2593951565878732,
+              "no_speech_prob": 0.001595654059201479,
+              "compression_ratio": 0.9705882352941176
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784685124.m4a": {
+      "index": 196,
+      "epoch": 1784685124,
+      "sha256": "b269ff99593779e6605c086c9dfc2bcf8e61886e05c5340811f89294a93dcc70",
+      "passes": {
+        "original": {
+          "text": "Know your track history. If anyone says they're going to go, leave them behind, go somewhere else.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Know your track history. If anyone says they're going to go, leave them behind, go somewhere else.",
+              "avg_logprob": -0.4225654220581055,
+              "no_speech_prob": 0.044590502977371216,
+              "compression_ratio": 1.101123595505618
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Know your track history. If anyone says they're going to go, leave them behind dry and go somewhere else.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Know your track history. If anyone says they're going to go, leave them behind dry and go somewhere else.",
+              "avg_logprob": -0.4205189931851167,
+              "no_speech_prob": 0.07001584768295288,
+              "compression_ratio": 1.105263157894737
+            }
+          ]
+        },
+        "context": {
+          "text": "knowing your track history if anyone says they're gonna go leave them behind trying to go somewhere else",
+          "prompt": "But you also said you weren't confident. Yeah, like 99% though, confident, but 1% you know. anyway if you haven't tried it waggly it's actually really good",
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.72,
+              "text": " knowing your track history if anyone says they're gonna go leave them behind",
+              "avg_logprob": -0.46107635150353116,
+              "no_speech_prob": 0.006477184593677521,
+              "compression_ratio": 1.1954022988505748
+            },
+            {
+              "start": 4.72,
+              "end": 7.76,
+              "text": " trying to go somewhere else",
+              "avg_logprob": -0.46107635150353116,
+              "no_speech_prob": 0.006477184593677521,
+              "compression_ratio": 1.1954022988505748
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784685132.m4a": {
+      "index": 197,
+      "epoch": 1784685132,
+      "sha256": "10a0a71d12e3d3b71cc93d0afb6af3444fc9675d628a25b3f6a8b0af80665a53",
+      "passes": {
+        "original": {
+          "text": "What is crime?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " What is crime?",
+              "avg_logprob": -0.883894647870745,
+              "no_speech_prob": 0.20681004226207733,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Important times.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Important times.",
+              "avg_logprob": -0.9008213877677917,
+              "no_speech_prob": 0.204292431473732,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "important time",
+          "prompt": "Yeah, like 99% though, confident, but 1% you know. anyway if you haven't tried it waggly it's actually really good Know your track history. If anyone says they're going to go, leave them behind, go somewhere else.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " important time",
+              "avg_logprob": -0.6982605457305908,
+              "no_speech_prob": 0.05107121914625168,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784685142.m4a": {
+      "index": 198,
+      "epoch": 1784685142,
+      "sha256": "eb42408feddbbc4e89bcfa6e141b4ada2ba64d32d70029511ae2ef713917189d",
+      "passes": {
+        "original": {
+          "text": "Hey Bryce, are you on here?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Bryce, are you on here?",
+              "avg_logprob": -0.15031894499605353,
+              "no_speech_prob": 0.011560032144188881,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Bryce, are you on here?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Bryce, are you on here?",
+              "avg_logprob": -0.18265706571665677,
+              "no_speech_prob": 0.016780657693743706,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Bryce, are you on here?",
+          "prompt": "anyway if you haven't tried it waggly it's actually really good Know your track history. If anyone says they're going to go, leave them behind, go somewhere else. What is crime?",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Bryce, are you on here?",
+              "avg_logprob": -0.12401599775661122,
+              "no_speech_prob": 0.0036364137195050716,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784685147.m4a": {
+      "index": 199,
+      "epoch": 1784685147,
+      "sha256": "ff3d5f4530569ebfbb56698e800afa3672b04b7ef2ba43fea3bb969099f12ccf",
+      "passes": {
+        "original": {
+          "text": "Yeah.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yeah.",
+              "avg_logprob": -0.5709161758422852,
+              "no_speech_prob": 0.15599468350410461,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yeah.",
+              "avg_logprob": -0.6413201808929443,
+              "no_speech_prob": 0.04947419464588165,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah.",
+          "prompt": "Know your track history. If anyone says they're going to go, leave them behind, go somewhere else. What is crime? Hey Bryce, are you on here?",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yeah.",
+              "avg_logprob": -0.4742926597595215,
+              "no_speech_prob": 0.06407801061868668,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784685150.m4a": {
+      "index": 200,
+      "epoch": 1784685150,
+      "sha256": "97e1a74423c6da02b085818e6f5d2ddb5c906e74e415ab233b18174f401bd38f",
+      "passes": {
+        "original": {
+          "text": "Can you come translate for me?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can you come translate for me?",
+              "avg_logprob": -0.2961100548505783,
+              "no_speech_prob": 0.0064138262532651424,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Can you come translate for me?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can you come translate for me?",
+              "avg_logprob": -0.3552178144454956,
+              "no_speech_prob": 0.016009235754609108,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "context": {
+          "text": "Can you come translate for me?",
+          "prompt": "What is crime? Hey Bryce, are you on here? Yeah.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can you come translate for me?",
+              "avg_logprob": -0.2582290291786194,
+              "no_speech_prob": 0.003250928595662117,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    }
+  }
+}
