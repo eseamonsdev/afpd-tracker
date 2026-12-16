@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-09",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1783617967.m4a": {
+      "index": 381,
+      "epoch": 1783617967,
+      "sha256": "6693f6802638236e933368e4d8396c4300057673a0fc44ba7f9cf45bd283bc3e",
+      "passes": {
+        "original": {
+          "text": "Yeah, this is Nevada plate. The other one I thought was Florida.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.76,
+              "text": " Yeah, this is Nevada plate. The other one I thought was Florida.",
+              "avg_logprob": -0.4168878181113137,
+              "no_speech_prob": 0.005889105144888163,
+              "compression_ratio": 0.927536231884058
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, this is a Nevada plate, the other one I thought was Florida.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.8000000000000003,
+              "text": " Yeah, this is a Nevada plate, the other one I thought was Florida.",
+              "avg_logprob": -0.4145466685295105,
+              "no_speech_prob": 0.0030568870715796947,
+              "compression_ratio": 0.9850746268656716
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, this is a Nevada plate, the other one I thought was Florida.",
+          "prompt": "Oh Greg, I was going to tell you, that truck's a different one from the one that we stopped in the Cow Ranch parking lot, that one was silver.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Yeah, this is a Nevada plate, the other one I thought was Florida.",
+              "avg_logprob": -0.3559121113074453,
+              "no_speech_prob": 0.006132695358246565,
+              "compression_ratio": 0.9850746268656716
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783617973.m4a": {
+      "index": 382,
+      "epoch": 1783617973,
+      "sha256": "9d7f66602c189d1f1a961cee1561143dc3cf0478ccc54282838621c0a2401a26",
+      "passes": {
+        "original": {
+          "text": "Yeah, that one was Florida or Texas or something like that",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " Yeah, that one was Florida or Texas or something like that",
+              "avg_logprob": -0.19719668626785278,
+              "no_speech_prob": 0.0036805972922593355,
+              "compression_ratio": 0.9666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, that one was Florida or Texas or something like that",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " Yeah, that one was Florida or Texas or something like that",
+              "avg_logprob": -0.21061755418777467,
+              "no_speech_prob": 0.0039725229144096375,
+              "compression_ratio": 0.9666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, that one was Florida or Texas or something like that.",
+          "prompt": "Oh Greg, I was going to tell you, that truck's a different one from the one that we stopped in the Cow Ranch parking lot, that one was silver. Yeah, this is Nevada plate. The other one I thought was Florida.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Yeah, that one was Florida or Texas or something like that.",
+              "avg_logprob": -0.22960150614380836,
+              "no_speech_prob": 0.0009084087214432657,
+              "compression_ratio": 0.9672131147540983
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783617979.m4a": {
+      "index": 383,
+      "epoch": 1783617979,
+      "sha256": "d55605aa3abd83fb551e723bd282980342a6fcf6be15584918cb770c61193020",
+      "passes": {
+        "original": {
+          "text": "I'm pretty sure Florida, because he said he drives it back and forth.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm pretty sure Florida, because he said he drives it back and forth.",
+              "avg_logprob": -0.31767318436973974,
+              "no_speech_prob": 0.0110023757442832,
+              "compression_ratio": 0.9452054794520548
+            }
+          ]
+        },
+        "filtered": {
+          "text": "To average your Florida because he said he drives it back and forth",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.72,
+              "text": " To average your Florida because he said he drives it back and forth",
+              "avg_logprob": -0.45362544246017933,
+              "no_speech_prob": 0.006969612557440996,
+              "compression_ratio": 0.9852941176470589
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I'm pretty sure Florida because he said he drives it back and forth.",
+          "prompt": "Oh Greg, I was going to tell you, that truck's a different one from the one that we stopped in the Cow Ranch parking lot, that one was silver. Yeah, this is Nevada plate. The other one I thought was Florida. Yeah, that one was Florida or Texas or something like that",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Yeah, I'm pretty sure Florida because he said he drives it back and forth.",
+              "avg_logprob": -0.2793522641062737,
+              "no_speech_prob": 0.011252242140471935,
+              "compression_ratio": 0.961038961038961
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783617985.m4a": {
+      "index": 384,
+      "epoch": 1783617985,
+      "sha256": "e43348321a0f877f717adbc03f9f13f065c22b8b036d02516f8dcb9e73afdbb1",
+      "passes": {
+        "original": {
+          "text": "Can't imagine how many fronts that the will bearings that guy goes through going back and forth to Florida",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.88,
+              "text": " Can't imagine how many fronts that the will bearings that guy goes through going back and forth to Florida",
+              "avg_logprob": -0.3837924081346263,
+              "no_speech_prob": 0.030783668160438538,
+              "compression_ratio": 1.1910112359550562
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Can't imagine how many fronts that the little bearings that guy goes through going back and forth to Florida",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.9,
+              "text": " Can't imagine how many fronts that the little bearings that guy goes through going back and forth to Florida",
+              "avg_logprob": -0.35619152110555896,
+              "no_speech_prob": 0.020654352381825447,
+              "compression_ratio": 1.2
+            }
+          ]
+        },
+        "context": {
+          "text": "I can't imagine how many fronts that the wheel bearings that guy goes through going back and forth to Florida.",
+          "prompt": "Yeah, this is Nevada plate. The other one I thought was Florida. Yeah, that one was Florida or Texas or something like that I'm pretty sure Florida, because he said he drives it back and forth.",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.88,
+              "text": " I can't imagine how many fronts that the wheel bearings that guy goes through going back and forth to Florida.",
+              "avg_logprob": -0.37946511268615724,
+              "no_speech_prob": 0.003618526505306363,
+              "compression_ratio": 1.1956521739130435
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783618197.m4a": {
+      "index": 385,
+      "epoch": 1783618197,
+      "sha256": "8ab953b4a8801a9f077ea2218e38e7d416f417c1dca89786743e9b8bb8c62d4f",
+      "passes": {
+        "original": {
+          "text": "Greg, is the boosted crew coming out and giving you crap yet?",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Greg, is the boosted crew coming out and giving you crap yet?",
+              "avg_logprob": -0.35523423026589784,
+              "no_speech_prob": 0.069036565721035,
+              "compression_ratio": 0.9384615384615385
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Greg, is the boosted crew coming out and giving you crap yet?",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Greg, is the boosted crew coming out and giving you crap yet?",
+              "avg_logprob": -0.32791976367726045,
+              "no_speech_prob": 0.027387438341975212,
+              "compression_ratio": 0.9384615384615385
+            }
+          ]
+        },
+        "context": {
+          "text": "Greg, is the boosted crew coming out and giving you crap yet?",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Greg, is the boosted crew coming out and giving you crap yet?",
+              "avg_logprob": -0.35523423026589784,
+              "no_speech_prob": 0.069036565721035,
+              "compression_ratio": 0.9384615384615385
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783619749.m4a": {
+      "index": 386,
+      "epoch": 1783619749,
+      "sha256": "b4ea9febafa3c493956d442f188fb58181238087ed87e5bf93e1cb05a7b5f628",
+      "passes": {
+        "original": {
+          "text": "Hey Greg, you gonna eat today or you spill over there?",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " Hey Greg, you gonna eat today or you spill over there?",
+              "avg_logprob": -0.45227525755763054,
+              "no_speech_prob": 0.046321820467710495,
+              "compression_ratio": 0.9152542372881356
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Greg, are you going to eat today or are you still over there?",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2800000000000002,
+              "text": " Hey Greg, are you going to eat today or are you still over there?",
+              "avg_logprob": -0.4750211929020129,
+              "no_speech_prob": 0.030197879299521446,
+              "compression_ratio": 1.015625
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Greg, you gonna eat today or you spill over there?",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " Hey Greg, you gonna eat today or you spill over there?",
+              "avg_logprob": -0.45227525755763054,
+              "no_speech_prob": 0.046321820467710495,
+              "compression_ratio": 0.9152542372881356
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783619937.m4a": {
+      "index": 387,
+      "epoch": 1783619937,
+      "sha256": "2d40998c20df52c80aef88b97f359306d5aa72d3880e7190511caf221c8572a3",
+      "passes": {
+        "original": {
+          "text": "You guys already finished eating.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You guys already finished eating.",
+              "avg_logprob": -0.46022219128078884,
+              "no_speech_prob": 0.01943340338766575,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You guys already finished eating.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You guys already finished eating.",
+              "avg_logprob": -0.40334542592366535,
+              "no_speech_prob": 0.01011428888887167,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "You guys already finished eating.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You guys already finished eating.",
+              "avg_logprob": -0.46022219128078884,
+              "no_speech_prob": 0.01943340338766575,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783619945.m4a": {
+      "index": 388,
+      "epoch": 1783619945,
+      "sha256": "f6beea95d2bda25bf95f0f22c2abc295c950e1b8e562d5db95e3034fdf978b31",
+      "passes": {
+        "original": {
+          "text": "Yeah, we already ate. Sorry.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " Yeah, we already ate. Sorry.",
+              "avg_logprob": -0.3614480116150596,
+              "no_speech_prob": 0.017022965475916862,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, we already ate, sorry.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, we already ate, sorry.",
+              "avg_logprob": -0.49220724539323285,
+              "no_speech_prob": 0.0281420536339283,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, we already ate. Sorry.",
+          "prompt": "You guys already finished eating.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, we already ate. Sorry.",
+              "avg_logprob": -0.3389467705379833,
+              "no_speech_prob": 0.0018897803965955973,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783619952.m4a": {
+      "index": 389,
+      "epoch": 1783619952,
+      "sha256": "2422545d61c9100ab7a5c64d3704405e16eede3c1f69e53aec3af08b6e39d70e",
+      "passes": {
+        "original": {
+          "text": "Hey, you'll never guess what happened",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, you'll never guess what happened",
+              "avg_logprob": -0.20496516065164047,
+              "no_speech_prob": 0.005064213182777166,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, you'll never guess what happened.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, you'll never guess what happened.",
+              "avg_logprob": -0.2857367893060048,
+              "no_speech_prob": 0.004110477864742279,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, you'll never guess what happened.",
+          "prompt": "You guys already finished eating. Yeah, we already ate. Sorry.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, you'll never guess what happened.",
+              "avg_logprob": -0.12581945831576982,
+              "no_speech_prob": 0.0006336619844660163,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783619995.m4a": {
+      "index": 390,
+      "epoch": 1783619995,
+      "sha256": "a303930e28ed74c4e7b58e0eee6befccf902b607857306d1b69c5df15d5cad0e",
+      "passes": {
+        "original": {
+          "text": "Give me two seconds. I'll give you a 21, Greg.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Give me two seconds. I'll give you a 21, Greg.",
+              "avg_logprob": -0.3762985958772547,
+              "no_speech_prob": 0.019618960097432137,
+              "compression_ratio": 0.8846153846153846
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Give me two seconds. I'll give you a 21, Greg.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Give me two seconds. I'll give you a 21, Greg.",
+              "avg_logprob": -0.34799615074606505,
+              "no_speech_prob": 0.007730668410658836,
+              "compression_ratio": 0.8846153846153846
+            }
+          ]
+        },
+        "context": {
+          "text": "Give me two seconds. I'll give you a 21, Greg.",
+          "prompt": "You guys already finished eating. Yeah, we already ate. Sorry. Hey, you'll never guess what happened",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " Give me two seconds. I'll give you a 21, Greg.",
+              "avg_logprob": -0.4026957680197323,
+              "no_speech_prob": 0.016384748741984367,
+              "compression_ratio": 0.8846153846153846
+            }
+          ]
+        }
+      }
+    }
+  }
+}
