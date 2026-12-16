@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-06",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1786050339.m4a": {
+      "index": 71,
+      "epoch": 1786050339,
+      "sha256": "8244385f5b0102515b32c8be2423a0c728851c8a237d818a482252b06e3dea4f",
+      "passes": {
+        "original": {
+          "text": "My cat is down. It's a maroon color.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " My cat is down. It's a maroon color.",
+              "avg_logprob": -0.4731473445892334,
+              "no_speech_prob": 0.035606853663921356,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "My cat is down. It's a maroon color.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " My cat is down. It's a maroon color.",
+              "avg_logprob": -0.5812340418497721,
+              "no_speech_prob": 0.04132766276597977,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "My cat's down. It's a maroon color.",
+          "prompt": "Yeah, I'm sitting at like, Church Street in Maine. If somebody wants to go, he's down. I haven't seen it north on West Bay yet.",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.08,
+              "text": " My cat's down. It's a maroon color.",
+              "avg_logprob": -0.31157057682673134,
+              "no_speech_prob": 0.0028665473219007254,
+              "compression_ratio": 0.875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050353.m4a": {
+      "index": 72,
+      "epoch": 1786050353,
+      "sha256": "9f07fcf3a2fed47d068ee5384d42778ffea7ae7f971ee9330ae8a0a54d0f5b08",
+      "passes": {
+        "original": {
+          "text": "I'm near CVS, headed westbound on the state. I'll keep an eye out.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'm near CVS, headed westbound on the state. I'll keep an eye out.",
+              "avg_logprob": -0.2850608747938405,
+              "no_speech_prob": 0.006205882877111435,
+              "compression_ratio": 0.9295774647887324
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm near CVS, headed westbound on the state, I'll keep an eye on them.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.36,
+              "text": " I'm near CVS, headed westbound on the state, I'll keep an eye on them.",
+              "avg_logprob": -0.42734264706571895,
+              "no_speech_prob": 0.004503715317696333,
+              "compression_ratio": 0.958904109589041
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm near CVS, headed westbound on the state. I'll keep an eye out.",
+          "prompt": "I haven't seen it north on West Bay yet. My cat is down. It's a maroon color.",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I'm near CVS, headed westbound on the state. I'll keep an eye out.",
+              "avg_logprob": -0.25171571451684704,
+              "no_speech_prob": 0.004176695365458727,
+              "compression_ratio": 0.9295774647887324
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050362.m4a": {
+      "index": 73,
+      "epoch": 1786050362,
+      "sha256": "b70e6fb1371499f4a2c2f78aa2c893c03b00a0e0887771b0428b9a0e089a3f34",
+      "passes": {
+        "original": {
+          "text": "The plates",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " The plates",
+              "avg_logprob": -0.6169306755065918,
+              "no_speech_prob": 0.2833467125892639,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The plates",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " The plates",
+              "avg_logprob": -0.4849965572357178,
+              "no_speech_prob": 0.26035329699516296,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "And the plates.",
+          "prompt": "I haven't seen it north on West Bay yet. My cat is down. It's a maroon color. I'm near CVS, headed westbound on the state. I'll keep an eye out.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " And the plates.",
+              "avg_logprob": -0.6615449360438755,
+              "no_speech_prob": 0.16627660393714905,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050404.m4a": {
+      "index": 74,
+      "epoch": 1786050404,
+      "sha256": "7aafb29cafa387dcc5049e5b8665d5f1d4f76c522056e5c2af00820747b4ff77",
+      "passes": {
+        "original": {
+          "text": "As you guys get a return on that plate",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " As you guys get a return on that plate",
+              "avg_logprob": -0.26172629992167157,
+              "no_speech_prob": 0.01823311485350132,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "filtered": {
+          "text": "As you guys get a return on that plate",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " As you guys get a return on that plate",
+              "avg_logprob": -0.3473457545042038,
+              "no_speech_prob": 0.013822869397699833,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "context": {
+          "text": "As you guys get a return on that plate",
+          "prompt": "I'm near CVS, headed westbound on the state. I'll keep an eye out. The plates",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " As you guys get a return on that plate",
+              "avg_logprob": -0.34946244210004807,
+              "no_speech_prob": 0.03821885958313942,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050415.m4a": {
+      "index": 75,
+      "epoch": 1786050415,
+      "sha256": "c037295e75d1f40d523c2f2467742ab042adbe3549aa8e7fb03de5ae180c8785",
+      "passes": {
+        "original": {
+          "text": "I'm behind a red CX-5 but it's a different 28. I'm right in front of Superjig.",
+          "prompt": null,
+          "duration_seconds": 7.68,
+          "token_limit": 86,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.76,
+              "text": " I'm behind a red CX-5 but it's a different 28. I'm right in front of Superjig.",
+              "avg_logprob": -0.3491710424423218,
+              "no_speech_prob": 0.03805410861968994,
+              "compression_ratio": 0.9629629629629629
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm behind a red CX-5, but it's a different 28. I'm right in front of Superchicks.",
+          "prompt": null,
+          "duration_seconds": 7.68,
+          "token_limit": 86,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " I'm behind a red CX-5, but it's a different 28. I'm right in front of Superchicks.",
+              "avg_logprob": -0.2984095056851705,
+              "no_speech_prob": 0.031438980251550674,
+              "compression_ratio": 0.9647058823529412
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm behind a red CX-5 but it's a different 28. I'm right in front of Superjigz",
+          "prompt": "The plates As you guys get a return on that plate",
+          "duration_seconds": 7.68,
+          "token_limit": 86,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.42,
+              "text": " I'm behind a red CX-5 but it's a different 28. I'm right in front of Superjigz",
+              "avg_logprob": -0.28179851174354553,
+              "no_speech_prob": 0.002948054810985923,
+              "compression_ratio": 0.9629629629629629
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050439.m4a": {
+      "index": 76,
+      "epoch": 1786050439,
+      "sha256": "127af76a16a4d25e9331685d0420f7e4b93a578ea7f13219af5296be659d8717",
+      "passes": {
+        "original": {
+          "text": "This is a really red, I don't know if it's Marin.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " This is a really red, I don't know if it's Marin.",
+              "avg_logprob": -0.3701011538505554,
+              "no_speech_prob": 0.054438598453998566,
+              "compression_ratio": 0.9074074074074074
+            }
+          ]
+        },
+        "filtered": {
+          "text": "This is a really red. I don't know if it's maroon.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " This is a really red. I don't know if it's maroon.",
+              "avg_logprob": -0.23259590017168144,
+              "no_speech_prob": 0.027981212362647057,
+              "compression_ratio": 0.9090909090909091
+            }
+          ]
+        },
+        "context": {
+          "text": "This is a really red. I don't know if it's Marin.",
+          "prompt": "As you guys get a return on that plate I'm behind a red CX-5 but it's a different 28. I'm right in front of Superjig.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.12,
+              "text": " This is a really red. I don't know if it's Marin.",
+              "avg_logprob": -0.27376072936587864,
+              "no_speech_prob": 0.0017045201966539025,
+              "compression_ratio": 0.9074074074074074
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050450.m4a": {
+      "index": 77,
+      "epoch": 1786050450,
+      "sha256": "82051ce761aa8802ff3776f4f8c6473fcc6a338a300e364451b76e3288fcf2b7",
+      "passes": {
+        "original": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.959317854472569,
+              "no_speech_prob": 0.6616490483283997,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.58,
+              "text": " Thank you.",
+              "avg_logprob": -0.946038564046224,
+              "no_speech_prob": 0.6308002471923828,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm right in front of Superjig.",
+          "prompt": "As you guys get a return on that plate I'm behind a red CX-5 but it's a different 28. I'm right in front of Superjig. This is a really red, I don't know if it's Marin.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm right in front of Superjig.",
+              "avg_logprob": -0.7154089120718149,
+              "no_speech_prob": 0.6453909277915955,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050455.m4a": {
+      "index": 78,
+      "epoch": 1786050455,
+      "sha256": "3ccee65d00074709e2837c6c960770ea3c1441d2e8122bfa98087306068b05c0",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.12,
+              "text": " Thank you.",
+              "avg_logprob": -0.8537838856379191,
+              "no_speech_prob": 0.6513607501983643,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8815534909566244,
+              "no_speech_prob": 0.6664215326309204,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Thanks for watching!",
+          "prompt": "I'm behind a red CX-5 but it's a different 28. I'm right in front of Superjig. This is a really red, I don't know if it's Marin. Thanks for watching!",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.5873389414378575,
+              "no_speech_prob": 0.7705263495445251,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050471.m4a": {
+      "index": 79,
+      "epoch": 1786050471,
+      "sha256": "0361586a146ae10250fc0930e6371c76f48d0e6abe9b3f48082064f5ad3e9bc8",
+      "passes": {
+        "original": {
+          "text": "Who's heading eastbound on main?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Who's heading eastbound on main?",
+              "avg_logprob": -0.39159696210514416,
+              "no_speech_prob": 0.0009111853432841599,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Who's heading eastbound on Main?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " Who's heading eastbound on Main?",
+              "avg_logprob": -0.4427105730230158,
+              "no_speech_prob": 0.0014761085622012615,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "Who's heading eastbound on main?",
+          "prompt": "This is a really red, I don't know if it's Marin. Thanks for watching! Thank you.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Who's heading eastbound on main?",
+              "avg_logprob": -0.3795693137428977,
+              "no_speech_prob": 0.0018993589328601956,
+              "compression_ratio": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050476.m4a": {
+      "index": 80,
+      "epoch": 1786050476,
+      "sha256": "d138bde06f5b9c71710fed3939afc586e8e292146bd1f37526e0b8a5ee691e1c",
+      "passes": {
+        "original": {
+          "text": "I'm eastbound at 36th Street.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm eastbound at 36th Street.",
+              "avg_logprob": -0.5224926720062891,
+              "no_speech_prob": 0.05038582906126976,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm eastbound at 30th and State.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm eastbound at 30th and State.",
+              "avg_logprob": -0.5912829912625827,
+              "no_speech_prob": 0.05274074152112007,
+              "compression_ratio": 0.8421052631578947
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm eastbound at 36th Street.",
+          "prompt": "Thanks for watching! Thank you. Who's heading eastbound on main?",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm eastbound at 36th Street.",
+              "avg_logprob": -0.49071064094702405,
+              "no_speech_prob": 0.02015230990946293,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        }
+      }
+    }
+  }
+}

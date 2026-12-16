@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-06",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1786041799.m4a": {
+      "index": 61,
+      "epoch": 1786041799,
+      "sha256": "f80b904eba5929ad0c04849a7eb4ee096dabd2c0d124b29d2b961aba7c7f10b4",
+      "passes": {
+        "original": {
+          "text": "Copy, I'm on Pacific in 400 ways. Red ball Pacific.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Copy, I'm on Pacific in 400 ways. Red ball Pacific.",
+              "avg_logprob": -0.6722160788143382,
+              "no_speech_prob": 0.06053343415260315,
+              "compression_ratio": 0.9622641509433962
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. I'm on the Pacific in 400 ways. Red ball Pacific.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy. I'm on the Pacific in 400 ways.",
+              "avg_logprob": -0.6084338992834091,
+              "no_speech_prob": 0.08712723851203918,
+              "compression_ratio": 0.9649122807017544
+            },
+            {
+              "start": 4.0,
+              "end": 8.0,
+              "text": " Red ball Pacific.",
+              "avg_logprob": -0.6084338992834091,
+              "no_speech_prob": 0.08712723851203918,
+              "compression_ratio": 0.9649122807017544
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, I'm on the Pacific in 400 ways. Red ball Pacific.",
+          "prompt": "Hey Garcia, we're walking to the back room. It's on the farthest north end of Macy's in the site.",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.84,
+              "text": " Copy, I'm on the Pacific in 400 ways. Red ball Pacific.",
+              "avg_logprob": -0.6245427065425448,
+              "no_speech_prob": 0.019134167581796646,
+              "compression_ratio": 0.9649122807017544
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786041806.m4a": {
+      "index": 62,
+      "epoch": 1786041806,
+      "sha256": "868ee418726073e8fbdedaa0263a11e621117bac2ac55168a6a64831a0957b22",
+      "passes": {
+        "original": {
+          "text": "I'll just have McClellan with me so I'm not too worried about being alone.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.96,
+              "text": " I'll just have McClellan with me so I'm not too worried about being alone.",
+              "avg_logprob": -0.33552421087568457,
+              "no_speech_prob": 0.047152724117040634,
+              "compression_ratio": 0.9866666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Let's have McClellan with me so I'm not too worried about being alone.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Let's have McClellan with me so I'm not too worried about being alone.",
+              "avg_logprob": -0.3578486896696545,
+              "no_speech_prob": 0.02851579524576664,
+              "compression_ratio": 0.958904109589041
+            }
+          ]
+        },
+        "context": {
+          "text": "Let's have McClellan with me so I'm not too worried about being alone.",
+          "prompt": "Hey Garcia, we're walking to the back room. It's on the farthest north end of Macy's in the site. Copy, I'm on Pacific in 400 ways. Red ball Pacific.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.96,
+              "text": " Let's have McClellan with me so I'm not too worried about being alone.",
+              "avg_logprob": -0.2638793559301467,
+              "no_speech_prob": 0.018350843340158463,
+              "compression_ratio": 0.958904109589041
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786041821.m4a": {
+      "index": 63,
+      "epoch": 1786041821,
+      "sha256": "facb25d7af367a2da88be0ae81c2184ca9956d6d986b99deaf0a1e64aeb6986c",
+      "passes": {
+        "original": {
+          "text": "Is there someone who can let me in the north door?",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Is there someone who can let me in the north door?",
+              "avg_logprob": -0.29879252513249716,
+              "no_speech_prob": 0.06879352778196335,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Is there someone who can let me in the north door?",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " Is there someone who can let me in the north door?",
+              "avg_logprob": -0.3003129204114278,
+              "no_speech_prob": 0.027965489774942398,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        },
+        "context": {
+          "text": "Is there someone who can let me in the north door?",
+          "prompt": "Hey Garcia, we're walking to the back room. It's on the farthest north end of Macy's in the site. Copy, I'm on Pacific in 400 ways. Red ball Pacific. I'll just have McClellan with me so I'm not too worried about being alone.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " Is there someone who can let me in the north door?",
+              "avg_logprob": -0.2693740169207255,
+              "no_speech_prob": 0.014886131510138512,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786041828.m4a": {
+      "index": 64,
+      "epoch": 1786041828,
+      "sha256": "375bc3cd2190ede7c09ea549a9f34b27aae49e4b1af122797418d621d9102e82",
+      "passes": {
+        "original": {
+          "text": "Just come in through the regular doors and just walk to the back.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.7600000000000002,
+              "text": " Just come in through the regular doors and just walk to the back.",
+              "avg_logprob": -0.2851540621589212,
+              "no_speech_prob": 0.04435107484459877,
+              "compression_ratio": 0.9848484848484849
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Just come in through the regular doors and just walk to the back.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.8000000000000003,
+              "text": " Just come in through the regular doors and just walk to the back.",
+              "avg_logprob": -0.33297109603881836,
+              "no_speech_prob": 0.04762063920497894,
+              "compression_ratio": 0.9848484848484849
+            }
+          ]
+        },
+        "context": {
+          "text": "Just come in through the regular doors and just walk to the back.",
+          "prompt": "Copy, I'm on Pacific in 400 ways. Red ball Pacific. I'll just have McClellan with me so I'm not too worried about being alone. Is there someone who can let me in the north door?",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.6,
+              "text": " Just come in through the regular doors and just walk to the back.",
+              "avg_logprob": -0.27366234274471507,
+              "no_speech_prob": 0.053000934422016144,
+              "compression_ratio": 0.9848484848484849
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786041834.m4a": {
+      "index": 65,
+      "epoch": 1786041834,
+      "sha256": "c3acc32c5a0617541493c4750871e774d6f6ab57c68d99d62a01fc4475c32a08",
+      "passes": {
+        "original": {
+          "text": "We're just going to go 82 within the community, McClellan, I think we'll be all right.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " We're just going to go 82 within the community, McClellan, I think we'll be all right.",
+              "avg_logprob": -0.44537301246936506,
+              "no_speech_prob": 0.007151931524276733,
+              "compression_ratio": 0.9885057471264368
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We're just going to go 82 within the senior McClellan, I think we'll be alright.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.16,
+              "text": " We're just going to go 82 within the senior McClellan, I think we'll be alright.",
+              "avg_logprob": -0.509796438117822,
+              "no_speech_prob": 0.004448468331247568,
+              "compression_ratio": 0.975609756097561
+            }
+          ]
+        },
+        "context": {
+          "text": "We're just going to go 82 within the community. McClellan I think will be alright.",
+          "prompt": "I'll just have McClellan with me so I'm not too worried about being alone. Is there someone who can let me in the north door? Just come in through the regular doors and just walk to the back.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " We're just going to go 82 within the community. McClellan I think will be alright.",
+              "avg_logprob": -0.33604262186133343,
+              "no_speech_prob": 0.004506814759224653,
+              "compression_ratio": 0.9761904761904762
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050260.m4a": {
+      "index": 66,
+      "epoch": 1786050260,
+      "sha256": "25328c77849e7cf28fc390e8d4685f4b91358c8818c60d01b026d764c7a5fed6",
+      "passes": {
+        "original": {
+          "text": "Classy OT is eastbound on Main Street, yeah.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Classy OT is eastbound on Main Street, yeah.",
+              "avg_logprob": -0.7165566205978393,
+              "no_speech_prob": 0.0053718253038823605,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Classy OT is east on a mensria",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.92,
+              "text": " Classy OT is east on a mensria",
+              "avg_logprob": -0.742420324912438,
+              "no_speech_prob": 0.009263838641345501,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "context": {
+          "text": "Classy OT is eastbound on Main Street, yeah.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Classy OT is eastbound on Main Street, yeah.",
+              "avg_logprob": -0.7165566205978393,
+              "no_speech_prob": 0.0053718253038823605,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050265.m4a": {
+      "index": 67,
+      "epoch": 1786050265,
+      "sha256": "d8a03092d1b92c644f8f2133e7aef325d08e1e406ad298f18528c2c027698736",
+      "passes": {
+        "original": {
+          "text": "However",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " However",
+              "avg_logprob": -0.6823827177286148,
+              "no_speech_prob": 0.12454961985349655,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "However",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " However",
+              "avg_logprob": -0.5909932851791382,
+              "no_speech_prob": 0.154974564909935,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye-bye.",
+          "prompt": "Classy OT is eastbound on Main Street, yeah.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.8765762533460345,
+              "no_speech_prob": 0.040684666484594345,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050267.m4a": {
+      "index": 68,
+      "epoch": 1786050267,
+      "sha256": "f8a487f6d6d07ef1f66b252b36ba3c840be7700757e90c46c0ddaf30f8983f8b",
+      "passes": {
+        "original": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.804664134979248,
+              "no_speech_prob": 0.7251492738723755,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.8888408839702606,
+              "no_speech_prob": 0.6709867119789124,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "you",
+          "prompt": "Classy OT is eastbound on Main Street, yeah. However",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " you",
+              "avg_logprob": -0.9584265947341919,
+              "no_speech_prob": 0.5206071734428406,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050282.m4a": {
+      "index": 69,
+      "epoch": 1786050282,
+      "sha256": "87e90c6ec3fa1f8c0b04ea0155630f9a504869afdbc700adc13294e05270085a",
+      "passes": {
+        "original": {
+          "text": "Yeah, I'm sitting at like, Church Street in Maine. If somebody wants to go, he's down.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " Yeah, I'm sitting at like, Church Street in Maine. If somebody wants to go, he's down.",
+              "avg_logprob": -0.42462870478630066,
+              "no_speech_prob": 0.0413411445915699,
+              "compression_ratio": 1.011764705882353
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, I'm sitting at like Church Street in Maine, if somebody wants to go, he's down.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " Yeah, I'm sitting at like Church Street in Maine, if somebody wants to go, he's down.",
+              "avg_logprob": -0.46575828552246096,
+              "no_speech_prob": 0.04005754366517067,
+              "compression_ratio": 1.0119047619047619
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I'm sitting at like Church Street in Maine if somebody wants to go eastbound",
+          "prompt": "Classy OT is eastbound on Main Street, yeah. However You",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " Yeah, I'm sitting at like Church Street in Maine if somebody wants to go eastbound",
+              "avg_logprob": -0.28724329812186106,
+              "no_speech_prob": 0.003212379291653633,
+              "compression_ratio": 1.0123456790123457
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786050305.m4a": {
+      "index": 70,
+      "epoch": 1786050305,
+      "sha256": "e715bdc7977fab00937db6d8f1ad969badc4a0e58278e75d278476e02a9cbdf9",
+      "passes": {
+        "original": {
+          "text": "I haven't seen it north on West Bay yet.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I haven't seen it north on West Bay yet.",
+              "avg_logprob": -0.41175161940710886,
+              "no_speech_prob": 0.029926320537924767,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I haven't seen it north on West State yet.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.72,
+              "text": " I haven't seen it north on West State yet.",
+              "avg_logprob": -0.4131241462060383,
+              "no_speech_prob": 0.04602320119738579,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "context": {
+          "text": "I haven't seen it north on West Bay yet.",
+          "prompt": "However You Yeah, I'm sitting at like, Church Street in Maine. If somebody wants to go, he's down.",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " I haven't seen it north on West Bay yet.",
+              "avg_logprob": -0.40522773776735577,
+              "no_speech_prob": 0.01571747474372387,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        }
+      }
+    }
+  }
+}
