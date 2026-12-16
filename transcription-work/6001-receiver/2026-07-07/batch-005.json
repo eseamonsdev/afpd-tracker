@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-07",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1783436920.m4a": {
+      "index": 41,
+      "epoch": 1783436920,
+      "sha256": "a3b848d4c663c514523ad2ce489a37826684aaf7e8b5d416c5f39dd0fe5c2dee",
+      "passes": {
+        "original": {
+          "text": "There's like 1,500 south and 600 east-ish area.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.72,
+              "text": " There's like 1,500 south and 600 east-ish area.",
+              "avg_logprob": -0.6225271785960478,
+              "no_speech_prob": 0.026191290467977524,
+              "compression_ratio": 0.9038461538461539
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So they're like 1,500 south of my 600 east-ish area.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.76,
+              "text": " So they're like 1,500 south of my 600 east-ish area.",
+              "avg_logprob": -0.6088040753414756,
+              "no_speech_prob": 0.01963200978934765,
+              "compression_ratio": 0.896551724137931
+            }
+          ]
+        },
+        "context": {
+          "text": "So they're like 1,500 south and like 600 east-ish area.",
+          "prompt": "I'm in the area now Bevo.",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.72,
+              "text": " So they're like 1,500 south and like 600 east-ish area.",
+              "avg_logprob": -0.5242956876754761,
+              "no_speech_prob": 0.018556145951151848,
+              "compression_ratio": 0.9821428571428571
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783436930.m4a": {
+      "index": 42,
+      "epoch": 1783436930,
+      "sha256": "67786e37d6ff8792fe22f7df394a965ed90d0b16d48779d9b45e81d42540bd80",
+      "passes": {
+        "original": {
+          "text": "Yeah, it's probably more like 7 or 8 or 8 east, but yeah, it's just south of King's Just careful.",
+          "prompt": null,
+          "duration_seconds": 15.616,
+          "token_limit": 149,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 14.16,
+              "text": " Yeah, it's probably more like 7 or 8 or 8 east, but yeah, it's just south of King's",
+              "avg_logprob": -0.464043952524662,
+              "no_speech_prob": 0.06829054653644562,
+              "compression_ratio": 1.064102564102564
+            },
+            {
+              "start": 14.16,
+              "end": 15.16,
+              "text": " Just careful.",
+              "avg_logprob": -0.717022716999054,
+              "no_speech_prob": 0.02476263791322708,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, it's probably more like 7 or 800 East, but yeah, it's just south of King's Camo.",
+          "prompt": null,
+          "duration_seconds": 15.616,
+          "token_limit": 149,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 14.6,
+              "text": " Yeah, it's probably more like 7 or 800 East, but yeah, it's just south of King's Camo.",
+              "avg_logprob": -0.480451657303742,
+              "no_speech_prob": 0.04521244764328003,
+              "compression_ratio": 1.011764705882353
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, it's probably more like 7 or 8 or 8 east, but yeah. It's just south of King's",
+          "prompt": "I'm in the area now Bevo. There's like 1,500 south and 600 east-ish area.",
+          "duration_seconds": 15.616,
+          "token_limit": 149,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 20.18,
+              "text": " Yeah, it's probably more like 7 or 8 or 8 east, but yeah. It's just south of King's",
+              "avg_logprob": -0.4585212937423161,
+              "no_speech_prob": 0.06235009431838989,
+              "compression_ratio": 1.0121951219512195
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783437460.m4a": {
+      "index": 43,
+      "epoch": 1783437460,
+      "sha256": "793279084a800c095ca86642e8fa728869abab653cbe0744946467460a326e89",
+      "passes": {
+        "original": {
+          "text": "Jenna?",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Jenna?",
+              "avg_logprob": -0.8572113037109375,
+              "no_speech_prob": 0.11469696462154388,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Dinner?",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Dinner?",
+              "avg_logprob": -0.9921140670776367,
+              "no_speech_prob": 0.03280820697546005,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Jenna?",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Jenna?",
+              "avg_logprob": -0.8572113037109375,
+              "no_speech_prob": 0.11469696462154388,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783437464.m4a": {
+      "index": 44,
+      "epoch": 1783437464,
+      "sha256": "b01db2219ef46ff29ababd5d6f96d4b6e05166e3c5dc7569175890b6ea4c2584",
+      "passes": {
+        "original": {
+          "text": "sorry I'm just talking about this weapons offense fire thing in London",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.96,
+              "text": " sorry I'm just talking about this weapons offense fire thing in London",
+              "avg_logprob": -0.39111566729843616,
+              "no_speech_prob": 0.03296666964888573,
+              "compression_ratio": 0.9722222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry I'm just talking about this weapons offense fire thing in London",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.98,
+              "text": " Sorry I'm just talking about this weapons offense fire thing in London",
+              "avg_logprob": -0.42446522042155266,
+              "no_speech_prob": 0.02398492954671383,
+              "compression_ratio": 0.958904109589041
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, I'm just talking about this weapons offense fire thing in London.",
+          "prompt": "Jenna?",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Sorry, I'm just talking about this weapons offense fire thing in London.",
+              "avg_logprob": -0.35124259690443677,
+              "no_speech_prob": 0.01044401340186596,
+              "compression_ratio": 0.96
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783443651.m4a": {
+      "index": 45,
+      "epoch": 1783443651,
+      "sha256": "3f32d2746d3b458fdbde76b95d9bb604f60c07ff2f2c7a5d49d75f697f29fb76",
+      "passes": {
+        "original": {
+          "text": "Is it time to eat?",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Is it time to eat?",
+              "avg_logprob": -0.5812198321024576,
+              "no_speech_prob": 0.1150851920247078,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Is it time to eat?",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Is it time to eat?",
+              "avg_logprob": -0.5880068143208822,
+              "no_speech_prob": 0.06216886639595032,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "Is it time to eat?",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Is it time to eat?",
+              "avg_logprob": -0.5812198321024576,
+              "no_speech_prob": 0.1150851920247078,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783444284.m4a": {
+      "index": 46,
+      "epoch": 1783444284,
+      "sha256": "e1d291cb45987de6c8fab1e17467d26c42ac067710d5e7bd161d2f46b3b485f1",
+      "passes": {
+        "original": {
+          "text": "May I ask you a question?",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " May I ask you a question?",
+              "avg_logprob": -0.8602528810501099,
+              "no_speech_prob": 0.2394254356622696,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "May I have the honor?",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.28,
+              "text": " May I have the honor?",
+              "avg_logprob": -0.8689434263441298,
+              "no_speech_prob": 0.0721445083618164,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "May I ask you a question?",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " May I ask you a question?",
+              "avg_logprob": -0.8602528810501099,
+              "no_speech_prob": 0.2394254356622696,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783444289.m4a": {
+      "index": 47,
+      "epoch": 1783444289,
+      "sha256": "dc33178275406d2196d954af5673a101607ad57c98c8f212b37a973643140d4d",
+      "passes": {
+        "original": {
+          "text": "Yeah, go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, go ahead.",
+              "avg_logprob": -0.4352753683924675,
+              "no_speech_prob": 0.043569084256887436,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, go ahead.",
+              "avg_logprob": -0.5296722427010536,
+              "no_speech_prob": 0.011165115982294083,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, go ahead.",
+          "prompt": "May I ask you a question?",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, go ahead.",
+              "avg_logprob": -0.3594682104885578,
+              "no_speech_prob": 0.007021528668701649,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783444292.m4a": {
+      "index": 48,
+      "epoch": 1783444292,
+      "sha256": "833e2854f64fde1bf4b6ba91833147d0c03a02855373a74f387aea5ff503977d",
+      "passes": {
+        "original": {
+          "text": "Did you go home to get food?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Did you go home to get food?",
+              "avg_logprob": -0.13197321783412586,
+              "no_speech_prob": 0.019327456131577492,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Did you go home to get food?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Did you go home to get food?",
+              "avg_logprob": -0.16167670488357544,
+              "no_speech_prob": 0.018551310524344444,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "Did you go home to get food?",
+          "prompt": "May I ask you a question? Yeah, go ahead.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Did you go home to get food?",
+              "avg_logprob": -0.07385881786996668,
+              "no_speech_prob": 0.000907908717636019,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783444296.m4a": {
+      "index": 49,
+      "epoch": 1783444296,
+      "sha256": "fb610d44ada241001161d2ee345b349d3f04c03633f100839b7b23efb2ed64c7",
+      "passes": {
+        "original": {
+          "text": "All right, I'm at my house, but I'm not getting food here. I'm gonna go to Costa Pita.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.72,
+              "text": " All right, I'm at my house, but I'm not getting food here. I'm gonna go to Costa",
+              "avg_logprob": -0.3286040021527198,
+              "no_speech_prob": 0.010782696306705475,
+              "compression_ratio": 1.036144578313253
+            },
+            {
+              "start": 5.72,
+              "end": 8.040000000000001,
+              "text": " Pita.",
+              "avg_logprob": -0.3286040021527198,
+              "no_speech_prob": 0.010782696306705475,
+              "compression_ratio": 1.036144578313253
+            }
+          ]
+        },
+        "filtered": {
+          "text": "All right, I'm at my house, but I'm not getting food here. I'm gonna go to go to get it",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.04,
+              "text": " All right, I'm at my house, but I'm not getting food here. I'm gonna go to go to get it",
+              "avg_logprob": -0.3205562871077965,
+              "no_speech_prob": 0.004283885005861521,
+              "compression_ratio": 1.1012658227848102
+            }
+          ]
+        },
+        "context": {
+          "text": "All right, I'm at my house, but I'm not getting food here. I'm gonna go to Costa Rica.",
+          "prompt": "May I ask you a question? Yeah, go ahead. Did you go home to get food?",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " All right, I'm at my house, but I'm not getting food here. I'm gonna go to Costa Rica.",
+              "avg_logprob": -0.3107905664614269,
+              "no_speech_prob": 0.001524576684460044,
+              "compression_ratio": 1.036144578313253
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783444304.m4a": {
+      "index": 50,
+      "epoch": 1783444304,
+      "sha256": "598c3dccbb6967f77116117e677735d70a797f20e026c864eba2693e1e9b240c",
+      "passes": {
+        "original": {
+          "text": "Okay. I may have a good car for you again. He's just avoiding me and I think it's really weird over at Walmart.",
+          "prompt": null,
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.5,
+              "text": " Okay. I may have a good car for you again. He's just avoiding me and I think it's really weird over at Walmart.",
+              "avg_logprob": -0.32032024475835985,
+              "no_speech_prob": 0.053117599338293076,
+              "compression_ratio": 1.1326530612244898
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay. I may have a good car for you again. He's just avoiding me and acting really weird over a whole heart.",
+          "prompt": null,
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " Okay. I may have a good car for you again. He's just avoiding me and acting really weird over a whole heart.",
+              "avg_logprob": -0.3737323407469125,
+              "no_speech_prob": 0.05018630251288414,
+              "compression_ratio": 1.125
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay, I may have a good car for you again. He's just avoiding me and I think it's really weird over at Walmart.",
+          "prompt": "Yeah, go ahead. Did you go home to get food? All right, I'm at my house, but I'm not getting food here. I'm gonna go to Costa Pita.",
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.5,
+              "text": " Okay, I may have a good car for you again. He's just avoiding me and I think it's really weird over at Walmart.",
+              "avg_logprob": -0.23137392536286386,
+              "no_speech_prob": 0.006913257762789726,
+              "compression_ratio": 1.121212121212121
+            }
+          ]
+        }
+      }
+    }
+  }
+}
