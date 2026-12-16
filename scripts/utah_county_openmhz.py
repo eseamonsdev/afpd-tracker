@@ -45,6 +45,10 @@ def source_url(url, group, epoch):
 def normalize(raw, summary, day, group):
     start, end, prefix = identity(day, group)
     for data in (raw, summary):
+        window = data.get('collectionWindow')
+        if window and (not window.get('fullDay') or window.get('startHour') != 0 or window.get('endHour') != 24):
+            raise ValueError('An hour window cannot be published as a complete day')
+    for data in (raw, summary):
         if (data.get('date'), data.get('talkgroup'), data.get('system'),
                 data.get('timezone')) != (day, group, 'dcfems', 'America/Denver'):
             raise ValueError('Collection identity mismatch')
@@ -288,4 +292,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-

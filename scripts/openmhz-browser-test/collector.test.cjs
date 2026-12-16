@@ -73,6 +73,38 @@ test('discovery timeouts are opt-in and regular collector defaults stay unchange
 });
 
 const {collectionTarget,validCallTalkgroup}=require('./collect-openmhz.cjs');
+const {collectionWindow,callsInWindow}=require('./collect-openmhz.cjs');
+test('hour windows use Mountain time and open the page inside the selected slice',()=>{
+ const date='2026-12-08';
+ for(const [options,hours] of [[{},[0,24]],[{window:'first-half'},[0,12]],[{window:'second-half'},[12,24]],[{window:'second-half','start-hour':'18'},[18,24]],[{'start-hour':'8','end-hour':'11'},[8,11]]]){
+  const w=collectionWindow(date,options);
+  assert.deepEqual([w.startHour,w.endHour],hours);
+  const start=Date.parse(w.startUtc),end=Date.parse(w.endUtc);
+  const url=new URL(collectionTarget({'all-talkgroups':true},'dcfems',start,end).pageUrl);
+  assert.equal(Number(url.searchParams.get('time')),(start+end)/2);
+  assert.equal(url.searchParams.has('filter-type'),false);
+ }
+ assert.equal(collectionWindow(date,{window:'second-half'}).startUtc,'2026-12-08T19:00:00.000Z');
+ const a=collectionWindow(date,{window:'first-half'}),b=collectionWindow(date,{window:'second-half'});
+ assert.equal(a.endUtc,b.startUtc);
+ const calls=[{_id:'a',time:'2026-12-08T18:59:59.000Z'},{_id:'b',time:a.endUtc},{_id:'c',time:b.endUtc}];
+ assert.deepEqual(callsInWindow(calls,Date.parse(a.startUtc),Date.parse(a.endUtc)).map(c=>c._id),['a']);
+ assert.deepEqual(callsInWindow(calls,Date.parse(b.startUtc),Date.parse(b.endUtc)).map(c=>c._id),['b']);
+});
+test('invalid hour windows fail before browser collection',()=>{
+ for(const options of [{window:'bad'},{'start-hour':true},{'start-hour':'1.5'},{'start-hour':'-1'},{'start-hour':'24'},{'end-hour':'25'},{'start-hour':'12','end-hour':'12'},{window:'first-half','start-hour':'13'},{window:'second-half','start-hour':'8'}])
+  assert.throws(()=>collectionWindow('2026-12-08',options));
+});
+test('hour windows preserve DST transitions and repeated-hour adjacency',()=>{
+ const spring=collectionWindow('2026-03-08',{window:'first-half'});
+ assert.equal(Date.parse(spring.endUtc)-Date.parse(spring.startUtc),11*3600000);
+ assert.throws(()=>collectionWindow('2026-03-08',{'start-hour':'2'}),/does not exist/);
+ const fall=collectionWindow('2026-11-01',{window:'first-half'});
+ assert.equal(Date.parse(fall.endUtc)-Date.parse(fall.startUtc),13*3600000);
+ const a=collectionWindow('2026-11-01',{'end-hour':'1'}),b=collectionWindow('2026-11-01',{'start-hour':'1'});
+ assert.equal(a.endUtc,b.startUtc);
+ assert.equal(b.startUtc,'2026-11-01T07:00:00.000Z');
+});
 test('unfiltered inventory keeps all valid groups without changing regular group filtering',()=>{
  const start=midnight('2026-12-09'),end=midnight('2026-12-10');
  const regular=collectionTarget({},'dcfems',start,end);

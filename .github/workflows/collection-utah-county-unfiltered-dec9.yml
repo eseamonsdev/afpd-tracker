@@ -5,6 +5,27 @@ run-name: Unfiltered Utah County feed / metadata-only
     branches: [staging]
     paths: [data/collection-requests/utah-county-unfiltered-dec9.json]
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Mountain date (YYYY-MM-DD); blank uses the saved request'
+        type: string
+        required: false
+        default: ''
+      window:
+        description: 'Hours to collect, in America/Denver'
+        type: choice
+        options: [full-day, first-half, second-half]
+        default: full-day
+      start_hour:
+        description: 'Optional starting hour within that window (0–23)'
+        type: string
+        required: false
+        default: ''
+      end_hour:
+        description: 'Optional ending hour within that window (1–24, exclusive)'
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -54,6 +75,11 @@ jobs:
           npm test --prefix scripts/openmhz-browser-test
           python3 -m unittest discover -s tests -p test_utah_county_unfiltered_inventory.py
       - name: Enumerate all observed groups and watch IDs without audio
+        env:
+          COLLECTION_DATE: ${{ inputs.date }}
+          COLLECTION_WINDOW: ${{ inputs.window }}
+          COLLECTION_START_HOUR: ${{ inputs.start_hour }}
+          COLLECTION_END_HOUR: ${{ inputs.end_hour }}
         run: python3 -u scripts/utah_county_unfiltered_inventory.py
       - name: Remove isolated dependencies
         if: always()

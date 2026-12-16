@@ -34,9 +34,26 @@ node collect-openmhz.cjs --from=2026-10-27 --to=2026-10-29 --talkgroup=6001 --bu
 
 The default timezone is America/Denver; midnight boundaries account for daylight saving time. Default system: dcfems. Other options: `--system=...`, `--timezone=...`, `--output=...`, `--headed`, `--max-requests=500`, `--max-scrolls=500`.
 
-The browser opens the normal filtered page at midday and scrolls in both directions. It records the page's own JSON responses and retains every call field, including srcList radio IDs. Metadata requests are serialized with a 500 ms buffer after each response finishes. No audio is downloaded. Each day produces calls.json, browser-batches.json (full responses for auditing), and summary.json under openmhz-results/YYYY-MM-DD/.
+The browser opens the normal filtered page at the midpoint of the requested window and scrolls in both directions. It records the page's own JSON responses and retains every call field, including srcList radio IDs. Metadata requests are serialized with a 500 ms buffer after each response finishes. No audio is downloaded. Each full day produces calls.json, browser-batches.json (full responses for auditing), and summary.json under openmhz-results/YYYY-MM-DD/.
 
-A complete result requires observing calls before the starting midnight and at or after the following midnight. A stalled page, HTTP error, request failure, or request/scroll cap produces an incomplete result and a nonzero exit code, while retaining collected records. This conservative check may report incomplete for an empty day or a long silence extending past a boundary. Completeness means traversing the feed's pagination across the day; it cannot establish that the feed recorded every radio transmission.
+## Half days and custom hours
+
+Full-day collection remains the default. All hours below are local to `--timezone` (America/Denver by default). Start is inclusive; end is exclusive. Hour 24 is the following midnight.
+
+```sh
+node collect-openmhz.cjs --date=2026-12-08 --all-talkgroups --window=first-half
+node collect-openmhz.cjs --date=2026-12-08 --all-talkgroups --window=second-half
+node collect-openmhz.cjs --date=2026-12-08 --all-talkgroups --window=second-half --start-hour=18
+node collect-openmhz.cjs --date=2026-12-08 --all-talkgroups --start-hour=8 --end-hour=11
+```
+
+`first-half` means 00:00–12:00; `second-half` means 12:00–24:00. Optional start/end hours must stay within the selected half. Without a half selected, any increasing whole-hour range within 0–24 is allowed. The page opens inside that slice and pagination checks its two boundaries. Summaries and snapshots include `collectionWindow`; a complete slice does not establish complete daily coverage. Partial output is isolated under `YYYY-MM-DD/hours-HH-HH/`, so it cannot overwrite the full-day folder. Adjacent slices do not double-count their shared boundary. On a fall-back day a repeated hour starts at its first occurrence; nonexistent spring-forward hours are rejected.
+
+The unfiltered GitHub workflow offers `date`, `window`, `start_hour`, and `end_hour` manual inputs, with the same Mountain-time rules. Push-triggered requests can set these fields in `data/collection-requests/utah-county-unfiltered-dec9.json` (hours use underscore names). Blank manual date uses the saved request's date. Manual full-day is the default; custom hours are optional. The wrapper validates inputs before starting storage or Chromium.
+
+Partial R2 runs are stored under `investigations/<request-id>/windows/HH-HH/runs/<run-id>-<attempt>/`, with their own latest-run pointer; full-day storage is unchanged. Status includes `collection_window`, `coverage` for that requested window, and `full_day_coverage`. Separate slices are not automatically merged: union by call ID and verify combined interval coverage before reporting a full-day total. The collector has a six-hour execution allowance within a seven-hour workflow.
+
+A complete result requires observing calls before the requested start and at or after the requested end (both midnights for a full day). A stalled page, HTTP error, request failure, or request/scroll cap produces an incomplete result and a nonzero exit code, while retaining collected records. This conservative check may report incomplete for an empty window or a long silence extending past a boundary. Completeness means traversing the feed's pagination across the requested interval; it cannot establish that the feed recorded every radio transmission.
 
 Checkpointed output preserves work for inspection; rerunning currently recollects the date rather than resuming browser pagination. Do not run overlapping collectors against the same output directory.
 

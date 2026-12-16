@@ -4,7 +4,84 @@ import types
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from utah_county_unfiltered_inventory import summarize, BatchUploader
+from utah_county_unfiltered_inventory import summarize, BatchUploader, collection_window, load_request
+from unittest.mock import patch
+
+class WindowTests(unittest.TestCase):
+    def test_half_days_and_dst(self):
+        for day, duration in [('2026-12-08',12),('2026-03-08',11),('2026-11-01',13)]:
+            from datetime import datetime
+            first=collection_window({'date':day,'window':'first-half'})
+            second=collection_window({'date':day,'window':'second-half'})
+            self.assertEqual(first['endUtc'],second['startUtc'])
+            self.assertEqual((datetime.fromisoformat(first['endUtc'])-datetime.fromisoformat(first['startUtc'])).total_seconds(),duration*3600)
+        self.assertEqual(collection_window({'date':'2026-11-01','start_hour':1})['startUtc'],'2026-11-01T07:00:00.000Z')
+
+    def test_invalid_windows(self):
+        for options in [{'window':'bad'},{'start_hour':True},{'start_hour':'1.5'},{'start_hour':-1},{'start_hour':24},{'end_hour':25},{'start_hour':12,'end_hour':12},{'window':'first-half','start_hour':13},{'window':'second-half','start_hour':8}]:
+            with self.assertRaises(ValueError):
+                collection_window({'date':'2026-12-08',**options})
+        with self.assertRaises(ValueError):
+            collection_window({'date':'2026-03-08','start_hour':2})
+
+    def test_dispatch_overrides_saved_date_and_window(self):
+        import json
+        with patch('pathlib.Path.read_text',return_value=json.dumps({'date':'2026-12-08','id':'original'})),patch.dict('os.environ',{'COLLECTION_DATE':'2026-12-14','COLLECTION_WINDOW':'second-half','COLLECTION_START_HOUR':'18','COLLECTION_END_HOUR':''},clear=True):
+            request=load_request()
+        self.assertEqual(request['date'],'2026-12-14')
+        self.assertEqual(request['id'],'afpd-unfiltered-2026-12-14')
+        self.assertEqual(collection_window(request)['startHour'],18)
+
+    def test_complete_window_is_not_a_complete_day(self):
+        request={'date':'2026-12-08','window':'second-half','known_county_groups':[],'watch_radio_ids':['14590027']}
+        window=collection_window(request)
+        call={'_id':'a','talkgroupNum':63468,'time':window['startUtc'],'srcList':[{'src':14590027}]}
+        raw={'date':request['date'],'system':'dcfems','talkgroup':None,'collectionWindow':window,'calls':[call]}
+        summary={'status':'complete','olderBoundaryReached':True,'newerBoundaryReached':True,'collectionWindow':window}
+        report=summarize(raw,request,summary)
+        self.assertEqual(report['coverage'],'complete')
+        self.assertFalse(report['full_day_coverage'])
+        self.assertEqual(report['talkgroups'][0]['watch_id_calls'],1)
+        with self.assertRaises(ValueError): summarize(raw,{**request,'window':'full-day'},summary)
+        raw['calls']=[{**call,'time':window['endUtc']}]
+        with self.assertRaises(ValueError): summarize(raw,request,summary)
+
+    def test_full_day_publisher_rejects_hour_windows(self):
+        from utah_county_openmhz import normalize
+        window=collection_window({'date':'2026-12-08','window':'second-half'})
+        with self.assertRaisesRegex(ValueError,'cannot be published'):
+            normalize({'collectionWindow':window},{},'2026-12-08',6001)
+
+    def test_wrapper_passes_hours_and_isolates_complete_slice_in_r2(self):
+        import json
+        from utah_county_unfiltered_inventory import main
+        request={'id':'test-request','date':'2026-12-08','window':'second-half','start_hour':18,'known_county_groups':[],'watch_radio_ids':['14590027']}
+        window=collection_window(request)
+        saved={}
+        commands=[]
+        class FinishedCollector:
+            returncode=0
+            def __init__(self,command):
+                commands.append(command)
+                tmp=next(arg.split('=',1)[1] for arg in command if arg.startswith('--output='))
+                folder=Path(tmp,request['date'],'hours-18-24')
+                folder.mkdir(parents=True)
+                raw={'date':request['date'],'system':'dcfems','talkgroup':None,'collectionWindow':window,'calls':[]}
+                summary={'status':'complete','count':0,'olderBoundaryReached':True,'newerBoundaryReached':True,'collectionWindow':window}
+                (folder/'calls.json').write_text(json.dumps(raw))
+                (folder/'summary.json').write_text(json.dumps(summary))
+            def poll(self): return 0
+        def write(client,key,value,etag): saved[key]=value
+        with patch('utah_county_unfiltered_inventory.load_request',return_value=request),patch('utah_county_unfiltered_inventory.archive.client',return_value=object()),patch('utah_county_unfiltered_inventory.archive.read_json',return_value=(None,None)),patch('utah_county_unfiltered_inventory.archive.write_json',side_effect=write),patch('utah_county_unfiltered_inventory.subprocess.Popen',FinishedCollector),patch.dict('os.environ',{'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'1'},clear=True),patch('builtins.print'):
+            main()
+        self.assertIn('--start-hour=18',commands[0])
+        self.assertIn('--end-hour=24',commands[0])
+        self.assertIn('--all-talkgroups',commands[0])
+        base='investigations/test-request/windows/18-24'
+        self.assertEqual(saved[base+'/runs/123-1/status.json']['coverage'],'complete')
+        self.assertFalse(saved[base+'/runs/123-1/status.json']['full_day_coverage'])
+        self.assertIn(base+'/latest-run.json',saved)
+        self.assertNotIn('investigations/test-request/latest-run.json',saved)
 
 class InventoryTests(unittest.TestCase):
     def test_unknown_groups_and_exact_ids(self):

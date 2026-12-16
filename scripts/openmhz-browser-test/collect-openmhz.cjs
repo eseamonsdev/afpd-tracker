@@ -17,6 +17,31 @@ function midnight(date) {
 }
 function nextDate(d) {return new Date(Date.parse(d+'T00:00:00Z')+86400000).toISOString().slice(0,10)}
 function validateDate(d) { if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d+'T00:00:00Z'))||new Date(d+'T00:00:00Z').toISOString().slice(0,10)!==d) throw Error('Invalid calendar date: '+d);return d }
+function collectionWindow(date, options={}) {
+  validateDate(date);
+  const presets={'full-day':[0,24],'first-half':[0,12],'second-half':[12,24]};
+  const preset=options.window || 'full-day';
+  if(!Object.hasOwn(presets,preset))throw Error('Invalid window: use full-day, first-half, or second-half');
+  const [lower,upper]=presets[preset];
+  function hour(key,fallback) {
+    if(options[key]===undefined)return fallback;
+    if(typeof options[key]==='boolean'||!/^\d{1,2}$/.test(String(options[key])))throw Error(`--${key} must be a whole hour`);
+    return Number(options[key]);
+  }
+  const startHour=hour('start-hour',lower),endHour=hour('end-hour',upper);
+  if(startHour<lower||endHour>upper||startHour>=endHour)throw Error('Hours must be increasing and within the selected window');
+  const dayStart=midnight(date),dayEnd=midnight(nextDate(date));
+  const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:zone,hour:'2-digit',hourCycle:'h23'});
+  function boundary(hour) {
+    if(hour===24)return dayEnd;
+    // Use wall-clock hours, including 23/25-hour DST days. On the fall-back
+    // day choose the first occurrence of a repeated hour, keeping slices adjacent.
+    for(let t=dayStart;t<dayEnd;t+=3600000)if(Number(fmt.format(new Date(t)))===hour)return t;
+    throw Error(`Hour ${hour} does not exist on ${date} in ${zone}`);
+  }
+  const start=boundary(startHour),end=boundary(endHour);
+  return {startHour,endHour,startUtc:new Date(start).toISOString(),endUtc:new Date(end).toISOString(),fullDay:startHour===0&&endHour===24};
+}
 function collectionTimeouts(options={}) {
   function milliseconds(key, fallback) {
     if(options[key] === undefined)return fallback;
@@ -40,16 +65,20 @@ function collectionTarget(options,system,start,end) {
 function validCallTalkgroup(value,target) {
   return Number.isInteger(Number(value))&&Number(value)>=1&&Number(value)<=65535&&(target===null||Number(value)===target);
 }
+function callsInWindow(calls, start, end) {
+  return [...calls].filter(c=>Date.parse(c.time)>=start&&Date.parse(c.time)<end).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)||a._id.localeCompare(b._id));
+}
 
 async function collect(date) {
   validateDate(date);
   const timeouts=collectionTimeouts(args);
-  const start=midnight(date),end=midnight(nextDate(date));
-  if(end>Date.now())throw Error('Only finished calendar days may be audited');
+  const window=collectionWindow(date,args);
+  const start=Date.parse(window.startUtc),end=Date.parse(window.endUtc);
+  if(end>Date.now())throw Error('Only finished collection windows may be audited');
   const system=String(args.system||'dcfems'),gap=Number(args['buffer-ms']||500);
   const target=collectionTarget(args,system,start,end),tg=target.talkgroup;
   if(!Number.isFinite(start)||!Number.isFinite(gap)||gap<0)throw Error('Invalid arguments');
-  const out=path.resolve(String(args.output||'openmhz-results'),date);await fs.mkdir(out,{recursive:true});
+  const out=path.resolve(String(args.output||'openmhz-results'),date,...(window.fullDay?[]:[`hours-${String(window.startHour).padStart(2,'0')}-${String(window.endHour).padStart(2,'0')}`]));await fs.mkdir(out,{recursive:true});
   await clearDiagnostics(out);
   const pageUrl=target.pageUrl;
   const calls=new Map(),batches=[],networkDiagnostics=[],pending=new Set();let failure=null,session,page,requests=0,queue=Promise.resolve(),closing=false;
@@ -71,15 +100,15 @@ async function collect(date) {
     const b=bounds(),idle=Math.floor((Date.now()-lastDataAt)/1000),noGrowth=Math.floor((Date.now()-lastGrowthAt)/1000);
     log(`${phase} | ${visible} | ${selected().length} calls; ${requests} requests | ${batches.length?`last response ${idle}s ago`:'no response yet'}${noGrowth>=20?`; no new calls for ${noGrowth}s (waiting)`:''} | captured ${fmt(b.oldest)} → ${fmt(b.newest)}`);
   }
-  log(`START | ${zone} | buffer ${gap}ms | progress every ${progressMs/1000}s`);
+  log(`START | ${zone} | hours ${window.startHour}:00–${window.endHour}:00 | buffer ${gap}ms | progress every ${progressMs/1000}s`);
   progressTimer=setInterval(()=>{if(!progressTask&&!closing){progressTask=progress().catch(()=>{}).finally(()=>{progressTask=null})}},progressMs);
 
   const isList=u=>{const x=new URL(u);return (x.hostname==='openmhz.com'||x.hostname.endsWith('.openmhz.com'))&&x.pathname.startsWith(`/${system}/calls`)};
   const fail=e=>{failure ||= String(e)};
   const check=()=>{if(failure)throw Error(failure)};
   const bounds=()=>{let oldest=Infinity,newest=-Infinity;for(const c of calls.values()){const t=Date.parse(c.time);oldest=Math.min(oldest,t);newest=Math.max(newest,t);}return {oldest,newest}};
-  const selected=()=>[...calls.values()].filter(c=>Date.parse(c.time)>=start&&Date.parse(c.time)<end).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)||a._id.localeCompare(b._id));
-  async function checkpoint(){const dest=path.join(out,'calls.json');await fs.writeFile(dest,JSON.stringify({date,timezone:zone,system,talkgroup:tg,calls:selected()},null,2)+'\n')}
+  const selected=()=>callsInWindow(calls.values(),start,end);
+  async function checkpoint(){const dest=path.join(out,'calls.json');await fs.writeFile(dest,JSON.stringify({date,timezone:zone,system,talkgroup:tg,collectionWindow:window,calls:selected()},null,2)+'\n')}
   async function waitFor(pred,timeoutMs=45000,message='Pagination stalled; completeness has NOT been established'){const deadline=Date.now()+timeoutMs;while(!pred()){check();if(Date.now()>deadline)throw Error(message);await sleep(100)}check()}
   try {
     phase=args['launch-browser']?'launching browser':'attaching to Chromium';
@@ -158,18 +187,18 @@ async function collect(date) {
         await page.evaluate(d=>window.scrollTo(0,d==='older'?document.documentElement.scrollHeight:0),direction);
         await waitFor(()=>calls.size>before,timeouts.paginationMs);
       }
-      if(!reached())throw Error(`Did not cross ${direction} midnight boundary`);
-      log(`${direction} midnight boundary reached`);
+      if(!reached())throw Error(`Did not cross ${direction} requested window boundary`);
+      log(`${direction} requested window boundary reached`);
     }
     await Promise.all([...pending]);check();
   }catch(e){fail(e.message)}finally{
     closing=true;clearInterval(progressTimer);if(progressTask)await progressTask;phase='saving results';if(session){if(failure&&session.attached&&page&&!page.isClosed())log('Leaving the collection tab open for manual inspection and disconnecting Playwright.');try{await session.close({keepPage:!!failure})}catch(e){fail(`Browser cleanup failed: ${e.message}`)}}await Promise.allSettled([...pending]);await checkpoint();
     await fs.writeFile(path.join(out,'network-diagnostics.json'),JSON.stringify({date,talkgroup:tg,startedAt:begun,events:networkDiagnostics},null,2)+'\n');
     await fs.writeFile(path.join(out,'browser-batches.json'),JSON.stringify(batches,null,2)+'\n');
-    const b=bounds();const summary={date,timezone:zone,system,talkgroup:tg,pageUrl,startedAt:begun,finishedAt:new Date().toISOString(),status:failure?'incomplete':'complete',error:failure,count:selected().length,listRequests:requests,bufferAfterResponseMs:gap,firstCallTimeoutMs:timeouts.firstCallMs,paginationTimeoutMs:timeouts.paginationMs,olderBoundaryReached:b.oldest<start,newerBoundaryReached:b.newest>=end,audioDownloaded:false};
-    await fs.writeFile(path.join(out,'summary.json'),JSON.stringify(summary,null,2)+'\n');log(`${failure?'INCOMPLETE':'COMPLETE'} | ${summary.count} unique calls | ${requests} requests | both midnight boundaries ${summary.olderBoundaryReached&&summary.newerBoundaryReached?'reached':'not reached'} | results: ${out}`);
+    const b=bounds();const summary={date,timezone:zone,system,talkgroup:tg,collectionWindow:window,pageUrl,startedAt:begun,finishedAt:new Date().toISOString(),status:failure?'incomplete':'complete',error:failure,count:selected().length,listRequests:requests,bufferAfterResponseMs:gap,firstCallTimeoutMs:timeouts.firstCallMs,paginationTimeoutMs:timeouts.paginationMs,olderBoundaryReached:b.oldest<start,newerBoundaryReached:b.newest>=end,audioDownloaded:false};
+    await fs.writeFile(path.join(out,'summary.json'),JSON.stringify(summary,null,2)+'\n');log(`${failure?'INCOMPLETE':'COMPLETE'} | ${summary.count} unique calls | ${requests} requests | both requested window boundaries ${summary.olderBoundaryReached&&summary.newerBoundaryReached?'reached':'not reached'} | results: ${out}`);
   }
   if(failure)throw Error(failure);
 }
-module.exports={midnight,nextDate,validateDate,collectionTimeouts,collectionTarget,validCallTalkgroup};
+module.exports={midnight,nextDate,validateDate,collectionWindow,callsInWindow,collectionTimeouts,collectionTarget,validCallTalkgroup};
 if(require.main===module)(async()=>{const start=String(args.date||args.from||'2026-10-29'),end=String(args.to||start);validateDate(start);validateDate(end);if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||!/^\d{4}-\d{2}-\d{2}$/.test(end)||start>end)throw Error('Use --date=YYYY-MM-DD or --from=... --to=...');for(let d=start;d<=end;d=nextDate(d))await collect(d)})().catch(e=>{console.error(`ERROR: ${e.message.split('\n')[0]}`);process.exitCode=1});
