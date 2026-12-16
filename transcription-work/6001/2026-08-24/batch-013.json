@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-24",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1787614586.m4a": {
+      "index": 121,
+      "epoch": 1787614586,
+      "sha256": "75f5b9bf0ed7ea8bf242f0cd020410ba00b3edfbc3402919509f08c3d8d57c9d",
+      "passes": {
+        "original": {
+          "text": "Sorry, did you talk to this guy on my follow-up, or did I send you a call?",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Sorry, did you talk to this guy on my follow-up, or did I send you a call?",
+              "avg_logprob": -0.3349680805206299,
+              "no_speech_prob": 0.020471513271331787,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, did you talk to this guy on my follow-up, or did I send you home?",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Sorry, did you talk to this guy on my follow-up, or did I send you home?",
+              "avg_logprob": -0.30463923141360283,
+              "no_speech_prob": 0.019897984340786934,
+              "compression_ratio": 0.9863013698630136
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, did you talk to this guy on my follow-up? Or did I send you a call?",
+          "prompt": "Renter Yaya Yeah, go ahead.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Sorry, did you talk to this guy on my follow-up? Or did I send you a call?",
+              "avg_logprob": -0.31755738258361815,
+              "no_speech_prob": 0.01169822458177805,
+              "compression_ratio": 0.9866666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787614592.m4a": {
+      "index": 122,
+      "epoch": 1787614592,
+      "sha256": "995a0719c513cf83642f157415ad4378f66ee408c472c9e15b59ce631de7667a",
+      "passes": {
+        "original": {
+          "text": "Yeah, I did talk. Well, it was maybe his girlfriend or his friend wanted to double check if he could be in an apartment close to that area.",
+          "prompt": null,
+          "duration_seconds": 11.52,
+          "token_limit": 117,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.8,
+              "text": " Yeah, I did talk. Well, it was maybe his girlfriend or his friend wanted to double check if he",
+              "avg_logprob": -0.22892887366784587,
+              "no_speech_prob": 0.10747295618057251,
+              "compression_ratio": 1.2300884955752212
+            },
+            {
+              "start": 7.8,
+              "end": 11.0,
+              "text": " could be in an apartment close to that area.",
+              "avg_logprob": -0.22892887366784587,
+              "no_speech_prob": 0.10747295618057251,
+              "compression_ratio": 1.2300884955752212
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, he did talk. Well, it was maybe his girlfriend or his friend wanted to double check if he could be in an apartment close to that area.",
+          "prompt": null,
+          "duration_seconds": 11.52,
+          "token_limit": 117,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 11.0,
+              "text": " Yeah, he did talk. Well, it was maybe his girlfriend or his friend wanted to double check if he could be in an apartment close to that area.",
+              "avg_logprob": -0.25562703439167567,
+              "no_speech_prob": 0.09823249280452728,
+              "compression_ratio": 1.2612612612612613
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I did talk. Well, it was maybe his girlfriend or his friend wanted to double check if he could be in an apartment close to that area.",
+          "prompt": "Renter Yaya Yeah, go ahead. Sorry, did you talk to this guy on my follow-up, or did I send you a call?",
+          "duration_seconds": 11.52,
+          "token_limit": 117,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 11.0,
+              "text": " Yeah, I did talk. Well, it was maybe his girlfriend or his friend wanted to double check if he could be in an apartment close to that area.",
+              "avg_logprob": -0.17704881429672242,
+              "no_speech_prob": 0.011930489912629128,
+              "compression_ratio": 1.2300884955752212
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787614604.m4a": {
+      "index": 123,
+      "epoch": 1787614604,
+      "sha256": "fab16b92aeaa0f1e86df0ba5c2c44240da8ad2aae832cc47b96a62f497c38416",
+      "passes": {
+        "original": {
+          "text": "Have a good night.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Have a good night.",
+              "avg_logprob": -0.8385626673698425,
+              "no_speech_prob": 0.23083482682704926,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Have a good night.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Have a good night.",
+              "avg_logprob": -0.7427292093634605,
+              "no_speech_prob": 0.11740311980247498,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I didn't.",
+          "prompt": "Yeah, go ahead. Sorry, did you talk to this guy on my follow-up, or did I send you a call? Yeah, I did talk. Well, it was maybe his girlfriend or his friend wanted to double check if he could be in an apartment close to that area.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.2,
+              "text": " Yeah, I didn't.",
+              "avg_logprob": -0.8437214957343208,
+              "no_speech_prob": 0.19071826338768005,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787615820.m4a": {
+      "index": 124,
+      "epoch": 1787615820,
+      "sha256": "d86a3f62109dee2dd24e4760bdb9c433c76de5ca3163e3ef099cf9f4a8ccea4d",
+      "passes": {
+        "original": {
+          "text": "Pull you on here.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " Pull you on here.",
+              "avg_logprob": -0.9098029285669327,
+              "no_speech_prob": 0.05483696609735489,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "filtered": {
+          "text": "pull you on here",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.24,
+              "text": " pull you on here",
+              "avg_logprob": -0.8168543406895229,
+              "no_speech_prob": 0.015504378825426102,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "Pull you on here.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " Pull you on here.",
+              "avg_logprob": -0.9098029285669327,
+              "no_speech_prob": 0.05483696609735489,
+              "compression_ratio": 0.68
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787615825.m4a": {
+      "index": 125,
+      "epoch": 1787615825,
+      "sha256": "a954ecee937b42eb1eed670140645ebd41436e527d128be0d8a6337b2bc45897",
+      "passes": {
+        "original": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.5756695121526718,
+              "no_speech_prob": 0.06297764927148819,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.3232705593109131,
+              "no_speech_prob": 0.1676943600177765,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye.",
+          "prompt": "Pull you on here.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye.",
+              "avg_logprob": -0.82294921875,
+              "no_speech_prob": 0.07047082483768463,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787615827.m4a": {
+      "index": 126,
+      "epoch": 1787615827,
+      "sha256": "fcd5b1e735d9a7e51ed753af1f776ad411decb56b99054bf825b50e75cb7d52f",
+      "passes": {
+        "original": {
+          "text": "I'm not good to clear that other follow-up.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm not good to clear that other follow-up.",
+              "avg_logprob": -0.3417853315671285,
+              "no_speech_prob": 0.035717327147722244,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm going to declare that as a follow-up.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm going to declare that as a follow-up.",
+              "avg_logprob": -0.3693310221036275,
+              "no_speech_prob": 0.03109593689441681,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm not good to clear that other follow-up.",
+          "prompt": "Pull you on here. But",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm not good to clear that other follow-up.",
+              "avg_logprob": -0.38264802694320676,
+              "no_speech_prob": 0.04193088784813881,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787616426.m4a": {
+      "index": 127,
+      "epoch": 1787616426,
+      "sha256": "3acb4fbf4397ad434dc773e16a37d483d80ae145e53aa2591d54ad6b347d42a4",
+      "passes": {
+        "original": {
+          "text": "Hey y'all there's an in-progress trespass coming out at Maple Village.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Hey y'all there's an in-progress trespass coming out at Maple Village.",
+              "avg_logprob": -0.268299999833107,
+              "no_speech_prob": 0.00924459658563137,
+              "compression_ratio": 0.958904109589041
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey y'all, there's an in-progress trespass coming out at Maple Village.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Hey y'all, there's an in-progress trespass coming out at Maple Village.",
+              "avg_logprob": -0.30337001596178326,
+              "no_speech_prob": 0.006521021947264671,
+              "compression_ratio": 0.9594594594594594
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey y'all there's an in-progress trespass coming out at Maple Village.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Hey y'all there's an in-progress trespass coming out at Maple Village.",
+              "avg_logprob": -0.268299999833107,
+              "no_speech_prob": 0.00924459658563137,
+              "compression_ratio": 0.958904109589041
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787616464.m4a": {
+      "index": 128,
+      "epoch": 1787616464,
+      "sha256": "6eefffc5b124dd92dd9437354eababccf44d1c6c1a6d515aca5aca48f00cb2be",
+      "passes": {
+        "original": {
+          "text": "That didn't take long.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.6,
+              "text": " That didn't take long.",
+              "avg_logprob": -0.4289943112267388,
+              "no_speech_prob": 0.0525987409055233,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "That didn't take long.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That didn't take long.",
+              "avg_logprob": -0.37413374582926434,
+              "no_speech_prob": 0.03121214173734188,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "That didn't take long.",
+          "prompt": "Hey y'all there's an in-progress trespass coming out at Maple Village.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.54,
+              "text": " That didn't take long.",
+              "avg_logprob": -0.29042617479960126,
+              "no_speech_prob": 0.016539018601179123,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787617188.m4a": {
+      "index": 129,
+      "epoch": 1787617188,
+      "sha256": "09920a5ddc47bb0400b56fdd8dcb63897efe206b7379f9ed2e30827fbe7e9c2f",
+      "passes": {
+        "original": {
+          "text": "Can someone give me the address on Tonga's call?",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can someone give me the address on Tonga's call?",
+              "avg_logprob": -0.39269136985143027,
+              "no_speech_prob": 0.017804356291890144,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Can someone give me the address on Tonga's call?",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can someone give me the address on Tonga's call?",
+              "avg_logprob": -0.34549680948257444,
+              "no_speech_prob": 0.02394685707986355,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "context": {
+          "text": "Can someone give me the address on Tonga's call?",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can someone give me the address on Tonga's call?",
+              "avg_logprob": -0.39269136985143027,
+              "no_speech_prob": 0.017804356291890144,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787617193.m4a": {
+      "index": 130,
+      "epoch": 1787617193,
+      "sha256": "a1b09bc2340b26ff948569232fcdf54a6ee1c0055ba95d899af5a748adff8e5d",
+      "passes": {
+        "original": {
+          "text": "which one",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.84,
+              "text": " which one",
+              "avg_logprob": -0.5409718513488769,
+              "no_speech_prob": 0.014406442642211914,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Which one?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Which one?",
+              "avg_logprob": -0.48477083444595337,
+              "no_speech_prob": 0.007504223845899105,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Which one?",
+          "prompt": "Can someone give me the address on Tonga's call?",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Which one?",
+              "avg_logprob": -0.3579418609539668,
+              "no_speech_prob": 0.0017706286162137985,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    }
+  }
+}
