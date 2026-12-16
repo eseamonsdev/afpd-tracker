@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-14",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1789409689.m4a": {
+      "index": 181,
+      "epoch": 1789409689,
+      "sha256": "ce10632eb44c2e8cf75fe581eb2bf5c02d4dd06400063381804e65fa509fef9b",
+      "passes": {
+        "original": {
+          "text": "last I spoke to him he called me a 30 year old Indiana Jones I'm not sure what that means but I don't think it was good",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.18,
+              "text": " last I spoke to him he called me a 30 year old Indiana Jones I'm not sure what",
+              "avg_logprob": -0.20301675402066288,
+              "no_speech_prob": 0.08730185031890869,
+              "compression_ratio": 1.19
+            },
+            {
+              "start": 6.18,
+              "end": 9.72,
+              "text": " that means but I don't think it was good",
+              "avg_logprob": -0.20301675402066288,
+              "no_speech_prob": 0.08730185031890869,
+              "compression_ratio": 1.19
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Once I spoke to him, he called me a 30-year-old Indiana Jones. I'm not sure what that means, but I don't think it was good.",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 39,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.64,
+              "text": " Once I spoke to him, he called me a 30-year-old Indiana Jones.",
+              "avg_logprob": -0.2292345453053713,
+              "no_speech_prob": 0.044502537697553635,
+              "compression_ratio": 1.128440366972477
+            },
+            {
+              "start": 5.64,
+              "end": 7.8,
+              "text": " I'm not sure what that means, but I don't think it was good.",
+              "avg_logprob": -0.2292345453053713,
+              "no_speech_prob": 0.044502537697553635,
+              "compression_ratio": 1.128440366972477
+            }
+          ]
+        },
+        "context": {
+          "text": "Last I spoke to him, he called me a 30-year-old Indiana Jones. I'm not sure what that means, but I don't think it was good.",
+          "prompt": "Oh, he's going to be tagged! Oh, I did not see that. Uh... Somebody else wanted to take it. I gotcha good. Yeah, I'll take it.",
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 37,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " Last I spoke to him, he called me a 30-year-old Indiana Jones. I'm not sure what that means, but I don't think it was good.",
+              "avg_logprob": -0.16610830355631678,
+              "no_speech_prob": 0.01571016199886799,
+              "compression_ratio": 1.1495327102803738
+            }
+          ]
+        }
+      }
+    }
+  }
+}
