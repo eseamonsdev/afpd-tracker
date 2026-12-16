@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-13",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1783998756.m4a": {
+      "index": 351,
+      "epoch": 1783998756,
+      "sha256": "d1e5883a830d78fa2d06d9bea994a81311b624768fe479269d096d58d14a9bf9",
+      "passes": {
+        "original": {
+          "text": "Hey Diego, are you okay if I swing over to seven Jane a little bit and pick up purple turtle?",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Hey Diego, are you okay if I swing over to",
+              "avg_logprob": -0.27956133197855065,
+              "no_speech_prob": 0.1104813814163208,
+              "compression_ratio": 1.0941176470588236
+            },
+            {
+              "start": 4.0,
+              "end": 8.0,
+              "text": " seven Jane a little bit and pick up purple turtle?",
+              "avg_logprob": -0.27956133197855065,
+              "no_speech_prob": 0.1104813814163208,
+              "compression_ratio": 1.0941176470588236
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Diego, are you okay if I swing over to 7J in a little bit and pick up Purple Turtle?",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Hey Diego, are you okay if I swing over to 7J in a little bit and pick up Purple Turtle?",
+              "avg_logprob": -0.3476777902016273,
+              "no_speech_prob": 0.05051586776971817,
+              "compression_ratio": 1.0232558139534884
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Diego, are you okay if I swing over to 7J in a little bit and pick up Purple Turtle?",
+          "prompt": "Thanks for watching!",
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Hey Diego, are you okay if I swing over to 7J in a little bit and pick up Purple Turtle?",
+              "avg_logprob": -0.3245069716985409,
+              "no_speech_prob": 0.10950033366680145,
+              "compression_ratio": 1.0232558139534884
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783998765.m4a": {
+      "index": 352,
+      "epoch": 1783998765,
+      "sha256": "f1a77654101d3f785de8207ab9a8f73c8785adcb37a446120f1db44a9c1a5b9d",
+      "passes": {
+        "original": {
+          "text": "Love it.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Love it.",
+              "avg_logprob": -0.7289711634318033,
+              "no_speech_prob": 0.0535377599298954,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "love it",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " love it",
+              "avg_logprob": -0.7490690231323243,
+              "no_speech_prob": 0.07476326078176498,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Love it!",
+          "prompt": "Thanks for watching! Hey Diego, are you okay if I swing over to seven Jane a little bit and pick up purple turtle?",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Love it!",
+              "avg_logprob": -0.6156388918558756,
+              "no_speech_prob": 0.0015624678926542401,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783998770.m4a": {
+      "index": 353,
+      "epoch": 1783998770,
+      "sha256": "0f3b86f63c1e56c80b13e8a9b71a07fe3fa5e9f7dd0f68bba3fbfeb454def66f",
+      "passes": {
+        "original": {
+          "text": "For dinner, I was wondering if you were okay if I swung over to 7J's Purple Turtle.",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " For dinner, I was wondering if you were okay if I swung over to",
+              "avg_logprob": -0.3152364148543431,
+              "no_speech_prob": 0.08816331624984741,
+              "compression_ratio": 0.9880952380952381
+            },
+            {
+              "start": 4.0200000000000005,
+              "end": 8.02,
+              "text": " 7J's Purple Turtle.",
+              "avg_logprob": -0.3152364148543431,
+              "no_speech_prob": 0.08816331624984741,
+              "compression_ratio": 0.9880952380952381
+            }
+          ]
+        },
+        "filtered": {
+          "text": "For dinner, I was wondering if you're okay if I swing over to 7J's purple turtle",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.140000000000001,
+              "text": " For dinner, I was wondering if you're okay if I swing over to 7J's purple turtle",
+              "avg_logprob": -0.36871152079623676,
+              "no_speech_prob": 0.028816696256399155,
+              "compression_ratio": 1.0126582278481013
+            }
+          ]
+        },
+        "context": {
+          "text": "For dinner, I was wondering if you were okay if I swing over to seven Jane's purple turtle?",
+          "prompt": "Thanks for watching! Hey Diego, are you okay if I swing over to seven Jane a little bit and pick up purple turtle? Love it.",
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " For dinner, I was wondering if you were okay if I swing over to seven Jane's purple turtle?",
+              "avg_logprob": -0.25964512676000595,
+              "no_speech_prob": 0.002929152688011527,
+              "compression_ratio": 1.0833333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783998778.m4a": {
+      "index": 354,
+      "epoch": 1783998778,
+      "sha256": "d15390ef00990b477667637d19ce87e180544ed10fd407b8fe7eb414b13a554c",
+      "passes": {
+        "original": {
+          "text": "I said I love it, the idea. Go ahead.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I said I love it, the idea. Go ahead.",
+              "avg_logprob": -0.37842023770014444,
+              "no_speech_prob": 0.034605398774147034,
+              "compression_ratio": 0.8604651162790697
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I said I love it, the idea. Go ahead.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I said I love it, the idea. Go ahead.",
+              "avg_logprob": -0.35809873342514037,
+              "no_speech_prob": 0.02246137708425522,
+              "compression_ratio": 0.8604651162790697
+            }
+          ]
+        },
+        "context": {
+          "text": "I said I love it, the idea. Go ahead.",
+          "prompt": "Hey Diego, are you okay if I swing over to seven Jane a little bit and pick up purple turtle? Love it. For dinner, I was wondering if you were okay if I swung over to 7J's Purple Turtle.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I said I love it, the idea. Go ahead.",
+              "avg_logprob": -0.37539786100387573,
+              "no_speech_prob": 0.0060815997421741486,
+              "compression_ratio": 0.8604651162790697
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783998783.m4a": {
+      "index": 355,
+      "epoch": 1783998783,
+      "sha256": "453bbd2d49e96da52ee6ee1c61777aebaf16283a7f2ff6c0166e4286a843f7b7",
+      "passes": {
+        "original": {
+          "text": "Ah, that's good. For whatever reason I came across broken on my side.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Ah, that's good. For whatever reason I came across broken on my side.",
+              "avg_logprob": -0.44323973506689074,
+              "no_speech_prob": 0.08451476693153381,
+              "compression_ratio": 0.9452054794520548
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Ah, that's good. For whatever reason I came across broken on my side.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Ah, that's good. For whatever reason I came across broken on my side.",
+              "avg_logprob": -0.505158445239067,
+              "no_speech_prob": 0.05782526358962059,
+              "compression_ratio": 0.9452054794520548
+            }
+          ]
+        },
+        "context": {
+          "text": "Ah, that's good. For whatever reason, I came across broken on my side.",
+          "prompt": "Love it. For dinner, I was wondering if you were okay if I swung over to 7J's Purple Turtle. I said I love it, the idea. Go ahead.",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.5,
+              "text": " Ah, that's good. For whatever reason, I came across broken on my side.",
+              "avg_logprob": -0.37470647266932894,
+              "no_speech_prob": 0.025453651323914528,
+              "compression_ratio": 0.9459459459459459
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783998790.m4a": {
+      "index": 356,
+      "epoch": 1783998790,
+      "sha256": "abe435a89942f23d38381b8746999d744866e02e5240d7dd506ce45098d65369",
+      "passes": {
+        "original": {
+          "text": "No problem",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " No problem",
+              "avg_logprob": -0.15431420803070067,
+              "no_speech_prob": 0.01727280393242836,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "No problem",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " No problem",
+              "avg_logprob": -0.16213412284851075,
+              "no_speech_prob": 0.009704374708235264,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "No problem.",
+          "prompt": "For dinner, I was wondering if you were okay if I swung over to 7J's Purple Turtle. I said I love it, the idea. Go ahead. Ah, that's good. For whatever reason I came across broken on my side.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " No problem.",
+              "avg_logprob": -0.28651883204778034,
+              "no_speech_prob": 0.021761145442724228,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783999200.m4a": {
+      "index": 357,
+      "epoch": 1783999200,
+      "sha256": "b4885b6ef1eff3a168a133a898a5f34648fd11bc39b7b82e35df3a2c97fa3f27",
+      "passes": {
+        "original": {
+          "text": "That's not very nice.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That's not very nice.",
+              "avg_logprob": -0.30889564090304905,
+              "no_speech_prob": 0.036960769444704056,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "That's not very nice.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That's not very nice.",
+              "avg_logprob": -0.3852715492248535,
+              "no_speech_prob": 0.04345777630805969,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "That's not very nice.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That's not very nice.",
+              "avg_logprob": -0.30889564090304905,
+              "no_speech_prob": 0.036960769444704056,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783999205.m4a": {
+      "index": 358,
+      "epoch": 1783999205,
+      "sha256": "3aa3f2a54287237dfa49e77418dabe6b913a9968cc7e7f8346cb411af9ed224e",
+      "passes": {
+        "original": {
+          "text": "Oh",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Oh",
+              "avg_logprob": -0.588326096534729,
+              "no_speech_prob": 0.0636196956038475,
+              "compression_ratio": 0.2
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Oh, well.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Oh, well.",
+              "avg_logprob": -0.8008257150650024,
+              "no_speech_prob": 0.02659403346478939,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Oh well.",
+          "prompt": "That's not very nice.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Oh well.",
+              "avg_logprob": -0.586648682753245,
+              "no_speech_prob": 0.029074298217892647,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784001642.m4a": {
+      "index": 359,
+      "epoch": 1784001642,
+      "sha256": "5729f9ebc68281f6b447ee408f34c103f550f36311855adcd84e067cda9a7322",
+      "passes": {
+        "original": {
+          "text": "Is it dinner time?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Is it dinner time?",
+              "avg_logprob": -0.650108702480793,
+              "no_speech_prob": 0.09933655709028244,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The dinnertime?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " The dinnertime?",
+              "avg_logprob": -0.7233935991923014,
+              "no_speech_prob": 0.04256271570920944,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "Is it dinner time?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Is it dinner time?",
+              "avg_logprob": -0.650108702480793,
+              "no_speech_prob": 0.09933655709028244,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784001645.m4a": {
+      "index": 360,
+      "epoch": 1784001645,
+      "sha256": "8c2687845bed13dc4f23903138f6b31b3bfe8fd0decb1ebb4de18b652eb61719",
+      "passes": {
+        "original": {
+          "text": "Yeah, that's what I was going to say. I'm going to go heat up my food.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Yeah, that's what I was going to say. I'm going to go heat up my food.",
+              "avg_logprob": -0.2751717033485572,
+              "no_speech_prob": 0.046358756721019745,
+              "compression_ratio": 1.044776119402985
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, that's what I was going to say. I'm going to go heat up my food.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Yeah, that's what I was going to say. I'm going to go heat up my food.",
+              "avg_logprob": -0.2783176203568776,
+              "no_speech_prob": 0.034607887268066406,
+              "compression_ratio": 1.044776119402985
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, that's what I was going to say. I'm going to go heat up my food.",
+          "prompt": "Is it dinner time?",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Yeah, that's what I was going to say. I'm going to go heat up my food.",
+              "avg_logprob": -0.22112210219105086,
+              "no_speech_prob": 0.006819421425461769,
+              "compression_ratio": 1.044776119402985
+            }
+          ]
+        }
+      }
+    }
+  }
+}
