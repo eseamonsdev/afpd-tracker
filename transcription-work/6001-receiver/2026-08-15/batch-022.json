@@ -1,0 +1,622 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-15",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1786825056.m4a": {
+      "index": 211,
+      "epoch": 1786825056,
+      "sha256": "0555c7b8f73c28d5117fd84d82fe079f2486a9284fd38d1cb65e9295528e3d2e",
+      "passes": {
+        "original": {
+          "text": "Main Street and...",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Main Street and...",
+              "avg_logprob": -0.7766204391207013,
+              "no_speech_prob": 0.14357390999794006,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The main street and five-foot...",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.72,
+              "text": " The main street and five-foot...",
+              "avg_logprob": -1.2971238656477495,
+              "no_speech_prob": 0.07123709470033646,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "Main Street and...",
+          "prompt": "We have a rather large group of motorcycles rolling through right now. Where they at?",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.96,
+              "text": " Main Street and...",
+              "avg_logprob": -0.6209500630696615,
+              "no_speech_prob": 0.0613703578710556,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786825061.m4a": {
+      "index": 212,
+      "epoch": 1786825061,
+      "sha256": "d7b48a6ab84d1d6c81884a3838ff18912d2ffd93fa1174532a2b1e44a69ba146",
+      "passes": {
+        "original": {
+          "text": "I'm starting to take off for me right now going west eastbound",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.48,
+              "text": " I'm starting to take off for me right now going west eastbound",
+              "avg_logprob": -0.38398004980648265,
+              "no_speech_prob": 0.008701220154762268,
+              "compression_ratio": 0.96875
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm starting to take off for me right now, going west to eastbound.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.72,
+              "text": " I'm starting to take off for me right now, going west to eastbound.",
+              "avg_logprob": -0.40101386308670045,
+              "no_speech_prob": 0.014225557446479797,
+              "compression_ratio": 0.9710144927536232
+            }
+          ]
+        },
+        "context": {
+          "text": "One's trying to take off from me right now. Going west eastbound.",
+          "prompt": "We have a rather large group of motorcycles rolling through right now. Where they at? Main Street and...",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.68,
+              "text": " One's trying to take off from me right now. Going west eastbound.",
+              "avg_logprob": -0.4145712601511102,
+              "no_speech_prob": 0.002534843049943447,
+              "compression_ratio": 0.9285714285714286
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786825070.m4a": {
+      "index": 213,
+      "epoch": 1786825070,
+      "sha256": "be78d2c7ba40f2a47582c5c6df1d005fdc0d8c965dd69490ffbc7d8c45569f06",
+      "passes": {
+        "original": {
+          "text": "I'm not chasing using an all-white motorcycle, the dirt bike with street tires.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " I'm not chasing using an all-white motorcycle, the dirt bike with street tires.",
+              "avg_logprob": -0.37754961422511507,
+              "no_speech_prob": 0.004425701219588518,
+              "compression_ratio": 1.0394736842105263
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm not chasing even an all-way motorcycle to the dirt bike with street tires",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.9,
+              "text": " I'm not chasing even an all-way motorcycle to the dirt bike with street tires",
+              "avg_logprob": -0.26771351248025893,
+              "no_speech_prob": 0.0016194675117731094,
+              "compression_ratio": 1.0547945205479452
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm not chasing using an all-white motorcycle, the dirt bike with street tires",
+          "prompt": "Where they at? Main Street and... I'm starting to take off for me right now going west eastbound",
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.24,
+              "text": " I'm not chasing using an all-white motorcycle, the dirt bike with street tires",
+              "avg_logprob": -0.3668470323085785,
+              "no_speech_prob": 0.0003211574221495539,
+              "compression_ratio": 1.04
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786825082.m4a": {
+      "index": 214,
+      "epoch": 1786825082,
+      "sha256": "b529697dffa99adece9b058f810cf7c2b3b43a9c3516b6d89c94d92ee70681b2",
+      "passes": {
+        "original": {
+          "text": "I just went north on 700 east",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I just went north on 700 east",
+              "avg_logprob": -0.4238082021474838,
+              "no_speech_prob": 0.04478440806269646,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I just went north on 700 east",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I just went north on 700 east",
+              "avg_logprob": -0.4276656746864319,
+              "no_speech_prob": 0.012123568914830685,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "context": {
+          "text": "I just went north on 700 east.",
+          "prompt": "Main Street and... I'm starting to take off for me right now going west eastbound I'm not chasing using an all-white motorcycle, the dirt bike with street tires.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I just went north on 700 east.",
+              "avg_logprob": -0.4082821174101396,
+              "no_speech_prob": 0.00818683858960867,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786825256.m4a": {
+      "index": 215,
+      "epoch": 1786825256,
+      "sha256": "f0f3682514694e687b1c0b1df2a2a49182f494401b3c278d3cb7f711a1d3541e",
+      "passes": {
+        "original": {
+          "text": "",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 0,
+          "token_cap_reached": false,
+          "segments": []
+        },
+        "filtered": {
+          "text": "",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 0,
+          "token_cap_reached": false,
+          "segments": []
+        },
+        "context": {
+          "text": "",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 0,
+          "token_cap_reached": false,
+          "segments": []
+        }
+      }
+    },
+    "dcfems-6001-1786825262.m4a": {
+      "index": 216,
+      "epoch": 1786825262,
+      "sha256": "b8105458addc1cb31de3024e6cf1f6eb1f37b7e9814e4f206fe170551bc5fbb3",
+      "passes": {
+        "original": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.7770480215549469,
+              "no_speech_prob": 0.8440147638320923,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.7529489099979401,
+              "no_speech_prob": 0.8909381031990051,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.7770480215549469,
+              "no_speech_prob": 0.8440147638320923,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786825263.m4a": {
+      "index": 217,
+      "epoch": 1786825263,
+      "sha256": "6d64a0373ca1b9d6e1b4f584f6010325ca660d511639f46ad534e001f524738d",
+      "passes": {
+        "original": {
+          "text": "And my radio traffic is bad. It's 7 and I'm 10 80",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " And my radio traffic is bad. It's 7 and I'm 10 80",
+              "avg_logprob": -0.4804951383007897,
+              "no_speech_prob": 0.02954859286546707,
+              "compression_ratio": 0.875
+            }
+          ]
+        },
+        "filtered": {
+          "text": "And my radio traffic is bad, it's 7 and up, 1080.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " And my radio traffic is bad, it's 7 and up, 1080.",
+              "avg_logprob": -0.5221683747238584,
+              "no_speech_prob": 0.025140121579170227,
+              "compression_ratio": 0.875
+            }
+          ]
+        },
+        "context": {
+          "text": "And my radio traffic is bad, it's 7 and I'm 10 80",
+          "prompt": "You",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " And my radio traffic is bad, it's 7 and I'm 10 80",
+              "avg_logprob": -0.5472231606642405,
+              "no_speech_prob": 0.0941864624619484,
+              "compression_ratio": 0.875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786825269.m4a": {
+      "index": 218,
+      "epoch": 1786825269,
+      "sha256": "8d245d7dee5c938d058336a70635b80273047a62008a45e08229cb3ff26543c2",
+      "passes": {
+        "original": {
+          "text": "No, no one's in the community. We're just looking for a super motorbike that Jensen wanted to stop.",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " No, no one's in the community. We're just looking for a super motorbike that Jensen wanted to stop.",
+              "avg_logprob": -0.36757178218276415,
+              "no_speech_prob": 0.08306487649679184,
+              "compression_ratio": 1.0879120879120878
+            }
+          ]
+        },
+        "filtered": {
+          "text": "No, no one's in the community. We're just looking for a super motorbike. In fact, Jensen wanted to stop.",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " No, no one's in the community. We're just looking for a super motorbike.",
+              "avg_logprob": -0.37828074488788843,
+              "no_speech_prob": 0.02998768538236618,
+              "compression_ratio": 1.1063829787234043
+            },
+            {
+              "start": 4.0,
+              "end": 8.0,
+              "text": " In fact, Jensen wanted to stop.",
+              "avg_logprob": -0.37828074488788843,
+              "no_speech_prob": 0.02998768538236618,
+              "compression_ratio": 1.1063829787234043
+            }
+          ]
+        },
+        "context": {
+          "text": "No, no one's in the community. We're just looking for a super motorbike that Jensen wanted to stop.",
+          "prompt": "You And my radio traffic is bad. It's 7 and I'm 10 80",
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " No, no one's in the community. We're just looking for a super motorbike that Jensen wanted to stop.",
+              "avg_logprob": -0.4083854578159474,
+              "no_speech_prob": 0.018533632159233093,
+              "compression_ratio": 1.0879120879120878
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786825280.m4a": {
+      "index": 219,
+      "epoch": 1786825280,
+      "sha256": "29f46e09de4a8dbe09e03359e830b1f6616add8c388a96351ebeee3e254d63f6",
+      "passes": {
+        "original": {
+          "text": "Gotcha.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Gotcha.",
+              "avg_logprob": -0.6565581758817037,
+              "no_speech_prob": 0.134632870554924,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Gotcha.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Gotcha.",
+              "avg_logprob": -0.6937161087989807,
+              "no_speech_prob": 0.1400127112865448,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Gotcha.",
+          "prompt": "You And my radio traffic is bad. It's 7 and I'm 10 80 No, no one's in the community. We're just looking for a super motorbike that Jensen wanted to stop.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Gotcha.",
+              "avg_logprob": -0.35271724065144855,
+              "no_speech_prob": 0.08944050222635269,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786825491.m4a": {
+      "index": 220,
+      "epoch": 1786825491,
+      "sha256": "8c6fe80c5059419807d0b09ff50b3d5baa1324e614370d85ee85500a56fd63b6",
+      "passes": {
+        "original": {
+          "text": "Hey, does that guy know where the rest of the group is going?",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.12,
+              "text": " Hey, does that guy know where the rest of the group is going?",
+              "avg_logprob": -0.27544018295076156,
+              "no_speech_prob": 0.026317670941352844,
+              "compression_ratio": 0.953125
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, does that guy know where the rest of the group is going?",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.16,
+              "text": " Hey, does that guy know where the rest of the group is going?",
+              "avg_logprob": -0.2740930567185084,
+              "no_speech_prob": 0.03278817981481552,
+              "compression_ratio": 0.953125
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, does that guy know where the rest of the group is going?",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.12,
+              "text": " Hey, does that guy know where the rest of the group is going?",
+              "avg_logprob": -0.27544018295076156,
+              "no_speech_prob": 0.026317670941352844,
+              "compression_ratio": 0.953125
+            }
+          ]
+        }
+      }
+    }
+  }
+}
