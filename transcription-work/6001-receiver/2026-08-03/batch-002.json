@@ -1,0 +1,753 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-03",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1785737259.m4a": {
+      "index": 11,
+      "epoch": 1785737259,
+      "sha256": "49365d51338918e56617d1d9bb8ef014142a5e1332a0ae2e916b236c4a841911",
+      "passes": {
+        "original": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.851511687040329,
+              "no_speech_prob": 0.8658584356307983,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.785450667142868,
+              "no_speech_prob": 0.8728943467140198,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you.",
+          "prompt": "Thank you.",
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.5236795544624329,
+              "no_speech_prob": 0.8381236791610718,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785737270.m4a": {
+      "index": 12,
+      "epoch": 1785737270,
+      "sha256": "b986071b78fc9a0cd0f44d7e7f6cc55e2c7edf6259e049d7e37d84dcfcbb4013",
+      "passes": {
+        "original": {
+          "text": "If you see a lifted, older Chevy truck like a 2000, that's probably our guy from last night, just so you're aware.",
+          "prompt": null,
+          "duration_seconds": 11.136,
+          "token_limit": 114,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.36,
+              "text": " If you see a lifted, older Chevy truck like a 2000, that's probably our guy from last",
+              "avg_logprob": -0.30847373153224134,
+              "no_speech_prob": 0.020909588783979416,
+              "compression_ratio": 1.0961538461538463
+            },
+            {
+              "start": 9.36,
+              "end": 10.48,
+              "text": " night, just so you're aware.",
+              "avg_logprob": -0.30847373153224134,
+              "no_speech_prob": 0.020909588783979416,
+              "compression_ratio": 1.0961538461538463
+            }
+          ]
+        },
+        "filtered": {
+          "text": "If you see a lifted, older Chevy truck, like a 2000, that's probably our guy from last night, just so you're aware.",
+          "prompt": null,
+          "duration_seconds": 11.136,
+          "token_limit": 114,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.36,
+              "text": " If you see a lifted, older Chevy truck, like a 2000, that's probably our guy from last",
+              "avg_logprob": -0.3575841802008012,
+              "no_speech_prob": 0.020084664225578308,
+              "compression_ratio": 1.0952380952380953
+            },
+            {
+              "start": 9.36,
+              "end": 10.48,
+              "text": " night, just so you're aware.",
+              "avg_logprob": -0.3575841802008012,
+              "no_speech_prob": 0.020084664225578308,
+              "compression_ratio": 1.0952380952380953
+            }
+          ]
+        },
+        "context": {
+          "text": "If you see a lifted older Chevy truck like a 2000 That's probably our day from last night just so you're aware",
+          "prompt": "Thank you. You",
+          "duration_seconds": 11.136,
+          "token_limit": 114,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.92,
+              "text": " If you see a lifted older Chevy truck like a 2000",
+              "avg_logprob": -0.33462692129200905,
+              "no_speech_prob": 0.030390143394470215,
+              "compression_ratio": 1.1224489795918366
+            },
+            {
+              "start": 7.32,
+              "end": 10.34,
+              "text": " That's probably our day from last night just so you're aware",
+              "avg_logprob": -0.33462692129200905,
+              "no_speech_prob": 0.030390143394470215,
+              "compression_ratio": 1.1224489795918366
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785737285.m4a": {
+      "index": 13,
+      "epoch": 1785737285,
+      "sha256": "9dab729093cf89eaf6cb8acb8277972e9aca6945dfd0a9534a1fd13dc853fe91",
+      "passes": {
+        "original": {
+          "text": "Great. Cap, keep an eye out.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Great. Cap, keep an eye out.",
+              "avg_logprob": -0.5450816551844279,
+              "no_speech_prob": 0.07396256178617477,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Great. Cap, keep an eye out.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Great.",
+              "avg_logprob": -0.6085909519876752,
+              "no_speech_prob": 0.04128927364945412,
+              "compression_ratio": 0.7777777777777778
+            },
+            {
+              "start": 1.0,
+              "end": 4.0,
+              "text": " Cap, keep an eye out.",
+              "avg_logprob": -0.6085909519876752,
+              "no_speech_prob": 0.04128927364945412,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "Great. Cap, keep an eye out.",
+          "prompt": "Thank you. You If you see a lifted, older Chevy truck like a 2000, that's probably our guy from last night, just so you're aware.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Great. Cap, keep an eye out.",
+              "avg_logprob": -0.5503313442071279,
+              "no_speech_prob": 0.025341639295220375,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785737292.m4a": {
+      "index": 14,
+      "epoch": 1785737292,
+      "sha256": "9dbc30225b8da6a6933f9dc6928ae3dac8453de621d34862989aab6e83bc49e3",
+      "passes": {
+        "original": {
+          "text": "Sorry, trying to get four drunk people to be quiet enough for somebody to write a statement is difficult. Does somebody want to give me a 21 to give me an update on where we're at?",
+          "prompt": null,
+          "duration_seconds": 13.952,
+          "token_limit": 136,
+          "token_count": 46,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.32,
+              "text": " Sorry, trying to get four drunk people to be quiet enough for somebody to write a statement",
+              "avg_logprob": -0.24573020732149164,
+              "no_speech_prob": 0.013570412993431091,
+              "compression_ratio": 1.3533834586466165
+            },
+            {
+              "start": 6.32,
+              "end": 8.120000000000001,
+              "text": " is difficult.",
+              "avg_logprob": -0.24573020732149164,
+              "no_speech_prob": 0.013570412993431091,
+              "compression_ratio": 1.3533834586466165
+            },
+            {
+              "start": 8.120000000000001,
+              "end": 13.6,
+              "text": " Does somebody want to give me a 21 to give me an update on where we're at?",
+              "avg_logprob": -0.24573020732149164,
+              "no_speech_prob": 0.013570412993431091,
+              "compression_ratio": 1.3533834586466165
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, trying to get four drunk people to be quiet enough for somebody to write a statement is difficult. Um, does somebody want to give me a 21 to give me an update on where we're at?",
+          "prompt": null,
+          "duration_seconds": 13.952,
+          "token_limit": 136,
+          "token_count": 48,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.34,
+              "text": " Sorry, trying to get four drunk people to be quiet enough for somebody to write a statement",
+              "avg_logprob": -0.24941601072038924,
+              "no_speech_prob": 0.022209273651242256,
+              "compression_ratio": 1.362962962962963
+            },
+            {
+              "start": 6.34,
+              "end": 7.34,
+              "text": " is difficult.",
+              "avg_logprob": -0.24941601072038924,
+              "no_speech_prob": 0.022209273651242256,
+              "compression_ratio": 1.362962962962963
+            },
+            {
+              "start": 7.34,
+              "end": 13.620000000000001,
+              "text": " Um, does somebody want to give me a 21 to give me an update on where we're at?",
+              "avg_logprob": -0.24941601072038924,
+              "no_speech_prob": 0.022209273651242256,
+              "compression_ratio": 1.362962962962963
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, trying to get four drunk people to be quiet enough for somebody to write a statement is difficult. Does somebody want to give me a 21 to give me an update on where we're at?",
+          "prompt": "You If you see a lifted, older Chevy truck like a 2000, that's probably our guy from last night, just so you're aware. Great. Cap, keep an eye out.",
+          "duration_seconds": 13.952,
+          "token_limit": 136,
+          "token_count": 44,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " Sorry, trying to get four drunk people to be quiet enough for somebody to write a statement is difficult.",
+              "avg_logprob": -0.1536214404635959,
+              "no_speech_prob": 0.00361676886677742,
+              "compression_ratio": 1.3533834586466165
+            },
+            {
+              "start": 8.0,
+              "end": 14.0,
+              "text": " Does somebody want to give me a 21 to give me an update on where we're at?",
+              "avg_logprob": -0.1536214404635959,
+              "no_speech_prob": 0.00361676886677742,
+              "compression_ratio": 1.3533834586466165
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785737311.m4a": {
+      "index": 15,
+      "epoch": 1785737311,
+      "sha256": "8659494ac0ce25934d9e030d2a0f746c7b6b41453017c71fb88b0e0d25a4b8d3",
+      "passes": {
+        "original": {
+          "text": "Just that we haven't been able to locate them.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Just that we haven't been able to locate them.",
+              "avg_logprob": -0.33226746533598217,
+              "no_speech_prob": 0.013521251268684864,
+              "compression_ratio": 0.8846153846153846
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Uh, just that we didn't have to locate him.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Uh, just that we didn't have to locate him.",
+              "avg_logprob": -0.4483705759048462,
+              "no_speech_prob": 0.020224224776029587,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "context": {
+          "text": "Just that we haven't been able to locate them.",
+          "prompt": "If you see a lifted, older Chevy truck like a 2000, that's probably our guy from last night, just so you're aware. Great. Cap, keep an eye out. Sorry, trying to get four drunk people to be quiet enough for somebody to write a statement is difficult. Does somebody want to give me a 21 to give me an update on where we're at?",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Just that we haven't been able to locate them.",
+              "avg_logprob": -0.26189052207129343,
+              "no_speech_prob": 0.006421846337616444,
+              "compression_ratio": 0.8846153846153846
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785737316.m4a": {
+      "index": 16,
+      "epoch": 1785737316,
+      "sha256": "a6122622c12e11659febc30498dbc1bb2ff783812007398cc91f7b414da01f4d",
+      "passes": {
+        "original": {
+          "text": "Okay, we've checked. I assume we've checked pretty much everywhere around here that we can check.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Okay, we've checked. I assume we've checked pretty much everywhere around here that we can check.",
+              "avg_logprob": -0.3298112228512764,
+              "no_speech_prob": 0.012046167626976967,
+              "compression_ratio": 1.1686746987951808
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, we've checked. I assume we've checked pretty much everywhere around here that we can check.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.48,
+              "text": " Okay, we've checked. I assume we've checked pretty much everywhere around here that we can check.",
+              "avg_logprob": -0.324814610183239,
+              "no_speech_prob": 0.007891456596553326,
+              "compression_ratio": 1.1686746987951808
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay, we've checked. I assume we've checked pretty much everywhere around here that we can check.",
+          "prompt": "Great. Cap, keep an eye out. Sorry, trying to get four drunk people to be quiet enough for somebody to write a statement is difficult. Does somebody want to give me a 21 to give me an update on where we're at? Just that we haven't been able to locate them.",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Okay, we've checked. I assume we've checked pretty much everywhere around here that we can check.",
+              "avg_logprob": -0.24518879999717078,
+              "no_speech_prob": 0.0025226010475307703,
+              "compression_ratio": 1.1686746987951808
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785737322.m4a": {
+      "index": 17,
+      "epoch": 1785737322,
+      "sha256": "18a1c8ffe03852da7025c33d310ac67799e840dcea079524776df8faaf2d5f0a",
+      "passes": {
+        "original": {
+          "text": "Pleasure.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Pleasure.",
+              "avg_logprob": -0.7709726691246033,
+              "no_speech_prob": 0.11759759485721588,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Pleasure. Thank you.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7656090706586838,
+              "no_speech_prob": 0.08552560955286026,
+              "compression_ratio": 0.96875
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Pleasure.",
+              "avg_logprob": -0.7656090706586838,
+              "no_speech_prob": 0.08552560955286026,
+              "compression_ratio": 0.96875
+            },
+            {
+              "start": 2.0,
+              "end": 2.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.7656090706586838,
+              "no_speech_prob": 0.08552560955286026,
+              "compression_ratio": 0.96875
+            }
+          ]
+        },
+        "context": {
+          "text": "That's right.",
+          "prompt": "Sorry, trying to get four drunk people to be quiet enough for somebody to write a statement is difficult. Does somebody want to give me a 21 to give me an update on where we're at? Just that we haven't been able to locate them. Okay, we've checked. I assume we've checked pretty much everywhere around here that we can check.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " That's right.",
+              "avg_logprob": -0.7120791843959263,
+              "no_speech_prob": 0.05548402667045593,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785737326.m4a": {
+      "index": 18,
+      "epoch": 1785737326,
+      "sha256": "a2fcfb0e882851b16d2165b3d14e46493b06390366e3de5ff9dbdf471ee5df83",
+      "passes": {
+        "original": {
+          "text": "Okay, did one of us get in contact with Pleasant Grove to go check some of these areas or these hotels?",
+          "prompt": null,
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.64,
+              "text": " Okay, did one of us get in contact with Pleasant Grove to go check some of",
+              "avg_logprob": -0.2935798370412418,
+              "no_speech_prob": 0.006081332452595234,
+              "compression_ratio": 1.1444444444444444
+            },
+            {
+              "start": 5.64,
+              "end": 10.92,
+              "text": " these areas or these hotels?",
+              "avg_logprob": -0.2935798370412418,
+              "no_speech_prob": 0.006081332452595234,
+              "compression_ratio": 1.1444444444444444
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, did one of us get in contact with Pleasant Grove to go check some of these areas or the hotel?",
+          "prompt": null,
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " Okay, did one of us get in contact with Pleasant Grove to go check some of these areas or the hotel?",
+              "avg_logprob": -0.2898728045133444,
+              "no_speech_prob": 0.004872348625212908,
+              "compression_ratio": 1.098901098901099
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay, did one of us get in contact with Pleasant Grove to go check some of these areas or the hotel?",
+          "prompt": "Just that we haven't been able to locate them. Okay, we've checked. I assume we've checked pretty much everywhere around here that we can check. Pleasure.",
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.88,
+              "text": " Okay, did one of us get in contact with Pleasant Grove to go check some of these areas or the hotel?",
+              "avg_logprob": -0.20364449860957953,
+              "no_speech_prob": 0.0004534306935966015,
+              "compression_ratio": 1.098901098901099
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785737337.m4a": {
+      "index": 19,
+      "epoch": 1785737337,
+      "sha256": "dafc28dcb1eeb8cff9d0e0fbbcb4b296a307a35a8c747efac4eccd55b71f6d5e",
+      "passes": {
+        "original": {
+          "text": "now yet I asked you which like do you have a specific one or something or give me just how to check all of them",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.92,
+              "text": " now yet I asked you which like do you have a specific one or something or give",
+              "avg_logprob": -0.32188427448272705,
+              "no_speech_prob": 0.01890820451080799,
+              "compression_ratio": 1.2333333333333334
+            },
+            {
+              "start": 4.92,
+              "end": 8.16,
+              "text": " me just how to check all of them",
+              "avg_logprob": -0.32188427448272705,
+              "no_speech_prob": 0.01890820451080799,
+              "compression_ratio": 1.2333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "And yet I asked you, like, do you have a specific one or something, or do you, I mean, just how to check all of them?",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.24,
+              "text": " And yet I asked you, like, do you have a specific one or something, or do you, I mean, just",
+              "avg_logprob": -0.42245215338629644,
+              "no_speech_prob": 0.007703030481934547,
+              "compression_ratio": 1.1818181818181819
+            },
+            {
+              "start": 5.24,
+              "end": 6.24,
+              "text": " how to check all of them?",
+              "avg_logprob": -0.42245215338629644,
+              "no_speech_prob": 0.007703030481934547,
+              "compression_ratio": 1.1818181818181819
+            }
+          ]
+        },
+        "context": {
+          "text": "Now, yet I asked you, like, do you have a specific one or something, or do you have me to just have them check all of them?",
+          "prompt": "Okay, we've checked. I assume we've checked pretty much everywhere around here that we can check. Pleasure. Okay, did one of us get in contact with Pleasant Grove to go check some of these areas or these hotels?",
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Now, yet I asked you, like, do you have a specific one or something, or do you have me to just have them check all of them?",
+              "avg_logprob": -0.3961843150002616,
+              "no_speech_prob": 0.001212102361023426,
+              "compression_ratio": 1.2551020408163265
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785737345.m4a": {
+      "index": 20,
+      "epoch": 1785737345,
+      "sha256": "34bef69f631ccf87a8be89abfb197e3ea981dd968b3c16cdc6cb1ffdd09986ca",
+      "passes": {
+        "original": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.8271049771990094,
+              "no_speech_prob": 0.7828761339187622,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7895901799201965,
+              "no_speech_prob": 0.518893301486969,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "you",
+          "prompt": "Pleasure. Okay, did one of us get in contact with Pleasant Grove to go check some of these areas or these hotels? now yet I asked you which like do you have a specific one or something or give me just how to check all of them",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.06,
+              "text": " you",
+              "avg_logprob": -0.5810328125953674,
+              "no_speech_prob": 0.45658424496650696,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      }
+    }
+  }
+}
