@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-05",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1785949010.m4a": {
+      "index": 21,
+      "epoch": 1785949010,
+      "sha256": "2ca3519178913f236d446b94a6f48f1a8f4e45dd26167c42e547dc896a9e8774",
+      "passes": {
+        "original": {
+          "text": "I'll meet you there.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll meet you there.",
+              "avg_logprob": -0.6661078135172526,
+              "no_speech_prob": 0.05158980190753937,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Which way?",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Which way?",
+              "avg_logprob": -1.0092345873514812,
+              "no_speech_prob": 0.026797641068696976,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll meet you there.",
+          "prompt": "I'm ready any time. What are you doing? I'm hungry. All right, we go now.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll meet you there.",
+              "avg_logprob": -0.5650424427456326,
+              "no_speech_prob": 0.03800766542553902,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785949013.m4a": {
+      "index": 22,
+      "epoch": 1785949013,
+      "sha256": "7dbc406c41ab0fd0e42604eea31145be63763d1365200bf17cf2ebbe29db4dbf",
+      "passes": {
+        "original": {
+          "text": "Sweet, okay, we'll meet you there.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " Sweet, okay, we'll meet you there.",
+              "avg_logprob": -0.7112582280085638,
+              "no_speech_prob": 0.09549136459827423,
+              "compression_ratio": 0.8292682926829268
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sweet. OK. We'll meet you there.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Sweet.",
+              "avg_logprob": -0.42795170054716225,
+              "no_speech_prob": 0.052589062601327896,
+              "compression_ratio": 0.8421052631578947
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " OK.",
+              "avg_logprob": -0.42795170054716225,
+              "no_speech_prob": 0.052589062601327896,
+              "compression_ratio": 0.8421052631578947
+            },
+            {
+              "start": 2.0,
+              "end": 2.36,
+              "text": " We'll meet you there.",
+              "avg_logprob": -0.42795170054716225,
+              "no_speech_prob": 0.052589062601327896,
+              "compression_ratio": 0.8421052631578947
+            }
+          ]
+        },
+        "context": {
+          "text": "Sweet, okay, we'll meet you there.",
+          "prompt": "What are you doing? I'm hungry. All right, we go now. I'll meet you there.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sweet, okay, we'll meet you there.",
+              "avg_logprob": -0.3894479733247023,
+              "no_speech_prob": 0.03886739909648895,
+              "compression_ratio": 0.8292682926829268
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785949025.m4a": {
+      "index": 23,
+      "epoch": 1785949025,
+      "sha256": "652d64b6ab80521791ccb26632a132f14a57334a053a06cc2ef37ffa14547153",
+      "passes": {
+        "original": {
+          "text": "We're going to Houston's",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " We're going to Houston's",
+              "avg_logprob": -0.3377762370639377,
+              "no_speech_prob": 0.014644320122897625,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We're going to Houston",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " We're going to Houston",
+              "avg_logprob": -0.4315635897219181,
+              "no_speech_prob": 0.014749998226761818,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "We're going to Houston's.",
+          "prompt": "All right, we go now. I'll meet you there. Sweet, okay, we'll meet you there.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " We're going to Houston's.",
+              "avg_logprob": -0.3497715353965759,
+              "no_speech_prob": 0.011523544788360596,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785949038.m4a": {
+      "index": 24,
+      "epoch": 1785949038,
+      "sha256": "149b9689e4257f2f10990fa753c5aa10801e95ded83c58029fa836516ae3692c",
+      "passes": {
+        "original": {
+          "text": "Yes.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yes.",
+              "avg_logprob": -0.8249855041503906,
+              "no_speech_prob": 0.12778441607952118,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yes.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yes.",
+              "avg_logprob": -0.730527687072754,
+              "no_speech_prob": 0.13476765155792236,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "just",
+          "prompt": "I'll meet you there. Sweet, okay, we'll meet you there. We're going to Houston's",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " just",
+              "avg_logprob": -0.9406173527240753,
+              "no_speech_prob": 0.11883285641670227,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785949473.m4a": {
+      "index": 25,
+      "epoch": 1785949473,
+      "sha256": "c72c353983bff7a5de640d0c8037f573cad59b2d1787d720b8f2e88794d462a8",
+      "passes": {
+        "original": {
+          "text": "Micaiah, are you coming to Houston Hot?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " Micaiah, are you coming to Houston Hot?",
+              "avg_logprob": -0.6139483366693769,
+              "no_speech_prob": 0.10349523276090622,
+              "compression_ratio": 0.8666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Look, are you coming to Houston hot?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " Look, are you coming to Houston hot?",
+              "avg_logprob": -0.6706544657548269,
+              "no_speech_prob": 0.10952740162611008,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "Micaiah, are you coming to Houston Hot?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " Micaiah, are you coming to Houston Hot?",
+              "avg_logprob": -0.6139483366693769,
+              "no_speech_prob": 0.10349523276090622,
+              "compression_ratio": 0.8666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785949478.m4a": {
+      "index": 26,
+      "epoch": 1785949478,
+      "sha256": "6eaa50831a349702d02f2946a88bbb53b0c74eec4ef09654122046b6da1e1091",
+      "passes": {
+        "original": {
+          "text": "Yeah, I'm on stage three right now.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, I'm on stage three right now.",
+              "avg_logprob": -0.3510544483478253,
+              "no_speech_prob": 0.01788337342441082,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, I'm on stage three right now.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, I'm on stage three right now.",
+              "avg_logprob": -0.3207143728549664,
+              "no_speech_prob": 0.021061312407255173,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I'm on stage three right now.",
+          "prompt": "Micaiah, are you coming to Houston Hot?",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, I'm on stage three right now.",
+              "avg_logprob": -0.29288883392627424,
+              "no_speech_prob": 0.0019683525897562504,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785949482.m4a": {
+      "index": 27,
+      "epoch": 1785949482,
+      "sha256": "80fa1a15757b5c195ab9501c6219d9455b7727fd5986d712607bb2dcd53a1752",
+      "passes": {
+        "original": {
+          "text": "I have your location.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have your location.",
+              "avg_logprob": -0.36566784232854843,
+              "no_speech_prob": 0.014608033001422882,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I have your location.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have your location.",
+              "avg_logprob": -0.35826173052191734,
+              "no_speech_prob": 0.026182997971773148,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "I have your location.",
+          "prompt": "Micaiah, are you coming to Houston Hot? Yeah, I'm on stage three right now.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have your location.",
+              "avg_logprob": -0.28045443817973137,
+              "no_speech_prob": 0.0016403781482949853,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785949493.m4a": {
+      "index": 28,
+      "epoch": 1785949493,
+      "sha256": "f9cff2e50d44c5a34175d81b101e63d06963ab175206dbb3856d7d7879b0ace3",
+      "passes": {
+        "original": {
+          "text": "We're just finishing a traffic stop and we'll be headed your guys' way.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " We're just finishing a traffic stop and we'll be headed your guys' way.",
+              "avg_logprob": -0.23013991639018058,
+              "no_speech_prob": 0.007230088580399752,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We're just finishing a traffic stop and we'll be headed your guys' way.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " We're just finishing a traffic stop and we'll be headed your guys' way.",
+              "avg_logprob": -0.27079532444477084,
+              "no_speech_prob": 0.020043708384037018,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "We're just finishing a traffic stop and we'll be headed your guys' way.",
+          "prompt": "Micaiah, are you coming to Houston Hot? Yeah, I'm on stage three right now. I have your location.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " We're just finishing a traffic stop and we'll be headed your guys' way.",
+              "avg_logprob": -0.1880297563970089,
+              "no_speech_prob": 0.0004487185215111822,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785949508.m4a": {
+      "index": 29,
+      "epoch": 1785949508,
+      "sha256": "099752f7373cbc04d5ae0e0a53e40247969069d41a0497418869b7009269ee1d",
+      "passes": {
+        "original": {
+          "text": "Cappy, do you want us to wait?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Cappy, do you want us to wait?",
+              "avg_logprob": -0.5363426025097187,
+              "no_speech_prob": 0.012281733565032482,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Do you want us to wait?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " Do you want us to wait?",
+              "avg_logprob": -0.5305345058441162,
+              "no_speech_prob": 0.014500084333121777,
+              "compression_ratio": 0.7931034482758621
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy, do you want us to wait?",
+          "prompt": "Yeah, I'm on stage three right now. I have your location. We're just finishing a traffic stop and we'll be headed your guys' way.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " Happy, do you want us to wait?",
+              "avg_logprob": -0.4667634765307109,
+              "no_speech_prob": 0.02886996604502201,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785949516.m4a": {
+      "index": 30,
+      "epoch": 1785949516,
+      "sha256": "7b4bc2ab28fff5d8fd7397c52238d8ad2490087e9bc43b8127566660e5708de0",
+      "passes": {
+        "original": {
+          "text": "Uh, only if you want to.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.6,
+              "text": " Uh, only if you want to.",
+              "avg_logprob": -0.6287927519191395,
+              "no_speech_prob": 0.033544715493917465,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Only if you want to.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.44,
+              "text": " Only if you want to.",
+              "avg_logprob": -0.510255389743381,
+              "no_speech_prob": 0.0157697144895792,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Uh, only if you want to.",
+          "prompt": "I have your location. We're just finishing a traffic stop and we'll be headed your guys' way. Cappy, do you want us to wait?",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.5,
+              "text": " Uh, only if you want to.",
+              "avg_logprob": -0.5036901885812933,
+              "no_speech_prob": 0.00470774807035923,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    }
+  }
+}
