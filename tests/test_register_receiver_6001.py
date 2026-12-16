@@ -2,6 +2,7 @@
 import sys
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -50,6 +51,24 @@ class ReceiverRegistrationTests(unittest.TestCase):
         self.assertEqual(archive["count"], 1)
         self.assertEqual(stats["metadata_only_omitted"], 1)
         self.assertEqual(stats["metadata_only"], 0)
+
+    @patch("register_receiver_6001.stored_audio", return_value=True)
+    def test_existing_verified_coverage_survives_recovered_audio(self, mock_storage):
+        day = "2026-09-17"
+        original = {"id": "existing-call", "epoch": 1789674470,
+                    "original_filename": "dcfems-6001-1789674470.m4a"}
+        note = "Full-day OpenMHz source inventory verified."
+        old = {"date": day, "talkgroup": 6001, "count": 1, "calls": [original],
+               "coverage": "complete", "coverage_note": note}
+        source = {"date": day, "talkgroup": 6001, "count": 1, "calls": [{
+            "id": "trunk-recorder:new-id", "epoch": 1789674473,
+            "original_filename": "dcfems-6001-1789674473.m4a",
+            "source_audio_present": True}]}
+        archive, stats = merge(source, old, f"openmhz-afpd-car-to-car-{day}")
+        self.assertEqual(archive["coverage"], "complete")
+        self.assertEqual(archive["coverage_note"], note)
+        self.assertIn("receiver_coverage_note", archive)
+        self.assertEqual(stats["new_verified"], 1)
 
 if __name__ == "__main__":
     unittest.main()

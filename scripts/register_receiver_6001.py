@@ -84,10 +84,11 @@ def merge(src, old, folder):
         if not re.fullmatch(r'[\w.-]{1,150}', c['id']):
             raise ValueError('Invalid editor clip ID')
     a = {**(old or src), 'schema_version':1, 'system':'dcfems', 'talkgroup':6001, 'count':len(calls), 'source_call_count':max(src.get('source_call_count') or 0,(old or {}).get('source_call_count') or 0,len(calls)),
-         'calls':calls,'coverage': 'complete' if old and old.get('coverage')=='complete' and not stats['new_verified']+stats['metadata_only'] else 'unknown',
-         'coverage_note':'Imported Trunk Recorder metadata; archive coverage is not independently verified. Previously archived audio and transcripts preserved.',
+         'calls':calls,'coverage': (old or {}).get('coverage', 'unknown'),
+         'receiver_coverage_note':'Supplemental Trunk Recorder metadata does not independently establish complete reception. Prior OpenMHz inventory coverage remains unchanged.',
          'enableTranscription':(old or {}).get('enableTranscription',False)}
     if not old:
+        a['coverage_note'] = 'Receiver-only archive; full-day OpenMHz inventory coverage is not independently verified.'
         a['collection'] = {'method':'Trunk Recorder archive import','verified_r2_audio_count':stats['new_verified']}
     return a, stats
 
