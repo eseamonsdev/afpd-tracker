@@ -56,6 +56,7 @@ jobs:
     outputs:
       matrix: ${{ steps.request.outputs.matrix }}
       has_work: ${{ steps.request.outputs.has_work }}
+      max_parallel: ${{ steps.request.outputs.max_parallel }}
     steps:
     - uses: actions/checkout@v4
       with:
@@ -79,7 +80,7 @@ jobs:
     if: ${{ needs.request.outputs.has_work == 'true' }}
     strategy:
       fail-fast: false
-      max-parallel: 15
+      max-parallel: ${{ fromJSON(needs.request.outputs.max_parallel) }}
       matrix: ${{ fromJSON(needs.request.outputs.matrix) }}
     name: ${{ matrix.day }} / ${{ matrix.talkgroup }} / ${{ matrix.target_branch }}
     runs-on: ubuntu-latest
@@ -119,7 +120,7 @@ jobs:
         PYTHONPATH=scripts:tests python3 -m unittest
         test_radio_transcription test_radio_batch_checkpoints
         test_radio_available_audio test_radio_workflows
-        test_law2_radio_transcription
+        test_law2_radio_transcription test_receiver_transcription
     - uses: actions/cache@v4
       with:
         path: ${{ runner.temp }}/radio-models
@@ -153,7 +154,7 @@ jobs:
         PY'
       if: always()
     - name: Report saved transcription progress
-      run: "python3 - <<'PY'\nimport json, os\nfrom pathlib import Path\np=Path('transcription-work') / os.environ['TALKGROUP']\
+      run: "python3 - <<'PY'\nimport json, os\nfrom pathlib import Path\np=Path('transcription-work') / ('6001-receiver' if os.environ.get('SELECTION') == 'receiver_missing' else os.environ['TALKGROUP'])\
         \ / os.environ['DAY'] / 'status.json'\nmessage='No checkpoint yet; inspect the failed step.'\nif p.exists():\n d=json.loads(p.read_text())\n\
         \ message=f\"{d['date']} talkgroup {d['talkgroup']}: {d['three_pass_clips']}/{d['total_clips']} clips saved; {d['state']}.\
         \ Reconciliation remains separate.\"\nprint(message)\nwith open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write(message+'\\\

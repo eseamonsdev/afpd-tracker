@@ -18,6 +18,7 @@ import subprocess
 import time
 
 from radio_config import valid_branch, valid_talkgroup
+import receiver_transcription as receiver
 from r2_audio import client_and_bucket, read_verified, stored_audio
 from transcribe_afpd_radio import ROOT, SETTINGS, context_indices, load_archive, read, write
 
@@ -32,11 +33,12 @@ def radio_ids(call):
 def selected_indices(data, selection='all'):
     if selection == 'all':
         return [i for i, call in enumerate(data['calls']) if call.get('audio_status') != 'unavailable']
-    if selection == 'missing':
+    if selection in ('missing', receiver.SELECTION):
         return [i for i, call in enumerate(data['calls'])
                 if call.get('audio_status') != 'unavailable'
                 and call.get('validated') is not True
-                and not (isinstance(call.get('transcript'), str) and call['transcript'].strip())]
+                and not (isinstance(call.get('transcript'), str) and call['transcript'].strip())
+                and not (selection == receiver.SELECTION and isinstance(call.get('original_transcript'), str) and call['original_transcript'].strip())]
     if selection == 'dispatch_missing':
         if data['talkgroup'] != 5922:
             raise ValueError('Dispatch selection requires Law 2')
@@ -175,26 +177,41 @@ def run(args):
         raise ValueError('Checkpoint interval must be positive')
     valid_branch(args.target_branch)
     valid_talkgroup(args.talkgroup)
-    folder, data = load_archive(args.date, args.talkgroup, require_complete=False)
+    selection = getattr(args, 'selection', 'all')
+    signature = hashlib.sha256(SETTINGS.read_bytes()).hexdigest()
+    if selection == receiver.SELECTION:
+        if args.talkgroup != 6001:
+            raise ValueError('Receiver recovery is restricted to TG 6001')
+        folder, data, public = receiver.archive(ROOT, args.date)
+        directory = ROOT / 'transcription-work' / receiver.NAMESPACE / args.date
+        clips = receiver.prior_passes(ROOT, args.date, public, data, signature)
+        clips.update(restore(directory, data, signature))
+    else:
+        folder, data = load_archive(args.date, args.talkgroup, require_complete=False)
+        directory = ROOT / 'transcription-work' / str(args.talkgroup) / args.date
+        clips = restore(directory, data, signature)
     calls = data['calls']
     if data['count'] != len(calls):
         raise ValueError('Archive count mismatch')
-    signature = hashlib.sha256(SETTINGS.read_bytes()).hexdigest()
-    directory = ROOT / 'transcription-work' / str(args.talkgroup) / args.date
-    clips = restore(directory, data, signature)
-    selection = getattr(args, 'selection', 'all')
     targets = selected_indices(data, selection)
     print(f'SELECTION: {selection}; {len(targets)} target clips; full archive indices/context preserved.', flush=True)
     blocked = []
-    if selection in ('afpd_missing', 'dispatch_missing', 'missing'):
+    if selection in ('afpd_missing', 'dispatch_missing', 'missing', receiver.SELECTION):
         targets, blocked = available_targets(folder.name, data, targets, cfg, clips)
         print(f'AUDIO SELECTION: {len(targets)} available targets; {len(blocked)} pending unavailable target/context audio.', flush=True)
     if not targets or all(completed(clips.get(calls[i]["original_filename"], {})) for i in targets):
         print('All available selected clips already saved; no ASR required.', flush=True)
         return
+    if selection == receiver.SELECTION:
+        identity = {'date': args.date, 'talkgroup': 6001, 'records': [
+            {k: c[k] for k in ('original_filename', 'epoch', 'sha256')} for c in calls]}
+        identity_path = directory / 'archive-identity.json'
+        if identity_path.exists() and read(identity_path) != identity:
+            raise ValueError('Receiver archive order/identity changed since checkpoint')
+        write(identity_path, identity)
     # Count new work toward each checkpoint, excluding already saved targets.
     targets = [i for i in targets if not completed(clips.get(calls[i]['original_filename'], {}))]
-    batch_size = (min(args.batch_size, 100) if selection in ('dispatch_missing', 'missing')
+    batch_size = (min(args.batch_size, 100) if selection in ('dispatch_missing', 'missing', receiver.SELECTION)
                   else min(args.batch_size, 10) if selection == 'afpd_missing'
                   else args.batch_size)
     audio = Path(args.audio_dir).resolve()
@@ -291,7 +308,7 @@ def main():
     parser.add_argument('--date', required=True)
     parser.add_argument('--talkgroup', type=int, default=6001)
     parser.add_argument('--target-branch', default='staging')
-    parser.add_argument('--selection', choices=['all', 'afpd_missing', 'dispatch_missing', 'missing'], default='all')
+    parser.add_argument('--selection', choices=['all', 'afpd_missing', 'dispatch_missing', 'missing', receiver.SELECTION], default='all')
     parser.add_argument('--batch-size', type=int, default=200)
     parser.add_argument('--audio-dir', required=True)
     parser.add_argument('--model-dir', required=True)
