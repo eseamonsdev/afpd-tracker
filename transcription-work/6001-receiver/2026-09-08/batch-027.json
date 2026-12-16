@@ -1,0 +1,648 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-08",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1788907192.m4a": {
+      "index": 261,
+      "epoch": 1788907192,
+      "sha256": "801599744528d5456ada65ef1915f7ce8f37c6c6d6ac5274ad60eca15aa5186c",
+      "passes": {
+        "original": {
+          "text": "The little feasers building used to be a bank too. That's actually probably the address.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " The little feasers building used to be a bank too.",
+              "avg_logprob": -0.358956644932429,
+              "no_speech_prob": 0.022096902132034302,
+              "compression_ratio": 1.0731707317073171
+            },
+            {
+              "start": 5.0,
+              "end": 7.0,
+              "text": " That's actually probably the address.",
+              "avg_logprob": -0.358956644932429,
+              "no_speech_prob": 0.022096902132034302,
+              "compression_ratio": 1.0731707317073171
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The little feasers building used to be a bank too, and that's actually probably the address.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " The little feasers building used to be a bank too, and that's actually probably the address.",
+              "avg_logprob": -0.3893479108810425,
+              "no_speech_prob": 0.0148761086165905,
+              "compression_ratio": 1.108433734939759
+            }
+          ]
+        },
+        "context": {
+          "text": "The little feasers building used to be a bank too. That's actually probably the address.",
+          "prompt": "I mean it's the only bank over here. Okay, you check on Zions and I'll keep going. copy",
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " The little feasers building used to be a bank too. That's actually probably the address.",
+              "avg_logprob": -0.3836390660567717,
+              "no_speech_prob": 0.04698370397090912,
+              "compression_ratio": 1.0731707317073171
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788907200.m4a": {
+      "index": 262,
+      "epoch": 1788907200,
+      "sha256": "56ae8234bdae708c3da1790f7da0bde4450dbbc111e79b1f3f9b6560611997a1",
+      "passes": {
+        "original": {
+          "text": "Little fizzers looks like it's $6.50 each",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.28,
+              "text": " Little fizzers looks like it's $6.50 each",
+              "avg_logprob": -0.7882259599864483,
+              "no_speech_prob": 0.016920169815421104,
+              "compression_ratio": 0.8723404255319149
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Little fizzers looks like it's $6.50 each.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.6,
+              "text": " Little fizzers looks like it's $6.50 each.",
+              "avg_logprob": -0.7252960205078125,
+              "no_speech_prob": 0.011136096902191639,
+              "compression_ratio": 0.875
+            }
+          ]
+        },
+        "context": {
+          "text": "Little Feasers looks like it's $6.50",
+          "prompt": "Okay, you check on Zions and I'll keep going. copy The little feasers building used to be a bank too. That's actually probably the address.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.84,
+              "text": " Little Feasers looks like it's $6.50",
+              "avg_logprob": -0.6666090105261121,
+              "no_speech_prob": 0.003106687217950821,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788907209.m4a": {
+      "index": 263,
+      "epoch": 1788907209,
+      "sha256": "21a1c90456d56c83f2bd3d16cded04871efb0964b33abb92464f37928848fa35",
+      "passes": {
+        "original": {
+          "text": "Have you called him yet? Oh, I found it. Granite Credit Union.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Have you called him yet? Oh,",
+              "avg_logprob": -0.3653209561651403,
+              "no_speech_prob": 0.03147439658641815,
+              "compression_ratio": 0.8857142857142857
+            },
+            {
+              "start": 4.04,
+              "end": 8.040000000000001,
+              "text": " I found it. Granite Credit Union.",
+              "avg_logprob": -0.3653209561651403,
+              "no_speech_prob": 0.03147439658641815,
+              "compression_ratio": 0.8857142857142857
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Have you called him yet? Oh, I found it. Granite Credit Union.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Have you called him yet? Oh, I found it. Granite Credit Union.",
+              "avg_logprob": -0.5288785248994827,
+              "no_speech_prob": 0.0654560923576355,
+              "compression_ratio": 0.8857142857142857
+            }
+          ]
+        },
+        "context": {
+          "text": "Have you called him yet? Oh, 10-22 I found it. Granite Credit Union",
+          "prompt": "copy The little feasers building used to be a bank too. That's actually probably the address. Little fizzers looks like it's $6.50 each",
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Have you called him yet? Oh, 10-22 I found it. Granite Credit Union",
+              "avg_logprob": -0.3790131902152842,
+              "no_speech_prob": 0.06739713996648788,
+              "compression_ratio": 0.8933333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788907224.m4a": {
+      "index": 264,
+      "epoch": 1788907224,
+      "sha256": "4e7286cf18ffdc78a5c3232f25d62b1bca0d6d93a660e9163044bcb915e907bb",
+      "passes": {
+        "original": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.7710379064083099,
+              "no_speech_prob": 0.8875096440315247,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.6476703733205795,
+              "no_speech_prob": 0.8831006288528442,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "",
+          "prompt": "The little feasers building used to be a bank too. That's actually probably the address. Little fizzers looks like it's $6.50 each Have you called him yet? Oh, I found it. Granite Credit Union.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 0,
+          "token_cap_reached": false,
+          "segments": []
+        }
+      }
+    },
+    "dcfems-6001-1788907246.m4a": {
+      "index": 265,
+      "epoch": 1788907246,
+      "sha256": "555de7d299eaae2f40d1c61b069707006e2a4aed67e19c9da521152c88c69bbc",
+      "passes": {
+        "original": {
+          "text": "I don't think there's a bank to even open yet.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " I don't think there's a bank to even open yet.",
+              "avg_logprob": -0.5613788589835167,
+              "no_speech_prob": 0.08051765710115433,
+              "compression_ratio": 0.9387755102040817
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I don't think there's banks even open yet.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " I don't think there's banks even open yet.",
+              "avg_logprob": -0.610594630241394,
+              "no_speech_prob": 0.033583108335733414,
+              "compression_ratio": 0.8936170212765957
+            }
+          ]
+        },
+        "context": {
+          "text": "I don't think it's as big to even open yet.",
+          "prompt": "Little fizzers looks like it's $6.50 each Have you called him yet? Oh, I found it. Granite Credit Union. You",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " I don't think it's as big to even open yet.",
+              "avg_logprob": -0.4835614934563637,
+              "no_speech_prob": 0.02142910659313202,
+              "compression_ratio": 0.8775510204081632
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788907452.m4a": {
+      "index": 266,
+      "epoch": 1788907452,
+      "sha256": "c6a5297425e43a840ce9656fc6055095e22f41211b17c4386841d33835f7e2fb",
+      "passes": {
+        "original": {
+          "text": "Just for everybody's 10-14, there's a new bank that shares a building with the Rancho Market, and it will open on the 26th.",
+          "prompt": null,
+          "duration_seconds": 8.576,
+          "token_limit": 93,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " Just for everybody's 10-14, there's a new bank that shares a building with the Rancho Market, and it will open on the 26th.",
+              "avg_logprob": -0.23777760437556675,
+              "no_speech_prob": 0.011721896007657051,
+              "compression_ratio": 1.128440366972477
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Everybody's 10-14. There's a new bank that shares a building with the Rancho Market and it will open on the 26th.",
+          "prompt": null,
+          "duration_seconds": 8.576,
+          "token_limit": 93,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " Everybody's 10-14. There's a new bank that shares a building with the Rancho Market and it will open on the 26th.",
+              "avg_logprob": -0.32494601886719465,
+              "no_speech_prob": 0.02809215895831585,
+              "compression_ratio": 1.0865384615384615
+            }
+          ]
+        },
+        "context": {
+          "text": "Just for everybody's 10-14, there's a new bank that shares a building with the Rancho Market, and it will open on the 26th.",
+          "prompt": null,
+          "duration_seconds": 8.576,
+          "token_limit": 93,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " Just for everybody's 10-14, there's a new bank that shares a building with the Rancho Market, and it will open on the 26th.",
+              "avg_logprob": -0.23777760437556675,
+              "no_speech_prob": 0.011721896007657051,
+              "compression_ratio": 1.128440366972477
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788907711.m4a": {
+      "index": 267,
+      "epoch": 1788907711,
+      "sha256": "047165d40ea2fd653063f287638e3af3694de6b999453092dc91b34ee6564a2f",
+      "passes": {
+        "original": {
+          "text": "I want that scooter.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I want that scooter.",
+              "avg_logprob": -0.4074496693081326,
+              "no_speech_prob": 0.02242453768849373,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I want that scooter.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I want that scooter.",
+              "avg_logprob": -0.377271122402615,
+              "no_speech_prob": 0.02702055126428604,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "I want that scooter.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I want that scooter.",
+              "avg_logprob": -0.4074496693081326,
+              "no_speech_prob": 0.02242453768849373,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788908637.m4a": {
+      "index": 268,
+      "epoch": 1788908637,
+      "sha256": "d1f744c3096b3b87baa8fd9a67ecfa0e79f8d48acc5dfc16c72f326f49613203",
+      "passes": {
+        "original": {
+          "text": "I'd be able to come down Main Street.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'd be able to come down Main Street.",
+              "avg_logprob": -0.4441237724744357,
+              "no_speech_prob": 0.033352382481098175,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Have you ever come down main street?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Have you ever come down main street?",
+              "avg_logprob": -0.47083025628870184,
+              "no_speech_prob": 0.019528692588210106,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "I'd be able to come down Main Street.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'd be able to come down Main Street.",
+              "avg_logprob": -0.4441237724744357,
+              "no_speech_prob": 0.033352382481098175,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788908735.m4a": {
+      "index": 269,
+      "epoch": 1788908735,
+      "sha256": "643bf6689d462c7382dce05e6b1e755e3c8fde3b5f9147e4e7d4e809f4b95765",
+      "passes": {
+        "original": {
+          "text": "Hey, I got some cars on coming into Main Street that need a turn",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2600000000000002,
+              "text": " Hey, I got some cars on coming into Main Street that need a turn",
+              "avg_logprob": -0.39796190626091427,
+              "no_speech_prob": 0.014362727291882038,
+              "compression_ratio": 0.9552238805970149
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, I got some cars on coming in the main street that need a turn",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.3000000000000003,
+              "text": " Hey, I got some cars on coming in the main street that need a turn",
+              "avg_logprob": -0.35306112076106827,
+              "no_speech_prob": 0.014112649485468864,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, I got some cars on coming into Main Street that need a turn",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2600000000000002,
+              "text": " Hey, I got some cars on coming into Main Street that need a turn",
+              "avg_logprob": -0.39796190626091427,
+              "no_speech_prob": 0.014362727291882038,
+              "compression_ratio": 0.9552238805970149
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788909000.m4a": {
+      "index": 270,
+      "epoch": 1788909000,
+      "sha256": "c8e424e3ba275d03f97fae72ea3bf72e577803170741f5102f95b6de38b2096c",
+      "passes": {
+        "original": {
+          "text": "Jake, ask him what he wants to do with his car.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Jake, ask him what he wants to do with his car.",
+              "avg_logprob": -0.18310397397726774,
+              "no_speech_prob": 0.05048283934593201,
+              "compression_ratio": 0.8703703703703703
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Jake, ask him what he wants to do with his car.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Jake, ask him what he wants to do with his car.",
+              "avg_logprob": -0.18643907736986876,
+              "no_speech_prob": 0.03649134188890457,
+              "compression_ratio": 0.8703703703703703
+            }
+          ]
+        },
+        "context": {
+          "text": "Jake, ask him what he wants to do with his car.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Jake, ask him what he wants to do with his car.",
+              "avg_logprob": -0.18310397397726774,
+              "no_speech_prob": 0.05048283934593201,
+              "compression_ratio": 0.8703703703703703
+            }
+          ]
+        }
+      }
+    }
+  }
+}

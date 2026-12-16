@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-08",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1788901380.m4a": {
+      "index": 201,
+      "epoch": 1788901380,
+      "sha256": "7f4fc46037d0dd25906657d92f5ee2ad20e097ab7b9e3a708f490159d2b3965e",
+      "passes": {
+        "original": {
+          "text": "I'm on Pacific right now. I guess he's...",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm on Pacific right now.",
+              "avg_logprob": -0.4483508502735811,
+              "no_speech_prob": 0.15279777348041534,
+              "compression_ratio": 0.8367346938775511
+            },
+            {
+              "start": 3.0,
+              "end": 5.0,
+              "text": " I guess he's...",
+              "avg_logprob": -0.4483508502735811,
+              "no_speech_prob": 0.15279777348041534,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm on Pacific right now, I guess he's...",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " I'm on Pacific right now, I guess he's...",
+              "avg_logprob": -0.4927872578303019,
+              "no_speech_prob": 0.061153486371040344,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm on Pacific right now. I guess who's...",
+          "prompt": "What are we responding to? I'm sorry. My stuff kicked us out. Well, for our check, 841 West Main Street. Nailin and Dodge pickin' trucks bumped over, passed out, and blocked out on the traffic. Copy, we're at 100 east, 100 north.",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I'm on Pacific right now. I guess who's...",
+              "avg_logprob": -0.2617842793464661,
+              "no_speech_prob": 0.10942663252353668,
+              "compression_ratio": 0.84
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788901386.m4a": {
+      "index": 202,
+      "epoch": 1788901386,
+      "sha256": "5d38474c5824a336e2ad3ab7414081eb8041fa664f91e46039a839030ebcd973",
+      "passes": {
+        "original": {
+          "text": "or next to the on-ramp for the freeway.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.52,
+              "text": " or next to the on-ramp for the freeway.",
+              "avg_logprob": -0.4135246515274048,
+              "no_speech_prob": 0.03484456613659859,
+              "compression_ratio": 0.9069767441860465
+            }
+          ]
+        },
+        "filtered": {
+          "text": "or next to the on-ramp for the freeway.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.5600000000000005,
+              "text": " or next to the on-ramp for the freeway.",
+              "avg_logprob": -0.38147218227386476,
+              "no_speech_prob": 0.028997421264648438,
+              "compression_ratio": 0.9069767441860465
+            }
+          ]
+        },
+        "context": {
+          "text": "or next to the on-ramp for the freeway.",
+          "prompt": "Well, for our check, 841 West Main Street. Nailin and Dodge pickin' trucks bumped over, passed out, and blocked out on the traffic. Copy, we're at 100 east, 100 north. I'm on Pacific right now. I guess he's...",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.52,
+              "text": " or next to the on-ramp for the freeway.",
+              "avg_logprob": -0.4754477977752686,
+              "no_speech_prob": 0.041926510632038116,
+              "compression_ratio": 0.9069767441860465
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788901429.m4a": {
+      "index": 203,
+      "epoch": 1788901429,
+      "sha256": "8f77419b5e8ca6b0d997ee1485e6dc7c76978a06913f8ce0a7156ab300d1469f",
+      "passes": {
+        "original": {
+          "text": "Hey whoever's closest go ahead and run code to enter quick",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.48,
+              "text": " Hey whoever's closest go ahead and run code to enter quick",
+              "avg_logprob": -0.36572084824244183,
+              "no_speech_prob": 0.011430800892412663,
+              "compression_ratio": 0.9354838709677419
+            }
+          ]
+        },
+        "filtered": {
+          "text": "hey whoever's closest go ahead and run code to enter quick",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.48,
+              "text": " hey whoever's closest go ahead and run code to enter quick",
+              "avg_logprob": -0.3828189531962077,
+              "no_speech_prob": 0.005745279602706432,
+              "compression_ratio": 0.9830508474576272
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey whoever's closest, go ahead and run code to enter quick.",
+          "prompt": "Copy, we're at 100 east, 100 north. I'm on Pacific right now. I guess he's... or next to the on-ramp for the freeway.",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.48,
+              "text": " Hey whoever's closest, go ahead and run code to enter quick.",
+              "avg_logprob": -0.2658170531777775,
+              "no_speech_prob": 0.003249680157750845,
+              "compression_ratio": 0.9090909090909091
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788901435.m4a": {
+      "index": 204,
+      "epoch": 1788901435,
+      "sha256": "4bfc1a228f419077608297ca54396d8c8ee5830b4cd7d7b219e65cf971c3d922",
+      "passes": {
+        "original": {
+          "text": "Copy, I'll get there.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, I'll get there.",
+              "avg_logprob": -0.4470051795244217,
+              "no_speech_prob": 0.11212890595197678,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy, I'll get there.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, I'll get there.",
+              "avg_logprob": -0.4676430344581604,
+              "no_speech_prob": 0.09281318634748459,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "copy I'll get there",
+          "prompt": "I'm on Pacific right now. I guess he's... or next to the on-ramp for the freeway. Hey whoever's closest go ahead and run code to enter quick",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.8000000000000003,
+              "text": " copy I'll get there",
+              "avg_logprob": -0.4873756617307663,
+              "no_speech_prob": 0.039633769541978836,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788901448.m4a": {
+      "index": 205,
+      "epoch": 1788901448,
+      "sha256": "fc8c5e5c09e69a50af52d46dbd871b87d745d5128b019acdefc28596be6c9a08",
+      "passes": {
+        "original": {
+          "text": "Somewhere",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Somewhere",
+              "avg_logprob": -0.574187770485878,
+              "no_speech_prob": 0.13373780250549316,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Somewhere.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Somewhere.",
+              "avg_logprob": -0.6291108131408691,
+              "no_speech_prob": 0.05358859896659851,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Somewhere.",
+          "prompt": "Hey whoever's closest go ahead and run code to enter quick Copy, I'll get there.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Somewhere.",
+              "avg_logprob": -0.5689309120178223,
+              "no_speech_prob": 0.010684311389923096,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788901502.m4a": {
+      "index": 206,
+      "epoch": 1788901502,
+      "sha256": "921ec648c4c7d11e8f298daa268023d08d3118c170a3d2b384eb873ed8d1618b",
+      "passes": {
+        "original": {
+          "text": "Silver or white Dodge Ram.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Silver or white Dodge Ram.",
+              "avg_logprob": -0.590396351284451,
+              "no_speech_prob": 0.08812909573316574,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Silver or white Dodge Ram.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Silver or white Dodge Ram.",
+              "avg_logprob": -0.47708331214057076,
+              "no_speech_prob": 0.046401381492614746,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "Silver or white Dodge Ram",
+          "prompt": "Somewhere",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " Silver or white Dodge Ram",
+              "avg_logprob": -0.4616039916872978,
+              "no_speech_prob": 0.06589479744434357,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788901505.m4a": {
+      "index": 207,
+      "epoch": 1788901505,
+      "sha256": "387395a6373c347998b4a3d5f7df051878de7302143ce085e2918c006d71e3c8",
+      "passes": {
+        "original": {
+          "text": "Copy. Do we know which direction?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Do we know which direction?",
+              "avg_logprob": -0.36042793230576947,
+              "no_speech_prob": 0.007624215446412563,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. Do we know which direction?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Do we know which direction?",
+              "avg_logprob": -0.4005199670791626,
+              "no_speech_prob": 0.0077964309602975845,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy. Do we know which direction?",
+          "prompt": "Somewhere Silver or white Dodge Ram.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Do we know which direction?",
+              "avg_logprob": -0.2997573939236728,
+              "no_speech_prob": 0.007780148182064295,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788901511.m4a": {
+      "index": 208,
+      "epoch": 1788901511,
+      "sha256": "d24cbbb34c8ece6e83212d77889c01d8846a381ec557ab1fb740bcaa92f0f141",
+      "passes": {
+        "original": {
+          "text": "Says eastbound lane",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Says eastbound lane",
+              "avg_logprob": -0.40030541590281893,
+              "no_speech_prob": 0.0806177482008934,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It says eastbound lanes",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It says eastbound lanes",
+              "avg_logprob": -0.30694132298231125,
+              "no_speech_prob": 0.014776640571653843,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "It says eastbound lane.",
+          "prompt": "Silver or white Dodge Ram. Copy. Do we know which direction?",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It says eastbound lane.",
+              "avg_logprob": -0.3816606468624539,
+              "no_speech_prob": 0.012263153679668903,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788901515.m4a": {
+      "index": 209,
+      "epoch": 1788901515,
+      "sha256": "5277974b1d1c49b4c67d5af25022d231102bea1e72476aa37cbd4411d21c8e0d",
+      "passes": {
+        "original": {
+          "text": "Drop it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Drop it.",
+              "avg_logprob": -0.6713007390499115,
+              "no_speech_prob": 0.03685892000794411,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Drop it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Drop it.",
+              "avg_logprob": -0.6626990437507629,
+              "no_speech_prob": 0.03275642544031143,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Drop it.",
+          "prompt": "Silver or white Dodge Ram. Copy. Do we know which direction? Says eastbound lane",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.88,
+              "text": " Drop it.",
+              "avg_logprob": -0.5058174331982931,
+              "no_speech_prob": 0.008174763061106205,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788901520.m4a": {
+      "index": 210,
+      "epoch": 1788901520,
+      "sha256": "696d72097a04732a8acf8a2284e0cd47066acf24881fdfac32d16e5be1f42c5d",
+      "passes": {
+        "original": {
+          "text": "Subscribe to 2nd from the left",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Subscribe to 2nd from the left",
+              "avg_logprob": -0.6163945376873017,
+              "no_speech_prob": 0.03502122685313225,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "filtered": {
+          "text": "describe this second from the left",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.04,
+              "text": " describe this second from the left",
+              "avg_logprob": -0.5967751608954536,
+              "no_speech_prob": 0.01416029967367649,
+              "compression_ratio": 0.8292682926829268
+            }
+          ]
+        },
+        "context": {
+          "text": "Subscribe to the second from the left.",
+          "prompt": "Copy. Do we know which direction? Says eastbound lane Drop it.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Subscribe to the second from the left.",
+              "avg_logprob": -0.44999886642802844,
+              "no_speech_prob": 0.0076248785480856895,
+              "compression_ratio": 0.9047619047619048
+            }
+          ]
+        }
+      }
+    }
+  }
+}
