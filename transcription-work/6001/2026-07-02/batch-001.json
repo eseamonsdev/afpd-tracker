@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-02",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1782972375.m4a": {
+      "index": 1,
+      "epoch": 1782972375,
+      "sha256": "4120a3ff21aed1b61e4a97d52c1570e2fe2f8b72867c197966db06577cd53f1d",
+      "passes": {
+        "original": {
+          "text": "Hey, is that my mom of one of your hosts?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, is that my mom of one of your hosts?",
+              "avg_logprob": -0.5731022914250692,
+              "no_speech_prob": 0.08198699355125427,
+              "compression_ratio": 0.8913043478260869
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, is that my mom of one of your own?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, is that my mom of one of your own?",
+              "avg_logprob": -0.565314785639445,
+              "no_speech_prob": 0.047391340136528015,
+              "compression_ratio": 0.8863636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, is that my mom of one of your hosts?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, is that my mom of one of your hosts?",
+              "avg_logprob": -0.5731022914250692,
+              "no_speech_prob": 0.08198699355125427,
+              "compression_ratio": 0.8913043478260869
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782972382.m4a": {
+      "index": 2,
+      "epoch": 1782972382,
+      "sha256": "9644ed0ddb8f351753aa6134f82733a5bbd10a7eb97f3da2af13c3c6d0db3410",
+      "passes": {
+        "original": {
+          "text": "It's one of the moms, I think it's one that I talked to over the phone.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.76,
+              "text": " It's one of the moms, I think it's one that I talked to over the phone.",
+              "avg_logprob": -0.3165847503620645,
+              "no_speech_prob": 0.023977775126695633,
+              "compression_ratio": 1.0923076923076922
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's one of the mounds. I think it's one that I talked to over the phone.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.76,
+              "text": " It's one of the mounds. I think it's one that I talked to over the phone.",
+              "avg_logprob": -0.3383365211387475,
+              "no_speech_prob": 0.011921142227947712,
+              "compression_ratio": 1.0895522388059702
+            }
+          ]
+        },
+        "context": {
+          "text": "It's one of the moms, I think it's the one that I talked to over the phone.",
+          "prompt": "Hey, is that my mom of one of your hosts?",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.72,
+              "text": " It's one of the moms, I think it's the one that I talked to over the phone.",
+              "avg_logprob": -0.25402243807911873,
+              "no_speech_prob": 0.0035218156408518553,
+              "compression_ratio": 1.0869565217391304
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782972402.m4a": {
+      "index": 3,
+      "epoch": 1782972402,
+      "sha256": "6e31d33503cbdd633bcc8cc3c0efb349d825421b9a5b611418277c5b6ce42472",
+      "passes": {
+        "original": {
+          "text": "Are you waiting for candy spears?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Are you waiting for candy spears?",
+              "avg_logprob": -0.6098434567451477,
+              "no_speech_prob": 0.006288445554673672,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Are you waiting for candy spears?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Are you waiting for candy spears?",
+              "avg_logprob": -0.7069486498832702,
+              "no_speech_prob": 0.009141492657363415,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "Are you waiting for candy spears?",
+          "prompt": "Hey, is that my mom of one of your hosts? It's one of the moms, I think it's one that I talked to over the phone.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Are you waiting for candy spears?",
+              "avg_logprob": -0.516903305053711,
+              "no_speech_prob": 0.006510727107524872,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782972408.m4a": {
+      "index": 4,
+      "epoch": 1782972408,
+      "sha256": "bc95db8e259b2d3226961e7027c262dd879d62ae55ff723d34a99f7be848ec22",
+      "passes": {
+        "original": {
+          "text": "There are some little girl names that I can't remember to do, so I have no idea.",
+          "prompt": null,
+          "duration_seconds": 8.576,
+          "token_limit": 93,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " There are some little girl names that I can't remember to do, so I have no idea.",
+              "avg_logprob": -0.40881986462551617,
+              "no_speech_prob": 0.17116716504096985,
+              "compression_ratio": 1.0389610389610389
+            }
+          ]
+        },
+        "filtered": {
+          "text": "There's little girl names that I can't remember to do, so I have no idea.",
+          "prompt": null,
+          "duration_seconds": 8.576,
+          "token_limit": 93,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " There's little girl names that I can't remember to do, so I have no idea.",
+              "avg_logprob": -0.46851670471104706,
+              "no_speech_prob": 0.1990157812833786,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "There are some little girl names that I can't remember to do, so I have no idea.",
+          "prompt": "Hey, is that my mom of one of your hosts? It's one of the moms, I think it's one that I talked to over the phone. Are you waiting for candy spears?",
+          "duration_seconds": 8.576,
+          "token_limit": 93,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " There are some little girl names that I can't remember to do, so I have no idea.",
+              "avg_logprob": -0.34868320433989813,
+              "no_speech_prob": 0.03564777597784996,
+              "compression_ratio": 1.0389610389610389
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782972423.m4a": {
+      "index": 5,
+      "epoch": 1782972423,
+      "sha256": "8a9fac6ed2bd4b449d3f3e221f9bb10b0a0565551ece8c9db253b9e402da7854",
+      "passes": {
+        "original": {
+          "text": "Well I'll just explain everything to them and let you know.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.04,
+              "text": " Well I'll just explain everything to them and let you know.",
+              "avg_logprob": -0.2556261979043484,
+              "no_speech_prob": 0.01884460262954235,
+              "compression_ratio": 0.9076923076923077
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Well, I'll just explain everything to them and let you know.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.08,
+              "text": " Well, I'll just explain everything to them and let you know.",
+              "avg_logprob": -0.2641461316276999,
+              "no_speech_prob": 0.004871048033237457,
+              "compression_ratio": 0.8955223880597015
+            }
+          ]
+        },
+        "context": {
+          "text": "Well, I'll just explain everything to them and let you know.",
+          "prompt": "It's one of the moms, I think it's one that I talked to over the phone. Are you waiting for candy spears? There are some little girl names that I can't remember to do, so I have no idea.",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.04,
+              "text": " Well, I'll just explain everything to them and let you know.",
+              "avg_logprob": -0.19455469355863683,
+              "no_speech_prob": 0.0056253778748214245,
+              "compression_ratio": 0.8955223880597015
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782972711.m4a": {
+      "index": 6,
+      "epoch": 1782972711,
+      "sha256": "f63283861377711329a64f63eda5b05db00f23c91be836c729978081108503de",
+      "passes": {
+        "original": {
+          "text": "Anybody free?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Anybody free?",
+              "avg_logprob": -0.4151481219700405,
+              "no_speech_prob": 0.029616704210639,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Anybody free?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Anybody free?",
+              "avg_logprob": -0.5027189765657697,
+              "no_speech_prob": 0.020759334787726402,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "Anybody free?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Anybody free?",
+              "avg_logprob": -0.4151481219700405,
+              "no_speech_prob": 0.029616704210639,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782972717.m4a": {
+      "index": 7,
+      "epoch": 1782972717,
+      "sha256": "eb6941d50d7b096818bf6a817c0f734ad4cb10e293bdd820f7cfc82b7ba49895",
+      "passes": {
+        "original": {
+          "text": "Yeah, go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yeah, go ahead.",
+              "avg_logprob": -0.63352470099926,
+              "no_speech_prob": 0.037153225392103195,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yeah, go ahead.",
+              "avg_logprob": -0.5072683691978455,
+              "no_speech_prob": 0.036959752440452576,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, go ahead.",
+          "prompt": "Anybody free?",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yeah, go ahead.",
+              "avg_logprob": -0.5545849874615669,
+              "no_speech_prob": 0.006821490358561277,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782972721.m4a": {
+      "index": 8,
+      "epoch": 1782972721,
+      "sha256": "7cc31a48e4b1b71e81b99b9bef09c34b96e4972bbf52fb16cb15ec7fa76ae8ba",
+      "passes": {
+        "original": {
+          "text": "I got a good car here at Speedway it's just leaving right now so if we get a stop she's on the back",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.38,
+              "text": " I got a good car here at Speedway it's just leaving right now so if we get a",
+              "avg_logprob": -0.25115476648012797,
+              "no_speech_prob": 0.06591285765171051,
+              "compression_ratio": 1.1123595505617978
+            },
+            {
+              "start": 4.38,
+              "end": 7.44,
+              "text": " stop she's on the back",
+              "avg_logprob": -0.25115476648012797,
+              "no_speech_prob": 0.06591285765171051,
+              "compression_ratio": 1.1123595505617978
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I got a good car here at Speedway it's just leaving right now so if we get a stop she's on the back",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " I got a good car here at Speedway it's just leaving right now so if we get a",
+              "avg_logprob": -0.2879374951124191,
+              "no_speech_prob": 0.038084059953689575,
+              "compression_ratio": 1.1123595505617978
+            },
+            {
+              "start": 4.4,
+              "end": 7.44,
+              "text": " stop she's on the back",
+              "avg_logprob": -0.2879374951124191,
+              "no_speech_prob": 0.038084059953689575,
+              "compression_ratio": 1.1123595505617978
+            }
+          ]
+        },
+        "context": {
+          "text": "I got a good car here at Speedway. It's just leaving right now so if we get a stop she's on the back.",
+          "prompt": "Anybody free? Yeah, go ahead.",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " I got a good car here at Speedway. It's just leaving right now so if we get a stop",
+              "avg_logprob": -0.24007255490869284,
+              "no_speech_prob": 0.01024418231099844,
+              "compression_ratio": 1.0978260869565217
+            },
+            {
+              "start": 4.64,
+              "end": 7.44,
+              "text": " she's on the back.",
+              "avg_logprob": -0.24007255490869284,
+              "no_speech_prob": 0.01024418231099844,
+              "compression_ratio": 1.0978260869565217
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782972728.m4a": {
+      "index": 9,
+      "epoch": 1782972728,
+      "sha256": "1527a94f2f8257ea10657e7477c641c31816c4368a40c424102a3ea805e319a8",
+      "passes": {
+        "original": {
+          "text": "Couple.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Couple.",
+              "avg_logprob": -1.092663009961446,
+              "no_speech_prob": 0.15904878079891205,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye-bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.8503836904253278,
+              "no_speech_prob": 0.12180723994970322,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Oh",
+          "prompt": "Anybody free? Yeah, go ahead. I got a good car here at Speedway it's just leaving right now so if we get a stop she's on the back",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Oh",
+              "avg_logprob": -0.9586833715438843,
+              "no_speech_prob": 0.12443007528781891,
+              "compression_ratio": 0.2
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782972854.m4a": {
+      "index": 10,
+      "epoch": 1782972854,
+      "sha256": "b5b7e8447cbc41537c79e6ce4ff3461858a292245e334e308bb7c60fc13ac14a",
+      "passes": {
+        "original": {
+          "text": "We're north on I-15 right now. We're trying to stop at a note from Canada. I think he knows we're tailing him so",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.54,
+              "text": " We're north on I-15 right now. We're trying to stop at a note from Canada. I think he knows we're tailing him so",
+              "avg_logprob": -0.45640559056225943,
+              "no_speech_prob": 0.12606346607208252,
+              "compression_ratio": 1.1428571428571428
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We're north when I took care. We're trying to stop it in Nelson, Canada. I think he knows we're telling himself.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " We're north when I took care. We're trying to stop it in Nelson, Canada.",
+              "avg_logprob": -0.6784737904866537,
+              "no_speech_prob": 0.13113339245319366,
+              "compression_ratio": 1.1546391752577319
+            },
+            {
+              "start": 4.0,
+              "end": 6.0,
+              "text": " I think he knows we're telling himself.",
+              "avg_logprob": -0.6784737904866537,
+              "no_speech_prob": 0.13113339245319366,
+              "compression_ratio": 1.1546391752577319
+            }
+          ]
+        },
+        "context": {
+          "text": "We're north on I-15 right now. We're trying to stop at a note from Canada. I think he knows we're tailing him so",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.54,
+              "text": " We're north on I-15 right now. We're trying to stop at a note from Canada. I think he knows we're tailing him so",
+              "avg_logprob": -0.45640559056225943,
+              "no_speech_prob": 0.12606346607208252,
+              "compression_ratio": 1.1428571428571428
+            }
+          ]
+        }
+      }
+    }
+  }
+}
