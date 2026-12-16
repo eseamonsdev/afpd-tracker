@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1797404316.m4a": {
+      "index": 1301,
+      "epoch": 1797404316,
+      "sha256": "c96db1590fd32cec44f1b642b387fc1998b3d104b7a05c5dfdf47eb4a806e56a",
+      "passes": {
+        "original": {
+          "text": "Twenty eight will be zero zero one to the X-ray mic.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.88,
+              "text": " Twenty eight will be zero zero one to the X-ray mic.",
+              "avg_logprob": -0.5494069492115694,
+              "no_speech_prob": 0.02249818667769432,
+              "compression_ratio": 0.9454545454545454
+            }
+          ]
+        },
+        "filtered": {
+          "text": "28 will be 0-0-1 to the X-ray mic.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 28 will be 0-0-1 to the X-ray mic.",
+              "avg_logprob": -0.5665598445468478,
+              "no_speech_prob": 0.011784873902797699,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "context": {
+          "text": "28 will be 0-1 to the X-ray mic.",
+          "prompt": "I do think. We're at 380 North 530 East. I was one vehicle occupied twice. Go for it.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.88,
+              "text": " 28 will be 0-1 to the X-ray mic.",
+              "avg_logprob": -0.5851960927248001,
+              "no_speech_prob": 0.007561351638287306,
+              "compression_ratio": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797404323.m4a": {
+      "index": 1302,
+      "epoch": 1797404323,
+      "sha256": "9a70e434dc5cfaad039119809bacf462bbe91a779431eb22cce784517b182d63",
+      "passes": {
+        "original": {
+          "text": "Crap.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Crap.",
+              "avg_logprob": -1.0235352317492168,
+              "no_speech_prob": 0.21676471829414368,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye.",
+              "avg_logprob": -0.7452843189239502,
+              "no_speech_prob": 0.09227186441421509,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Crap.",
+          "prompt": "We're at 380 North 530 East. I was one vehicle occupied twice. Go for it. Twenty eight will be zero zero one to the X-ray mic.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Crap.",
+              "avg_logprob": -0.8685358365376791,
+              "no_speech_prob": 0.15275810658931732,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  }
+}
