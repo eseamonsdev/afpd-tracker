@@ -1,0 +1,47 @@
+name: Repair TG 6001 archive numbering on staging
+on:
+  push:
+    branches: [staging]
+    paths: [.github/workflows/repair-receiver-6001-numbering.yml]
+permissions:
+  contents: write
+concurrency:
+  group: repair-receiver-6001-numbering
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preserve verified recordings and remap stable references
+        run: |
+          python3 scripts/repair_receiver_6001_numbering.py
+          python3 -m unittest discover -s tests -p test_register_receiver_6001.py
+          npm ci --no-audit --no-fund
+          make build
+          node --test tests/*.test.js
+      - name: Commit only the affected staging records and derived pages
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/records/openmhz/openmhz-afpd-car-to-car-2026-09-{17..30}/calls.json
+          git add public/records/openmhz/index.json public/records/openmhz/officer-association-evidence.csv public/records/openmhz/officer-associations.json public/records/openmhz/afpd-radio-officer-ids.csv
+          git add public/records/openmhz/openmhz-afpd-car-to-car-2026-09-14/afpd-car-to-car-transcript-2026-09-14.txt public/records/openmhz/openmhz-afpd-car-to-car-2026-09-18/afpd-car-to-car-transcript-2026-09-18.txt
+          git add public/police-radio/excerpts/2026-09-14-vehicle-suspicions-driver-identity/index.html public/police-radio-resources/index.html
+          git add public/officers/{dennis-r-mcclellan,kyle-b-pitt,mckay-a-valadez,ronald-j-bibeau}/index.html
+          git add data/officer-association-evidence.json data/voice-profiles/{bryce-tholl,ronald-j-bibeau}.json
+          git add records-pending-review/receiver-6001-{registration-summary,clip-number-mapping}.json
+          git diff --cached --check
+          git diff --cached --stat
+          git commit -m 'Keep unavailable imports off existing days and remap verified clip numbers'
+          git push origin HEAD:staging

@@ -2,7 +2,9 @@
 """Register verified receiver archive calls in the staging editor's JSON index.
 
 Preserve existing IDs, transcripts, validation, and audio references. Missing
-audio stays unavailable; an ambiguous canonical filename is not duplicated.
+audio stays unavailable on newly added days; existing days retain their
+original unavailable calls without inserting new metadata-only entries. An
+ambiguous canonical filename is not duplicated.
 """
 import collections
 import datetime
@@ -66,7 +68,11 @@ def merge(src, old, folder):
         ok = stored_audio(c, folder)
         n['audio_downloaded'] = ok
         if not ok:
+            if old is not None:
+                stats['metadata_only_omitted'] += 1
+                continue
             n['audio_status'] = 'unavailable'
+            n['playback_url'] = '/records/openmhz/place-holder-audio.m4a'
             stats['metadata_only'] += 1
         else:
             stats['new_verified'] += 1
@@ -116,7 +122,7 @@ def main(root=Path.cwd()):
         day+=datetime.timedelta(days=1)
     # No clip is silently lost; counts reflect the verified recovery plan.
     assert totals['old']==7169, totals
-    assert totals['new_verified']==22296 and totals['metadata_only']==405 and totals['withheld']==1, totals
+    assert totals['new_verified']==22296 and totals['metadata_only']==0 and totals['metadata_only_omitted']==405 and totals['withheld']==1, totals
     index['days']=sorted(entries.values(),key=lambda e:e['date'],reverse=True)
     index_path.write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n')
     report=root/'records-pending-review/receiver-6001-registration-summary.json'
