@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-26",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1785118092.m4a": {
+      "index": 161,
+      "epoch": 1785118092,
+      "sha256": "d2e88f43e67df470367fd0874a69db3983c60ea0f4f251f4689b0bc9a99ce9e3",
+      "passes": {
+        "original": {
+          "text": "How about a regular drink like Coke or something?",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " How about a regular drink like Coke or something?",
+              "avg_logprob": -0.3255074941194974,
+              "no_speech_prob": 0.03545220196247101,
+              "compression_ratio": 0.8909090909090909
+            }
+          ]
+        },
+        "filtered": {
+          "text": "How about a regular drink like Coke or something?",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " How about a regular drink like Coke or something?",
+              "avg_logprob": -0.30930879482856166,
+              "no_speech_prob": 0.04349334537982941,
+              "compression_ratio": 0.8909090909090909
+            }
+          ]
+        },
+        "context": {
+          "text": "How about a regular drink like Coke or something?",
+          "prompt": "So I will do a quick Macy's run and then pick up some more meat and then we'll kind of go from there Are you guys at the drinks? Do you want to drink drinks or soda or what? Ginger ale sounds good, but I mean...",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " How about a regular drink like Coke or something?",
+              "avg_logprob": -0.27737672512347883,
+              "no_speech_prob": 0.00498545216396451,
+              "compression_ratio": 0.8909090909090909
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785118106.m4a": {
+      "index": 162,
+      "epoch": 1785118106,
+      "sha256": "6a57a784031400e415a41c4f0a293416d102449297e88349897f7e455cde6f84",
+      "passes": {
+        "original": {
+          "text": "Call me a tenner. 12.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Call me a tenner.",
+              "avg_logprob": -0.7339288087991568,
+              "no_speech_prob": 0.12607231736183167,
+              "compression_ratio": 0.7241379310344828
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " 12.",
+              "avg_logprob": -0.7339288087991568,
+              "no_speech_prob": 0.12607231736183167,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So call me 10 or 12.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " So call me 10 or 12.",
+              "avg_logprob": -0.7700239062309265,
+              "no_speech_prob": 0.0708627849817276,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "So call me a tenner.",
+          "prompt": "Are you guys at the drinks? Do you want to drink drinks or soda or what? Ginger ale sounds good, but I mean... How about a regular drink like Coke or something?",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " So call me a tenner.",
+              "avg_logprob": -0.865073025226593,
+              "no_speech_prob": 0.026652518659830093,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785118111.m4a": {
+      "index": 163,
+      "epoch": 1785118111,
+      "sha256": "f9b21dd0246156e989bead30fc5194b1cfb12f16737978313b63545ae23666be",
+      "passes": {
+        "original": {
+          "text": "I'm going to drink flies, thanks.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm going to drink flies, thanks.",
+              "avg_logprob": -0.5914020389318466,
+              "no_speech_prob": 0.02789079211652279,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm going to drink flies, thanks.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm going to drink flies, thanks.",
+              "avg_logprob": -0.55021004875501,
+              "no_speech_prob": 0.014157629571855068,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm going to drink flies, thanks.",
+          "prompt": "Ginger ale sounds good, but I mean... How about a regular drink like Coke or something? Call me a tenner. 12.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm going to drink flies, thanks.",
+              "avg_logprob": -0.5692645808060964,
+              "no_speech_prob": 0.013449646532535553,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785119871.m4a": {
+      "index": 164,
+      "epoch": 1785119871,
+      "sha256": "e3e8f066f6e8726ecf70ce282c2588b3822718b3a277a69ce254c41742763418",
+      "passes": {
+        "original": {
+          "text": "Sorry Bryce, I'm a funny one.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry Bryce, I'm a funny one.",
+              "avg_logprob": -0.5458070238431295,
+              "no_speech_prob": 0.03227446973323822,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, Bryce. I'm 21.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, Bryce. I'm 21.",
+              "avg_logprob": -0.5736120722510598,
+              "no_speech_prob": 0.01080950815230608,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry Bryce, I'm a funny one.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry Bryce, I'm a funny one.",
+              "avg_logprob": -0.5458070238431295,
+              "no_speech_prob": 0.03227446973323822,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785119879.m4a": {
+      "index": 165,
+      "epoch": 1785119879,
+      "sha256": "21607ed7e84df887d1ea4df57bc636fa6d6b5333fb65164729d4eeaa7e8b1b8f",
+      "passes": {
+        "original": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.8144932687282562,
+              "no_speech_prob": 0.8860421180725098,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.6476703733205795,
+              "no_speech_prob": 0.8831006288528442,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry Bryce, I'm a funny one.",
+          "prompt": "Sorry Bryce, I'm a funny one.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry Bryce, I'm a funny one.",
+              "avg_logprob": -0.5262704789638519,
+              "no_speech_prob": 0.7815340161323547,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785119976.m4a": {
+      "index": 166,
+      "epoch": 1785119976,
+      "sha256": "c2ea8620ff1cc233661e8b41628aef765e1cc3339814ddebf5be72eccd944be6",
+      "passes": {
+        "original": {
+          "text": "Thank you for your attention.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you for your attention.",
+              "avg_logprob": -0.6930870480007596,
+              "no_speech_prob": 0.11535558849573135,
+              "compression_ratio": 0.8529411764705882
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. You're welcome. Thank you.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.6836662853465361,
+              "no_speech_prob": 0.05479006469249725,
+              "compression_ratio": 0.9736842105263158
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " You're welcome.",
+              "avg_logprob": -0.6836662853465361,
+              "no_speech_prob": 0.05479006469249725,
+              "compression_ratio": 0.9736842105263158
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.6836662853465361,
+              "no_speech_prob": 0.05479006469249725,
+              "compression_ratio": 0.9736842105263158
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you for your attention.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you for your attention.",
+              "avg_logprob": -0.6930870480007596,
+              "no_speech_prob": 0.11535558849573135,
+              "compression_ratio": 0.8529411764705882
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785119984.m4a": {
+      "index": 167,
+      "epoch": 1785119984,
+      "sha256": "1e5fccac49d485115a0ee7ebb2eaf0a43dc3abb9e3df7d5708a2f7e3306a06c1",
+      "passes": {
+        "original": {
+          "text": "Can I?",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Can I?",
+              "avg_logprob": -0.9231643875439962,
+              "no_speech_prob": 0.0352540984749794,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "10-9.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-9.",
+              "avg_logprob": -0.9108424186706543,
+              "no_speech_prob": 0.03341078385710716,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Can I?",
+          "prompt": "Thank you for your attention.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Can I?",
+              "avg_logprob": -0.6078735987345377,
+              "no_speech_prob": 0.081778384745121,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785119987.m4a": {
+      "index": 168,
+      "epoch": 1785119987,
+      "sha256": "03c8fac41de73fadabd3794b22c4ffe78185492c205c68b771bf3ddceafcf5f1",
+      "passes": {
+        "original": {
+          "text": "I just thought you were drinking the fridge.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I just thought you were drinking the fridge.",
+              "avg_logprob": -0.46245628595352173,
+              "no_speech_prob": 0.12678968906402588,
+              "compression_ratio": 0.8627450980392157
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I just had your drinks in the fridge.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I just had your drinks in the fridge.",
+              "avg_logprob": -0.4356742774446805,
+              "no_speech_prob": 0.24160097539424896,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "context": {
+          "text": "I just thought you were drinking the fridge.",
+          "prompt": "Thank you for your attention. Can I?",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I just thought you were drinking the fridge.",
+              "avg_logprob": -0.43759730209906894,
+              "no_speech_prob": 0.050693731755018234,
+              "compression_ratio": 0.8627450980392157
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785119993.m4a": {
+      "index": 169,
+      "epoch": 1785119993,
+      "sha256": "311de0467185977099d8ff2d46213d392a1285290364819517d05b2286d7aeb0",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.5867992838223776,
+              "no_speech_prob": 0.0016512852162122726,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.5334473649660746,
+              "no_speech_prob": 0.0016222003614529967,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you.",
+          "prompt": "Thank you for your attention. Can I? I just thought you were drinking the fridge.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.4355735083421071,
+              "no_speech_prob": 0.008691420778632164,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785128933.m4a": {
+      "index": 170,
+      "epoch": 1785128933,
+      "sha256": "5facbacc73f00568e374f2068ec3fcb8642e5f4028237c00c8773c69016fa1f3",
+      "passes": {
+        "original": {
+          "text": "Are you on the phone with him, Canadais?",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Are you on the phone with him, Canadais?",
+              "avg_logprob": -0.4869680915560041,
+              "no_speech_prob": 0.037996936589479446,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Are you on the phone with him, Canadais?",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Are you on the phone with him, Canadais?",
+              "avg_logprob": -0.6411319885935102,
+              "no_speech_prob": 0.04997488856315613,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "Are you on the phone with him, Canadais?",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Are you on the phone with him, Canadais?",
+              "avg_logprob": -0.4869680915560041,
+              "no_speech_prob": 0.037996936589479446,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        }
+      }
+    }
+  }
+}
