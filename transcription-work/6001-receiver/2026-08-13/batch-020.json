@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-13",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1786641442.m4a": {
+      "index": 191,
+      "epoch": 1786641442,
+      "sha256": "07aa1699239a1305c33a17e28ea1a867b9486cbd12c695a74b61e31debae523a",
+      "passes": {
+        "original": {
+          "text": "He just sat in the parking lot for a while. He just went mobile. I'm trying to catch up.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " He just sat in the parking lot for a while. He just went mobile.",
+              "avg_logprob": -0.2479823316846575,
+              "no_speech_prob": 0.01166719663888216,
+              "compression_ratio": 1.1
+            },
+            {
+              "start": 4.0,
+              "end": 6.0,
+              "text": " I'm trying to catch up.",
+              "avg_logprob": -0.2479823316846575,
+              "no_speech_prob": 0.01166719663888216,
+              "compression_ratio": 1.1
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Uh, he just sat in the parking lot for a while. He just went mobile. I'm trying to catch up.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Uh, he just sat in the parking lot for a while. He just went mobile. I'm trying to catch up.",
+              "avg_logprob": -0.29572572878428866,
+              "no_speech_prob": 0.016504749655723572,
+              "compression_ratio": 1.0823529411764705
+            }
+          ]
+        },
+        "context": {
+          "text": "He just sat in the parking lot for a while. He just went mobile. I'm trying to catch up.",
+          "prompt": "Oh you're fine. Alright, I'm north of Barnes and Northwell. I don't know if that went through. I'm north of Barnes and Noble.",
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " He just sat in the parking lot for a while. He just went mobile. I'm trying to catch up.",
+              "avg_logprob": -0.20137265897714174,
+              "no_speech_prob": 0.0013990018051117659,
+              "compression_ratio": 1.1
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786641454.m4a": {
+      "index": 192,
+      "epoch": 1786641454,
+      "sha256": "71810df5408ddbcaa7b1d30dec544a16a4a828652717ad4870002af4c73c55db",
+      "passes": {
+        "original": {
+          "text": "He is eastbound on Grassland Drive, passing Chili's.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " He is eastbound on Grassland Drive, passing Chili's.",
+              "avg_logprob": -0.4887254722416401,
+              "no_speech_prob": 0.006807736121118069,
+              "compression_ratio": 0.9122807017543859
+            }
+          ]
+        },
+        "filtered": {
+          "text": "He is eastbound on Grassland Drive passing Chili's.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " He is eastbound on Grassland Drive passing Chili's.",
+              "avg_logprob": -0.3900936245918274,
+              "no_speech_prob": 0.004968154244124889,
+              "compression_ratio": 0.9107142857142857
+            }
+          ]
+        },
+        "context": {
+          "text": "He is eastbound on Grassland Drive, passing Chili's.",
+          "prompt": "Alright, I'm north of Barnes and Northwell. I don't know if that went through. I'm north of Barnes and Noble. He just sat in the parking lot for a while. He just went mobile. I'm trying to catch up.",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.26,
+              "text": " He is eastbound on Grassland Drive, passing Chili's.",
+              "avg_logprob": -0.37838188000023365,
+              "no_speech_prob": 0.03744283691048622,
+              "compression_ratio": 0.9122807017543859
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786641460.m4a": {
+      "index": 193,
+      "epoch": 1786641460,
+      "sha256": "9c038387dc818649f973c962e39c9d4aba92fd8108b5a6eb178b65d0d7850658",
+      "passes": {
+        "original": {
+          "text": "Yeah, you just passed me.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Yeah, you just passed me.",
+              "avg_logprob": -0.3573925495147705,
+              "no_speech_prob": 0.1335194706916809,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, you just passed me.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Yeah, you just passed me.",
+              "avg_logprob": -0.37617992162704467,
+              "no_speech_prob": 0.1112329289317131,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, he just passed me.",
+          "prompt": "I don't know if that went through. I'm north of Barnes and Noble. He just sat in the parking lot for a while. He just went mobile. I'm trying to catch up. He is eastbound on Grassland Drive, passing Chili's.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Yeah, he just passed me.",
+              "avg_logprob": -0.27996186912059784,
+              "no_speech_prob": 0.04177699610590935,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786641469.m4a": {
+      "index": 194,
+      "epoch": 1786641469,
+      "sha256": "f14bbecb0a9ff327395be81f3d80b34a33c6b04789daa25d39d75bb8b4643ee0",
+      "passes": {
+        "original": {
+          "text": "I don't know what he's doing, I'm going to try and get a stop sign.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.12,
+              "text": " I don't know what he's doing, I'm going to try and get a stop sign.",
+              "avg_logprob": -0.42617437891338183,
+              "no_speech_prob": 0.045080456882715225,
+              "compression_ratio": 0.9852941176470589
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I don't know what he's doing. I'm going to try to get stuff on it.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I don't know what he's doing. I'm going to try to get stuff on it.",
+              "avg_logprob": -0.38607772277749103,
+              "no_speech_prob": 0.053219594061374664,
+              "compression_ratio": 0.9850746268656716
+            }
+          ]
+        },
+        "context": {
+          "text": "I don't know what he's doing. I'm going to try to get a stop sign.",
+          "prompt": "He just sat in the parking lot for a while. He just went mobile. I'm trying to catch up. He is eastbound on Grassland Drive, passing Chili's. Yeah, you just passed me.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I don't know what he's doing. I'm going to try to get a stop sign.",
+              "avg_logprob": -0.3337627804797629,
+              "no_speech_prob": 0.024897171184420586,
+              "compression_ratio": 0.9850746268656716
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786641473.m4a": {
+      "index": 195,
+      "epoch": 1786641473,
+      "sha256": "61bc1ec00ca89d61f90c3be25ee9be27bf0800f0550ca836252892f9d4b3df55",
+      "passes": {
+        "original": {
+          "text": "He's going to get on to the state.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He's going to get on to the state.",
+              "avg_logprob": -0.44375745149759144,
+              "no_speech_prob": 0.08859383314847946,
+              "compression_ratio": 0.8717948717948718
+            }
+          ]
+        },
+        "filtered": {
+          "text": "He's going to get on to a state.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He's going to get on to a state.",
+              "avg_logprob": -0.5334507685441238,
+              "no_speech_prob": 0.10047228634357452,
+              "compression_ratio": 0.8648648648648649
+            }
+          ]
+        },
+        "context": {
+          "text": "He's going to get on to the state.",
+          "prompt": "He is eastbound on Grassland Drive, passing Chili's. Yeah, you just passed me. I don't know what he's doing, I'm going to try and get a stop sign.",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He's going to get on to the state.",
+              "avg_logprob": -0.3380155838452853,
+              "no_speech_prob": 0.018864182755351067,
+              "compression_ratio": 0.8717948717948718
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786641491.m4a": {
+      "index": 196,
+      "epoch": 1786641491,
+      "sha256": "82b787c519d13dde86fc059f8ae7c21dfa426309b4c0af33a4fc3072a977d792",
+      "passes": {
+        "original": {
+          "text": "What is the one you saw wearing a ball cap?",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " What is the one you saw wearing a ball cap?",
+              "avg_logprob": -0.34057352585451944,
+              "no_speech_prob": 0.08197808265686035,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "filtered": {
+          "text": "What is the one you saw wearing a ball cap?",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " What is the one you saw wearing a ball cap?",
+              "avg_logprob": -0.4444985474858965,
+              "no_speech_prob": 0.08726022392511368,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "context": {
+          "text": "What is the one you saw wearing a ball cap?",
+          "prompt": "Yeah, you just passed me. I don't know what he's doing, I'm going to try and get a stop sign. He's going to get on to the state.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " What is the one you saw wearing a ball cap?",
+              "avg_logprob": -0.3174865884440286,
+              "no_speech_prob": 0.10606242716312408,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786641685.m4a": {
+      "index": 197,
+      "epoch": 1786641685,
+      "sha256": "fd74252695efb32086c189319069cd43d5c8f39d7e77244607a2e849317fba7f",
+      "passes": {
+        "original": {
+          "text": "Dang it. It was just a door dasher waiting on a dash, so I was totally wrong.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.5,
+              "text": " Dang it. It was just a door dasher waiting on a dash, so I was totally wrong.",
+              "avg_logprob": -0.4079358386993408,
+              "no_speech_prob": 0.012879472225904465,
+              "compression_ratio": 1.0266666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Dang it. I'm just a door dasher waiting on a dash. So I was totally wrong.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.4,
+              "text": " Dang it. I'm just a door dasher waiting on a dash. So I was totally wrong.",
+              "avg_logprob": -0.40217033386230466,
+              "no_speech_prob": 0.0053251697681844234,
+              "compression_ratio": 0.9736842105263158
+            }
+          ]
+        },
+        "context": {
+          "text": "Dang it. It was just a door dasher waiting on a dash, so I was totally wrong.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.5,
+              "text": " Dang it. It was just a door dasher waiting on a dash, so I was totally wrong.",
+              "avg_logprob": -0.4079358386993408,
+              "no_speech_prob": 0.012879472225904465,
+              "compression_ratio": 1.0266666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786641697.m4a": {
+      "index": 198,
+      "epoch": 1786641697,
+      "sha256": "f464e1d26b560e1eaf187227eaa048b4e5a9539a651ab8ae5227c4c13f8eab4e",
+      "passes": {
+        "original": {
+          "text": "Typical healthy.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Typical healthy.",
+              "avg_logprob": -0.6883308291435242,
+              "no_speech_prob": 0.040395040065050125,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's just a little healthy.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " It's just a little healthy.",
+              "avg_logprob": -0.5735577821731568,
+              "no_speech_prob": 0.010165823623538017,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "Typical healthy.",
+          "prompt": "Dang it. It was just a door dasher waiting on a dash, so I was totally wrong.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Typical healthy.",
+              "avg_logprob": -0.5573746065298716,
+              "no_speech_prob": 0.01560878660529852,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786641704.m4a": {
+      "index": 199,
+      "epoch": 1786641704,
+      "sha256": "5a6a74e84c6db7ccfa918e3c19407e1548122dafb964db6e13466509a842aac3",
+      "passes": {
+        "original": {
+          "text": "Link, I think we pulled your stats all the way to Door Dasher.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.32,
+              "text": " Link, I think we pulled your stats all the way to Door Dasher.",
+              "avg_logprob": -0.6913023873379356,
+              "no_speech_prob": 0.03565657138824463,
+              "compression_ratio": 0.9253731343283582
+            }
+          ]
+        },
+        "filtered": {
+          "text": "With, I think you can put your stats all the way toward Asher.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.32,
+              "text": " With, I think you can put your stats all the way toward Asher.",
+              "avg_logprob": -0.6707048855329815,
+              "no_speech_prob": 0.04830567166209221,
+              "compression_ratio": 0.9393939393939394
+            }
+          ]
+        },
+        "context": {
+          "text": "Link, I think we pulled your stats all the way to the door dasher.",
+          "prompt": "Dang it. It was just a door dasher waiting on a dash, so I was totally wrong. Typical healthy.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.28,
+              "text": " Link, I think we pulled your stats all the way to the door dasher.",
+              "avg_logprob": -0.5133452028036117,
+              "no_speech_prob": 0.01661696843802929,
+              "compression_ratio": 0.9705882352941176
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1786641711.m4a": {
+      "index": 200,
+      "epoch": 1786641711,
+      "sha256": "e7df07574834c921f8d2ed7bbcb40b58aba9856c5ece3256611847fb1d7d9c49",
+      "passes": {
+        "original": {
+          "text": "Actually, it's only Uber Eats.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Actually, it's only Uber Eats.",
+              "avg_logprob": -0.45772456129391986,
+              "no_speech_prob": 0.02984026074409485,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Actually, it's only Uber Eats.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Actually, it's only Uber Eats.",
+              "avg_logprob": -0.49300962686538696,
+              "no_speech_prob": 0.02090059593319893,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "context": {
+          "text": "Actually, it's only Uber Eats.",
+          "prompt": "Dang it. It was just a door dasher waiting on a dash, so I was totally wrong. Typical healthy. Link, I think we pulled your stats all the way to Door Dasher.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Actually, it's only Uber Eats.",
+              "avg_logprob": -0.36765574912230176,
+              "no_speech_prob": 0.011130785569548607,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    }
+  }
+}
