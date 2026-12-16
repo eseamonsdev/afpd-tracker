@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-14",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1784093509.m4a": {
+      "index": 391,
+      "epoch": 1784093509,
+      "sha256": "a4ba2533a5c8ffefdf285fa358974e45f84f8b688a70bd733202bd4513eec860",
+      "passes": {
+        "original": {
+          "text": "I'm going to run through the parking lot and see what else is good.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm going to run through the parking lot and see what else is good.",
+              "avg_logprob": -0.29974529931419774,
+              "no_speech_prob": 0.12787657976150513,
+              "compression_ratio": 0.9571428571428572
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm going to run to the parking lot and see what else is good.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm going to run to the parking lot and see what else is good.",
+              "avg_logprob": -0.3100887725227757,
+              "no_speech_prob": 0.0881994441151619,
+              "compression_ratio": 0.96875
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm going to run through the parking lot and see what else is good.",
+          "prompt": "There's a bunch of good cars there right now. and if you want to flip back and you can take this You're good. I'm going to flip back, but I'm going to go a different way.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm going to run through the parking lot and see what else is good.",
+              "avg_logprob": -0.2066537016316464,
+              "no_speech_prob": 0.02134981006383896,
+              "compression_ratio": 0.9571428571428572
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784093513.m4a": {
+      "index": 392,
+      "epoch": 1784093513,
+      "sha256": "3791619910c75d1a42d1b43b1da9396c38f546e7daf3a441e9cc88be699ab02f",
+      "passes": {
+        "original": {
+          "text": "Yeah, I didn't run all the cars, I just saw hers and there was a big group outside that was standing together.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Yeah, I didn't run all the cars, I just saw hers and there was a big group outside that was standing together.",
+              "avg_logprob": -0.3019090726457793,
+              "no_speech_prob": 0.09052114188671112,
+              "compression_ratio": 1.1956521739130435
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, I didn't rent all the cars, I just saw hers and there was a big group outside that was like standing together.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5600000000000005,
+              "text": " Yeah, I didn't rent all the cars, I just saw hers and there was a big group outside that",
+              "avg_logprob": -0.30259030871093273,
+              "no_speech_prob": 0.060047417879104614,
+              "compression_ratio": 1.2210526315789474
+            },
+            {
+              "start": 4.5600000000000005,
+              "end": 5.5600000000000005,
+              "text": " was like standing together.",
+              "avg_logprob": -0.30259030871093273,
+              "no_speech_prob": 0.060047417879104614,
+              "compression_ratio": 1.2210526315789474
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I didn't run all the cars. I just saw hers and there was a big group outside that was standing together.",
+          "prompt": "and if you want to flip back and you can take this You're good. I'm going to flip back, but I'm going to go a different way. I'm going to run through the parking lot and see what else is good.",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Yeah, I didn't run all the cars. I just saw hers and there was a big group outside that was standing together.",
+              "avg_logprob": -0.2395046846619968,
+              "no_speech_prob": 0.032620687037706375,
+              "compression_ratio": 1.1827956989247312
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784093520.m4a": {
+      "index": 393,
+      "epoch": 1784093520,
+      "sha256": "813bbc1235d65d0ef3f22acf0ba80ad6be099e5a026f9c6058dae768e19f9f73",
+      "passes": {
+        "original": {
+          "text": "She's with her husband, they're getting it right now.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.52,
+              "text": " She's with her husband, they're getting it right now.",
+              "avg_logprob": -0.3708486445248127,
+              "no_speech_prob": 0.025160804390907288,
+              "compression_ratio": 0.8833333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "She's with her husband, they're getting it right now.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.52,
+              "text": " She's with her husband, they're getting it right now.",
+              "avg_logprob": -0.3944103978574276,
+              "no_speech_prob": 0.03387007117271423,
+              "compression_ratio": 0.8833333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "She's with her husband, they're getting it right now.",
+          "prompt": "You're good. I'm going to flip back, but I'm going to go a different way. I'm going to run through the parking lot and see what else is good. Yeah, I didn't run all the cars, I just saw hers and there was a big group outside that was standing together.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " She's with her husband, they're getting it right now.",
+              "avg_logprob": -0.24853709153831005,
+              "no_speech_prob": 0.04310298338532448,
+              "compression_ratio": 0.8833333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784093525.m4a": {
+      "index": 394,
+      "epoch": 1784093525,
+      "sha256": "f092b2dd00be5b9a60195032ca0857e5c77f59a8e2d042cce4d0367516b2a1c1",
+      "passes": {
+        "original": {
+          "text": "You can copy. I'm coming down to 350 U.S. right now.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.12,
+              "text": " You can copy. I'm coming down to 350 U.S. right now.",
+              "avg_logprob": -0.4695188134908676,
+              "no_speech_prob": 0.04334741085767746,
+              "compression_ratio": 0.896551724137931
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. I'm going down to 350 U.S. right now.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " Copy. I'm going down to 350 U.S. right now.",
+              "avg_logprob": -0.5316872861650255,
+              "no_speech_prob": 0.019495690241456032,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "context": {
+          "text": "Coffee, I'm coming down to 350 U.S. right now.",
+          "prompt": "I'm going to run through the parking lot and see what else is good. Yeah, I didn't run all the cars, I just saw hers and there was a big group outside that was standing together. She's with her husband, they're getting it right now.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.12,
+              "text": " Coffee, I'm coming down to 350 U.S. right now.",
+              "avg_logprob": -0.4409599204858144,
+              "no_speech_prob": 0.051221515983343124,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784093534.m4a": {
+      "index": 395,
+      "epoch": 1784093534,
+      "sha256": "fa8b8f2382687f3caad838c56f3b9f6a8e7a59121ace30bbcaaaf126de0223f0",
+      "passes": {
+        "original": {
+          "text": "Sorry, buddy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, buddy.",
+              "avg_logprob": -0.7787081684385028,
+              "no_speech_prob": 0.10182797163724899,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, buddy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, buddy.",
+              "avg_logprob": -0.9736415658678327,
+              "no_speech_prob": 0.1615813821554184,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, buddy.",
+          "prompt": "Yeah, I didn't run all the cars, I just saw hers and there was a big group outside that was standing together. She's with her husband, they're getting it right now. You can copy. I'm coming down to 350 U.S. right now.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Sorry, buddy.",
+              "avg_logprob": -0.6709168808800834,
+              "no_speech_prob": 0.08497995138168335,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784093538.m4a": {
+      "index": 396,
+      "epoch": 1784093538,
+      "sha256": "fa8fde7434757755412f2c0902c81ef9625cc97df1dcb53ec8a74de21d03f569",
+      "passes": {
+        "original": {
+          "text": "He just looked at me, shook his head, see it stops, this is gonna be fun once",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.28,
+              "text": " He just looked at me, shook his head, see it stops, this is gonna be fun once",
+              "avg_logprob": -0.5788050216177235,
+              "no_speech_prob": 0.0322594977915287,
+              "compression_ratio": 1.0694444444444444
+            }
+          ]
+        },
+        "filtered": {
+          "text": "He is looking at me, shook his head, see it stops, this is going to be fun one.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " He is looking at me, shook his head, see it stops, this is going to be fun one.",
+              "avg_logprob": -0.6400868797302246,
+              "no_speech_prob": 0.044222503900527954,
+              "compression_ratio": 1.0972222222222223
+            }
+          ]
+        },
+        "context": {
+          "text": "He just looked at me, shook his head. See, it stops. This is gonna be fun one.",
+          "prompt": "She's with her husband, they're getting it right now. You can copy. I'm coming down to 350 U.S. right now. Sorry, buddy.",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " He just looked at me, shook his head. See, it stops. This is gonna be fun one.",
+              "avg_logprob": -0.4709267807006836,
+              "no_speech_prob": 0.004732848145067692,
+              "compression_ratio": 1.04
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784093546.m4a": {
+      "index": 397,
+      "epoch": 1784093546,
+      "sha256": "e72aff85e3d38e6fb38de98abed3d6e554364a21d605789a0192f3331d0505b6",
+      "passes": {
+        "original": {
+          "text": "I doubt that they have anything. They've been real careful lately.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I doubt that they have anything. They've been real careful lately.",
+              "avg_logprob": -0.3296215954948874,
+              "no_speech_prob": 0.03623184189200401,
+              "compression_ratio": 0.9565217391304348
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I doubt that they have anything they've been real careful lately.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I doubt that they have anything they've been real careful lately.",
+              "avg_logprob": -0.35568307153880596,
+              "no_speech_prob": 0.0424114353954792,
+              "compression_ratio": 0.9848484848484849
+            }
+          ]
+        },
+        "context": {
+          "text": "I doubt that they have anything they've been real careful lately",
+          "prompt": "You can copy. I'm coming down to 350 U.S. right now. Sorry, buddy. He just looked at me, shook his head, see it stops, this is gonna be fun once",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.68,
+              "text": " I doubt that they have anything they've been real careful lately",
+              "avg_logprob": -0.2820476214090983,
+              "no_speech_prob": 0.020881056785583496,
+              "compression_ratio": 0.9846153846153847
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784093552.m4a": {
+      "index": 398,
+      "epoch": 1784093552,
+      "sha256": "818d5a0a48b0ee6ec0d7e60f50a7f79e5f08c48aeabcdf0317d84a3f7f6fec49",
+      "passes": {
+        "original": {
+          "text": "Agreed. I don't know if the juices were to squeeze.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Agreed. I don't know if the juices were to squeeze.",
+              "avg_logprob": -0.3494177986593807,
+              "no_speech_prob": 0.011351370252668858,
+              "compression_ratio": 0.864406779661017
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Agreed. I don't know if the juice is worth a squeeze.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Agreed. I don't know if the juice is worth a squeeze.",
+              "avg_logprob": -0.3967282391256756,
+              "no_speech_prob": 0.017382878810167313,
+              "compression_ratio": 0.8688524590163934
+            }
+          ]
+        },
+        "context": {
+          "text": "Agreed. I don't know if the juices were to squeeze.",
+          "prompt": "Sorry, buddy. He just looked at me, shook his head, see it stops, this is gonna be fun once I doubt that they have anything. They've been real careful lately.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Agreed. I don't know if the juices were to squeeze.",
+              "avg_logprob": -0.30309564927045035,
+              "no_speech_prob": 0.004398828838020563,
+              "compression_ratio": 0.864406779661017
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784093556.m4a": {
+      "index": 399,
+      "epoch": 1784093556,
+      "sha256": "204cd391752bc94e98a596975e13fdcbfe337d35d5b10fa55072832fbff9c4ea",
+      "passes": {
+        "original": {
+          "text": "I agree, but I think that we could watch some of these other cars.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I agree, but I think that we could watch some of these other cars.",
+              "avg_logprob": -0.23738571844602885,
+              "no_speech_prob": 0.007460662629455328,
+              "compression_ratio": 0.9705882352941176
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I agree, but I think that we could watch some of these other cars.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I agree, but I think that we could watch some of these other cars.",
+              "avg_logprob": -0.2547258044544019,
+              "no_speech_prob": 0.009027384221553802,
+              "compression_ratio": 0.9705882352941176
+            }
+          ]
+        },
+        "context": {
+          "text": "I agree, but I think that we could watch some of these other cars.",
+          "prompt": "He just looked at me, shook his head, see it stops, this is gonna be fun once I doubt that they have anything. They've been real careful lately. Agreed. I don't know if the juices were to squeeze.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I agree, but I think that we could watch some of these other cars.",
+              "avg_logprob": -0.24027928553129496,
+              "no_speech_prob": 0.003092417726293206,
+              "compression_ratio": 0.9705882352941176
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784093569.m4a": {
+      "index": 400,
+      "epoch": 1784093569,
+      "sha256": "a5c8fc14b0da9eeb674f5a00f4a1ea940d5dd529f4a6f1df5aa314da85b18e04",
+      "passes": {
+        "original": {
+          "text": "With everything going on the other night, I honestly think they might have people picking it up for them and bringing it on foot.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.54,
+              "text": " With everything going on the other night, I honestly think they might have people",
+              "avg_logprob": -0.20331431300409378,
+              "no_speech_prob": 0.06293849647045135,
+              "compression_ratio": 1.2772277227722773
+            },
+            {
+              "start": 3.54,
+              "end": 8.4,
+              "text": " picking it up for them and bringing it on foot.",
+              "avg_logprob": -0.20331431300409378,
+              "no_speech_prob": 0.06293849647045135,
+              "compression_ratio": 1.2772277227722773
+            }
+          ]
+        },
+        "filtered": {
+          "text": "With everything going on the other night, I honestly think they might have people picking it up for them and bringing it on foot.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.7,
+              "text": " With everything going on the other night, I honestly think they might have people",
+              "avg_logprob": -0.22445117273638326,
+              "no_speech_prob": 0.019173000007867813,
+              "compression_ratio": 1.2772277227722773
+            },
+            {
+              "start": 3.7,
+              "end": 8.42,
+              "text": " picking it up for them and bringing it on foot.",
+              "avg_logprob": -0.22445117273638326,
+              "no_speech_prob": 0.019173000007867813,
+              "compression_ratio": 1.2772277227722773
+            }
+          ]
+        },
+        "context": {
+          "text": "With everything going on the other night, I honestly think they might have people picking it up for them and bringing it on foot.",
+          "prompt": "I doubt that they have anything. They've been real careful lately. Agreed. I don't know if the juices were to squeeze. I agree, but I think that we could watch some of these other cars.",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " With everything going on the other night, I honestly think they might have people picking it up for them and bringing it on foot.",
+              "avg_logprob": -0.17135077509386787,
+              "no_speech_prob": 0.07482200115919113,
+              "compression_ratio": 1.2772277227722773
+            }
+          ]
+        }
+      }
+    }
+  }
+}
