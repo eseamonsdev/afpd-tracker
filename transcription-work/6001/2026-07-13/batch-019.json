@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-13",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1783969023.m4a": {
+      "index": 181,
+      "epoch": 1783969023,
+      "sha256": "c6299d4057eac5b3b06e7fbc076f08fd7059dcec9747deb54144de14af0c1033",
+      "passes": {
+        "original": {
+          "text": "There's one for sellout there, I think, for over 30 million.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " There's one for sellout there, I think, for over 30 million.",
+              "avg_logprob": -0.43729993230418157,
+              "no_speech_prob": 0.005197048652917147,
+              "compression_ratio": 0.9836065573770492
+            }
+          ]
+        },
+        "filtered": {
+          "text": "There's one for sell up there, I think, for over 30 million.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.08,
+              "text": " There's one for sell up there, I think, for over 30 million.",
+              "avg_logprob": -0.4477609427351701,
+              "no_speech_prob": 0.00268245255574584,
+              "compression_ratio": 0.9836065573770492
+            }
+          ]
+        },
+        "context": {
+          "text": "There's one for sell-out there, I think, for over $30 million.",
+          "prompt": "It's in the whole county. $3 million, that's the outskirts, the junk side of town. I'll rephrase. Oh no, the $14 million home.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " There's one for sell-out there, I think, for over $30 million.",
+              "avg_logprob": -0.3387898774374099,
+              "no_speech_prob": 0.002669916721060872,
+              "compression_ratio": 0.9841269841269841
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783969032.m4a": {
+      "index": 182,
+      "epoch": 1783969032,
+      "sha256": "0bf4d51e5fc9d028d0c4c0d8ef363e3c3914c269390ece7b009b98f65a132779",
+      "passes": {
+        "original": {
+          "text": "I can't remember the exact price, but me and Mitch were looking at one the other day that was $25 million.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I can't remember the exact price, but me and Mitch were looking at one the other day that was $25 million.",
+              "avg_logprob": -0.3024653249553272,
+              "no_speech_prob": 0.016709286719560623,
+              "compression_ratio": 1.0707070707070707
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I can't remember the exact price, but me and Mitch were looking at one the other day that was $25 million.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I can't remember the exact price, but me and Mitch were looking at one the other day that was $25 million.",
+              "avg_logprob": -0.2503824968423162,
+              "no_speech_prob": 0.027143629267811775,
+              "compression_ratio": 1.0707070707070707
+            }
+          ]
+        },
+        "context": {
+          "text": "I can't remember the exact price, but me and Mitch were looking at one the other day, that was $25 million.",
+          "prompt": "$3 million, that's the outskirts, the junk side of town. I'll rephrase. Oh no, the $14 million home. There's one for sellout there, I think, for over 30 million.",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I can't remember the exact price, but me and Mitch were looking at one the other day, that was $25 million.",
+              "avg_logprob": -0.25262507899054165,
+              "no_speech_prob": 0.006783857475966215,
+              "compression_ratio": 1.07
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783969039.m4a": {
+      "index": 183,
+      "epoch": 1783969039,
+      "sha256": "424eaaf11db71625d2b0435169ff10d5f9ba5b6a7454cd2bb0d410f26426e969",
+      "passes": {
+        "original": {
+          "text": "Is that the Hobbit home house?",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Is that the Hobbit home house?",
+              "avg_logprob": -0.4665438115596771,
+              "no_speech_prob": 0.038535889238119125,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Is that the hobbit home house?",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Is that the hobbit home house?",
+              "avg_logprob": -0.4452652551911094,
+              "no_speech_prob": 0.038827408105134964,
+              "compression_ratio": 0.9090909090909091
+            }
+          ]
+        },
+        "context": {
+          "text": "Is that the Hobbit home house?",
+          "prompt": "I'll rephrase. Oh no, the $14 million home. There's one for sellout there, I think, for over 30 million. I can't remember the exact price, but me and Mitch were looking at one the other day that was $25 million.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Is that the Hobbit home house?",
+              "avg_logprob": -0.4579451322555542,
+              "no_speech_prob": 0.029560759663581848,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783969044.m4a": {
+      "index": 184,
+      "epoch": 1783969044,
+      "sha256": "a4083327d532ffde8bfc628e7725663a3df5e287ca60862ded0c340a4df9012a",
+      "passes": {
+        "original": {
+          "text": "Yeah",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah",
+              "avg_logprob": -0.26916566491127014,
+              "no_speech_prob": 0.07621893286705017,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah",
+              "avg_logprob": -0.21181004494428635,
+              "no_speech_prob": 0.0641501396894455,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah.",
+          "prompt": "There's one for sellout there, I think, for over 30 million. I can't remember the exact price, but me and Mitch were looking at one the other day that was $25 million. Is that the Hobbit home house?",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah.",
+              "avg_logprob": -0.5991963863372802,
+              "no_speech_prob": 0.05065399780869484,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783969143.m4a": {
+      "index": 185,
+      "epoch": 1783969143,
+      "sha256": "2c1a19eb59f6a2594b59fc6ee8a966a79e34b5142c5cb96b3436b0195aa1892d",
+      "passes": {
+        "original": {
+          "text": "It's like Batman and Robin again.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It's like Batman and Robin again.",
+              "avg_logprob": -0.5176414142955433,
+              "no_speech_prob": 0.11025796830654144,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's like Batman and Robin again.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " It's like Batman and Robin again.",
+              "avg_logprob": -0.4987780614332719,
+              "no_speech_prob": 0.08033980429172516,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        },
+        "context": {
+          "text": "It's like Batman and Robin again.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It's like Batman and Robin again.",
+              "avg_logprob": -0.5176414142955433,
+              "no_speech_prob": 0.11025796830654144,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783969149.m4a": {
+      "index": 186,
+      "epoch": 1783969149,
+      "sha256": "a4ecc3b5c6b09dde11f89e4640d6c8e27046150a62ce6bf426c36d6b5d3cf373",
+      "passes": {
+        "original": {
+          "text": "I want to know when they splurged and got a second truck.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I want to know when they splurged and got a second truck.",
+              "avg_logprob": -0.25914330780506134,
+              "no_speech_prob": 0.022311493754386902,
+              "compression_ratio": 0.9193548387096774
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I want to know when they splurged and got a second truck.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.52,
+              "text": " I want to know when they splurged and got a second truck.",
+              "avg_logprob": -0.39748383561770123,
+              "no_speech_prob": 0.011621561832726002,
+              "compression_ratio": 0.9193548387096774
+            }
+          ]
+        },
+        "context": {
+          "text": "I want to know when they splurged and got a second truck.",
+          "prompt": "It's like Batman and Robin again.",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I want to know when they splurged and got a second truck.",
+              "avg_logprob": -0.2518050852749083,
+              "no_speech_prob": 0.0008061618427745998,
+              "compression_ratio": 0.9193548387096774
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783969294.m4a": {
+      "index": 187,
+      "epoch": 1783969294,
+      "sha256": "b559736ee6c97d630a94feed11aa152d66e6fec762f19901a191d68aabb3596b",
+      "passes": {
+        "original": {
+          "text": "Hey Sarge, you okay if I go up and help 18J evacuate if they need it?",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.16,
+              "text": " Hey Sarge, you okay if I go up and help 18J evacuate if they need it?",
+              "avg_logprob": -0.37258134458376013,
+              "no_speech_prob": 0.01635538600385189,
+              "compression_ratio": 0.9324324324324325
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Sarge, are you okay if I go up and help 18J evacuate if they need it?",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.28,
+              "text": " Hey Sarge, are you okay if I go up and help 18J evacuate if they need it?",
+              "avg_logprob": -0.38194135452310246,
+              "no_speech_prob": 0.0069777038879692554,
+              "compression_ratio": 0.948051948051948
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Sarge, you okay if I go up and help 18J evacuate if they need it?",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.16,
+              "text": " Hey Sarge, you okay if I go up and help 18J evacuate if they need it?",
+              "avg_logprob": -0.37258134458376013,
+              "no_speech_prob": 0.01635538600385189,
+              "compression_ratio": 0.9324324324324325
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783969556.m4a": {
+      "index": 188,
+      "epoch": 1783969556,
+      "sha256": "ea5a8e74eef18d6b12b09f60f340c93734f59e5609c7f1427ebbbf2533bbb7d0",
+      "passes": {
+        "original": {
+          "text": "Do you see the furlough?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Do you see the furlough?",
+              "avg_logprob": -0.8091888644478538,
+              "no_speech_prob": 0.018559953197836876,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Do you see the forward?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Do you see the forward?",
+              "avg_logprob": -0.7448214424981011,
+              "no_speech_prob": 0.009299367666244507,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "Do you see the furlough?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Do you see the furlough?",
+              "avg_logprob": -0.8091888644478538,
+              "no_speech_prob": 0.018559953197836876,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783969568.m4a": {
+      "index": 189,
+      "epoch": 1783969568,
+      "sha256": "2a227cae39e3e39ffc6581318952a3369e6e30e82599fd77d9afd9656bf3fdf9",
+      "passes": {
+        "original": {
+          "text": "Interesting.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Interesting.",
+              "avg_logprob": -0.7254396438598633,
+              "no_speech_prob": 0.006543390918523073,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Interesting.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Interesting.",
+              "avg_logprob": -0.6425157070159913,
+              "no_speech_prob": 0.0095714395865798,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "Interesting.",
+          "prompt": "Do you see the furlough?",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Interesting.",
+              "avg_logprob": -0.5934027194976806,
+              "no_speech_prob": 0.02750447951257229,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783969576.m4a": {
+      "index": 190,
+      "epoch": 1783969576,
+      "sha256": "fadfa55473c3bf042af9d3ec7e9c8df5684b9fb3a46adaf5ae822cc7cf6f69e9",
+      "passes": {
+        "original": {
+          "text": "I'm going to move around the front and see if I can see it.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm going to move around the front and see if I can see it.",
+              "avg_logprob": -0.614328522431223,
+              "no_speech_prob": 0.006180161144584417,
+              "compression_ratio": 0.9672131147540983
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm going to move around the front and see if I can...",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm going to move around the front and see if I can...",
+              "avg_logprob": -0.440458241631003,
+              "no_speech_prob": 0.007181261200457811,
+              "compression_ratio": 0.9
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm going to move around the front and see if I...",
+          "prompt": "Do you see the furlough? Interesting.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm going to move around the front and see if I...",
+              "avg_logprob": -0.3728499077260494,
+              "no_speech_prob": 0.012744096107780933,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        }
+      }
+    }
+  }
+}
