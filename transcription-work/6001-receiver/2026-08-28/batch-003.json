@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-28",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1787902054.m4a": {
+      "index": 21,
+      "epoch": 1787902054,
+      "sha256": "ae775dcff657e58120f48414c872a3e066878e34bd660d0d9e71e34e98eb1335",
+      "passes": {
+        "original": {
+          "text": "Is Jake trying to sell his house, or is that the neighbor?",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Is Jake trying to sell his house, or is that the neighbor?",
+              "avg_logprob": -0.27677322836483226,
+              "no_speech_prob": 0.008554480038583279,
+              "compression_ratio": 0.9206349206349206
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Is Jake trying to sell his house or is that the neighbor?",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Is Jake trying to sell his house or is that the neighbor?",
+              "avg_logprob": -0.2719705458730459,
+              "no_speech_prob": 0.0017363494262099266,
+              "compression_ratio": 0.9193548387096774
+            }
+          ]
+        },
+        "context": {
+          "text": "Is Jake trying to sell his house or is that the neighbor?",
+          "prompt": "You Okay, good. Be good.",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Is Jake trying to sell his house or is that the neighbor?",
+              "avg_logprob": -0.24511903524398804,
+              "no_speech_prob": 0.0038028156850486994,
+              "compression_ratio": 0.9193548387096774
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787902058.m4a": {
+      "index": 22,
+      "epoch": 1787902058,
+      "sha256": "0c00c07826598515a2f93b228f24ac17d39938a627746f671432b950543af678",
+      "passes": {
+        "original": {
+          "text": "I was just looking at that. I couldn't decide which property line I was on.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I was just looking at that. I couldn't decide which property line I was on.",
+              "avg_logprob": -0.22662307534899032,
+              "no_speech_prob": 0.006924760062247515,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I was just looking at that. I couldn't decide which property line I was on.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.46,
+              "text": " I was just looking at that.",
+              "avg_logprob": -0.35030881995740143,
+              "no_speech_prob": 0.008319939486682415,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.46,
+              "end": 3.8000000000000003,
+              "text": " I couldn't decide which property line I was on.",
+              "avg_logprob": -0.35030881995740143,
+              "no_speech_prob": 0.008319939486682415,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "I was just looking at that. I couldn't decide which property line I was on.",
+          "prompt": "Okay, good. Be good. Is Jake trying to sell his house, or is that the neighbor?",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I was just looking at that. I couldn't decide which property line I was on.",
+              "avg_logprob": -0.13329067400523595,
+              "no_speech_prob": 0.0034410504158586264,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787902064.m4a": {
+      "index": 23,
+      "epoch": 1787902064,
+      "sha256": "751f10d57b76cea9e79e9ce7718cd92247a773c9a844ff3d0d0abb856ad89bb7",
+      "passes": {
+        "original": {
+          "text": "Well, if I remember, I'll have to ask before.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Well, if I remember, I'll have to ask before.",
+              "avg_logprob": -0.4606564622372389,
+              "no_speech_prob": 0.047574982047080994,
+              "compression_ratio": 0.8490566037735849
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Um, well, if I remember, I'll have to ask them some more.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Um, well, if I remember, I'll have to ask them some more.",
+              "avg_logprob": -0.5108960270881653,
+              "no_speech_prob": 0.02161329984664917,
+              "compression_ratio": 0.890625
+            }
+          ]
+        },
+        "context": {
+          "text": "Well, if I remember, I'll have to ask them for me.",
+          "prompt": "Be good. Is Jake trying to sell his house, or is that the neighbor? I was just looking at that. I couldn't decide which property line I was on.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Well, if I remember, I'll have to ask them for me.",
+              "avg_logprob": -0.41880753139654797,
+              "no_speech_prob": 0.026600252836942673,
+              "compression_ratio": 0.8620689655172413
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787902075.m4a": {
+      "index": 24,
+      "epoch": 1787902075,
+      "sha256": "67df0ba683ed30efb148039f4ce9819346ce11c0c964c4864e382e6ec0cb94ea",
+      "passes": {
+        "original": {
+          "text": "I mean we could look on Zillow to see what if it's listed.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.72,
+              "text": " I mean we could look on Zillow to see what if it's listed.",
+              "avg_logprob": -0.3500421240925789,
+              "no_speech_prob": 0.05246588587760925,
+              "compression_ratio": 0.9206349206349206
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I mean we could look on Zillow to see what if it's listed",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.72,
+              "text": " I mean we could look on Zillow to see what if it's listed",
+              "avg_logprob": -0.38390271287215383,
+              "no_speech_prob": 0.030702093616127968,
+              "compression_ratio": 0.9344262295081968
+            }
+          ]
+        },
+        "context": {
+          "text": "I mean, we could look on Zillow to see what if it's listed.",
+          "prompt": "Is Jake trying to sell his house, or is that the neighbor? I was just looking at that. I couldn't decide which property line I was on. Well, if I remember, I'll have to ask before.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I mean, we could look on Zillow to see what if it's listed.",
+              "avg_logprob": -0.22712284610384986,
+              "no_speech_prob": 0.025347674265503883,
+              "compression_ratio": 0.921875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787902081.m4a": {
+      "index": 25,
+      "epoch": 1787902081,
+      "sha256": "539f5d605d854ab431f8587801a7c10207179df40fc2f3a168384ca5087958bb",
+      "passes": {
+        "original": {
+          "text": "Or left.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Or left.",
+              "avg_logprob": -0.8904563387235006,
+              "no_speech_prob": 0.11878443509340286,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Or that.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Or that.",
+              "avg_logprob": -0.8339139819145203,
+              "no_speech_prob": 0.040336109697818756,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Or not.",
+          "prompt": "I was just looking at that. I couldn't decide which property line I was on. Well, if I remember, I'll have to ask before. I mean we could look on Zillow to see what if it's listed.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Or not.",
+              "avg_logprob": -0.6703856587409973,
+              "no_speech_prob": 0.037205420434474945,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787902105.m4a": {
+      "index": 26,
+      "epoch": 1787902105,
+      "sha256": "d03790ba757018b903c4452ed8b63802feaae3821fd06abb43c90adcd854f029",
+      "passes": {
+        "original": {
+          "text": "my initial thought was when I saw that sign it must be getting pretty bad between Jeff and Erica that he doesn't want to live there anymore",
+          "prompt": null,
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.76,
+              "text": " my initial thought was when I saw that sign it must be getting pretty bad",
+              "avg_logprob": -0.27672105846983014,
+              "no_speech_prob": 0.04416570067405701,
+              "compression_ratio": 1.2636363636363637
+            },
+            {
+              "start": 5.76,
+              "end": 11.24,
+              "text": " between Jeff and Erica that he doesn't want to live there anymore",
+              "avg_logprob": -0.27672105846983014,
+              "no_speech_prob": 0.04416570067405701,
+              "compression_ratio": 1.2636363636363637
+            }
+          ]
+        },
+        "filtered": {
+          "text": "my initial thought was when I saw that sign it must be getting pretty bad between Jeff and Erica that he doesn't want to live there anymore",
+          "prompt": null,
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.8,
+              "text": " my initial thought was when I saw that sign it must be getting pretty bad",
+              "avg_logprob": -0.29293216358531604,
+              "no_speech_prob": 0.034558072686195374,
+              "compression_ratio": 1.2636363636363637
+            },
+            {
+              "start": 5.8,
+              "end": 11.24,
+              "text": " between Jeff and Erica that he doesn't want to live there anymore",
+              "avg_logprob": -0.29293216358531604,
+              "no_speech_prob": 0.034558072686195374,
+              "compression_ratio": 1.2636363636363637
+            }
+          ]
+        },
+        "context": {
+          "text": "My initial thought was when I saw that sign, geez, it must be getting pretty bad between Jeff and Erica, that he doesn't want to live there anymore.",
+          "prompt": "Well, if I remember, I'll have to ask before. I mean we could look on Zillow to see what if it's listed. Or left.",
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " My initial thought was when I saw that sign, geez, it must be getting pretty bad between Jeff and Erica, that he doesn't want to live there anymore.",
+              "avg_logprob": -0.2510784832206932,
+              "no_speech_prob": 0.004217274487018585,
+              "compression_ratio": 1.2333333333333334
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787902118.m4a": {
+      "index": 27,
+      "epoch": 1787902118,
+      "sha256": "a587479668f3165932eb6bf484f3c4a4fdcf0eb5f76ad93ac7baa1ade8b043a5",
+      "passes": {
+        "original": {
+          "text": "Kind of what I'm thinking",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Kind of what I'm thinking",
+              "avg_logprob": -0.44918304019504124,
+              "no_speech_prob": 0.014780275523662567,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I don't know what I'm thinking.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.36,
+              "text": " I don't know what I'm thinking.",
+              "avg_logprob": -0.5043908556302389,
+              "no_speech_prob": 0.01887526363134384,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "context": {
+          "text": "kind of what I'm thinking",
+          "prompt": "I mean we could look on Zillow to see what if it's listed. Or left. my initial thought was when I saw that sign it must be getting pretty bad between Jeff and Erica that he doesn't want to live there anymore",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2600000000000002,
+              "text": " kind of what I'm thinking",
+              "avg_logprob": -0.3453994062211778,
+              "no_speech_prob": 0.004051384516060352,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787902124.m4a": {
+      "index": 28,
+      "epoch": 1787902124,
+      "sha256": "57d5783385285ef7e822188554ae56ccc7311b661ef908f0b82cae324d353b27",
+      "passes": {
+        "original": {
+          "text": "But Jeff moves out on the 6th of September, so should be good after that.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.6000000000000005,
+              "text": " But Jeff moves out on the 6th of September, so should be good after that.",
+              "avg_logprob": -0.4409419071106684,
+              "no_speech_prob": 0.015529109165072441,
+              "compression_ratio": 0.9864864864864865
+            }
+          ]
+        },
+        "filtered": {
+          "text": "But Jeff moves out on the 6th of September, so should be good after that.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " But Jeff moves out on the 6th of September, so should be good after that.",
+              "avg_logprob": -0.4912545567467099,
+              "no_speech_prob": 0.01687881536781788,
+              "compression_ratio": 0.9864864864864865
+            }
+          ]
+        },
+        "context": {
+          "text": "but Jeff moves out on the 6th of September so should be good",
+          "prompt": "Or left. my initial thought was when I saw that sign it must be getting pretty bad between Jeff and Erica that he doesn't want to live there anymore Kind of what I'm thinking",
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.76,
+              "text": " but Jeff moves out on the 6th of September so should be good",
+              "avg_logprob": -0.2385114971548319,
+              "no_speech_prob": 0.0003100008179899305,
+              "compression_ratio": 0.9523809523809523
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787902131.m4a": {
+      "index": 29,
+      "epoch": 1787902131,
+      "sha256": "8ec8e51fd93c1ce9286f5d55edf25c7cccbbaf041c0d3020042eceae66d5ee2d",
+      "passes": {
+        "original": {
+          "text": "I'll believe it when I see it.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll believe it when I see it.",
+              "avg_logprob": -0.4305888017018636,
+              "no_speech_prob": 0.05343620479106903,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll believe it when I see it.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll believe it when I see it.",
+              "avg_logprob": -0.3927917182445526,
+              "no_speech_prob": 0.06142060458660126,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll believe it when I see it.",
+          "prompt": "my initial thought was when I saw that sign it must be getting pretty bad between Jeff and Erica that he doesn't want to live there anymore Kind of what I'm thinking But Jeff moves out on the 6th of September, so should be good after that.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll believe it when I see it.",
+              "avg_logprob": -0.35700884958108264,
+              "no_speech_prob": 0.025369666516780853,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787902136.m4a": {
+      "index": 30,
+      "epoch": 1787902136,
+      "sha256": "705049df0987c719e32bd0f48253955d8705a48189754f871825661ad05f9a44",
+      "passes": {
+        "original": {
+          "text": "Right, no balls.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Right, no balls.",
+              "avg_logprob": -0.6064406782388687,
+              "no_speech_prob": 0.02989734709262848,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Right, no balls.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Right, no balls.",
+              "avg_logprob": -0.6600783690810204,
+              "no_speech_prob": 0.007387849967926741,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "Right, no balls.",
+          "prompt": "Kind of what I'm thinking But Jeff moves out on the 6th of September, so should be good after that. I'll believe it when I see it.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Right, no balls.",
+              "avg_logprob": -0.3921503983438015,
+              "no_speech_prob": 0.02565610036253929,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    }
+  }
+}
