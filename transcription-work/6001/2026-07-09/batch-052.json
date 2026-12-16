@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-09",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1783631455.m4a": {
+      "index": 511,
+      "epoch": 1783631455,
+      "sha256": "6e6ecd750631d53367c03586df7be72571f6dd11adccfba224bee4ba6bf5aa41",
+      "passes": {
+        "original": {
+          "text": "Sorry, I was on the phone. Where is there a lot of people?",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Sorry, I was on the phone. Where is there a lot of people?",
+              "avg_logprob": -0.3449853846901341,
+              "no_speech_prob": 0.03008103184401989,
+              "compression_ratio": 0.9354838709677419
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, I was on the phone. Where is there a lot of people?",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Sorry, I was on the phone. Where is there a lot of people?",
+              "avg_logprob": -0.35310959815979004,
+              "no_speech_prob": 0.03407905995845795,
+              "compression_ratio": 0.9354838709677419
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, I was on the phone. Where is there a lot of people?",
+          "prompt": "I just drove around. I didn't see him, but there are a lot of people up there. that's where I'd go if I ran away There's also that abandoned warehouse right by the fire station just west of it, 52nd.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.6000000000000005,
+              "text": " Sorry, I was on the phone. Where is there a lot of people?",
+              "avg_logprob": -0.27785601741389226,
+              "no_speech_prob": 0.009191247634589672,
+              "compression_ratio": 0.9354838709677419
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783631463.m4a": {
+      "index": 512,
+      "epoch": 1783631463,
+      "sha256": "72aae79228460e77633fcef5a30e5a9ba66ceda7e78da135728f3feeb0eeceb4",
+      "passes": {
+        "original": {
+          "text": "I didn't see him there, but I should have missed him. There are several people over there by the little club over there.",
+          "prompt": null,
+          "duration_seconds": 9.088,
+          "token_limit": 97,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " I didn't see him there, but I should have missed him. There are several people over there by the little club over there.",
+              "avg_logprob": -0.44696159263451896,
+              "no_speech_prob": 0.0585717037320137,
+              "compression_ratio": 1.25
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I didn't see it in there, but there are several people over there by the little club right OK.",
+          "prompt": null,
+          "duration_seconds": 9.088,
+          "token_limit": 97,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.74,
+              "text": " I didn't see it in there, but there are several people over there by the little club right",
+              "avg_logprob": -0.4780550040304661,
+              "no_speech_prob": 0.04684774950146675,
+              "compression_ratio": 1.1688311688311688
+            },
+            {
+              "start": 7.74,
+              "end": 9.280000000000001,
+              "text": " OK.",
+              "avg_logprob": -0.772160530090332,
+              "no_speech_prob": 0.38949909806251526,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Vanilla Pawn. I didn't see him there but I should have missed it. There are several people over there by the little club right there.",
+          "prompt": "that's where I'd go if I ran away There's also that abandoned warehouse right by the fire station just west of it, 52nd. Sorry, I was on the phone. Where is there a lot of people?",
+          "duration_seconds": 9.088,
+          "token_limit": 97,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Vanilla Pawn. I didn't see him there but I should have missed it. There are several people over there by the little club right there.",
+              "avg_logprob": -0.3812287359526663,
+              "no_speech_prob": 0.011861714534461498,
+              "compression_ratio": 1.2314814814814814
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783631476.m4a": {
+      "index": 513,
+      "epoch": 1783631476,
+      "sha256": "8411e0d258e521bc500f6a24cc352d6740c91a8f91e6b0a1a0453753dcbd87ed",
+      "passes": {
+        "original": {
+          "text": "And to be honest, I just drove through the parking lot I didn't get out of my car at all",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.72,
+              "text": " And to be honest, I just drove through the parking lot I didn't get out of my car at all",
+              "avg_logprob": -0.20746188640594482,
+              "no_speech_prob": 0.012479158118367195,
+              "compression_ratio": 1.0602409638554218
+            }
+          ]
+        },
+        "filtered": {
+          "text": "And to be honest, I just drove through the parking lot I didn't get out of my car at all",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.76,
+              "text": " And to be honest, I just drove through the parking lot I didn't get out of my car at all",
+              "avg_logprob": -0.22600004196166992,
+              "no_speech_prob": 0.012621133588254452,
+              "compression_ratio": 1.0602409638554218
+            }
+          ]
+        },
+        "context": {
+          "text": "To be honest, I just drove through the parking lot. I didn't get out of my car at all.",
+          "prompt": "Sorry, I was on the phone. Where is there a lot of people? I didn't see him there, but I should have missed him. There are several people over there by the little club over there.",
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " To be honest, I just drove through the parking lot. I didn't get out of my car at all.",
+              "avg_logprob": -0.1604683410662871,
+              "no_speech_prob": 0.014773467555642128,
+              "compression_ratio": 1.0238095238095237
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783631499.m4a": {
+      "index": 514,
+      "epoch": 1783631499,
+      "sha256": "e47157c72c394eef610e38ced9e261740fc2c90c1b797088d446e5d77983b202",
+      "passes": {
+        "original": {
+          "text": "Did somebody already drive up North County?",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Did somebody already drive up North County?",
+              "avg_logprob": -0.4117564721540971,
+              "no_speech_prob": 0.01895766146481037,
+              "compression_ratio": 0.8775510204081632
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Did somebody already drive up North County?",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Did somebody already drive up North County?",
+              "avg_logprob": -0.43195708231492475,
+              "no_speech_prob": 0.02137697860598564,
+              "compression_ratio": 0.8775510204081632
+            }
+          ]
+        },
+        "context": {
+          "text": "Did somebody already drive up North County?",
+          "prompt": "Sorry, I was on the phone. Where is there a lot of people? I didn't see him there, but I should have missed him. There are several people over there by the little club over there. And to be honest, I just drove through the parking lot I didn't get out of my car at all",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " Did somebody already drive up North County?",
+              "avg_logprob": -0.4157858816060153,
+              "no_speech_prob": 0.01952487602829933,
+              "compression_ratio": 0.8775510204081632
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783631514.m4a": {
+      "index": 515,
+      "epoch": 1783631514,
+      "sha256": "0e9538a2940ce1c7a1fa5ab95f1cb9755d6232ace2f8b2b2de6fc900809d7401",
+      "passes": {
+        "original": {
+          "text": "You want to drive through the USBC area, maybe just try to camp out there.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.540000000000001,
+              "text": " You want to drive through the USBC area, maybe just try to camp out there.",
+              "avg_logprob": -0.323041904540289,
+              "no_speech_prob": 0.016888117417693138,
+              "compression_ratio": 0.9866666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "If you want to drive through the USDC area, maybe just try to camp out there.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " If you want to drive through the USDC area, maybe just try to camp out there.",
+              "avg_logprob": -0.40280167352069507,
+              "no_speech_prob": 0.008576687425374985,
+              "compression_ratio": 0.9871794871794872
+            }
+          ]
+        },
+        "context": {
+          "text": "You want to drive through the USBC area? Maybe he's trying to camp out there.",
+          "prompt": "I didn't see him there, but I should have missed him. There are several people over there by the little club over there. And to be honest, I just drove through the parking lot I didn't get out of my car at all Did somebody already drive up North County?",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.540000000000001,
+              "text": " You want to drive through the USBC area? Maybe he's trying to camp out there.",
+              "avg_logprob": -0.2776665687561035,
+              "no_speech_prob": 0.002903158077970147,
+              "compression_ratio": 0.9746835443037974
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783631524.m4a": {
+      "index": 516,
+      "epoch": 1783631524,
+      "sha256": "0c5f7783b46ac232917ce661afcc0a49a444dd9d27f8e79d55f34353cd0c5057",
+      "passes": {
+        "original": {
+          "text": "Yeah, it's possible. Bob said I could go on this property. I'm going to go through here real quick.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Yeah, it's possible. Bob said I could go on this property. I'm going to go through here real quick.",
+              "avg_logprob": -0.28320420001234325,
+              "no_speech_prob": 0.03420316427946091,
+              "compression_ratio": 1.0879120879120878
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, it's possible. Bob said I could go on this property. I'm going to go through here real quick.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Yeah, it's possible. Bob said I could go on this property. I'm going to go through here real quick.",
+              "avg_logprob": -0.3189979823572295,
+              "no_speech_prob": 0.016775649040937424,
+              "compression_ratio": 1.0879120879120878
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, it's possible. Bob said I could go on this property. I'm going to go through here real quick.",
+          "prompt": "And to be honest, I just drove through the parking lot I didn't get out of my car at all Did somebody already drive up North County? You want to drive through the USBC area, maybe just try to camp out there.",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Yeah, it's possible. Bob said I could go on this property. I'm going to go through here real quick.",
+              "avg_logprob": -0.2446356245449611,
+              "no_speech_prob": 0.045497164130210876,
+              "compression_ratio": 1.0879120879120878
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783631532.m4a": {
+      "index": 517,
+      "epoch": 1783631532,
+      "sha256": "33b02d56dac3e926c130e9c86c60ab4de799e6a7e6e981555f5e6e2c4fd7a9e5",
+      "passes": {
+        "original": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.8279753412519183,
+              "no_speech_prob": 0.146867573261261,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8622954289118449,
+              "no_speech_prob": 0.10009410232305527,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Thanks.",
+          "prompt": "Did somebody already drive up North County? You want to drive through the USBC area, maybe just try to camp out there. Yeah, it's possible. Bob said I could go on this property. I'm going to go through here real quick.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thanks.",
+              "avg_logprob": -0.7324753761291504,
+              "no_speech_prob": 0.1219606101512909,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783631534.m4a": {
+      "index": 518,
+      "epoch": 1783631534,
+      "sha256": "415ec86d16440043844cf8797affb8b5b5f506393a712d6c00d7e77e7e0ad67b",
+      "passes": {
+        "original": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.7226413147790092,
+              "no_speech_prob": 0.8430575132369995,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.8354229416166034,
+              "no_speech_prob": 0.8781397938728333,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Thanks for watching!",
+          "prompt": "You want to drive through the USBC area, maybe just try to camp out there. Yeah, it's possible. Bob said I could go on this property. I'm going to go through here real quick. Thanks for watching!",
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.5425891705921718,
+              "no_speech_prob": 0.9029023051261902,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783631535.m4a": {
+      "index": 519,
+      "epoch": 1783631535,
+      "sha256": "ede2d7f47e25fe4aadde24447322663bd61b52675361ee4df9135e301ba1ff18",
+      "passes": {
+        "original": {
+          "text": "I'll run through art night and not somebody's already been through there. Great.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'll run through art night and not somebody's already been through there.",
+              "avg_logprob": -0.4358701285990802,
+              "no_speech_prob": 0.07423301786184311,
+              "compression_ratio": 1.0666666666666667
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Great.",
+              "avg_logprob": -0.4358701285990802,
+              "no_speech_prob": 0.07423301786184311,
+              "compression_ratio": 1.0666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll run through art night and not somebody's already been through there. Great.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'll run through art night and not somebody's already been through there.",
+              "avg_logprob": -0.5960446000099182,
+              "no_speech_prob": 0.060616735368967056,
+              "compression_ratio": 1.0666666666666667
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Great.",
+              "avg_logprob": -0.5960446000099182,
+              "no_speech_prob": 0.060616735368967056,
+              "compression_ratio": 1.0666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll run through art night and not somebody's already been through there.",
+          "prompt": "Yeah, it's possible. Bob said I could go on this property. I'm going to go through here real quick. Thanks for watching! Thanks for watching!",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'll run through art night and not somebody's already been through there.",
+              "avg_logprob": -0.4197945213980145,
+              "no_speech_prob": 0.2171325534582138,
+              "compression_ratio": 1.042857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783631549.m4a": {
+      "index": 520,
+      "epoch": 1783631549,
+      "sha256": "b16d036474e58d70d3bb211a4add79f2c5027d5b008986d3fae26a7119b862bb",
+      "passes": {
+        "original": {
+          "text": "That was, I didn't understand that, can you connect?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " That was, I didn't understand that, can you connect?",
+              "avg_logprob": -0.5532685853540897,
+              "no_speech_prob": 0.054079245775938034,
+              "compression_ratio": 0.8813559322033898
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Well, I didn't understand that, can you tell me?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.52,
+              "text": " Well, I didn't understand that, can you tell me?",
+              "avg_logprob": -0.5387150309979916,
+              "no_speech_prob": 0.04946208372712135,
+              "compression_ratio": 0.8727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "That was...I didn't understand that. Can you connect?",
+          "prompt": "Thanks for watching! Thanks for watching! I'll run through art night and not somebody's already been through there. Great.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " That was...I didn't understand that. Can you connect?",
+              "avg_logprob": -0.5367073975503445,
+              "no_speech_prob": 0.07002440094947815,
+              "compression_ratio": 0.8833333333333333
+            }
+          ]
+        }
+      }
+    }
+  }
+}
