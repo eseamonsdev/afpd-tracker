@@ -1,0 +1,841 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-18",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1784430028.m4a": {
+      "index": 341,
+      "epoch": 1784430028,
+      "sha256": "7f990cc0eef8d21fc05528c49c0595b4970c8ae18216dd23402a6bc5b012ce5b",
+      "passes": {
+        "original": {
+          "text": "Guy fell off his bike so he injured his knees pretty bad and his hands so we're just waiting here he said he doesn't want medical but we we advise that medical come so that way he can get checked out",
+          "prompt": null,
+          "duration_seconds": 15.232,
+          "token_limit": 146,
+          "token_count": 49,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.42,
+              "text": " Guy fell off his bike so he injured his knees pretty bad and his hands so we're",
+              "avg_logprob": -0.21562131941318513,
+              "no_speech_prob": 0.16212604939937592,
+              "compression_ratio": 1.4525547445255473
+            },
+            {
+              "start": 7.42,
+              "end": 12.14,
+              "text": " just waiting here he said he doesn't want medical but we we advise that medical",
+              "avg_logprob": -0.21562131941318513,
+              "no_speech_prob": 0.16212604939937592,
+              "compression_ratio": 1.4525547445255473
+            },
+            {
+              "start": 12.14,
+              "end": 16.42,
+              "text": " come so that way he can get checked out",
+              "avg_logprob": -0.21562131941318513,
+              "no_speech_prob": 0.16212604939937592,
+              "compression_ratio": 1.4525547445255473
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The guy fell off his bike, so he injured his knee pretty bad in his hands. So we're just waiting here. He said he doesn't want medical, but we advise that medical come so that way he can get checked out. Thank you.",
+          "prompt": null,
+          "duration_seconds": 15.232,
+          "token_limit": 146,
+          "token_count": 61,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.96,
+              "text": " The guy fell off his bike, so he injured his knee pretty bad in his hands.",
+              "avg_logprob": -0.3172423716249137,
+              "no_speech_prob": 0.1682015061378479,
+              "compression_ratio": 1.4
+            },
+            {
+              "start": 5.96,
+              "end": 8.48,
+              "text": " So we're just waiting here.",
+              "avg_logprob": -0.3172423716249137,
+              "no_speech_prob": 0.1682015061378479,
+              "compression_ratio": 1.4
+            },
+            {
+              "start": 8.48,
+              "end": 12.84,
+              "text": " He said he doesn't want medical, but we advise that medical come so",
+              "avg_logprob": -0.3172423716249137,
+              "no_speech_prob": 0.1682015061378479,
+              "compression_ratio": 1.4
+            },
+            {
+              "start": 12.84,
+              "end": 14.52,
+              "text": " that way he can get checked out.",
+              "avg_logprob": -0.3172423716249137,
+              "no_speech_prob": 0.1682015061378479,
+              "compression_ratio": 1.4
+            },
+            {
+              "start": 14.52,
+              "end": 16.52,
+              "text": " Thank you.",
+              "avg_logprob": -0.5966999630133311,
+              "no_speech_prob": 0.5003897547721863,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Guy fell off his bike, so he injured his knees pretty bad and his hands, so we're just waiting here. He said he doesn't want medical, but we advised that medical come, so that way he can get checked out.",
+          "prompt": "Cole, we're right, I'd say west over, under the bridge, by the train tracks.",
+          "duration_seconds": 15.232,
+          "token_limit": 146,
+          "token_count": 54,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.4,
+              "text": " Guy fell off his bike, so he injured his knees pretty bad and his hands, so we're",
+              "avg_logprob": -0.22229127612980928,
+              "no_speech_prob": 0.011869100853800774,
+              "compression_ratio": 1.4195804195804196
+            },
+            {
+              "start": 7.4,
+              "end": 12.120000000000001,
+              "text": " just waiting here. He said he doesn't want medical, but we advised that medical",
+              "avg_logprob": -0.22229127612980928,
+              "no_speech_prob": 0.011869100853800774,
+              "compression_ratio": 1.4195804195804196
+            },
+            {
+              "start": 12.120000000000001,
+              "end": 16.4,
+              "text": " come, so that way he can get checked out.",
+              "avg_logprob": -0.22229127612980928,
+              "no_speech_prob": 0.011869100853800774,
+              "compression_ratio": 1.4195804195804196
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784430062.m4a": {
+      "index": 342,
+      "epoch": 1784430062,
+      "sha256": "107d01e97c47af87009031e973580792032a38e91cbc55f87a8bdd978f989c1f",
+      "passes": {
+        "original": {
+          "text": "negative he lives in the apartment west side of the street from 200 he's just on his bike crossing the train tracks and hit a large gap right as he was coming through the train tracks on the side of the trail and took a hard fall so he's literally right up the street from the house he might just need a ride over there but we advise medical to come by",
+          "prompt": null,
+          "duration_seconds": 22.784,
+          "token_limit": 207,
+          "token_count": 84,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0200000000000005,
+              "text": " negative he lives in the apartment west side of the street from 200 he's just on",
+              "avg_logprob": -0.176104596081902,
+              "no_speech_prob": 0.12019603699445724,
+              "compression_ratio": 1.7688442211055277
+            },
+            {
+              "start": 7.0200000000000005,
+              "end": 11.58,
+              "text": " his bike crossing the train tracks and hit a large gap right as he was coming",
+              "avg_logprob": -0.176104596081902,
+              "no_speech_prob": 0.12019603699445724,
+              "compression_ratio": 1.7688442211055277
+            },
+            {
+              "start": 11.58,
+              "end": 16.32,
+              "text": " through the train tracks on the side of the trail and took a hard fall so he's",
+              "avg_logprob": -0.176104596081902,
+              "no_speech_prob": 0.12019603699445724,
+              "compression_ratio": 1.7688442211055277
+            },
+            {
+              "start": 16.32,
+              "end": 19.32,
+              "text": " literally right up the street from the house he might just need a ride over",
+              "avg_logprob": -0.176104596081902,
+              "no_speech_prob": 0.12019603699445724,
+              "compression_ratio": 1.7688442211055277
+            },
+            {
+              "start": 19.32,
+              "end": 23.6,
+              "text": " there but we advise medical to come by",
+              "avg_logprob": -0.176104596081902,
+              "no_speech_prob": 0.12019603699445724,
+              "compression_ratio": 1.7688442211055277
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Negative, he lives in the apartment west, he's right up the street from the 200, he's just on his bike crossing the train tracks and hit a large gap right as he was coming through the train tracks on the side of the trail and took a hard fall, so he's literally right up the street from his house, he might just need a ride over there, but we advise medical to come by.",
+          "prompt": null,
+          "duration_seconds": 22.784,
+          "token_limit": 207,
+          "token_count": 94,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.96,
+              "text": " Negative, he lives in the apartment west, he's right up the street from the 200, he's just",
+              "avg_logprob": -0.2743228044774797,
+              "no_speech_prob": 0.08103004097938538,
+              "compression_ratio": 1.7761194029850746
+            },
+            {
+              "start": 6.96,
+              "end": 11.72,
+              "text": " on his bike crossing the train tracks and hit a large gap right as he was coming through",
+              "avg_logprob": -0.2743228044774797,
+              "no_speech_prob": 0.08103004097938538,
+              "compression_ratio": 1.7761194029850746
+            },
+            {
+              "start": 11.72,
+              "end": 16.96,
+              "text": " the train tracks on the side of the trail and took a hard fall, so he's literally right",
+              "avg_logprob": -0.2743228044774797,
+              "no_speech_prob": 0.08103004097938538,
+              "compression_ratio": 1.7761194029850746
+            },
+            {
+              "start": 16.96,
+              "end": 21.240000000000002,
+              "text": " up the street from his house, he might just need a ride over there, but we advise medical",
+              "avg_logprob": -0.2743228044774797,
+              "no_speech_prob": 0.08103004097938538,
+              "compression_ratio": 1.7761194029850746
+            },
+            {
+              "start": 21.240000000000002,
+              "end": 23.240000000000002,
+              "text": " to come by.",
+              "avg_logprob": -0.9485725675310407,
+              "no_speech_prob": 0.2980896532535553,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "negative he lives in the apartment west side of the street from 200 he's just on his bike crossing the train tracks and hit a large gap right as he was coming through the train tracks on the side of the trail and took a hard fall so he's literally right up the street from the house he might just need a ride over there but we advise medical to come by",
+          "prompt": "Cole, we're right, I'd say west over, under the bridge, by the train tracks. Guy fell off his bike so he injured his knees pretty bad and his hands so we're just waiting here he said he doesn't want medical but we we advise that medical come so that way he can get checked out",
+          "duration_seconds": 22.784,
+          "token_limit": 207,
+          "token_count": 84,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.04,
+              "text": " negative he lives in the apartment west side of the street from 200 he's just on",
+              "avg_logprob": -0.14720379815382115,
+              "no_speech_prob": 0.0022268628235906363,
+              "compression_ratio": 1.7688442211055277
+            },
+            {
+              "start": 7.04,
+              "end": 11.58,
+              "text": " his bike crossing the train tracks and hit a large gap right as he was coming",
+              "avg_logprob": -0.14720379815382115,
+              "no_speech_prob": 0.0022268628235906363,
+              "compression_ratio": 1.7688442211055277
+            },
+            {
+              "start": 11.58,
+              "end": 16.32,
+              "text": " through the train tracks on the side of the trail and took a hard fall so he's",
+              "avg_logprob": -0.14720379815382115,
+              "no_speech_prob": 0.0022268628235906363,
+              "compression_ratio": 1.7688442211055277
+            },
+            {
+              "start": 16.32,
+              "end": 19.32,
+              "text": " literally right up the street from the house he might just need a ride over",
+              "avg_logprob": -0.14720379815382115,
+              "no_speech_prob": 0.0022268628235906363,
+              "compression_ratio": 1.7688442211055277
+            },
+            {
+              "start": 19.32,
+              "end": 23.6,
+              "text": " there but we advise medical to come by",
+              "avg_logprob": -0.14720379815382115,
+              "no_speech_prob": 0.0022268628235906363,
+              "compression_ratio": 1.7688442211055277
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784430087.m4a": {
+      "index": 343,
+      "epoch": 1784430087,
+      "sha256": "381b5edf45c0a42746bb8e14a67818ded3b5f83c83d0faa892543ce849e4ec76",
+      "passes": {
+        "original": {
+          "text": "Dispatch is trying to get a hold of you.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Dispatch is trying to get a hold of you.",
+              "avg_logprob": -0.4154835022412814,
+              "no_speech_prob": 0.14772838354110718,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Just actually trying to get ahold of you.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Just actually trying to get ahold of you.",
+              "avg_logprob": -0.45248618492713344,
+              "no_speech_prob": 0.09223342686891556,
+              "compression_ratio": 0.8541666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "dispatch is trying to get a hold of you",
+          "prompt": "Guy fell off his bike so he injured his knees pretty bad and his hands so we're just waiting here he said he doesn't want medical but we we advise that medical come so that way he can get checked out negative he lives in the apartment west side of the street from 200 he's just on his bike crossing the train tracks and hit a large gap right as he was coming through the train tracks on the side of the trail and took a hard fall so he's literally right up the street from the house he might just need a ride over there but we advise medical to come by",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.8000000000000003,
+              "text": " dispatch is trying to get a hold of you",
+              "avg_logprob": -0.27265433718760806,
+              "no_speech_prob": 0.016458772122859955,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784430118.m4a": {
+      "index": 344,
+      "epoch": 1784430118,
+      "sha256": "c6007fa7f275cc10607a72fc2378484211910a73176fcc05d7608c4a810e7de3",
+      "passes": {
+        "original": {
+          "text": "My concern is, if he's denying medical and he's close to home, why are we forcing medical to assess him?",
+          "prompt": null,
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " My concern is, if he's denying medical and he's close to home, why are we forcing medical to assess him?",
+              "avg_logprob": -0.1552911512553692,
+              "no_speech_prob": 0.02763793244957924,
+              "compression_ratio": 1.1818181818181819
+            }
+          ]
+        },
+        "filtered": {
+          "text": "My concern is, if he's denying medical and he's close to home, why are we forcing medical to assess him?",
+          "prompt": null,
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.28,
+              "text": " My concern is, if he's denying medical and he's close to home, why are we forcing medical",
+              "avg_logprob": -0.3099127024412155,
+              "no_speech_prob": 0.00889417715370655,
+              "compression_ratio": 1.1818181818181819
+            },
+            {
+              "start": 7.28,
+              "end": 8.6,
+              "text": " to assess him?",
+              "avg_logprob": -0.3099127024412155,
+              "no_speech_prob": 0.00889417715370655,
+              "compression_ratio": 1.1818181818181819
+            }
+          ]
+        },
+        "context": {
+          "text": "My concern is if he's denying medical and he's close to home, why are we forcing medical to assess him?",
+          "prompt": "negative he lives in the apartment west side of the street from 200 he's just on his bike crossing the train tracks and hit a large gap right as he was coming through the train tracks on the side of the trail and took a hard fall so he's literally right up the street from the house he might just need a ride over there but we advise medical to come by Dispatch is trying to get a hold of you.",
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " My concern is if he's denying medical and he's close to home, why are we forcing medical to assess him?",
+              "avg_logprob": -0.1732751539459935,
+              "no_speech_prob": 0.002267934614792466,
+              "compression_ratio": 1.1839080459770115
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784430131.m4a": {
+      "index": 345,
+      "epoch": 1784430131,
+      "sha256": "3da6e243f29cc3f7455a9702a0418ef1cba36ffd524ef1de354049b00b8efc10",
+      "passes": {
+        "original": {
+          "text": "He's not denying, he's just a little woozy and he's jumbling kind of a bit from it. We just want medical to come check him out and make sure he doesn't have a head injury or anything like that. Not forcing him, he agrees with it.",
+          "prompt": null,
+          "duration_seconds": 12.928,
+          "token_limit": 128,
+          "token_count": 63,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " He's not denying, he's just a little woozy and he's jumbling kind of a bit from it.",
+              "avg_logprob": -0.22702816198579967,
+              "no_speech_prob": 0.0755944699048996,
+              "compression_ratio": 1.4223602484472049
+            },
+            {
+              "start": 6.0,
+              "end": 10.0,
+              "text": " We just want medical to come check him out and make sure he doesn't have a head injury or anything like that.",
+              "avg_logprob": -0.22702816198579967,
+              "no_speech_prob": 0.0755944699048996,
+              "compression_ratio": 1.4223602484472049
+            },
+            {
+              "start": 10.0,
+              "end": 12.0,
+              "text": " Not forcing him, he agrees with it.",
+              "avg_logprob": -0.22702816198579967,
+              "no_speech_prob": 0.0755944699048996,
+              "compression_ratio": 1.4223602484472049
+            }
+          ]
+        },
+        "filtered": {
+          "text": "He's not denying, he's just a little woozy and he's jumbling kind of a bit from it. We just want medical to come check him out and make sure he doesn't have a head injury or anything like that. Not forced can be the grease.",
+          "prompt": null,
+          "duration_seconds": 12.928,
+          "token_limit": 128,
+          "token_count": 61,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " He's not denying, he's just a little woozy and he's jumbling kind of a bit from it.",
+              "avg_logprob": -0.3367232603411521,
+              "no_speech_prob": 0.06759139150381088,
+              "compression_ratio": 1.4025157232704402
+            },
+            {
+              "start": 6.0,
+              "end": 10.0,
+              "text": " We just want medical to come check him out and make sure he doesn't have a head injury or anything like that.",
+              "avg_logprob": -0.3367232603411521,
+              "no_speech_prob": 0.06759139150381088,
+              "compression_ratio": 1.4025157232704402
+            },
+            {
+              "start": 10.0,
+              "end": 12.0,
+              "text": " Not forced can be the grease.",
+              "avg_logprob": -0.3367232603411521,
+              "no_speech_prob": 0.06759139150381088,
+              "compression_ratio": 1.4025157232704402
+            }
+          ]
+        },
+        "context": {
+          "text": "He's not denying, he's just a little woozy and he's jumbling kind of a bit from it. We just want medical to come check him out and make sure he doesn't have a head injury or anything like that. Not forcing him, he agrees with it.",
+          "prompt": "Dispatch is trying to get a hold of you. My concern is, if he's denying medical and he's close to home, why are we forcing medical to assess him?",
+          "duration_seconds": 12.928,
+          "token_limit": 128,
+          "token_count": 59,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 12.0,
+              "text": " He's not denying, he's just a little woozy and he's jumbling kind of a bit from it. We just want medical to come check him out and make sure he doesn't have a head injury or anything like that. Not forcing him, he agrees with it.",
+              "avg_logprob": -0.19326349621017774,
+              "no_speech_prob": 0.004536988213658333,
+              "compression_ratio": 1.4223602484472049
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784430149.m4a": {
+      "index": 346,
+      "epoch": 1784430149,
+      "sha256": "3182bf35f80857d6186cd4b797e45d53e09318754fe093cf703c6cd15d05eb45",
+      "passes": {
+        "original": {
+          "text": "Copy that, if I'm okay with it.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " Copy that, if I'm okay with it.",
+              "avg_logprob": -0.37404009929070103,
+              "no_speech_prob": 0.08526743948459625,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy that, if I'm okay with it.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy that, if I'm okay with it.",
+              "avg_logprob": -0.4882080921759972,
+              "no_speech_prob": 0.09740947932004929,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy that, if he's okay with it.",
+          "prompt": "My concern is, if he's denying medical and he's close to home, why are we forcing medical to assess him? He's not denying, he's just a little woozy and he's jumbling kind of a bit from it. We just want medical to come check him out and make sure he doesn't have a head injury or anything like that. Not forcing him, he agrees with it.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " Copy that, if he's okay with it.",
+              "avg_logprob": -0.37462377548217773,
+              "no_speech_prob": 0.005059208255261183,
+              "compression_ratio": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784430153.m4a": {
+      "index": 347,
+      "epoch": 1784430153,
+      "sha256": "9e73f4a5c6eda66aa75495630db42d41b9de6cd65a1c7055adf5997fc1a36fef",
+      "passes": {
+        "original": {
+          "text": "Frotten, what is your guy's location?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Frotten, what is your guy's location?",
+              "avg_logprob": -0.6286426140711858,
+              "no_speech_prob": 0.05429793894290924,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Frotten, what is your guys location?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Frotten, what is your guys location?",
+              "avg_logprob": -0.6340702821811041,
+              "no_speech_prob": 0.053426530212163925,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "Frotten, what is your guy's location?",
+          "prompt": "My concern is, if he's denying medical and he's close to home, why are we forcing medical to assess him? He's not denying, he's just a little woozy and he's jumbling kind of a bit from it. We just want medical to come check him out and make sure he doesn't have a head injury or anything like that. Not forcing him, he agrees with it. Copy that, if I'm okay with it.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " Frotten, what is your guy's location?",
+              "avg_logprob": -0.6108655379368708,
+              "no_speech_prob": 0.033960387110710144,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784430157.m4a": {
+      "index": 348,
+      "epoch": 1784430157,
+      "sha256": "0ca1a3184b025d27475bd63c5c03f13ee7aefc954db0803e3ff214e5d9f0b8d3",
+      "passes": {
+        "original": {
+          "text": "475 West 200 South just barely crossed from the track",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 475 West 200 South just barely crossed from the track",
+              "avg_logprob": -0.2783821546114408,
+              "no_speech_prob": 0.044519271701574326,
+              "compression_ratio": 0.8983050847457628
+            }
+          ]
+        },
+        "filtered": {
+          "text": "475 West 200 South just barely crossed from the track",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0200000000000005,
+              "text": " 475 West 200 South just barely crossed from the track",
+              "avg_logprob": -0.40291566115159255,
+              "no_speech_prob": 0.049162358045578,
+              "compression_ratio": 0.8983050847457628
+            }
+          ]
+        },
+        "context": {
+          "text": "475 West, 200 South, just barely crossed from the track.",
+          "prompt": "He's not denying, he's just a little woozy and he's jumbling kind of a bit from it. We just want medical to come check him out and make sure he doesn't have a head injury or anything like that. Not forcing him, he agrees with it. Copy that, if I'm okay with it. Frotten, what is your guy's location?",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 475 West, 200 South, just barely crossed from the track.",
+              "avg_logprob": -0.2675347588956356,
+              "no_speech_prob": 0.004261210560798645,
+              "compression_ratio": 0.875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784430163.m4a": {
+      "index": 349,
+      "epoch": 1784430163,
+      "sha256": "98a51fd780a97cecf0c0ea71feac64471fc0cf8e361e0a4175fe25ebbd2c88e4",
+      "passes": {
+        "original": {
+          "text": "Copy, 475 West.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy, 475 West.",
+              "avg_logprob": -0.6038701087236404,
+              "no_speech_prob": 0.034791115671396255,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy, 4-7-5-1",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " Copy, 4-7-5-1",
+              "avg_logprob": -0.6361729005972544,
+              "no_speech_prob": 0.020870912820100784,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, 475 West",
+          "prompt": "Copy that, if I'm okay with it. Frotten, what is your guy's location? 475 West 200 South just barely crossed from the track",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " Copy, 475 West",
+              "avg_logprob": -0.675048964364188,
+              "no_speech_prob": 0.011632256209850311,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784430815.m4a": {
+      "index": 350,
+      "epoch": 1784430815,
+      "sha256": "4e735fd2af2fbc0966267ed2ec0346e04024901ccfa44296c80ab426ddfe8bc7",
+      "passes": {
+        "original": {
+          "text": "Hey Cole, thanks for your help.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Cole, thanks for your help.",
+              "avg_logprob": -0.3060366619716991,
+              "no_speech_prob": 0.0045641763135790825,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Cole thanks for your help",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Cole thanks for your help",
+              "avg_logprob": -0.2917052110036214,
+              "no_speech_prob": 0.002818153239786625,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Cole, thanks for your help.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Cole, thanks for your help.",
+              "avg_logprob": -0.3060366619716991,
+              "no_speech_prob": 0.0045641763135790825,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    }
+  }
+}
