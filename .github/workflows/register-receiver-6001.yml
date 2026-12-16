@@ -1,0 +1,34 @@
+name: Register TG 6001 receiver archive for staging editor
+'on':
+  push:
+    branches: [staging]
+    paths: [records-pending-review/receiver-6001-registration-request.json]
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Register archive without changing existing transcript text
+        run: python3 scripts/register_receiver_6001.py
+      - name: Verify and commit only staging radio metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/records/openmhz/index.json public/records/openmhz/openmhz-afpd-car-to-car-2026-0[6789]-*/calls.json records-pending-review/receiver-6001-registration-summary.json
+          git diff --cached --stat
+          git commit -m "Register June–September TG 6001 recovered recordings and radio IDs for staging editor"
+          for i in $(seq 1 20); do
+            git pull --rebase origin staging
+            if git push origin HEAD:staging; then exit 0; fi
+            sleep 3
+          done
+          exit 1
