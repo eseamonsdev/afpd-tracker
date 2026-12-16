@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-05",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1788624692.m4a": {
+      "index": 141,
+      "epoch": 1788624692,
+      "sha256": "275a2aa2a5730ac7f93e4a3d3a36f76b622f9dd7a1d6f479be416f7fb8319c72",
+      "passes": {
+        "original": {
+          "text": "I'm just going to say, did they check the words by quick crack?",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'm just going to say, did they check the words by quick crack?",
+              "avg_logprob": -0.49429006952988475,
+              "no_speech_prob": 0.012946280650794506,
+              "compression_ratio": 0.9402985074626866
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm just going to say, did they check the words by quick crack?",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'm just going to say, did they check the words by quick crack?",
+              "avg_logprob": -0.4675695645181756,
+              "no_speech_prob": 0.006583415903151035,
+              "compression_ratio": 0.9402985074626866
+            }
+          ]
+        },
+        "context": {
+          "text": "I was going to say, did they check the woods by quick rack?",
+          "prompt": "I don't know, that'd be funny. I went up as far as a thousand North and have not seen or heard anything. But now we have plenty of wood over here.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I was going to say, did they check the woods by quick rack?",
+              "avg_logprob": -0.3887489206261105,
+              "no_speech_prob": 0.009187482297420502,
+              "compression_ratio": 0.9365079365079365
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788624698.m4a": {
+      "index": 142,
+      "epoch": 1788624698,
+      "sha256": "29827817dae84e34c0578731b60f57f940fa79a45c9c344b044bd3167f7f8131",
+      "passes": {
+        "original": {
+          "text": "I pulled up there and the ACL said he thought he saw it cross the street, head up 700 West.",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " I pulled up there and the ACL said he thought he saw it cross the street, head up 700 West.",
+              "avg_logprob": -0.2692075252532959,
+              "no_speech_prob": 0.017768999561667442,
+              "compression_ratio": 1.058139534883721
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I pulled up there and the ACO said he thought he saw it cross the street, head up 700 West.",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " I pulled up there and the ACO said he thought he saw it cross the street, head up 700 West.",
+              "avg_logprob": -0.39202221311055696,
+              "no_speech_prob": 0.010482882149517536,
+              "compression_ratio": 1.058139534883721
+            }
+          ]
+        },
+        "context": {
+          "text": "I pulled up there and the ACL said he thought he saw it cross the street, head up 700 West.",
+          "prompt": "I went up as far as a thousand North and have not seen or heard anything. But now we have plenty of wood over here. I'm just going to say, did they check the words by quick crack?",
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " I pulled up there and the ACL said he thought he saw it cross the street, head up 700 West.",
+              "avg_logprob": -0.25101350784301757,
+              "no_speech_prob": 0.011824853718280792,
+              "compression_ratio": 1.058139534883721
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788624709.m4a": {
+      "index": 143,
+      "epoch": 1788624709,
+      "sha256": "e424d50f22709ed07c065ba6dff33825efced46ec38fb303f2cbb84e26da2fde",
+      "passes": {
+        "original": {
+          "text": "Yeah, I just talked to him too. The church, exactly what you said Mckay though, one we thought was a rape. He said it was northbound like towards this way, towards the big open field here and everything, that's why he's over here.",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 62,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.96,
+              "text": " Yeah, I just talked to him too. The church, exactly what you said Mckay though, one we",
+              "avg_logprob": -0.298884906266865,
+              "no_speech_prob": 0.020386867225170135,
+              "compression_ratio": 1.3986928104575163
+            },
+            {
+              "start": 4.96,
+              "end": 7.76,
+              "text": " thought was a rape. He said it was northbound like towards this way, towards",
+              "avg_logprob": -0.298884906266865,
+              "no_speech_prob": 0.020386867225170135,
+              "compression_ratio": 1.3986928104575163
+            },
+            {
+              "start": 7.76,
+              "end": 10.52,
+              "text": " the big open field here and everything, that's why he's over here.",
+              "avg_logprob": -0.3377252660299602,
+              "no_speech_prob": 0.007161363493651152,
+              "compression_ratio": 0.9850746268656716
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, I just talked to him too. The church, exactly what you said, McKay, though, the one we thought was a rape, He said it was northbound like towards this way towards the big open field here and everything. That's why he's over here",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 59,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.5,
+              "text": " Yeah, I just talked to him too. The church, exactly what you said, McKay, though, the one we thought was a rape,",
+              "avg_logprob": -0.3047150938134444,
+              "no_speech_prob": 0.023479346185922623,
+              "compression_ratio": 1.4076433121019107
+            },
+            {
+              "start": 5.5,
+              "end": 10.5,
+              "text": " He said it was northbound like towards this way towards the big open field here and everything. That's why he's over here",
+              "avg_logprob": -0.13597266632935096,
+              "no_speech_prob": 0.007921559736132622,
+              "compression_ratio": 1.2346938775510203
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I just talked to him too. The church, exactly what you said Mckay though, one we thought was a rape. He said it was northbound like towards this way, towards the big open field here and everything. That's why he's over here.",
+          "prompt": "But now we have plenty of wood over here. I'm just going to say, did they check the words by quick crack? I pulled up there and the ACL said he thought he saw it cross the street, head up 700 West.",
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 58,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 11.0,
+              "text": " Yeah, I just talked to him too. The church, exactly what you said Mckay though, one we thought was a rape. He said it was northbound like towards this way, towards the big open field here and everything. That's why he's over here.",
+              "avg_logprob": -0.2629807631848222,
+              "no_speech_prob": 0.015941571444272995,
+              "compression_ratio": 1.4375
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788624769.m4a": {
+      "index": 144,
+      "epoch": 1788624769,
+      "sha256": "72da09c0cd757725ea0414b8ac51ff3a2c6346bd61a36771513256905c3223e6",
+      "passes": {
+        "original": {
+          "text": "I volunteer my car as a tribute to get grabbed by Setco.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.88,
+              "text": " I volunteer my car as a tribute to get grabbed by Setco.",
+              "avg_logprob": -0.513664582196404,
+              "no_speech_prob": 0.0223558209836483,
+              "compression_ratio": 0.9032258064516129
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I volunteer my car as a tribute to get grabbed by Setgo.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I volunteer my car as a tribute to get grabbed by Setgo.",
+              "avg_logprob": -0.44628437827615175,
+              "no_speech_prob": 0.04594072699546814,
+              "compression_ratio": 0.9180327868852459
+            }
+          ]
+        },
+        "context": {
+          "text": "I volunteer my car as a tribute to get grabbed by Setco.",
+          "prompt": "Yeah, I just talked to him too. The church, exactly what you said Mckay though, one we thought was a rape. He said it was northbound like towards this way, towards the big open field here and everything, that's why he's over here.",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.88,
+              "text": " I volunteer my car as a tribute to get grabbed by Setco.",
+              "avg_logprob": -0.4431064830106847,
+              "no_speech_prob": 0.029334567487239838,
+              "compression_ratio": 0.9032258064516129
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788624795.m4a": {
+      "index": 145,
+      "epoch": 1788624795,
+      "sha256": "3bbc58a607fef135fde6a0d37782114c4d6a1685647ab48f412f721d880b24db",
+      "passes": {
+        "original": {
+          "text": "I'm a long human, but...",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm a long human, but...",
+              "avg_logprob": -0.7916796207427979,
+              "no_speech_prob": 0.10848566889762878,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm volunteer my",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.44,
+              "text": " I'm volunteer my",
+              "avg_logprob": -0.7163004193987165,
+              "no_speech_prob": 0.0489053875207901,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "I volunteer my butt.",
+          "prompt": "I volunteer my car as a tribute to get grabbed by Setco.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I volunteer my butt.",
+              "avg_logprob": -0.4809470474720001,
+              "no_speech_prob": 0.008242969401180744,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788624802.m4a": {
+      "index": 146,
+      "epoch": 1788624802,
+      "sha256": "0f1685a5412f9eca01bff7e4214570b211a808756390c4321abfb80777614bb8",
+      "passes": {
+        "original": {
+          "text": "Yeah, but your butt won't get replaced if it gets ran by said goat.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " Yeah, but your butt won't get replaced if it gets ran by said goat.",
+              "avg_logprob": -0.4227520599961281,
+              "no_speech_prob": 0.002752502914518118,
+              "compression_ratio": 0.9710144927536232
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, but your butt won't get replaced if it gets ran by psycho.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.44,
+              "text": " Yeah, but your butt won't get replaced if it gets ran by psycho.",
+              "avg_logprob": -0.408022519789244,
+              "no_speech_prob": 0.00507351802662015,
+              "compression_ratio": 0.9696969696969697
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, but your butt won't get replaced if it gets ran by Setco.",
+          "prompt": "I volunteer my car as a tribute to get grabbed by Setco. I'm a long human, but...",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.28,
+              "text": " Yeah, but your butt won't get replaced if it gets ran by Setco.",
+              "avg_logprob": -0.2264776758849621,
+              "no_speech_prob": 0.005844591651111841,
+              "compression_ratio": 0.9692307692307692
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788624835.m4a": {
+      "index": 147,
+      "epoch": 1788624835,
+      "sha256": "a08223a309493a1ffbdf9d76bb3e07d98776b39f77e9ceea8c319f0f71ba190c",
+      "passes": {
+        "original": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.9309968054294586,
+              "no_speech_prob": 0.8209728598594666,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.9075804054737091,
+              "no_speech_prob": 0.7742270231246948,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm a long human, but your butt won't get replaced if it gets ran by said goat.",
+          "prompt": "I'm a long human, but... Yeah, but your butt won't get replaced if it gets ran by said goat.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm a long human, but your butt won't get replaced if it gets ran by said goat.",
+              "avg_logprob": -0.4608079679310322,
+              "no_speech_prob": 0.7215226292610168,
+              "compression_ratio": 1.0394736842105263
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788624836.m4a": {
+      "index": 148,
+      "epoch": 1788624836,
+      "sha256": "fbdd052f755ea18cadea585e8c54d5acbd9e013db0e3ac16eba5735b01f04fd4",
+      "passes": {
+        "original": {
+          "text": "I feel like we need seven days drone for this.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I feel like we need seven days drone for this.",
+              "avg_logprob": -0.5609234230858939,
+              "no_speech_prob": 0.031780485063791275,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I feel like we need seven days drawn for this.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.16,
+              "text": " I feel like we need seven days drawn for this.",
+              "avg_logprob": -0.5404471840177264,
+              "no_speech_prob": 0.021787917241454124,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        },
+        "context": {
+          "text": "feel like we need seven days drone for this.",
+          "prompt": "I'm a long human, but... Yeah, but your butt won't get replaced if it gets ran by said goat. You",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.84,
+              "text": " feel like we need seven days drone for this.",
+              "avg_logprob": -0.4892417467557467,
+              "no_speech_prob": 0.031671345233917236,
+              "compression_ratio": 0.88
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788624843.m4a": {
+      "index": 149,
+      "epoch": 1788624843,
+      "sha256": "2bd9be80c4d394487fd3072363171bcc93d414ed51c5c6991dceedb70616f9dd",
+      "passes": {
+        "original": {
+          "text": "fall-blown manhunt, or this is a suspect.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.48,
+              "text": " fall-blown manhunt, or this is a suspect.",
+              "avg_logprob": -0.7497869650522868,
+              "no_speech_prob": 0.06491075456142426,
+              "compression_ratio": 0.8723404255319149
+            }
+          ]
+        },
+        "filtered": {
+          "text": "a full-blown manhunt thing is with that or this is a suspect",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.48,
+              "text": " a full-blown manhunt thing is with that or this is a suspect",
+              "avg_logprob": -0.7147616313563453,
+              "no_speech_prob": 0.10592351108789444,
+              "compression_ratio": 0.9836065573770492
+            }
+          ]
+        },
+        "context": {
+          "text": "Full blown manhunt. This is a suspect.",
+          "prompt": "Yeah, but your butt won't get replaced if it gets ran by said goat. You I feel like we need seven days drone for this.",
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.48,
+              "text": " Full blown manhunt. This is a suspect.",
+              "avg_logprob": -0.5857931834000808,
+              "no_speech_prob": 0.02441154606640339,
+              "compression_ratio": 0.8636363636363636
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788624852.m4a": {
+      "index": 150,
+      "epoch": 1788624852,
+      "sha256": "cd576338c53bd39250cb12d10a62dcbf6067c4b99c0dc744e5750dabf45ff83a",
+      "passes": {
+        "original": {
+          "text": "At this point if they've been trying to find them for like a week and they've already injured somebody in AJ, can we just tase it?",
+          "prompt": null,
+          "duration_seconds": 8.576,
+          "token_limit": 93,
+          "token_count": 35,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.76,
+              "text": " At this point if they've been trying to find them for like a week and they've already injured somebody in",
+              "avg_logprob": -0.21452203806903627,
+              "no_speech_prob": 0.013485940173268318,
+              "compression_ratio": 1.2149532710280373
+            },
+            {
+              "start": 6.32,
+              "end": 8.32,
+              "text": " AJ, can we just tase it?",
+              "avg_logprob": -0.21452203806903627,
+              "no_speech_prob": 0.013485940173268318,
+              "compression_ratio": 1.2149532710280373
+            }
+          ]
+        },
+        "filtered": {
+          "text": "At this point if they've been trying to find them for like a week and they've already injured somebody in AJ, can we just tase it?",
+          "prompt": null,
+          "duration_seconds": 8.576,
+          "token_limit": 93,
+          "token_count": 35,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.8,
+              "text": " At this point if they've been trying to find them for like a week and they've already injured somebody in",
+              "avg_logprob": -0.21853448202212652,
+              "no_speech_prob": 0.0033762804232537746,
+              "compression_ratio": 1.2149532710280373
+            },
+            {
+              "start": 6.36,
+              "end": 8.36,
+              "text": " AJ, can we just tase it?",
+              "avg_logprob": -0.21853448202212652,
+              "no_speech_prob": 0.0033762804232537746,
+              "compression_ratio": 1.2149532710280373
+            }
+          ]
+        },
+        "context": {
+          "text": "At this point, if they've been trying to find them for like a week and they've already injured somebody in AJ, can we just tase it?",
+          "prompt": "You I feel like we need seven days drone for this. fall-blown manhunt, or this is a suspect.",
+          "duration_seconds": 8.576,
+          "token_limit": 93,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.8,
+              "text": " At this point, if they've been trying to find them for like a week and they've already injured somebody in AJ, can we just tase it?",
+              "avg_logprob": -0.24134388310568675,
+              "no_speech_prob": 0.001238274504430592,
+              "compression_ratio": 1.2242990654205608
+            }
+          ]
+        }
+      }
+    }
+  }
+}
