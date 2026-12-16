@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-10",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1783730644.m4a": {
+      "index": 301,
+      "epoch": 1783730644,
+      "sha256": "5d20e9258cacfda59ee85107f15393961b24f5fb96bb112503632be78159ae55",
+      "passes": {
+        "original": {
+          "text": "Sorry, Gen 9.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, Gen 9.",
+              "avg_logprob": -0.6531830281019211,
+              "no_speech_prob": 0.03513849526643753,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, didn't I?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, didn't I?",
+              "avg_logprob": -0.7300084431966146,
+              "no_speech_prob": 0.039388276636600494,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, Gen 9.",
+          "prompt": "Don't. Yeah, I just talked to the manager over here. He does want them trespassed from 7-1",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, Gen 9.",
+              "avg_logprob": -0.5650828704237938,
+              "no_speech_prob": 0.05313151702284813,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783730647.m4a": {
+      "index": 302,
+      "epoch": 1783730647,
+      "sha256": "3c4488467f83a1c746e6360bf5b554a0255859164862994d440cc693dc8f5559",
+      "passes": {
+        "original": {
+          "text": "I just talked to the manager over at 7-Eleven. He does want them trespassed from 7-Eleven.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I just talked to the manager over at 7-Eleven. He does want them trespassed from 7-Eleven.",
+              "avg_logprob": -0.23197339475154877,
+              "no_speech_prob": 0.004609459079802036,
+              "compression_ratio": 1.0975609756097562
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I just talked to the manager over at 7-Eleven. He does want them trespassed from 7-Eleven.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.24,
+              "text": " I just talked to the manager over at 7-Eleven.",
+              "avg_logprob": -0.2998373905817668,
+              "no_speech_prob": 0.0016342614544555545,
+              "compression_ratio": 1.0975609756097562
+            },
+            {
+              "start": 2.24,
+              "end": 4.72,
+              "text": " He does want them trespassed from 7-Eleven.",
+              "avg_logprob": -0.2998373905817668,
+              "no_speech_prob": 0.0016342614544555545,
+              "compression_ratio": 1.0975609756097562
+            }
+          ]
+        },
+        "context": {
+          "text": "I just talked to the manager over at 7-11. He does want them trespassed from 7-11.",
+          "prompt": "Don't. Yeah, I just talked to the manager over here. He does want them trespassed from 7-1 Sorry, Gen 9.",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I just talked to the manager over at 7-11. He does want them trespassed from 7-11.",
+              "avg_logprob": -0.19057622322669396,
+              "no_speech_prob": 0.014172885566949844,
+              "compression_ratio": 1.0379746835443038
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783731523.m4a": {
+      "index": 303,
+      "epoch": 1783731523,
+      "sha256": "8fd4245af0e0ceba1e0791e3982a38b3f5bbb53a14294ac1e35fa3449e2f043f",
+      "passes": {
+        "original": {
+          "text": "Hey Sam, I could head that way and help you with that deer. You still need help?",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Hey Sam, I could head that way and help you with that deer. You still need help?",
+              "avg_logprob": -0.33477000309073407,
+              "no_speech_prob": 0.03955462574958801,
+              "compression_ratio": 1.0526315789473684
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Sam, I could head that way and help you with that beer. You still need help?",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.72,
+              "text": " Hey Sam, I could head that way and help you with that beer. You still need help?",
+              "avg_logprob": -0.3534237897914389,
+              "no_speech_prob": 0.017857249826192856,
+              "compression_ratio": 1.0526315789473684
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Sam, I could head that way and help you with that deer. You still need help?",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Hey Sam, I could head that way and help you with that deer. You still need help?",
+              "avg_logprob": -0.33477000309073407,
+              "no_speech_prob": 0.03955462574958801,
+              "compression_ratio": 1.0526315789473684
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783731622.m4a": {
+      "index": 304,
+      "epoch": 1783731622,
+      "sha256": "cc336dddfe4583713983a1d6e369dad53b7ee49022a11c41f9706c00a841cefe",
+      "passes": {
+        "original": {
+          "text": "There's deer on the northbound way or the southbound way.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " There's deer on the northbound way or the southbound way.",
+              "avg_logprob": -0.3647615488837747,
+              "no_speech_prob": 0.011590383015573025,
+              "compression_ratio": 1.0754716981132075
+            }
+          ]
+        },
+        "filtered": {
+          "text": "There's deer on the northbound way and for the southbound way.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " There's deer on the northbound way and for the southbound way.",
+              "avg_logprob": -0.39279910922050476,
+              "no_speech_prob": 0.0062210108153522015,
+              "compression_ratio": 1.1071428571428572
+            }
+          ]
+        },
+        "context": {
+          "text": "There's deer on the northbound way or the southbound way.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " There's deer on the northbound way or the southbound way.",
+              "avg_logprob": -0.3647615488837747,
+              "no_speech_prob": 0.011590383015573025,
+              "compression_ratio": 1.0754716981132075
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783731774.m4a": {
+      "index": 305,
+      "epoch": 1783731774,
+      "sha256": "ae36a9da200a4a639bbadc28f1e13ffe8a8e6bb04d444ec4206a3985c8a71249",
+      "passes": {
+        "original": {
+          "text": "Hey Sam, what's your point?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Sam, what's your point?",
+              "avg_logprob": -0.35490298813039606,
+              "no_speech_prob": 0.013250810094177723,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Sam, what's your point?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Sam, what's your point?",
+              "avg_logprob": -0.4759843782945113,
+              "no_speech_prob": 0.009466681629419327,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Sam, what's your point?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Sam, what's your point?",
+              "avg_logprob": -0.35490298813039606,
+              "no_speech_prob": 0.013250810094177723,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783731779.m4a": {
+      "index": 306,
+      "epoch": 1783731779,
+      "sha256": "6c402e979aad7c5b79b4dd479eb9d078deceb0999a5b403b8b22d8ff58610db2",
+      "passes": {
+        "original": {
+          "text": "Are you talking to Thing One?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Are you talking to Thing One?",
+              "avg_logprob": -0.5662976324558258,
+              "no_speech_prob": 0.0564427524805069,
+              "compression_ratio": 0.8529411764705882
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Are you talking to a fake one?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Are you talking to a fake one?",
+              "avg_logprob": -0.709718032316728,
+              "no_speech_prob": 0.030929388478398323,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "context": {
+          "text": "Are you talking to Thing One?",
+          "prompt": "Hey Sam, what's your point?",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Are you talking to Thing One?",
+              "avg_logprob": -0.5149120330810547,
+              "no_speech_prob": 0.014414243400096893,
+              "compression_ratio": 0.8529411764705882
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783731785.m4a": {
+      "index": 307,
+      "epoch": 1783731785,
+      "sha256": "d619e739fe2fad004112c4bb01f6fcb85be9095abad1569f37578a7cf19ce69a",
+      "passes": {
+        "original": {
+          "text": "Sorry, one more time.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, one more time.",
+              "avg_logprob": -0.44547367095947266,
+              "no_speech_prob": 0.020831679925322533,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, one more time.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, one more time.",
+              "avg_logprob": -0.4296988116370307,
+              "no_speech_prob": 0.023236971348524094,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, one more time.",
+          "prompt": "Hey Sam, what's your point? Are you talking to Thing One?",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, one more time.",
+              "avg_logprob": -0.48131582472059464,
+              "no_speech_prob": 0.007971074432134628,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783731788.m4a": {
+      "index": 308,
+      "epoch": 1783731788,
+      "sha256": "a9d605017bc0998c8760e398cc6721934ba5ca720d75f695a2af5a8ae5c7f1ff",
+      "passes": {
+        "original": {
+          "text": "We're talking to me or anything too.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " We're talking to me or anything too.",
+              "avg_logprob": -0.44285813719034195,
+              "no_speech_prob": 0.06985606998205185,
+              "compression_ratio": 0.9
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We're talking to me or anything too.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " We're talking to me or anything too.",
+              "avg_logprob": -0.6025693615277609,
+              "no_speech_prob": 0.0621560774743557,
+              "compression_ratio": 0.9
+            }
+          ]
+        },
+        "context": {
+          "text": "Are you talking to me or Thing Two?",
+          "prompt": "Hey Sam, what's your point? Are you talking to Thing One? Sorry, one more time.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Are you talking to me or Thing Two?",
+              "avg_logprob": -0.36567330608765286,
+              "no_speech_prob": 0.001802098355256021,
+              "compression_ratio": 0.875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783731800.m4a": {
+      "index": 309,
+      "epoch": 1783731800,
+      "sha256": "39ade7a0938e0754c0ba479482007c7a637bdea73429d29bcae0f477445ea0a2",
+      "passes": {
+        "original": {
+          "text": "Where are you? I had to turn around.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Where are you? I had to turn around.",
+              "avg_logprob": -0.2805866003036499,
+              "no_speech_prob": 0.13001962006092072,
+              "compression_ratio": 0.8780487804878049
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Where are you? I had to turn around.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Where are you? I had to turn around.",
+              "avg_logprob": -0.3755402106505174,
+              "no_speech_prob": 0.0806930884718895,
+              "compression_ratio": 0.8780487804878049
+            }
+          ]
+        },
+        "context": {
+          "text": "Where are you? I had to turn around.",
+          "prompt": "Are you talking to Thing One? Sorry, one more time. We're talking to me or anything too.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Where are you? I had to turn around.",
+              "avg_logprob": -0.2039096584686866,
+              "no_speech_prob": 0.010975722223520279,
+              "compression_ratio": 0.8780487804878049
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783731806.m4a": {
+      "index": 310,
+      "epoch": 1783731806,
+      "sha256": "c8807fdf8dfca8516516dd4d87e865d66c6f7ab9a684c95557e9e6d90027efd3",
+      "passes": {
+        "original": {
+          "text": "They're my feet.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " They're my feet.",
+              "avg_logprob": -0.7854937165975571,
+              "no_speech_prob": 0.1546986848115921,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "They're like...",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " They're like...",
+              "avg_logprob": -0.8698299612317767,
+              "no_speech_prob": 0.10881318151950836,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "There I am.",
+          "prompt": "Sorry, one more time. We're talking to me or anything too. Where are you? I had to turn around.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " There I am.",
+              "avg_logprob": -0.6611513410295758,
+              "no_speech_prob": 0.026613419875502586,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    }
+  }
+}
