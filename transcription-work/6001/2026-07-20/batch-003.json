@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-20",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1784577266.m4a": {
+      "index": 21,
+      "epoch": 1784577266,
+      "sha256": "1880d95e950ba444d88d0ea0066389de1104439b6c6ddb64032c74aa7adf3e27",
+      "passes": {
+        "original": {
+          "text": "We went to 7-11 earlier but we are gone now.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.5,
+              "text": " We went to 7-11 earlier but we are gone now.",
+              "avg_logprob": -0.4137468058615923,
+              "no_speech_prob": 0.012572440318763256,
+              "compression_ratio": 0.8627450980392157
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We went to 7-11 earlier, but we are gone now.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.6,
+              "text": " We went to 7-11 earlier, but we are gone now.",
+              "avg_logprob": -0.38989729039809284,
+              "no_speech_prob": 0.02045448310673237,
+              "compression_ratio": 0.8653846153846154
+            }
+          ]
+        },
+        "context": {
+          "text": "We went to 7-11 earlier, but we are gone now.",
+          "prompt": "Are you guys still getting drinks?",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.5,
+              "text": " We went to 7-11 earlier, but we are gone now.",
+              "avg_logprob": -0.3512495826272404,
+              "no_speech_prob": 0.0051821027882397175,
+              "compression_ratio": 0.8653846153846154
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784577273.m4a": {
+      "index": 22,
+      "epoch": 1784577273,
+      "sha256": "68391fb417f25ed245995cf4c52915a72c4ee9acbae75c12b3b3c6adb78225ea",
+      "passes": {
+        "original": {
+          "text": "Wild. I didn't even hear that. Bye, Bad.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " Wild. I didn't even hear that.",
+              "avg_logprob": -0.5765173368983798,
+              "no_speech_prob": 0.04691529646515846,
+              "compression_ratio": 0.8333333333333334
+            },
+            {
+              "start": 2.5,
+              "end": 3.0,
+              "text": " Bye, Bad.",
+              "avg_logprob": -0.5765173368983798,
+              "no_speech_prob": 0.04691529646515846,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Wild, and I didn't even hear that, by bad.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Wild, and I didn't even hear that, by bad.",
+              "avg_logprob": -0.49338407814502716,
+              "no_speech_prob": 0.04291505366563797,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "context": {
+          "text": "Wild, I didn't even hear that. Bye bad.",
+          "prompt": "Are you guys still getting drinks? We went to 7-11 earlier but we are gone now.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Wild, I didn't even hear that. Bye bad.",
+              "avg_logprob": -0.3615165630976359,
+              "no_speech_prob": 0.010928453877568245,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784578341.m4a": {
+      "index": 23,
+      "epoch": 1784578341,
+      "sha256": "f777d4d526c656805eac23e3ec95a68e74c9f39ca699b1e724958eb6ea94b545",
+      "passes": {
+        "original": {
+          "text": "Tava, where do you need me?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.5,
+              "text": " Tava, where do you need me?",
+              "avg_logprob": -0.5592547009388605,
+              "no_speech_prob": 0.03903108835220337,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Katava, where do you need me?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Katava, where do you need me?",
+              "avg_logprob": -0.551547959446907,
+              "no_speech_prob": 0.007991845719516277,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "context": {
+          "text": "Tava, where do you need me?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.5,
+              "text": " Tava, where do you need me?",
+              "avg_logprob": -0.5592547009388605,
+              "no_speech_prob": 0.03903108835220337,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784578352.m4a": {
+      "index": 24,
+      "epoch": 1784578352,
+      "sha256": "6df25739d3190dabac7d7803aac79615aa46b12c63206c68d669680f81a739b2",
+      "passes": {
+        "original": {
+          "text": "Top of all muscle just rolling up.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Top of all muscle just rolling up.",
+              "avg_logprob": -0.553973913192749,
+              "no_speech_prob": 0.028166333213448524,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Top of all muscle just rolling out.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Top of all muscle just rolling out.",
+              "avg_logprob": -0.6784577803178267,
+              "no_speech_prob": 0.019936680793762207,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "context": {
+          "text": "Tava, I'm also just rolling up.",
+          "prompt": "Tava, where do you need me?",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Tava, I'm also just rolling up.",
+              "avg_logprob": -0.30574385019449085,
+              "no_speech_prob": 0.00412329426035285,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784581422.m4a": {
+      "index": 25,
+      "epoch": 1784581422,
+      "sha256": "316fb6f82800d41e067804d256e8eb4cfc644c4c0edc7b7d1c9106ebacaedd04",
+      "passes": {
+        "original": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.8329958234514508,
+              "no_speech_prob": 0.8811438083648682,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.9059667246682304,
+              "no_speech_prob": 0.8130641579627991,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.8329958234514508,
+              "no_speech_prob": 0.8811438083648682,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784582053.m4a": {
+      "index": 26,
+      "epoch": 1784582053,
+      "sha256": "65b978788542b53d2c9fcdc5c5dc53230aaad3cebdd14e380585a86fa48e0165",
+      "passes": {
+        "original": {
+          "text": "Jackie and I are going to heartseast if anybody else would like to join.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.68,
+              "text": " Jackie and I are going to heartseast if anybody else would like to join.",
+              "avg_logprob": -0.3082426622509956,
+              "no_speech_prob": 0.02590445801615715,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Jackie and I are going to heartseast if anybody else would like to join.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.68,
+              "text": " Jackie and I are going to heartseast if anybody else would like to join.",
+              "avg_logprob": -0.3990432769060135,
+              "no_speech_prob": 0.02928812988102436,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "Jackie and I are going to heartseast if anybody else would like to join.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.68,
+              "text": " Jackie and I are going to heartseast if anybody else would like to join.",
+              "avg_logprob": -0.3082426622509956,
+              "no_speech_prob": 0.02590445801615715,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784582338.m4a": {
+      "index": 27,
+      "epoch": 1784582338,
+      "sha256": "8069d2b875974c640a92a102d0885032d0b8b97218d699d58ca14f40cacc60b6",
+      "passes": {
+        "original": {
+          "text": "What do you do?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " What do you do?",
+              "avg_logprob": -0.6108364313840866,
+              "no_speech_prob": 0.03850936144590378,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "What do you do?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.4,
+              "text": " What do you do?",
+              "avg_logprob": -0.6237079501152039,
+              "no_speech_prob": 0.02303825505077839,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "What do you do?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " What do you do?",
+              "avg_logprob": -0.6108364313840866,
+              "no_speech_prob": 0.03850936144590378,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784582342.m4a": {
+      "index": 28,
+      "epoch": 1784582342,
+      "sha256": "8cecdb4b1a5167afc404dcc55926bfc6272639dba3a8342ce668f8a6bb789825",
+      "passes": {
+        "original": {
+          "text": "cut across all three lanes of traffic and then he cut back one lane he was just driving counter reckless",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.08,
+              "text": " cut across all three lanes of traffic and then he cut back one lane he was",
+              "avg_logprob": -0.20035572052001954,
+              "no_speech_prob": 0.025917936116456985,
+              "compression_ratio": 1.2682926829268293
+            },
+            {
+              "start": 7.08,
+              "end": 10.34,
+              "text": " just driving counter reckless",
+              "avg_logprob": -0.20035572052001954,
+              "no_speech_prob": 0.025917936116456985,
+              "compression_ratio": 1.2682926829268293
+            }
+          ]
+        },
+        "filtered": {
+          "text": "cut across all three lanes of traffic and then he cut back one lane he was just driving counter reckless",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.08,
+              "text": " cut across all three lanes of traffic and then he cut back one lane he was",
+              "avg_logprob": -0.23014782428741454,
+              "no_speech_prob": 0.015091430395841599,
+              "compression_ratio": 1.2682926829268293
+            },
+            {
+              "start": 7.08,
+              "end": 10.36,
+              "text": " just driving counter reckless",
+              "avg_logprob": -0.23014782428741454,
+              "no_speech_prob": 0.015091430395841599,
+              "compression_ratio": 1.2682926829268293
+            }
+          ]
+        },
+        "context": {
+          "text": "Cut across all three lanes of traffic and then he cut back one lane. He was just driving kind of reckless.",
+          "prompt": "What do you do?",
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.38,
+              "text": " Cut across all three lanes of traffic and then he cut back one lane. He was just",
+              "avg_logprob": -0.2501123600772449,
+              "no_speech_prob": 0.010451670736074448,
+              "compression_ratio": 1.1910112359550562
+            },
+            {
+              "start": 7.38,
+              "end": 10.36,
+              "text": " driving kind of reckless.",
+              "avg_logprob": -0.2501123600772449,
+              "no_speech_prob": 0.010451670736074448,
+              "compression_ratio": 1.1910112359550562
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784582362.m4a": {
+      "index": 29,
+      "epoch": 1784582362,
+      "sha256": "f3e2dced170743d02127c26a36ac251bc8996be8c0d653525241bd64f1d6e098",
+      "passes": {
+        "original": {
+          "text": "You're just impeding family time dude",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.24,
+              "text": " You're just impeding family time dude",
+              "avg_logprob": -0.3368742086670615,
+              "no_speech_prob": 0.004164236597716808,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You're just imputing family time, dude.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " You're just imputing family time, dude.",
+              "avg_logprob": -0.45099881062140834,
+              "no_speech_prob": 0.0029178315307945013,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        },
+        "context": {
+          "text": "You're just impeding family time dude",
+          "prompt": "What do you do? cut across all three lanes of traffic and then he cut back one lane he was just driving counter reckless",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.24,
+              "text": " You're just impeding family time dude",
+              "avg_logprob": -0.2489494735544378,
+              "no_speech_prob": 0.0002391917514614761,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784582368.m4a": {
+      "index": 30,
+      "epoch": 1784582368,
+      "sha256": "4ec5f214560211dbbc74415f75010d2553aa8b87fd59914995b188889eda8d67",
+      "passes": {
+        "original": {
+          "text": "I know.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I know.",
+              "avg_logprob": -1.0912728309631348,
+              "no_speech_prob": 0.05583183467388153,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I know.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I know.",
+              "avg_logprob": -0.7774881521860758,
+              "no_speech_prob": 0.029334362596273422,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "I know",
+          "prompt": "What do you do? cut across all three lanes of traffic and then he cut back one lane he was just driving counter reckless You're just impeding family time dude",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I know",
+              "avg_logprob": -0.7255280494689942,
+              "no_speech_prob": 0.009096292778849602,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    }
+  }
+}
