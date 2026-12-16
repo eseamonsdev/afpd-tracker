@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-10",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1783731844.m4a": {
+      "index": 311,
+      "epoch": 1783731844,
+      "sha256": "d6ef8b8d5c937760913e6ab0fa6501b9b650b64d2bff9f0d2e78a120e0151cc2",
+      "passes": {
+        "original": {
+          "text": "Okay, are you in the southbound lane?",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Okay, are you in the southbound lane?",
+              "avg_logprob": -0.28333763892834,
+              "no_speech_prob": 0.024902116507291794,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay. Are you in the southbound lane?",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.4729013442993164,
+              "no_speech_prob": 0.01793508417904377,
+              "compression_ratio": 0.8222222222222222
+            },
+            {
+              "start": 1.0,
+              "end": 2.7600000000000002,
+              "text": " Are you in the southbound lane?",
+              "avg_logprob": -0.4729013442993164,
+              "no_speech_prob": 0.01793508417904377,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay, are you in the southbound lane?",
+          "prompt": "We're talking to me or anything too. Where are you? I had to turn around. They're my feet.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Okay, are you in the southbound lane?",
+              "avg_logprob": -0.28172561755547154,
+              "no_speech_prob": 0.020068667829036713,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783731861.m4a": {
+      "index": 312,
+      "epoch": 1783731861,
+      "sha256": "ec6e2b75a0427adac856fe438799a4e0c2220b0fa3befa3b85faaa04c7bc7843",
+      "passes": {
+        "original": {
+          "text": "Okay, I didn't see it, so I'll have to go down to 500 East and swing back.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.36,
+              "text": " Okay, I didn't see it, so I'll have to go down to 500 East and swing back.",
+              "avg_logprob": -0.36582444190979,
+              "no_speech_prob": 0.0007923365919850767,
+              "compression_ratio": 0.9487179487179487
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, I didn't say so. I'll have to go down to 500 East and swing back.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.92,
+              "text": " Okay, I didn't say so. I'll have to go down to 500 East and swing back.",
+              "avg_logprob": -0.31618572274843854,
+              "no_speech_prob": 0.0010082658845931292,
+              "compression_ratio": 0.9342105263157895
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay, I didn't see it. So I'll have to go down to 500 East and swing back.",
+          "prompt": "They're my feet. Okay, are you in the southbound lane?",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.88,
+              "text": " Okay, I didn't see it. So I'll have to go down to 500 East and swing back.",
+              "avg_logprob": -0.30448963165283205,
+              "no_speech_prob": 0.002696234267205,
+              "compression_ratio": 0.9367088607594937
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783731867.m4a": {
+      "index": 313,
+      "epoch": 1783731867,
+      "sha256": "1f9195d0f914bc3fe89b213bcc7cf84161f1d524cece79ef3b03680b9c75e408",
+      "passes": {
+        "original": {
+          "text": "sounds good it looks like mom and a little baby ones",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0600000000000005,
+              "text": " sounds good it looks like mom and a little baby ones",
+              "avg_logprob": -0.3995465167931148,
+              "no_speech_prob": 0.021405067294836044,
+              "compression_ratio": 0.9629629629629629
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sounds good. It looks like a mom and a little baby ones.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.08,
+              "text": " Sounds good. It looks like a mom and a little baby ones.",
+              "avg_logprob": -0.46286723193000345,
+              "no_speech_prob": 0.007388648111373186,
+              "compression_ratio": 0.9032258064516129
+            }
+          ]
+        },
+        "context": {
+          "text": "Sounds good. It looks like mom and little baby ones.",
+          "prompt": "Okay, are you in the southbound lane? Okay, I didn't see it, so I'll have to go down to 500 East and swing back.",
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.04,
+              "text": " Sounds good. It looks like mom and little baby ones.",
+              "avg_logprob": -0.2949602166811625,
+              "no_speech_prob": 0.0076049333438277245,
+              "compression_ratio": 0.896551724137931
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783732022.m4a": {
+      "index": 314,
+      "epoch": 1783732022,
+      "sha256": "7dc3656adf22f5574adb7484ea9034c139518b2d57a8f9f732568be1fb80dc2d",
+      "passes": {
+        "original": {
+          "text": "Hey Volley, you on here?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Volley, you on here?",
+              "avg_logprob": -0.5116021633148193,
+              "no_speech_prob": 0.04240165650844574,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, Volley, you on here?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, Volley, you on here?",
+              "avg_logprob": -0.5733198920885721,
+              "no_speech_prob": 0.021916935220360756,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Volley, you on here?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Volley, you on here?",
+              "avg_logprob": -0.5116021633148193,
+              "no_speech_prob": 0.04240165650844574,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783732032.m4a": {
+      "index": 315,
+      "epoch": 1783732032,
+      "sha256": "b8ab417253ef42a35470cbe791f0fcbbf8ae9452473e695d1bfe6a58f4ecabbd",
+      "passes": {
+        "original": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.8752361834049225,
+              "no_speech_prob": 0.6464853286743164,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you very much.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7,
+              "text": " Thank you very much.",
+              "avg_logprob": -0.950006514787674,
+              "no_speech_prob": 0.5794509053230286,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Volley, you on here?",
+          "prompt": "Hey Volley, you on here?",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Volley, you on here?",
+              "avg_logprob": -0.733218789100647,
+              "no_speech_prob": 0.393633097410202,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783732038.m4a": {
+      "index": 316,
+      "epoch": 1783732038,
+      "sha256": "0aa9851ec4afefe00aa188b947893e91cfdfa22b0fe576be27130a7c761f03a7",
+      "passes": {
+        "original": {
+          "text": "Was that for me?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Was that for me?",
+              "avg_logprob": -0.3609648235142231,
+              "no_speech_prob": 0.1236896887421608,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Was that for me?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Was that for me?",
+              "avg_logprob": -0.39529747888445854,
+              "no_speech_prob": 0.11890755593776703,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "Was that for me?",
+          "prompt": "Hey Volley, you on here? You",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Was that for me?",
+              "avg_logprob": -0.4142692759633064,
+              "no_speech_prob": 0.03386903926730156,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783732044.m4a": {
+      "index": 317,
+      "epoch": 1783732044,
+      "sha256": "8154450dab2a37b850b1ef8f540b7682e5cd144386ab8eb0c20f4b2a7d578cbb",
+      "passes": {
+        "original": {
+          "text": "for Macombian Baby.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " for Macombian Baby.",
+              "avg_logprob": -0.5055594444274902,
+              "no_speech_prob": 0.024791283532977104,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "for Macombian baby.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " for Macombian baby.",
+              "avg_logprob": -0.5846708615620931,
+              "no_speech_prob": 0.016688158735632896,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "For Macombian baby?",
+          "prompt": "Hey Volley, you on here? You Was that for me?",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " For Macombian baby?",
+              "avg_logprob": -0.4628933800591363,
+              "no_speech_prob": 0.014855684712529182,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783732048.m4a": {
+      "index": 318,
+      "epoch": 1783732048,
+      "sha256": "abce27c491480ee79973be4e84c42d1b71fd2ddd16c5aaa43874cd2c6eb4c63d",
+      "passes": {
+        "original": {
+          "text": "Good",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Good",
+              "avg_logprob": -0.41738462448120117,
+              "no_speech_prob": 0.017059896141290665,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.6943638126055399,
+              "no_speech_prob": 0.09017060697078705,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "You Was that for me? for Macombian Baby.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.259137824177742,
+              "no_speech_prob": 0.0154718067497015,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783732050.m4a": {
+      "index": 319,
+      "epoch": 1783732050,
+      "sha256": "47392566b768157f0761a18976d143a8c0b57a99bfc65016b21205580fd567e0",
+      "passes": {
+        "original": {
+          "text": "Do you guys want me to take that alarm? I'm not too far from it.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Do you guys want me to take that alarm? I'm not too far from it.",
+              "avg_logprob": -0.26290552956717356,
+              "no_speech_prob": 0.01618870720267296,
+              "compression_ratio": 0.927536231884058
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Do you guys want me to take that alarm? I'm not too far from it.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " Do you guys want me to take that alarm? I'm not too far from it.",
+              "avg_logprob": -0.3037013894035703,
+              "no_speech_prob": 0.016228603199124336,
+              "compression_ratio": 0.927536231884058
+            }
+          ]
+        },
+        "context": {
+          "text": "Do you guys want me to take that alarm? I'm not too far from it.",
+          "prompt": "Was that for me? for Macombian Baby. Good",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.56,
+              "text": " Do you guys want me to take that alarm? I'm not too far from it.",
+              "avg_logprob": -0.23507999522345407,
+              "no_speech_prob": 0.011364109814167023,
+              "compression_ratio": 0.927536231884058
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1783732056.m4a": {
+      "index": 320,
+      "epoch": 1783732056,
+      "sha256": "a9255aea478497b4f97bbbebfe805fb058fdef52b25291fcb25fd57fd1afb1a6",
+      "passes": {
+        "original": {
+          "text": "I'm okay. Thank you.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'm okay. Thank you.",
+              "avg_logprob": -0.3367420345544815,
+              "no_speech_prob": 0.028192643076181412,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm okay. Thank you.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'm okay. Thank you.",
+              "avg_logprob": -0.30816620886325835,
+              "no_speech_prob": 0.04889890179038048,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm okay. Thank you.",
+          "prompt": "for Macombian Baby. Good Do you guys want me to take that alarm? I'm not too far from it.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm okay. Thank you.",
+              "avg_logprob": -0.433488267660141,
+              "no_speech_prob": 0.01538863219320774,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    }
+  }
+}
