@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-24",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1784941965.m4a": {
+      "index": 281,
+      "epoch": 1784941965,
+      "sha256": "2139eb1001ba407ef4f23622f63a77ba0f242da519744e2d9b3e09bc170a6285",
+      "passes": {
+        "original": {
+          "text": "Hey, Connie's always down here.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, Connie's always down here.",
+              "avg_logprob": -0.6781944361600009,
+              "no_speech_prob": 0.12069965153932571,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, Tony's always down here.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, Tony's always down here.",
+              "avg_logprob": -0.7193187150088224,
+              "no_speech_prob": 0.15709219872951508,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, Connie's always down here.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, Connie's always down here.",
+              "avg_logprob": -0.6781944361600009,
+              "no_speech_prob": 0.12069965153932571,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784941973.m4a": {
+      "index": 282,
+      "epoch": 1784941973,
+      "sha256": "cba3998f89c01186cd11aeece3dc2e86444fd62756ccf8f5ac505faad49fea86",
+      "passes": {
+        "original": {
+          "text": "Yeah, I just pulled in. Chief just wants us to sit down here, just like rolling like a mother down here.",
+          "prompt": null,
+          "duration_seconds": 7.552,
+          "token_limit": 85,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Yeah, I just pulled in. Chief just wants us to sit down here, just like rolling like a mother down here.",
+              "avg_logprob": -0.3886663115450314,
+              "no_speech_prob": 0.05273488163948059,
+              "compression_ratio": 1.223529411764706
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, I just pulled in. Chief just wants us to sit down here. It's like rolling like a mother down here.",
+          "prompt": null,
+          "duration_seconds": 7.552,
+          "token_limit": 85,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.5,
+              "text": " Yeah, I just pulled in. Chief just wants us to sit down here.",
+              "avg_logprob": -0.4100487597527043,
+              "no_speech_prob": 0.05487784743309021,
+              "compression_ratio": 1.1818181818181819
+            },
+            {
+              "start": 3.5,
+              "end": 6.5,
+              "text": " It's like rolling like a mother down here.",
+              "avg_logprob": -0.4100487597527043,
+              "no_speech_prob": 0.05487784743309021,
+              "compression_ratio": 1.1818181818181819
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I just pulled in. Chief just wants us to sit down here, just like rolling like a mother down here.",
+          "prompt": "Hey, Connie's always down here.",
+          "duration_seconds": 7.552,
+          "token_limit": 85,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Yeah, I just pulled in. Chief just wants us to sit down here, just like rolling like a mother down here.",
+              "avg_logprob": -0.32230968666928156,
+              "no_speech_prob": 0.007469472475349903,
+              "compression_ratio": 1.223529411764706
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784941983.m4a": {
+      "index": 283,
+      "epoch": 1784941983,
+      "sha256": "42c4743d96ea55fed4e8e0f386a7e189c267467e3af6a493658299e6f61ae771",
+      "passes": {
+        "original": {
+          "text": "Yeah, I just got here.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, I just got here.",
+              "avg_logprob": -0.3905048489570618,
+              "no_speech_prob": 0.029734179377555847,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, I just got here.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, I just got here.",
+              "avg_logprob": -0.4213403284549713,
+              "no_speech_prob": 0.017747465521097183,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I just got here.",
+          "prompt": "Hey, Connie's always down here. Yeah, I just pulled in. Chief just wants us to sit down here, just like rolling like a mother down here.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, I just got here.",
+              "avg_logprob": -0.33272443413734437,
+              "no_speech_prob": 0.010373648256063461,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784942016.m4a": {
+      "index": 284,
+      "epoch": 1784942016,
+      "sha256": "296c15b535df879779980ef4ceafe9f6823d26eb71199b21f63e735ff0f74893",
+      "passes": {
+        "original": {
+          "text": "Hey, one of the fireworks crews just talked to me and he said that they got to keep people away from those fireworks Because if lightning strikes everybody's gonna get hurt",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 37,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.16,
+              "text": " Hey, one of the fireworks crews just talked to me and he said that they got to keep people away from those fireworks",
+              "avg_logprob": -0.2654029805409281,
+              "no_speech_prob": 0.06790416687726974,
+              "compression_ratio": 1.3543307086614174
+            },
+            {
+              "start": 5.16,
+              "end": 7.32,
+              "text": " Because if lightning strikes everybody's gonna get hurt",
+              "avg_logprob": -0.2654029805409281,
+              "no_speech_prob": 0.06790416687726974,
+              "compression_ratio": 1.3543307086614174
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey one of the fireworks crews just talked to me and he said that they got to keep people away from the fireworks Because if lightning strikes everybody's gonna get hurt",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.16,
+              "text": " Hey one of the fireworks crews just talked to me and he said that they got to keep people away from the fireworks",
+              "avg_logprob": -0.267141174625706,
+              "no_speech_prob": 0.07600739598274231,
+              "compression_ratio": 1.3739837398373984
+            },
+            {
+              "start": 5.16,
+              "end": 7.32,
+              "text": " Because if lightning strikes everybody's gonna get hurt",
+              "avg_logprob": -0.267141174625706,
+              "no_speech_prob": 0.07600739598274231,
+              "compression_ratio": 1.3739837398373984
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, one of the fireworks crews just talked to me, and he said that they've got to keep people away from those fireworks, because if lightning strikes, everybody's going to get hurt.",
+          "prompt": "Hey, Connie's always down here. Yeah, I just pulled in. Chief just wants us to sit down here, just like rolling like a mother down here. Yeah, I just got here.",
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 41,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " Hey, one of the fireworks crews just talked to me, and he said that they've got to keep people away from those fireworks, because if lightning strikes, everybody's going to get hurt.",
+              "avg_logprob": -0.2593580534060796,
+              "no_speech_prob": 0.013097732327878475,
+              "compression_ratio": 1.368421052631579
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784942026.m4a": {
+      "index": 285,
+      "epoch": 1784942026,
+      "sha256": "71ab01678eb168b4fcc27515c20ab4d1adecf7e6bc9e3e4142839a4386f847b5",
+      "passes": {
+        "original": {
+          "text": "Does anybody know if Utah County or anybody has a boat on Harbor?",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.68,
+              "text": " Does anybody know if Utah County or anybody has a boat on Harbor?",
+              "avg_logprob": -0.34877883686738853,
+              "no_speech_prob": 0.013063172809779644,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Does anybody know if Utah County or anybody has a vote on Harbor?",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.68,
+              "text": " Does anybody know if Utah County or anybody has a vote on Harbor?",
+              "avg_logprob": -0.37988999310661764,
+              "no_speech_prob": 0.016273830085992813,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "Does anybody know if Utah County or anybody has a boat on Harbor?",
+          "prompt": "Yeah, I just pulled in. Chief just wants us to sit down here, just like rolling like a mother down here. Yeah, I just got here. Hey, one of the fireworks crews just talked to me and he said that they got to keep people away from those fireworks Because if lightning strikes everybody's gonna get hurt",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " Does anybody know if Utah County or anybody has a boat on Harbor?",
+              "avg_logprob": -0.33882831124698415,
+              "no_speech_prob": 0.006882023066282272,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784942045.m4a": {
+      "index": 286,
+      "epoch": 1784942045,
+      "sha256": "9e6d96c4f175b6ccee357dde6803e36367d5b633a22fb8d1f73271914954eb75",
+      "passes": {
+        "original": {
+          "text": "Hey Bryce, we're on the track if you need anything.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hey Bryce, we're on the track if you need anything.",
+              "avg_logprob": -0.3871322236955166,
+              "no_speech_prob": 0.06584310531616211,
+              "compression_ratio": 0.864406779661017
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Bryce, we're on the tack if you need anything.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hey Bryce, we're on the tack if you need anything.",
+              "avg_logprob": -0.3812474850565195,
+              "no_speech_prob": 0.024344122037291527,
+              "compression_ratio": 0.8620689655172413
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Bryce, we're on the tack if you need anything",
+          "prompt": "Hey, one of the fireworks crews just talked to me and he said that they got to keep people away from those fireworks Because if lightning strikes everybody's gonna get hurt Does anybody know if Utah County or anybody has a boat on Harbor?",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " Hey Bryce, we're on the tack if you need anything",
+              "avg_logprob": -0.34106788635253904,
+              "no_speech_prob": 0.0006955192075110972,
+              "compression_ratio": 0.8596491228070176
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784942057.m4a": {
+      "index": 287,
+      "epoch": 1784942057,
+      "sha256": "21f2502bc328f785bc8153db1ccf21d44219fb523f577b0e4b24d7fd36368dc6",
+      "passes": {
+        "original": {
+          "text": "Thanks.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thanks.",
+              "avg_logprob": -0.7521651744842529,
+              "no_speech_prob": 0.06284825503826141,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Nothing.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Nothing.",
+              "avg_logprob": -0.640479326248169,
+              "no_speech_prob": 0.056107472628355026,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Thanks.",
+          "prompt": "Hey, one of the fireworks crews just talked to me and he said that they got to keep people away from those fireworks Because if lightning strikes everybody's gonna get hurt Does anybody know if Utah County or anybody has a boat on Harbor? Hey Bryce, we're on the track if you need anything.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks.",
+              "avg_logprob": -0.7568923473358155,
+              "no_speech_prob": 0.04245465621352196,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784942172.m4a": {
+      "index": 288,
+      "epoch": 1784942172,
+      "sha256": "989b299fb9741d11e09f6cc1c6507d096303aa88588be702fe7027cce5a4a124",
+      "passes": {
+        "original": {
+          "text": "Hey Connor, is all of you in here?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Connor, is all of you in here?",
+              "avg_logprob": -0.6463838723989633,
+              "no_speech_prob": 0.05097978189587593,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Connoisseurs, you're in here?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Connoisseurs, you're in here?",
+              "avg_logprob": -0.6484960956232888,
+              "no_speech_prob": 0.06828084588050842,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Connor, is all of you in here?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Connor, is all of you in here?",
+              "avg_logprob": -0.6463838723989633,
+              "no_speech_prob": 0.05097978189587593,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784942177.m4a": {
+      "index": 289,
+      "epoch": 1784942177,
+      "sha256": "1707f2b112a1ba9776b2375ef2f80daa1aa502ce8b6c7175baeb682d6483c09c",
+      "passes": {
+        "original": {
+          "text": "See if they're good",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " See if they're good",
+              "avg_logprob": -0.6051728650927544,
+              "no_speech_prob": 0.026582451537251472,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yes, I got",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yes, I got",
+              "avg_logprob": -0.4572681018284389,
+              "no_speech_prob": 0.013605056330561638,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Yes sir, go ahead.",
+          "prompt": "Hey Connor, is all of you in here?",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yes sir, go ahead.",
+              "avg_logprob": -0.6761976348029243,
+              "no_speech_prob": 0.0035484277177602053,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784942181.m4a": {
+      "index": 290,
+      "epoch": 1784942181,
+      "sha256": "ee229570b324400fc488c034d25880afdc04785d5a5d24a9b81050286a26bf00",
+      "passes": {
+        "original": {
+          "text": "And they're asking that everybody that's out of the dock, that first set of docks, all the boats over there, that they need to be pushed out.",
+          "prompt": null,
+          "duration_seconds": 9.088,
+          "token_limit": 97,
+          "token_count": 37,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.98,
+              "text": " And they're asking that everybody that's out of the dock, that first set of docks,",
+              "avg_logprob": -0.2823317050933838,
+              "no_speech_prob": 0.007876007817685604,
+              "compression_ratio": 1.3557692307692308
+            },
+            {
+              "start": 4.98,
+              "end": 10.4,
+              "text": " all the boats over there, that they need to be pushed out.",
+              "avg_logprob": -0.2823317050933838,
+              "no_speech_prob": 0.007876007817685604,
+              "compression_ratio": 1.3557692307692308
+            }
+          ]
+        },
+        "filtered": {
+          "text": "And they're asking that everybody that's out of the dock, that first set of docks, all the boats over there, that they need to be pushed out.",
+          "prompt": null,
+          "duration_seconds": 9.088,
+          "token_limit": 97,
+          "token_count": 37,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.98,
+              "text": " And they're asking that everybody that's out of the dock, that first set of docks,",
+              "avg_logprob": -0.26809846727471603,
+              "no_speech_prob": 0.009814536198973656,
+              "compression_ratio": 1.3557692307692308
+            },
+            {
+              "start": 4.98,
+              "end": 10.4,
+              "text": " all the boats over there, that they need to be pushed out.",
+              "avg_logprob": -0.26809846727471603,
+              "no_speech_prob": 0.009814536198973656,
+              "compression_ratio": 1.3557692307692308
+            }
+          ]
+        },
+        "context": {
+          "text": "They're asking that everybody that's out of the dock, that first set of docks, all the boats over there, that they need to be pushed out.",
+          "prompt": "Hey Connor, is all of you in here? See if they're good",
+          "duration_seconds": 9.088,
+          "token_limit": 97,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.92,
+              "text": " They're asking that everybody that's out of the dock, that first set of docks, all the",
+              "avg_logprob": -0.2635693711203498,
+              "no_speech_prob": 0.0007311301887966692,
+              "compression_ratio": 1.3564356435643565
+            },
+            {
+              "start": 5.92,
+              "end": 10.4,
+              "text": " boats over there, that they need to be pushed out.",
+              "avg_logprob": -0.2635693711203498,
+              "no_speech_prob": 0.0007311301887966692,
+              "compression_ratio": 1.3564356435643565
+            }
+          ]
+        }
+      }
+    }
+  }
+}
