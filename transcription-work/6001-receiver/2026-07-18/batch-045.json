@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-18",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1784436582.m4a": {
+      "index": 441,
+      "epoch": 1784436582,
+      "sha256": "a59fbbd5361eeed8342bc2d63cec668532adf2717effa3a6d75688c87a4f21d0",
+      "passes": {
+        "original": {
+          "text": "Negative, I'm still here with mom. I'm trying to work with them, so have a wonderful show.",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.8,
+              "text": " Negative, I'm still here with mom. I'm trying to work with them, so have a wonderful show.",
+              "avg_logprob": -0.36479406631909883,
+              "no_speech_prob": 0.03946379944682121,
+              "compression_ratio": 1.0843373493975903
+            }
+          ]
+        },
+        "filtered": {
+          "text": "negative I'm still here with mom I'm trying to work with them so have a wonderful show",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.4,
+              "text": " negative I'm still here with mom I'm trying to work with them so have a",
+              "avg_logprob": -0.301909356067578,
+              "no_speech_prob": 0.02992226555943489,
+              "compression_ratio": 1.1025641025641026
+            },
+            {
+              "start": 6.4,
+              "end": 9.56,
+              "text": " wonderful show",
+              "avg_logprob": -0.301909356067578,
+              "no_speech_prob": 0.02992226555943489,
+              "compression_ratio": 1.1025641025641026
+            }
+          ]
+        },
+        "context": {
+          "text": "Negative, I'm still here with mom. I'm trying to work with them so, have a wonderful show.",
+          "prompt": "Just keep your heads on a swivel. For sure. So I got two of you going to AJ?",
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.8,
+              "text": " Negative, I'm still here with mom. I'm trying to work with them so, have a wonderful show.",
+              "avg_logprob": -0.2891225883593926,
+              "no_speech_prob": 0.011575426906347275,
+              "compression_ratio": 1.0843373493975903
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784436593.m4a": {
+      "index": 442,
+      "epoch": 1784436593,
+      "sha256": "563db528ea7056b7712aa366abecb5642f99f60e93a112ee6b91a654c89dcb6d",
+      "passes": {
+        "original": {
+          "text": "Okay.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay.",
+              "avg_logprob": -0.6732797622680664,
+              "no_speech_prob": 0.050764236599206924,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay.",
+              "avg_logprob": -0.5933157920837402,
+              "no_speech_prob": 0.054333996027708054,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay.",
+          "prompt": "For sure. So I got two of you going to AJ? Negative, I'm still here with mom. I'm trying to work with them, so have a wonderful show.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay.",
+              "avg_logprob": -0.5368989944458008,
+              "no_speech_prob": 0.019203603267669678,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784436596.m4a": {
+      "index": 443,
+      "epoch": 1784436596,
+      "sha256": "4112de4e2ec336fd0d8e0b9340b69a49aba67621936fa5dba64fdce7ebc011f2",
+      "passes": {
+        "original": {
+          "text": "Yeah, just me going. I'm just going to have an H-A-G-R-N-B-P",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.3200000000000003,
+              "text": " Yeah, just me going. I'm just going to have an H-A-G-R-N-B-P",
+              "avg_logprob": -0.4758527513061251,
+              "no_speech_prob": 0.02082531526684761,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, just me going. I'm just going to have nature kind of be a thing.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Yeah, just me going. I'm just going to have nature kind of be a thing.",
+              "avg_logprob": -0.5030528604984283,
+              "no_speech_prob": 0.04258553683757782,
+              "compression_ratio": 1.0294117647058822
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, just me going. I'm just going to have an AJ gone.",
+          "prompt": "So I got two of you going to AJ? Negative, I'm still here with mom. I'm trying to work with them, so have a wonderful show. Okay.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.3200000000000003,
+              "text": " Yeah, just me going. I'm just going to have an AJ gone.",
+              "avg_logprob": -0.41906293398804134,
+              "no_speech_prob": 0.011740862391889095,
+              "compression_ratio": 1.0185185185185186
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784436602.m4a": {
+      "index": 444,
+      "epoch": 1784436602,
+      "sha256": "406e19c36426a1ddedef81fe1e4f45f2f4b55c9c2658f2e99c3e0b16c75fb779",
+      "passes": {
+        "original": {
+          "text": "I copy. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy. Thank you.",
+              "avg_logprob": -0.35096706284417045,
+              "no_speech_prob": 0.04439285397529602,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy. Thank you.",
+              "avg_logprob": -0.39299443033006454,
+              "no_speech_prob": 0.044673047959804535,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy. Thank you.",
+          "prompt": "Negative, I'm still here with mom. I'm trying to work with them, so have a wonderful show. Okay. Yeah, just me going. I'm just going to have an H-A-G-R-N-B-P",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy. Thank you.",
+              "avg_logprob": -0.3875574800703261,
+              "no_speech_prob": 0.05535830184817314,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784436655.m4a": {
+      "index": 445,
+      "epoch": 1784436655,
+      "sha256": "a4cc7350efc369d0b37e07fbd778ee989d45993144c23198580538202262c715",
+      "passes": {
+        "original": {
+          "text": "Take we out of name.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Take we out of name.",
+              "avg_logprob": -0.8057169914245605,
+              "no_speech_prob": 0.18872299790382385,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, we got it now.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, we got it now.",
+              "avg_logprob": -1.2366887927055359,
+              "no_speech_prob": 0.19036129117012024,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Take we out of name.",
+          "prompt": "Yeah, just me going. I'm just going to have an H-A-G-R-N-B-P I copy. Thank you.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Take we out of name.",
+              "avg_logprob": -0.5599519941541884,
+              "no_speech_prob": 0.07558846473693848,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784436658.m4a": {
+      "index": 446,
+      "epoch": 1784436658,
+      "sha256": "f62e8e97930411b1f28ae3ec58af4c8661dbfe0786f01b45d19fac99038bd253",
+      "passes": {
+        "original": {
+          "text": "Yeah, I'm already doing it",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, I'm already doing it",
+              "avg_logprob": -0.12960134893655778,
+              "no_speech_prob": 0.033870093524456024,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, I'm already doing it",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, I'm already doing it",
+              "avg_logprob": -0.21410958766937255,
+              "no_speech_prob": 0.02131008356809616,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I'm already doing it.",
+          "prompt": "I copy. Thank you. Take we out of name.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, I'm already doing it.",
+              "avg_logprob": -0.14456709677522833,
+              "no_speech_prob": 0.027408678084611893,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784437167.m4a": {
+      "index": 447,
+      "epoch": 1784437167,
+      "sha256": "c9b2a3a613ff8b405b9011cf7370c94e0d43ad25463f484051b65f192a89c39d",
+      "passes": {
+        "original": {
+          "text": "Is anybody at the PD right now?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Is anybody at the PD right now?",
+              "avg_logprob": -0.38985593752427533,
+              "no_speech_prob": 0.18806259334087372,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Is anybody at the PD right now?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Is anybody at the PD right now?",
+              "avg_logprob": -0.5600049278952859,
+              "no_speech_prob": 0.11736071109771729,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "context": {
+          "text": "Is anybody at the PD right now?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Is anybody at the PD right now?",
+              "avg_logprob": -0.38985593752427533,
+              "no_speech_prob": 0.18806259334087372,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784437481.m4a": {
+      "index": 448,
+      "epoch": 1784437481,
+      "sha256": "361a7cdd52cff88679fb1c169239bf5a6d839a1db05fe6dcee3fce73535eaf6c",
+      "passes": {
+        "original": {
+          "text": "Thanks Mason.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thanks Mason.",
+              "avg_logprob": -0.5026327073574066,
+              "no_speech_prob": 0.0022702820133417845,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thanks, Mason.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thanks, Mason.",
+              "avg_logprob": -0.5029718705586025,
+              "no_speech_prob": 0.007828415371477604,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "Thanks Mason.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thanks Mason.",
+              "avg_logprob": -0.5026327073574066,
+              "no_speech_prob": 0.0022702820133417845,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784437967.m4a": {
+      "index": 449,
+      "epoch": 1784437967,
+      "sha256": "70e2cf068197b898e79907c375b88ef75a01e77edf41f240c7361f3a7c4152ee",
+      "passes": {
+        "original": {
+          "text": "As soon as he activates already",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " As soon as he activates already",
+              "avg_logprob": -0.7343177265591092,
+              "no_speech_prob": 0.016826564446091652,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I think the same thing I've said is already even.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " I think the same thing I've said is already even.",
+              "avg_logprob": -0.9431361834208171,
+              "no_speech_prob": 0.024794256314635277,
+              "compression_ratio": 0.98
+            }
+          ]
+        },
+        "context": {
+          "text": "As soon as he activates already",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " As soon as he activates already",
+              "avg_logprob": -0.7343177265591092,
+              "no_speech_prob": 0.016826564446091652,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784437973.m4a": {
+      "index": 450,
+      "epoch": 1784437973,
+      "sha256": "04dde69e932ab65668a9e736a12ddc31dafd8ded64d2adf8add5eb98afad7bf1",
+      "passes": {
+        "original": {
+          "text": "I'm just on my way",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm just on my way",
+              "avg_logprob": -0.324653254614936,
+              "no_speech_prob": 0.1063925251364708,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm just on my way.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm just on my way.",
+              "avg_logprob": -0.4620376467704773,
+              "no_speech_prob": 0.17146629095077515,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm just on my way",
+          "prompt": "As soon as he activates already",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm just on my way",
+              "avg_logprob": -0.17085633012983534,
+              "no_speech_prob": 0.04267096519470215,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    }
+  }
+}

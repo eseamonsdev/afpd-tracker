@@ -1,0 +1,761 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-18",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1784435775.m4a": {
+      "index": 421,
+      "epoch": 1784435775,
+      "sha256": "8f7c885b3e12ef950713bde3657d84dbefd78cbe8c744bd3dad89a97d12294b3",
+      "passes": {
+        "original": {
+          "text": "340 south 650 east. Are you on your way this way then?",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "text": " 340 south 650 east. Are you on your way this way then?",
+              "avg_logprob": -0.3146720493541044,
+              "no_speech_prob": 0.02122391201555729,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "340 south 650 east are you on your way this way then",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "text": " 340 south 650 east are you on your way this way then",
+              "avg_logprob": -0.42732789913813274,
+              "no_speech_prob": 0.017417101189494133,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "340 south, 650 east. Are you on your way this way then?",
+          "prompt": "Hey Diego, did you find the loud music? Rensor, I'm standing in front of the RP's address. Where are you? 340 south, 650 east.",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "text": " 340 south, 650 east. Are you on your way this way then?",
+              "avg_logprob": -0.2075575292110443,
+              "no_speech_prob": 0.00245704036206007,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784435781.m4a": {
+      "index": 422,
+      "epoch": 1784435781,
+      "sha256": "c234b3bbf5d3b865bd0e4b6e95dc8685d561fc1a674cceed1d1a996e96a368cc",
+      "passes": {
+        "original": {
+          "text": "Yeah, it's like northeast of them, but I was here last time and I couldn't find anything.",
+          "prompt": null,
+          "duration_seconds": 7.936,
+          "token_limit": 88,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Yeah, it's like northeast of them, but I was here last time and I couldn't find anything.",
+              "avg_logprob": -0.3163029956817627,
+              "no_speech_prob": 0.13551533222198486,
+              "compression_ratio": 1.0595238095238095
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, it's like northeast of them, but I was here last time and I couldn't find anything.",
+          "prompt": null,
+          "duration_seconds": 7.936,
+          "token_limit": 88,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Yeah, it's like northeast of them, but I was here last time and I couldn't find anything.",
+              "avg_logprob": -0.37652297973632814,
+              "no_speech_prob": 0.10948242992162704,
+              "compression_ratio": 1.0595238095238095
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, it's like northeast of them, but I was here last time and I couldn't find anything.",
+          "prompt": "Rensor, I'm standing in front of the RP's address. Where are you? 340 south, 650 east. 340 south 650 east. Are you on your way this way then?",
+          "duration_seconds": 7.936,
+          "token_limit": 88,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Yeah, it's like northeast of them, but I was here last time and I couldn't find anything.",
+              "avg_logprob": -0.2918386173248291,
+              "no_speech_prob": 0.025180302560329437,
+              "compression_ratio": 1.0595238095238095
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784435791.m4a": {
+      "index": 423,
+      "epoch": 1784435791,
+      "sha256": "0f5c33ce1ee9a1834d47bf083af71516412e6da4bfd7cc76070dbd19751ba2c9",
+      "passes": {
+        "original": {
+          "text": "Have you talked to your RP on the phone because I really want to talk to him in person since he makes so many complaints. I want to figure out what he's hearing because I can't hear anything.",
+          "prompt": null,
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 46,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Have you talked to your RP on the phone because I really want to talk to him in person since he makes so many complaints.",
+              "avg_logprob": -0.15088867063217976,
+              "no_speech_prob": 0.018108803778886795,
+              "compression_ratio": 1.4044117647058822
+            },
+            {
+              "start": 5.0,
+              "end": 9.0,
+              "text": " I want to figure out what he's hearing because I can't hear anything.",
+              "avg_logprob": -0.15088867063217976,
+              "no_speech_prob": 0.018108803778886795,
+              "compression_ratio": 1.4044117647058822
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Have you talked to your RP on the phone because I really want to talk to him in person since he makes so many complaints. I want to figure out what he's hearing because I can't hear anything.",
+          "prompt": null,
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 46,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Have you talked to your RP on the phone because I really want to talk to him in person since he makes so many complaints.",
+              "avg_logprob": -0.1721788099471559,
+              "no_speech_prob": 0.015603912994265556,
+              "compression_ratio": 1.4044117647058822
+            },
+            {
+              "start": 5.0,
+              "end": 9.0,
+              "text": " I want to figure out what he's hearing because I can't hear anything.",
+              "avg_logprob": -0.1721788099471559,
+              "no_speech_prob": 0.015603912994265556,
+              "compression_ratio": 1.4044117647058822
+            }
+          ]
+        },
+        "context": {
+          "text": "Have you talked to your R.P. on the phone because I really want to talk to him in person since he makes so many complaints. I want to figure out what he's hearing because I can't hear anything.",
+          "prompt": "340 south, 650 east. 340 south 650 east. Are you on your way this way then? Yeah, it's like northeast of them, but I was here last time and I couldn't find anything.",
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 47,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " Have you talked to your R.P. on the phone because I really want to talk to him in person since he makes so many complaints. I want to figure out what he's hearing because I can't hear anything.",
+              "avg_logprob": -0.1532920046399037,
+              "no_speech_prob": 0.006836351472884417,
+              "compression_ratio": 1.4087591240875912
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784435810.m4a": {
+      "index": 424,
+      "epoch": 1784435810,
+      "sha256": "ea7b32bf156082eb8e4af00defebfffff59a63d8a5c29625c678f049f2986892",
+      "passes": {
+        "original": {
+          "text": "His house and neighborhood is completely dark, so I don't know what he's hearing But I don't know if he's called them maybe call them let him know that I'm standing in front of his house And he can come and talk to us",
+          "prompt": null,
+          "duration_seconds": 11.52,
+          "token_limit": 117,
+          "token_count": 56,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.68,
+              "text": " His house and neighborhood is completely dark, so I don't know what he's hearing",
+              "avg_logprob": -0.13875585480740196,
+              "no_speech_prob": 0.045371562242507935,
+              "compression_ratio": 1.4965517241379311
+            },
+            {
+              "start": 4.68,
+              "end": 9.36,
+              "text": " But I don't know if he's called them maybe call them let him know that I'm standing in front of his house",
+              "avg_logprob": -0.13875585480740196,
+              "no_speech_prob": 0.045371562242507935,
+              "compression_ratio": 1.4965517241379311
+            },
+            {
+              "start": 9.36,
+              "end": 11.36,
+              "text": " And he can come and talk to us",
+              "avg_logprob": -0.13875585480740196,
+              "no_speech_prob": 0.045371562242507935,
+              "compression_ratio": 1.4965517241379311
+            }
+          ]
+        },
+        "filtered": {
+          "text": "His house and neighborhood is completely dark, so I don't know what he's hearing But I don't know if he's called them maybe call them let him know that I'm standing in front of his house And he can come and talk to us",
+          "prompt": null,
+          "duration_seconds": 11.52,
+          "token_limit": 117,
+          "token_count": 56,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.68,
+              "text": " His house and neighborhood is completely dark, so I don't know what he's hearing",
+              "avg_logprob": -0.14960387087704843,
+              "no_speech_prob": 0.048501454293727875,
+              "compression_ratio": 1.4965517241379311
+            },
+            {
+              "start": 4.68,
+              "end": 9.36,
+              "text": " But I don't know if he's called them maybe call them let him know that I'm standing in front of his house",
+              "avg_logprob": -0.14960387087704843,
+              "no_speech_prob": 0.048501454293727875,
+              "compression_ratio": 1.4965517241379311
+            },
+            {
+              "start": 9.36,
+              "end": 11.36,
+              "text": " And he can come and talk to us",
+              "avg_logprob": -0.14960387087704843,
+              "no_speech_prob": 0.048501454293727875,
+              "compression_ratio": 1.4965517241379311
+            }
+          ]
+        },
+        "context": {
+          "text": "His house and neighborhood is completely dark, so I don't know what he's hearing, but I don't know if he's called him. Maybe call him, let him know that I'm standing in front of his house and he can come and talk to us.",
+          "prompt": "340 south 650 east. Are you on your way this way then? Yeah, it's like northeast of them, but I was here last time and I couldn't find anything. Have you talked to your RP on the phone because I really want to talk to him in person since he makes so many complaints. I want to figure out what he's hearing because I can't hear anything.",
+          "duration_seconds": 11.52,
+          "token_limit": 117,
+          "token_count": 58,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.84,
+              "text": " His house and neighborhood is completely dark, so I don't know what he's hearing, but I don't know if he's called him.",
+              "avg_logprob": -0.15259423750942036,
+              "no_speech_prob": 0.0048002153635025024,
+              "compression_ratio": 1.5208333333333333
+            },
+            {
+              "start": 6.84,
+              "end": 10.74,
+              "text": " Maybe call him, let him know that I'm standing in front of his house and he can come and talk to us.",
+              "avg_logprob": -0.15259423750942036,
+              "no_speech_prob": 0.0048002153635025024,
+              "compression_ratio": 1.5208333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784435823.m4a": {
+      "index": 425,
+      "epoch": 1784435823,
+      "sha256": "6376015449a81470d34a6a70fdafa96492ca13fbd97b981fa9e8a5e0909d6fea",
+      "passes": {
+        "original": {
+          "text": "Happy. I'll give him a 21 right now.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy. I'll give him a 21 right now.",
+              "avg_logprob": -0.3852434243474688,
+              "no_speech_prob": 0.03770596161484718,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy. I'll give him a 21 right now.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy. I'll give him a 21 right now.",
+              "avg_logprob": -0.32040343965802875,
+              "no_speech_prob": 0.020189160481095314,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll give him a 21 right now",
+          "prompt": "Yeah, it's like northeast of them, but I was here last time and I couldn't find anything. Have you talked to your RP on the phone because I really want to talk to him in person since he makes so many complaints. I want to figure out what he's hearing because I can't hear anything. His house and neighborhood is completely dark, so I don't know what he's hearing But I don't know if he's called them maybe call them let him know that I'm standing in front of his house And he can come and talk to us",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'll give him a 21 right now",
+              "avg_logprob": -0.3534392064267939,
+              "no_speech_prob": 0.0054594650864601135,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784435849.m4a": {
+      "index": 426,
+      "epoch": 1784435849,
+      "sha256": "aac627eff582897373fb6a52fc6a76ebe5d426de1bca1284769fee07e9a2d3fa",
+      "passes": {
+        "original": {
+          "text": "Did she fingerprint it?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Did she fingerprint it?",
+              "avg_logprob": -0.4641142711043358,
+              "no_speech_prob": 0.037183959037065506,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Did she fingerprint it?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Did she fingerprint it?",
+              "avg_logprob": -0.6837614253163338,
+              "no_speech_prob": 0.027660366147756577,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "Did she fingerprint it?",
+          "prompt": "Have you talked to your RP on the phone because I really want to talk to him in person since he makes so many complaints. I want to figure out what he's hearing because I can't hear anything. His house and neighborhood is completely dark, so I don't know what he's hearing But I don't know if he's called them maybe call them let him know that I'm standing in front of his house And he can come and talk to us Happy. I'll give him a 21 right now.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Did she fingerprint it?",
+              "avg_logprob": -0.29773425310850143,
+              "no_speech_prob": 0.0130243431776762,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784436151.m4a": {
+      "index": 427,
+      "epoch": 1784436151,
+      "sha256": "bae22fb11acb91c1e5db5320d306dd8c4621f503f27110fd03367bc1cf2296cc",
+      "passes": {
+        "original": {
+          "text": "Mr. and I are heading back. Hey, Diego, where are you at on this?",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Mr. and I are heading back. Hey, Diego, where are you at on this?",
+              "avg_logprob": -0.5864856703714891,
+              "no_speech_prob": 0.08192800730466843,
+              "compression_ratio": 0.9285714285714286
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You can get us in an eye or head back. Hey, Diego, where are you at on this?",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " You can get us in an eye or head back. Hey, Diego, where are you at on this?",
+              "avg_logprob": -0.4831812858581543,
+              "no_speech_prob": 0.06334835290908813,
+              "compression_ratio": 0.9743589743589743
+            }
+          ]
+        },
+        "context": {
+          "text": "Mr. and I are heading back. Hey, Diego, where are you at on this?",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Mr. and I are heading back. Hey, Diego, where are you at on this?",
+              "avg_logprob": -0.5864856703714891,
+              "no_speech_prob": 0.08192800730466843,
+              "compression_ratio": 0.9285714285714286
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784436167.m4a": {
+      "index": 428,
+      "epoch": 1784436167,
+      "sha256": "f5268992f0e05d67b36ffa7e61bf317455a2a93dbae63594f4a9640f405e3be8",
+      "passes": {
+        "original": {
+          "text": "I was just saying we were heading back to AF and just kind of curious where you're out on this and see if I can have a...",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.46,
+              "text": " I was just saying we were heading back to AF and just kind of curious where you're",
+              "avg_logprob": -0.28524825853459973,
+              "no_speech_prob": 0.08494789898395538,
+              "compression_ratio": 1.21
+            },
+            {
+              "start": 4.46,
+              "end": 7.88,
+              "text": " out on this and see if I can have a...",
+              "avg_logprob": -0.28524825853459973,
+              "no_speech_prob": 0.08494789898395538,
+              "compression_ratio": 1.21
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I was just saying we were heading back to AF and just kind of curious where you're out on this and see if I can help up.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.48,
+              "text": " I was just saying we were heading back to AF and just kind of curious where you're",
+              "avg_logprob": -0.24681511959608862,
+              "no_speech_prob": 0.03691703826189041,
+              "compression_ratio": 1.2
+            },
+            {
+              "start": 4.48,
+              "end": 7.92,
+              "text": " out on this and see if I can help up.",
+              "avg_logprob": -0.24681511959608862,
+              "no_speech_prob": 0.03691703826189041,
+              "compression_ratio": 1.2
+            }
+          ]
+        },
+        "context": {
+          "text": "I was just saying we were heading back to AF and just kind of curious where you're out on this and see if I can have a...",
+          "prompt": "Mr. and I are heading back. Hey, Diego, where are you at on this?",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.46,
+              "text": " I was just saying we were heading back to AF and just kind of curious where you're",
+              "avg_logprob": -0.3014729329768349,
+              "no_speech_prob": 0.020867113023996353,
+              "compression_ratio": 1.21
+            },
+            {
+              "start": 4.46,
+              "end": 7.88,
+              "text": " out on this and see if I can have a...",
+              "avg_logprob": -0.3014729329768349,
+              "no_speech_prob": 0.020867113023996353,
+              "compression_ratio": 1.21
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784436177.m4a": {
+      "index": 429,
+      "epoch": 1784436177,
+      "sha256": "45bcfe1fe097c5bc51bf989ce1db55599ce1df9b9969afa2772d7db4b2ec4a2d",
+      "passes": {
+        "original": {
+          "text": "yeah we're out with the RP right now in front of his house trying to hear what he's hearing but we're not hearing anything we're gonna clear here in a couple minutes",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 42,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.7600000000000002,
+              "text": " yeah we're out with the RP right now in front of his house trying to hear what",
+              "avg_logprob": -0.14136648732562399,
+              "no_speech_prob": 0.08115264773368835,
+              "compression_ratio": 1.4224137931034482
+            },
+            {
+              "start": 3.7600000000000002,
+              "end": 7.44,
+              "text": " he's hearing but we're not hearing anything we're gonna clear here in a",
+              "avg_logprob": -0.14136648732562399,
+              "no_speech_prob": 0.08115264773368835,
+              "compression_ratio": 1.4224137931034482
+            },
+            {
+              "start": 7.44,
+              "end": 10.120000000000001,
+              "text": " couple minutes",
+              "avg_logprob": -0.14136648732562399,
+              "no_speech_prob": 0.08115264773368835,
+              "compression_ratio": 1.4224137931034482
+            }
+          ]
+        },
+        "filtered": {
+          "text": "yeah we're out with the RP right now in front of his house trying to hear what he's hearing but we're not hearing anything we're gonna clear here in a couple minutes",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 42,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.7800000000000002,
+              "text": " yeah we're out with the RP right now in front of his house trying to hear what",
+              "avg_logprob": -0.1454183778097463,
+              "no_speech_prob": 0.05807148292660713,
+              "compression_ratio": 1.4224137931034482
+            },
+            {
+              "start": 3.7800000000000002,
+              "end": 7.44,
+              "text": " he's hearing but we're not hearing anything we're gonna clear here in a",
+              "avg_logprob": -0.1454183778097463,
+              "no_speech_prob": 0.05807148292660713,
+              "compression_ratio": 1.4224137931034482
+            },
+            {
+              "start": 7.44,
+              "end": 10.16,
+              "text": " couple minutes",
+              "avg_logprob": -0.1454183778097463,
+              "no_speech_prob": 0.05807148292660713,
+              "compression_ratio": 1.4224137931034482
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, we're out with the RP right now in front of his house trying to hear what he's hearing, but we're not hearing anything. We're gonna clear here in a couple minutes.",
+          "prompt": "Mr. and I are heading back. Hey, Diego, where are you at on this? I was just saying we were heading back to AF and just kind of curious where you're out on this and see if I can have a...",
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 44,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.86,
+              "text": " Yeah, we're out with the RP right now in front of his house trying to hear what he's",
+              "avg_logprob": -0.15905254814359876,
+              "no_speech_prob": 0.01211073249578476,
+              "compression_ratio": 1.3629032258064515
+            },
+            {
+              "start": 3.86,
+              "end": 10.1,
+              "text": " hearing, but we're not hearing anything. We're gonna clear here in a couple minutes.",
+              "avg_logprob": -0.15905254814359876,
+              "no_speech_prob": 0.01211073249578476,
+              "compression_ratio": 1.3629032258064515
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784436187.m4a": {
+      "index": 430,
+      "epoch": 1784436187,
+      "sha256": "5c3306ace2d31bb203e99a703e671964e738acf6828cee397c40cc6b4b9c7fc8",
+      "passes": {
+        "original": {
+          "text": "Got it.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Got it.",
+              "avg_logprob": -0.5376335978507996,
+              "no_speech_prob": 0.06806667894124985,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Got it.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Got it.",
+              "avg_logprob": -0.7970920205116272,
+              "no_speech_prob": 0.054149966686964035,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "got it",
+          "prompt": "Mr. and I are heading back. Hey, Diego, where are you at on this? I was just saying we were heading back to AF and just kind of curious where you're out on this and see if I can have a... yeah we're out with the RP right now in front of his house trying to hear what he's hearing but we're not hearing anything we're gonna clear here in a couple minutes",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.84,
+              "text": " got it",
+              "avg_logprob": -0.49189248085021975,
+              "no_speech_prob": 0.06341907382011414,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    }
+  }
+}
