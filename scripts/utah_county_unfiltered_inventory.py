@@ -45,6 +45,8 @@ def summarize(raw, request, summary=None):
 
 BATCH_SIZE = 500
 CHECKPOINT_SECONDS = 30
+# Leave an hour within the seven-hour workflow for setup and final checkpoints.
+MAX_COLLECTION_SECONDS = 6 * 60 * 60
 
 class BatchUploader:
     """Write immutable numbered upsert batches; never upload unchanged calls."""
@@ -130,7 +132,7 @@ def main():
                 final_raw=raw
         try:
             while process.poll() is None:
-                if time.monotonic()-begun>7200:
+                if time.monotonic()-begun>MAX_COLLECTION_SECONDS:
                     process.terminate()
                     try: process.wait(timeout=30)
                     except subprocess.TimeoutExpired:
