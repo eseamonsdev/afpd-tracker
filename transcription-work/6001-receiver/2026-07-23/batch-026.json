@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-23",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1784872041.m4a": {
+      "index": 251,
+      "epoch": 1784872041,
+      "sha256": "8ed3685c0ec7e30365b8226b3c08e30f74595ecdbf22a187cd2f68cb7222b4c9",
+      "passes": {
+        "original": {
+          "text": "Is it showing on the south or the north side of Maine",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.54,
+              "text": " Is it showing on the south or the north side of Maine",
+              "avg_logprob": -0.22899768948554994,
+              "no_speech_prob": 0.004666246008127928,
+              "compression_ratio": 0.9464285714285714
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Is it showing on the south or the north side of Maine?",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.56,
+              "text": " Is it showing on the south or the north side of Maine?",
+              "avg_logprob": -0.253873597830534,
+              "no_speech_prob": 0.003608525963500142,
+              "compression_ratio": 0.9473684210526315
+            }
+          ]
+        },
+        "context": {
+          "text": "Is it showing on the south or the north side of Maine?",
+          "prompt": "Rancher, you on here? Yeah, go ahead.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Is it showing on the south or the north side of Maine?",
+              "avg_logprob": -0.19135678187012672,
+              "no_speech_prob": 0.0015800034161657095,
+              "compression_ratio": 0.9473684210526315
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784872049.m4a": {
+      "index": 252,
+      "epoch": 1784872049,
+      "sha256": "53a74e3786e0fb2ff2498fc703517886045b571ac70b4f8d41fbc1d62138df91",
+      "passes": {
+        "original": {
+          "text": "It was next to Good Earth. I think it's on the west side. I'll get a screenshot really quick for you.",
+          "prompt": null,
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " It was next to Good Earth.",
+              "avg_logprob": -0.25855352801661335,
+              "no_speech_prob": 0.052430395036935806,
+              "compression_ratio": 1.10989010989011
+            },
+            {
+              "start": 4.0,
+              "end": 8.0,
+              "text": " I think it's on the west side. I'll get a screenshot really quick for you.",
+              "avg_logprob": -0.25855352801661335,
+              "no_speech_prob": 0.052430395036935806,
+              "compression_ratio": 1.10989010989011
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It was next to Good Earth, um, I think he said on the west side. I'll get a screenshot really quick for you.",
+          "prompt": null,
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " It was next to Good Earth, um, I think he said on the west side.",
+              "avg_logprob": -0.3230248942519679,
+              "no_speech_prob": 0.021080879494547844,
+              "compression_ratio": 1.125
+            },
+            {
+              "start": 6.0,
+              "end": 8.0,
+              "text": " I'll get a screenshot really quick for you.",
+              "avg_logprob": -0.3230248942519679,
+              "no_speech_prob": 0.021080879494547844,
+              "compression_ratio": 1.125
+            }
+          ]
+        },
+        "context": {
+          "text": "It was next to Good Earth. I think it's on the west side. I'll get a screenshot really quick for you.",
+          "prompt": "Rancher, you on here? Yeah, go ahead. Is it showing on the south or the north side of Maine",
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " It was next to Good Earth. I think it's on the west side. I'll get a screenshot really quick for you.",
+              "avg_logprob": -0.24649757352368584,
+              "no_speech_prob": 0.03126327693462372,
+              "compression_ratio": 1.10989010989011
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784872060.m4a": {
+      "index": 253,
+      "epoch": 1784872060,
+      "sha256": "3dd85e7cbce2cef894ff0b427378cb6917e77d1eb6ec8e688d332c6546b19e34",
+      "passes": {
+        "original": {
+          "text": "Sorry.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Sorry.",
+              "avg_logprob": -0.6308665752410889,
+              "no_speech_prob": 0.12449198961257935,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Sorry.",
+              "avg_logprob": -0.6005956649780273,
+              "no_speech_prob": 0.07475436478853226,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry.",
+          "prompt": "Yeah, go ahead. Is it showing on the south or the north side of Maine It was next to Good Earth. I think it's on the west side. I'll get a screenshot really quick for you.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Sorry.",
+              "avg_logprob": -0.5297846794128418,
+              "no_speech_prob": 0.08293750137090683,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784872158.m4a": {
+      "index": 254,
+      "epoch": 1784872158,
+      "sha256": "7759ab5a02c6cc217920dd6800e7bcbce6740b1a7781f67fe0bab28f74a73a9c",
+      "passes": {
+        "original": {
+          "text": "Hey Cole.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Cole.",
+              "avg_logprob": -0.6831486026446024,
+              "no_speech_prob": 0.0783635824918747,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Cole.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Cole.",
+              "avg_logprob": -0.5668857196966807,
+              "no_speech_prob": 0.050395019352436066,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Cole.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Cole.",
+              "avg_logprob": -0.6831486026446024,
+              "no_speech_prob": 0.0783635824918747,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784872175.m4a": {
+      "index": 255,
+      "epoch": 1784872175,
+      "sha256": "9eed28a99d49299ec16dbd97ef0dae9bf47767cd67ee1fe9cbc80b2078108ed1",
+      "passes": {
+        "original": {
+          "text": "Hey Cole, I don't like your car.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Cole, I don't like your car.",
+              "avg_logprob": -0.4943779982053317,
+              "no_speech_prob": 0.03007775917649269,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Cole, I don't like your car.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Cole, I don't like your car.",
+              "avg_logprob": -0.43872051055614764,
+              "no_speech_prob": 0.02929113432765007,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey Cole, I don't like your car.",
+          "prompt": "Hey Cole.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey Cole, I don't like your car.",
+              "avg_logprob": -0.36253708142500657,
+              "no_speech_prob": 0.0077383313328027725,
+              "compression_ratio": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784872192.m4a": {
+      "index": 256,
+      "epoch": 1784872192,
+      "sha256": "46306fe01f8ecd5168482512c16f75346a7d613909e5db363bef6aa1eddb0027",
+      "passes": {
+        "original": {
+          "text": "Hey, I got the phone, I'm headed back.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, I got the phone, I'm headed back.",
+              "avg_logprob": -0.34143021106719973,
+              "no_speech_prob": 0.07446636259555817,
+              "compression_ratio": 0.8444444444444444
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, I got the phone, I'm headed back.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, I got the phone, I'm headed back.",
+              "avg_logprob": -0.35189342896143594,
+              "no_speech_prob": 0.07556278258562088,
+              "compression_ratio": 0.8444444444444444
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, I got the phone, I'm headed back.",
+          "prompt": "Hey Cole. Hey Cole, I don't like your car.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, I got the phone, I'm headed back.",
+              "avg_logprob": -0.2720691998799642,
+              "no_speech_prob": 0.006240940187126398,
+              "compression_ratio": 0.8444444444444444
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784872218.m4a": {
+      "index": 257,
+      "epoch": 1784872218,
+      "sha256": "c10efff139e986ebbb5ad64b6c6ec73a4b7ec4713a1d6daf55058051df5d975d",
+      "passes": {
+        "original": {
+          "text": "Does anybody have any information about suspects, what they looked like, what they were driving?",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Does anybody have any information about suspects, what they looked like, what they were driving?",
+              "avg_logprob": -0.29848393939790274,
+              "no_speech_prob": 0.009445250034332275,
+              "compression_ratio": 1.1566265060240963
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Does anybody have any information about suspects, what they looked like, what they were driving?",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.88,
+              "text": " Does anybody have any information about suspects, what they looked like, what they were driving?",
+              "avg_logprob": -0.29561386221931096,
+              "no_speech_prob": 0.006416097283363342,
+              "compression_ratio": 1.1566265060240963
+            }
+          ]
+        },
+        "context": {
+          "text": "Does anybody have any information about suspects, what they looked like, what they were driving?",
+          "prompt": "Hey Cole. Hey Cole, I don't like your car. Hey, I got the phone, I'm headed back.",
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.84,
+              "text": " Does anybody have any information about suspects, what they looked like, what they were driving?",
+              "avg_logprob": -0.27686385881333125,
+              "no_speech_prob": 0.002114152070134878,
+              "compression_ratio": 1.1566265060240963
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784872227.m4a": {
+      "index": 258,
+      "epoch": 1784872227,
+      "sha256": "a095f0053557728e2f48778d910c0a8c19d9cc08f2ad67d6653049c288406b05",
+      "passes": {
+        "original": {
+          "text": "Cool. One of the kids that were here said your other involved party is on his way back to talk to us. So he should be coming back and get the other side of the story.",
+          "prompt": null,
+          "duration_seconds": 12.032,
+          "token_limit": 121,
+          "token_count": 43,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " Cool. One of the kids that were here said your other involved party is on his way back to talk to us.",
+              "avg_logprob": -0.20484488423575054,
+              "no_speech_prob": 0.09507101774215698,
+              "compression_ratio": 1.3387096774193548
+            },
+            {
+              "start": 9.0,
+              "end": 12.0,
+              "text": " So he should be coming back and get the other side of the story.",
+              "avg_logprob": -0.20484488423575054,
+              "no_speech_prob": 0.09507101774215698,
+              "compression_ratio": 1.3387096774193548
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Uh, Cole, one of the kids that were here said your other involved party's on his way back to talk to us, so he should be coming back and get the other side of the story.",
+          "prompt": null,
+          "duration_seconds": 12.032,
+          "token_limit": 121,
+          "token_count": 45,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.640000000000001,
+              "text": " Uh, Cole, one of the kids that were here said your other involved party's on his way back",
+              "avg_logprob": -0.22688342501287875,
+              "no_speech_prob": 0.07515493035316467,
+              "compression_ratio": 1.352
+            },
+            {
+              "start": 7.640000000000001,
+              "end": 11.52,
+              "text": " to talk to us, so he should be coming back and get the other side of the story.",
+              "avg_logprob": -0.22688342501287875,
+              "no_speech_prob": 0.07515493035316467,
+              "compression_ratio": 1.352
+            }
+          ]
+        },
+        "context": {
+          "text": "Cole, one of the kids that were here said your other involved party is on his way back to talk to us, so he should be coming back and get the other side of the story.",
+          "prompt": "Hey Cole, I don't like your car. Hey, I got the phone, I'm headed back. Does anybody have any information about suspects, what they looked like, what they were driving?",
+          "duration_seconds": 12.032,
+          "token_limit": 121,
+          "token_count": 43,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.120000000000001,
+              "text": " Cole, one of the kids that were here said your other involved party is on his way back to talk",
+              "avg_logprob": -0.1958472989499569,
+              "no_speech_prob": 0.010944748297333717,
+              "compression_ratio": 1.371900826446281
+            },
+            {
+              "start": 8.120000000000001,
+              "end": 11.52,
+              "text": " to us, so he should be coming back and get the other side of the story.",
+              "avg_logprob": -0.1958472989499569,
+              "no_speech_prob": 0.010944748297333717,
+              "compression_ratio": 1.371900826446281
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784872240.m4a": {
+      "index": 259,
+      "epoch": 1784872240,
+      "sha256": "7a44c43b718aaa14880a3f4af20b7ef3d2307b849364c34c148d0172c345cc88",
+      "passes": {
+        "original": {
+          "text": "Copy, I think I did a song. You about hit me and jigged the car.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy, I think I did a song. You about hit me and jigged the car.",
+              "avg_logprob": -0.5100501412930696,
+              "no_speech_prob": 0.07569048553705215,
+              "compression_ratio": 0.927536231884058
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. I think I did a song. He about hit me and jacked my car.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy. I think I did a song. He about hit me and jacked my car.",
+              "avg_logprob": -0.5755215964534066,
+              "no_speech_prob": 0.08943133056163788,
+              "compression_ratio": 0.9253731343283582
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, I think I did a song. He about hit me and jigged the car.",
+          "prompt": "Hey, I got the phone, I'm headed back. Does anybody have any information about suspects, what they looked like, what they were driving? Cool. One of the kids that were here said your other involved party is on his way back to talk to us. So he should be coming back and get the other side of the story.",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy, I think I did a song. He about hit me and jigged the car.",
+              "avg_logprob": -0.4633179825285207,
+              "no_speech_prob": 0.025855548679828644,
+              "compression_ratio": 0.9402985074626866
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1784872258.m4a": {
+      "index": 260,
+      "epoch": 1784872258,
+      "sha256": "429d24c947aebfd65daea3cbf51fed5c7eb3e59178f6be0b6947416249e924b6",
+      "passes": {
+        "original": {
+          "text": "It is mine.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " It is mine.",
+              "avg_logprob": -0.6457605191639492,
+              "no_speech_prob": 0.028505567461252213,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It is mine.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " It is mine.",
+              "avg_logprob": -0.5346284253256661,
+              "no_speech_prob": 0.016337715089321136,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "It is mine.",
+          "prompt": "Does anybody have any information about suspects, what they looked like, what they were driving? Cool. One of the kids that were here said your other involved party is on his way back to talk to us. So he should be coming back and get the other side of the story. Copy, I think I did a song. You about hit me and jigged the car.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " It is mine.",
+              "avg_logprob": -0.5301678350993565,
+              "no_speech_prob": 0.0352792851626873,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    }
+  }
+}
