@@ -123,7 +123,7 @@ async function playerFixture(fixtureCalls, hostname, fixtureDate = "2026-09-11",
         const law2 = url.endsWith("law-2-index.json");
         const values = law2 ? [fixtureDate, "2026-09-08", "2026-12-01"] : dates;
         return {ok:true,json:async()=>({afpdRadioIds:["14590090"], days:values.map(date=>({
-          date, folder:`openmhz-afpd-${law2?"law-2":"car-to-car"}-${date}`, count:fixtureCalls?.length??4,
+          date, folder:`openmhz-afpd-${law2?"law-2":url.endsWith("6036-index.json")?"6036":"car-to-car"}-${date}`, count:fixtureCalls?.length??4,
           enableDay:date!=="2026-12-01", enableTranscription:true, coverageNote:law2?"Partial day":""
         }))})};
       }
@@ -980,7 +980,7 @@ test("clip links filter both talkgroups, preserve archive numbers, and limit aut
     epoch: 1789100000 + index * 10, displayed_seconds: 5,
     original_filename: `call-${index}.m4a`, transcript: `Transcript ${index + 1}`
   })).reverse();
-  for (const talkgroup of ["6001", "5922"]) {
+  for (const talkgroup of ["6001", "6036", "5922"]) {
     const f = await playerFixture(calls, undefined, "2026-09-11", `?date=2026-09-11&talkgroup=${talkgroup}&clips=4,2,2,99`, true, null, true);
     assert.equal(f.get("clips").children.length, 2);
     assert.match(f.get("clips").children[0].textContent, /· 2/);
@@ -1020,7 +1020,7 @@ test("clip links filter both talkgroups, preserve archive numbers, and limit aut
 test("invalid, missing, and unavailable clip requests never substitute a full or different day", async () => {
   for (const search of [
     "?date=2026-09-11&clips=", "?date=2026-09-11&clips=0,1", "?date=2026-09-11&clips=1,nope",
-    "?clips=1", "?date=2026-02-30&clips=1", "?date=2026-09-11&talkgroup=6036&clips=1"
+    "?clips=1", "?date=2026-02-30&clips=1", "?date=2026-09-11&talkgroup=9999&clips=1"
   ]) {
     const f = await playerFixture(undefined, undefined, "2026-09-11", search, true, null, true);
     assert.match(f.get("status").textContent, /link is invalid/);
@@ -1036,4 +1036,30 @@ test("invalid, missing, and unavailable clip requests never substitute a full or
   assert.match(date.get("status").textContent, /No AFPD Car to Car recordings.*August 1, 2026/);
   assert.equal(date.get("clips").children.length, 0);
   assert.equal(date.window.location.searchParams.get("date"), "2026-08-01");
+});
+
+
+test("6036 deep links load its own archive, preserve clip numbers and switch talkgroups", async () => {
+  const calls = Array.from({ length: 3 }, (_, i) => ({ epoch: 1789100000 + i * 10, displayed_seconds: 5, original_filename: `dcfems-6036-${1789100000 + i * 10}.m4a`, transcript: `Clip ${i + 1}` }));
+  const f = await playerFixture(calls, "localhost", "2026-09-11", "?talkgroup=6036&date=2026-09-11&clips=2,3", true, null, true);
+  assert.equal(f.get("talkgroup").value, "6036");
+  assert.match(f.get("heading").textContent, /Car to Car 2 \(6036\)/);
+  assert.ok(f.metadataRequests.includes("/records/openmhz/6036-index.json"));
+  assert.ok(f.metadataRequests.includes("/records/openmhz/openmhz-afpd-6036-2026-09-11/calls.json"));
+  assert.equal(f.metadataRequests.some(url => /law-2|car-to-car/.test(url)), false);
+  assert.equal(f.window.location.searchParams.get("talkgroup"), "6036");
+  assert.equal(f.get("clips").children.length, 2);
+  assert.match(f.get("clips").children[0].textContent, /· 2/);
+  assert.match(f.get("transcript-download").getAttribute("download"), /^afpd-6036-transcript-/);
+  f.select(0); await f.settle();
+  assert.match(f.sourceFor(f.active()), /openmhz-afpd-6036-2026-09-11\/dcfems-6036-/);
+
+  const day = await playerFixture(calls, "localhost", "2026-09-11", "?talkgroup=6036&date=2026-09-11", true, null, true);
+  assert.match(day.get("transcript-download").getAttribute("href"), /afpd-6036-transcript-2026-09-11.txt$/);
+  day.get("talkgroup").value = "5922"; day.get("talkgroup").emit("change"); await day.settle();
+  assert.equal(day.window.location.searchParams.get("talkgroup"), "5922");
+  day.get("talkgroup").value = "6036"; day.get("talkgroup").emit("change"); await day.settle();
+  assert.equal(day.window.location.searchParams.get("talkgroup"), "6036");
+  assert.match(day.get("talkgroup-description").textContent, /second car-to-car/);
+  assert.equal(day.get("coverage").hidden, true);
 });

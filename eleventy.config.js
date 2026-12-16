@@ -39,7 +39,7 @@ export default function (eleventyConfig) {
     fs.rmSync("public/officer-association-review.html", { force: true });
     // Remove the retired admin radio IDs page from incremental builds.
     fs.rmSync("public/admin/radio-ids", { recursive: true, force: true });
-    // Both radio talkgroups now live on /police-radio/.
+    // Radio talkgroups share /police-radio/.
     fs.rmSync("public/law-2-radio", { recursive: true, force: true });
     buildOfficerAssociations();
   });
@@ -73,6 +73,7 @@ export default function (eleventyConfig) {
   eleventyConfig.on("eleventy.before", () => {
     const index = buildRadioIndex();
     buildRadioTranscripts(index);
+    buildRadioTranscripts(buildRadioIndex("public/records/openmhz", 6036));
     buildLaw2RadioIndex();
   });
   eleventyConfig.addWatchTarget("./data/law-2-radio-days.json");

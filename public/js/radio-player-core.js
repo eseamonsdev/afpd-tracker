@@ -623,13 +623,21 @@ function archive(config) {
   const validClips = clipTokens.length > 0 && clipTokens.every(value => /^[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value)));
   const requestedClips = new Set(validClips ? clipTokens.map(Number) : []);
   let archiveNumbers = [], transcriptUrl;
+  const groups = {
+    "6001": { name: "AFPD Car to Car", index: "index.json", transcript: "afpd-car-to-car", description: "Audio from a car-to-car radio talkgroup used by the American Fork Police Department (AFPD)." },
+    "6036": { name: "AFPD Car to Car 2", index: "6036-index.json", transcript: "afpd-6036", description: "Audio from a second car-to-car radio talkgroup used by the American Fork Police Department (AFPD)." },
+    "5922": { name: "Law 2 Northeast", index: "law-2-index.json", transcript: "law-2", description: "Recordings from Law 2 Northeast (talkgroup 5922), a dispatch channel that includes American Fork police traffic." }
+  };
+  let selectedTalkgroup = config.law2 ? "5922" : "6001";
   if (talkgroup) {
-    config.law2 = new URL(window.location.href).searchParams.get("talkgroup") === "5922";
-    talkgroup.value = config.law2 ? "5922" : "6001";
+    const requested = params.get("talkgroup");
+    selectedTalkgroup = Object.hasOwn(groups, requested) ? requested : "6001";
+    config.law2 = selectedTalkgroup === "5922";
+    talkgroup.value = selectedTalkgroup;
   }
   if (clipsOnly) {
     for (const element of document.querySelectorAll?.("[data-radio-full-day]") ?? []) element.hidden = true;
-    if (get("heading")) get("heading").textContent = config.law2 ? "Law 2 Northeast (5922)" : "AFPD Car to Car (6001)";
+    if (get("heading")) get("heading").textContent = `${groups[selectedTalkgroup].name} (${selectedTalkgroup})`;
     const fullDay = get("full-day");
     if (fullDay) {
       const url = new URL(window.location.href);
@@ -689,12 +697,12 @@ function archive(config) {
     if (config.law2 && get("coverage")) get("coverage").hidden = true;
     const url = new URL(window.location.href);
     url.searchParams.set("date", selectedDate());
-    if (talkgroup) url.searchParams.set("talkgroup", config.law2 ? "5922" : "6001");
+    if (talkgroup) url.searchParams.set("talkgroup", selectedTalkgroup);
     if (url.href !== window.location.href) {
       window.history.replaceState(window.history.state, "", url.href);
     }
     if (!entry || (config.law2 && entry.enableDay !== true)) {
-      const groupName = config.law2 ? "Law 2 Northeast" : "AFPD Car to Car";
+      const groupName = groups[selectedTalkgroup].name;
       const selected = dateObject(selectedDate());
       const description = Number.isFinite(selected.getTime()) ? dateFormat.format(selected) : "the selected date";
       status.textContent = `No ${groupName} recordings are available for ${description}. Choose another date.`;
@@ -731,7 +739,7 @@ function archive(config) {
       transcriptAvailable = hasAudio && (config.adminTranscripts || (transcriptEnabled === true && (!config.law2 || calls.some(call => typeof call.transcript === "string" && call.transcript.trim()))));
       if (config.law2 && get("coverage")) { get("coverage").textContent = entry.coverageNote || ""; get("coverage").hidden = clipsOnly || !entry.coverageNote; }
       if (transcriptDownload && transcriptAvailable && !config.adminTranscripts) {
-        const filename = `${config.law2 ? "law-2" : "afpd-car-to-car"}-transcript-${entry.date}${clipsOnly ? "-selected-clips" : ""}.txt`;
+        const filename = `${groups[selectedTalkgroup].transcript}-transcript-${entry.date}${clipsOnly ? "-selected-clips" : ""}.txt`;
         let href = `${base}${encodeURIComponent(folder)}/${filename}`;
         if (clipsOnly) {
           const text = calls.map((call, index) => {
@@ -800,23 +808,21 @@ function archive(config) {
     const indexToken = ++indexRequest;
     const law2 = config.law2;
     if (talkgroup) {
-      get("talkgroup-description").textContent = law2
-        ? "Recordings from Law 2 Northeast (talkgroup 5922), a dispatch channel that includes American Fork police traffic."
-        : "Audio from a car-to-car radio talkgroup used by the American Fork Police Department (AFPD).";
+      get("talkgroup-description").textContent = groups[selectedTalkgroup].description;
       get("talkgroup-note").hidden = !law2;
     }
     if (clipsOnly) {
       const date = params.get("date");
       if (!validClips || !/^\d{4}-\d{2}-\d{2}$/.test(date || "") ||
           !Number.isFinite(dateObject(date).getTime()) || dateObject(date).toISOString().slice(0, 10) !== date ||
-          (params.has("talkgroup") && !["6001", "5922"].includes(params.get("talkgroup")))) {
-        status.textContent = "This clip link is invalid. Use a valid date, talkgroup (6001 or 5922), and comma-separated clip numbers.";
+          (params.has("talkgroup") && !Object.hasOwn(groups, params.get("talkgroup")))) {
+        status.textContent = "This clip link is invalid. Use a valid date, talkgroup (6001, 6036 or 5922), and comma-separated clip numbers.";
         section.setAttribute("aria-busy", "false");
         return;
       }
     }
     try {
-      const [response] = await Promise.all([fetch(`${base}${law2 ? "law-2-index.json" : "index.json"}`, { cache: "no-cache" }), identity.load()]);
+      const [response] = await Promise.all([fetch(`${base}${groups[selectedTalkgroup].index}`, { cache: "no-cache" }), identity.load()]);
       if (indexToken !== indexRequest) return;
       if (!response.ok) throw new Error("Unable to load dates");
       const index = await response.json();
@@ -870,7 +876,8 @@ function archive(config) {
   }
   talkgroup?.addEventListener("change", () => {
     const previousDate = selectedDate();
-    config.law2 = talkgroup.value === "5922";
+    selectedTalkgroup = talkgroup.value;
+    config.law2 = selectedTalkgroup === "5922";
     ++request; controller?.abort(); identity.close(); resetPlayer();
     days = []; calls = []; buttons = []; list.replaceChildren();
     section.hidden = true;
@@ -880,7 +887,7 @@ function archive(config) {
     status.textContent = "Loading available dates…";
     section.setAttribute("aria-busy", "true");
     const url = new URL(window.location.href);
-    url.searchParams.set("talkgroup", config.law2 ? "5922" : "6001");
+    url.searchParams.set("talkgroup", selectedTalkgroup);
     if (previousDate) url.searchParams.set("date", previousDate);
     window.history.replaceState(window.history.state, "", url.href);
     initialize(previousDate);
