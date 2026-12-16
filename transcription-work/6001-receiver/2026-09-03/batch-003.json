@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-03",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1788419515.m4a": {
+      "index": 21,
+      "epoch": 1788419515,
+      "sha256": "2e5165bc7b95edbc48d18c6e18d1d59307e56d892fd29d10768beb4299417b71",
+      "passes": {
+        "original": {
+          "text": "hey was that guy bald earlier the guy that tried to break into the house",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.96,
+              "text": " hey was that guy bald earlier the guy that tried to break into the house",
+              "avg_logprob": -0.26575903428925407,
+              "no_speech_prob": 0.010287619195878506,
+              "compression_ratio": 1.1076923076923078
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, was that guy bald earlier, the guy that tried to break into the house?",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Hey, was that guy bald earlier, the guy that tried to break into the house?",
+              "avg_logprob": -0.2821876889183408,
+              "no_speech_prob": 0.007204105611890554,
+              "compression_ratio": 1.0416666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "hey was that guy bald earlier the guy that tried to break into the house",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.96,
+              "text": " hey was that guy bald earlier the guy that tried to break into the house",
+              "avg_logprob": -0.26575903428925407,
+              "no_speech_prob": 0.010287619195878506,
+              "compression_ratio": 1.1076923076923078
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788419526.m4a": {
+      "index": 22,
+      "epoch": 1788419526,
+      "sha256": "31a0870f554d475a74ca7425cdbaf06f28b7936fbe91a4f1481c1842eae70737",
+      "passes": {
+        "original": {
+          "text": "They said short hair.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " They said short hair.",
+              "avg_logprob": -0.2827228531241417,
+              "no_speech_prob": 0.005541754886507988,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "They said short hair.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " They said short hair.",
+              "avg_logprob": -0.3344506099820137,
+              "no_speech_prob": 0.005187767092138529,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "they said short hair",
+          "prompt": "hey was that guy bald earlier the guy that tried to break into the house",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.3200000000000003,
+              "text": " they said short hair",
+              "avg_logprob": -0.3086901732853481,
+              "no_speech_prob": 0.0006702019018121064,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788419532.m4a": {
+      "index": 23,
+      "epoch": 1788419532,
+      "sha256": "6a774f7e9cf451dede4828f25843ce180400e5cf885956d91fca9e1e6960d858",
+      "passes": {
+        "original": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.8517156498772758,
+              "no_speech_prob": 0.833842396736145,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you very much.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you very much.",
+              "avg_logprob": -0.8928937464952469,
+              "no_speech_prob": 0.8525750637054443,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Thanks for watching!",
+          "prompt": "hey was that guy bald earlier the guy that tried to break into the house They said short hair.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.8865348611559186,
+              "no_speech_prob": 0.6693158745765686,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788419539.m4a": {
+      "index": 24,
+      "epoch": 1788419539,
+      "sha256": "ece40c2076f477687af9688fb43de93f37ff63054db572834836894c376f7057",
+      "passes": {
+        "original": {
+          "text": "Did he have a gut on him?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.56,
+              "text": " Did he have a gut on him?",
+              "avg_logprob": -0.41955492713234643,
+              "no_speech_prob": 0.018320001661777496,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Did he have a dot on him?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Did he have a dot on him?",
+              "avg_logprob": -0.45989692211151123,
+              "no_speech_prob": 0.011787409894168377,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "context": {
+          "text": "Did he have a gut on him?",
+          "prompt": "hey was that guy bald earlier the guy that tried to break into the house They said short hair. Thanks for watching!",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Did he have a gut on him?",
+              "avg_logprob": -0.2688036181709983,
+              "no_speech_prob": 0.010466395877301693,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788419551.m4a": {
+      "index": 25,
+      "epoch": 1788419551,
+      "sha256": "71c8afafbca5f292fb9e41ff3d2acf24e8cb564d2ac81aa4b74658d7ba5b9680",
+      "passes": {
+        "original": {
+          "text": "They didn't really specify they just had like six foot stocky build",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.04,
+              "text": " They didn't really specify they just had like six foot stocky build",
+              "avg_logprob": -0.29213888504925895,
+              "no_speech_prob": 0.023676784709095955,
+              "compression_ratio": 0.9710144927536232
+            }
+          ]
+        },
+        "filtered": {
+          "text": "They didn't really specify they just had like six foot stocky build",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.04,
+              "text": " They didn't really specify they just had like six foot stocky build",
+              "avg_logprob": -0.32033707113826976,
+              "no_speech_prob": 0.0069536189548671246,
+              "compression_ratio": 0.9710144927536232
+            }
+          ]
+        },
+        "context": {
+          "text": "They didn't really specify, they just had like six foot stocky build.",
+          "prompt": "They said short hair. Thanks for watching! Did he have a gut on him?",
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.04,
+              "text": " They didn't really specify, they just had like six foot stocky build.",
+              "avg_logprob": -0.3675253704974526,
+              "no_speech_prob": 0.008982183411717415,
+              "compression_ratio": 0.9583333333333334
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788419577.m4a": {
+      "index": 26,
+      "epoch": 1788419577,
+      "sha256": "15538130c0b924b3e4923567c014029bea7f729c61ba3d7a8622f691f6bea458",
+      "passes": {
+        "original": {
+          "text": "And Ford is keeping an eye on them.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " And Ford is keeping an eye on them.",
+              "avg_logprob": -0.4852982411781947,
+              "no_speech_prob": 0.05860556289553642,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "filtered": {
+          "text": "And Ford is keeping her on them.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " And Ford is keeping her on them.",
+              "avg_logprob": -0.6611089272932573,
+              "no_speech_prob": 0.029195107519626617,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "and Ford is keeping an eye on them",
+          "prompt": "Thanks for watching! Did he have a gut on him? They didn't really specify they just had like six foot stocky build",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.32,
+              "text": " and Ford is keeping an eye on them",
+              "avg_logprob": -0.5571387030861594,
+              "no_speech_prob": 0.013065543957054615,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788419582.m4a": {
+      "index": 27,
+      "epoch": 1788419582,
+      "sha256": "b2f0c807936958c9b55c9106da0f3c355a102a2a402dd6541fc896c2619016c7",
+      "passes": {
+        "original": {
+          "text": "Want me to make contact?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Want me to make contact?",
+              "avg_logprob": -0.15684780809614393,
+              "no_speech_prob": 0.004758089780807495,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Want me to make contact?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Want me to make contact?",
+              "avg_logprob": -0.1236753331290351,
+              "no_speech_prob": 0.003348957747220993,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "Want me to make contact?",
+          "prompt": "Did he have a gut on him? They didn't really specify they just had like six foot stocky build And Ford is keeping an eye on them.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Want me to make contact?",
+              "avg_logprob": -0.06792302264107598,
+              "no_speech_prob": 0.0012251217849552631,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788419587.m4a": {
+      "index": 28,
+      "epoch": 1788419587,
+      "sha256": "eb415b4d5e4434ed6a5458d0495dd2df32f766a048aa470d00c8a6b3e5fd25ee",
+      "passes": {
+        "original": {
+          "text": "If you want to.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " If you want to.",
+              "avg_logprob": -0.4925406351685524,
+              "no_speech_prob": 0.05228725075721741,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "If you are",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " If you are",
+              "avg_logprob": -0.4739135007063548,
+              "no_speech_prob": 0.06900180876255035,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "If you want to.",
+          "prompt": "They didn't really specify they just had like six foot stocky build And Ford is keeping an eye on them. Want me to make contact?",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " If you want to.",
+              "avg_logprob": -0.3415117487311363,
+              "no_speech_prob": 0.011215603910386562,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788419645.m4a": {
+      "index": 29,
+      "epoch": 1788419645,
+      "sha256": "0fc1b8aea3e0d193cb0cef5e2d42dcf41947a4a1b8b8df768d9a5c433cd019a9",
+      "passes": {
+        "original": {
+          "text": "The RP of that call did call me back saying that he kept saying his name is Steven.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " The RP of that call did call me back saying that he kept saying his name is Steven.",
+              "avg_logprob": -0.34020268646153534,
+              "no_speech_prob": 0.01923859491944313,
+              "compression_ratio": 1.1369863013698631
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The RP of that call did call me back saying that key test thing. His name is Steven.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " The RP of that call did call me back saying that key test thing. His name is Steven.",
+              "avg_logprob": -0.4448650246081145,
+              "no_speech_prob": 0.030116785317659378,
+              "compression_ratio": 1.0632911392405062
+            }
+          ]
+        },
+        "context": {
+          "text": "The RP of that call did call me back saying that he kept saying his name is Steven.",
+          "prompt": "If you want to.",
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " The RP of that call did call me back saying that he kept saying his name is Steven.",
+              "avg_logprob": -0.2963603301481767,
+              "no_speech_prob": 0.02043197490274906,
+              "compression_ratio": 1.1369863013698631
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1788419760.m4a": {
+      "index": 30,
+      "epoch": 1788419760,
+      "sha256": "ac29b3d21a346ee698ef43ea079458e4e2041360c7403995e2d51b3b73137d29",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7665464282035828,
+              "no_speech_prob": 0.6325181126594543,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.662149041891098,
+              "no_speech_prob": 0.5442596077919006,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7665464282035828,
+              "no_speech_prob": 0.6325181126594543,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    }
+  }
+}
