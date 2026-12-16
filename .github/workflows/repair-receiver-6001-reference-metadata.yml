@@ -1,0 +1,42 @@
+name: Verify and reconcile TG 6001 clip references on staging
+on:
+  push:
+    branches: [staging]
+    paths: [.github/workflows/repair-receiver-6001-reference-metadata.yml]
+permissions:
+  contents: write
+concurrency:
+  group: repair-receiver-6001-reference-metadata
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconcile saved reference metadata and verify rebuilt website
+        run: |
+          python3 scripts/repair_receiver_6001_reference_metadata.py
+          npm ci --no-audit --no-fund
+          make build
+          python3 scripts/audit_receiver_6001_references.py
+          node --test tests/*.test.js
+      - name: Commit only corrected reference metadata
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/db-evidenence-associations.json data/officer-association-evidence.json
+          git add public/records/openmhz/openmhz-afpd-car-to-car-2026-09-{14,18}/{README.txt,validation.json}
+          git diff --cached --check
+          git diff --cached --stat
+          git commit -m 'Reconcile saved evidence positions and document supplemental audio validation'
+          git push origin HEAD:staging
