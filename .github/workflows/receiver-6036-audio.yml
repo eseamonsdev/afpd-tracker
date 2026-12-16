@@ -1,0 +1,36 @@
+name: Recover TG 6036 receiver audio only
+'on':
+  push:
+    branches: [staging]
+    paths: [records-pending-review/receiver-6036-audio-request.json]
+permissions:
+  contents: read
+concurrency:
+  group: openmhz-zip-import
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME }}
+      R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            scripts/r2_audio.py
+            scripts/import_receiver_6036_audio.py
+            records-pending-review/receiver-6036-audio-request.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Recover and verify 6036 recordings (R2 only)
+        run: python -u scripts/import_receiver_6036_audio.py
