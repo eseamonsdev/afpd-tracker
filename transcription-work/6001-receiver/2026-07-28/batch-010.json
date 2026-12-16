@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-28",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1785261162.m4a": {
+      "index": 91,
+      "epoch": 1785261162,
+      "sha256": "c095cc23f886f388dba45def87bc9606bf4237f57caa431cc0a337d6f47a479f",
+      "passes": {
+        "original": {
+          "text": "Sounds good.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sounds good.",
+              "avg_logprob": -0.7152515153090159,
+              "no_speech_prob": 0.09085577726364136,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sounds good, thank you.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sounds good, thank you.",
+              "avg_logprob": -0.6194807688395182,
+              "no_speech_prob": 0.10641677677631378,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm good.",
+          "prompt": "And it is my turn. Same here. She's conscious of breathing. I'm going to break. I'm going to do something else.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'm good.",
+              "avg_logprob": -0.49428519180842806,
+              "no_speech_prob": 0.07685504853725433,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785261211.m4a": {
+      "index": 92,
+      "epoch": 1785261211,
+      "sha256": "d1462f2d406c002948dbea772a08a68fcf6a1bd7f04a868b701c1133ba8ae7d7",
+      "passes": {
+        "original": {
+          "text": "Hey Mason, I have a First Aid bag in my trunk. I'm going to grab that, so it's gloved up and then we'll just put some pressure on it with some dust.",
+          "prompt": null,
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 42,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " Hey Mason, I have a First Aid bag in my trunk. I'm going to grab that, so it's gloved up and then we'll just put some pressure on it with some dust.",
+              "avg_logprob": -0.3720661332440931,
+              "no_speech_prob": 0.03922141715884209,
+              "compression_ratio": 1.2333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Mason, I have a first day bag in my trunk. I'm going to grab that, so let's glove up and then we'll just put some pressure on it for some cost.",
+          "prompt": null,
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 41,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " Hey Mason, I have a first day bag in my trunk. I'm going to grab that, so let's glove up and then we'll just put some pressure on it for some cost.",
+              "avg_logprob": -0.3505723277727763,
+              "no_speech_prob": 0.02998805232346058,
+              "compression_ratio": 1.2352941176470589
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, Mason. I have a first aid bag in my trunk. I'm going to grab that until it's glowed up and then we'll just put some pressure on it with some dust.",
+          "prompt": "She's conscious of breathing. I'm going to break. I'm going to do something else. Sounds good.",
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 42,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " Hey, Mason. I have a first aid bag in my trunk. I'm going to grab that until it's glowed up and then we'll just put some pressure on it with some dust.",
+              "avg_logprob": -0.33294048420218536,
+              "no_speech_prob": 0.004723935853689909,
+              "compression_ratio": 1.26890756302521
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785261223.m4a": {
+      "index": 93,
+      "epoch": 1785261223,
+      "sha256": "527a373a4fe17bd450c9d91b7adc2e939029c14ddfb03170cf34644155471d89",
+      "passes": {
+        "original": {
+          "text": "Okay, sounds good",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, sounds good",
+              "avg_logprob": -0.3192079322678702,
+              "no_speech_prob": 0.0056464760564267635,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, sounds good",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, sounds good",
+              "avg_logprob": -0.21505798612322127,
+              "no_speech_prob": 0.012537093833088875,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay, sounds good.",
+          "prompt": "Hey Mason, I have a First Aid bag in my trunk. I'm going to grab that, so it's gloved up and then we'll just put some pressure on it with some dust.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, sounds good.",
+              "avg_logprob": -0.2944367602467537,
+              "no_speech_prob": 0.0021572464611381292,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785261314.m4a": {
+      "index": 94,
+      "epoch": 1785261314,
+      "sha256": "b68fea585fbbf5800bd92094e85634386e15c378a296b3f8919d2c30a43ee153",
+      "passes": {
+        "original": {
+          "text": "Tony, are you guys good down there on that crash or do you need another?",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2800000000000002,
+              "text": " Tony, are you guys good down there on that crash or do you need another?",
+              "avg_logprob": -0.3406043633818626,
+              "no_speech_prob": 0.014069424010813236,
+              "compression_ratio": 1.0285714285714285
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Tony, are you guys good down there on that crash or do you need another?",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Tony, are you guys good down there on that crash or do you need another?",
+              "avg_logprob": -0.4241292506456375,
+              "no_speech_prob": 0.01492864266037941,
+              "compression_ratio": 1.0285714285714285
+            }
+          ]
+        },
+        "context": {
+          "text": "Tony, are you guys good down there on that crash or do you need another?",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2800000000000002,
+              "text": " Tony, are you guys good down there on that crash or do you need another?",
+              "avg_logprob": -0.3406043633818626,
+              "no_speech_prob": 0.014069424010813236,
+              "compression_ratio": 1.0285714285714285
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785261319.m4a": {
+      "index": 95,
+      "epoch": 1785261319,
+      "sha256": "4cc7b43516d3d25299c0c1f1c78f8433c25fb78ff5ce5a029c13b1cab6235b9f",
+      "passes": {
+        "original": {
+          "text": "Yeah, we got plenty.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, we got plenty.",
+              "avg_logprob": -0.4548017713758681,
+              "no_speech_prob": 0.027070876210927963,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, we got plenty.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, we got plenty.",
+              "avg_logprob": -0.4707331127590603,
+              "no_speech_prob": 0.07869791239500046,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, we got plenty.",
+          "prompt": "Tony, are you guys good down there on that crash or do you need another?",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, we got plenty.",
+              "avg_logprob": -0.4046308199564616,
+              "no_speech_prob": 0.0024813434574753046,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785261342.m4a": {
+      "index": 96,
+      "epoch": 1785261342,
+      "sha256": "7b8fd969becbe00270d7a20c8aae04684a26c0eb9759259fff991c65c16af435",
+      "passes": {
+        "original": {
+          "text": "This is horrible",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " This is horrible",
+              "avg_logprob": -0.46242664257685345,
+              "no_speech_prob": 0.11523263156414032,
+              "compression_ratio": 0.7272727272727273
+            }
+          ]
+        },
+        "filtered": {
+          "text": "This is horrible",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " This is horrible",
+              "avg_logprob": -0.5450906852881113,
+              "no_speech_prob": 0.05304339900612831,
+              "compression_ratio": 0.7272727272727273
+            }
+          ]
+        },
+        "context": {
+          "text": "This is horrible.",
+          "prompt": "Tony, are you guys good down there on that crash or do you need another? Yeah, we got plenty.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " This is horrible.",
+              "avg_logprob": -0.5020909820284162,
+              "no_speech_prob": 0.03742055967450142,
+              "compression_ratio": 0.7391304347826086
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785261348.m4a": {
+      "index": 97,
+      "epoch": 1785261348,
+      "sha256": "992fcfd6bb99ad327737d50cb9299f30f192bbd3a63de03ba18176c3367251a5",
+      "passes": {
+        "original": {
+          "text": "I've been going down 100 East and cutting through the school parking lot and then you can still get to the south side of 200 South from there.",
+          "prompt": null,
+          "duration_seconds": 10.624,
+          "token_limit": 109,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.76,
+              "text": " I've been going down 100 East and cutting through the school parking lot and then",
+              "avg_logprob": -0.17272510954311915,
+              "no_speech_prob": 0.007077919784933329,
+              "compression_ratio": 1.2456140350877194
+            },
+            {
+              "start": 5.76,
+              "end": 12.0,
+              "text": " you can still get to the south side of 200 South from there.",
+              "avg_logprob": -0.17272510954311915,
+              "no_speech_prob": 0.007077919784933329,
+              "compression_ratio": 1.2456140350877194
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I've been going down 100 East and cutting through the school parking lot, and then you can still get to the south side of Jones and South from there.",
+          "prompt": null,
+          "duration_seconds": 10.624,
+          "token_limit": 109,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.92,
+              "text": " I've been going down 100 East and cutting through the school parking lot, and then you",
+              "avg_logprob": -0.33121082589433,
+              "no_speech_prob": 0.00754339387640357,
+              "compression_ratio": 1.2735042735042734
+            },
+            {
+              "start": 5.92,
+              "end": 10.040000000000001,
+              "text": " can still get to the south side of Jones and South from there.",
+              "avg_logprob": -0.33121082589433,
+              "no_speech_prob": 0.00754339387640357,
+              "compression_ratio": 1.2735042735042734
+            }
+          ]
+        },
+        "context": {
+          "text": "I've been going down 100 East and cutting through the school parking lot and then you can still get to the south side of 200 South from there",
+          "prompt": "Tony, are you guys good down there on that crash or do you need another? Yeah, we got plenty. This is horrible",
+          "duration_seconds": 10.624,
+          "token_limit": 109,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.76,
+              "text": " I've been going down 100 East and cutting through the school parking lot and then",
+              "avg_logprob": -0.12550472249003017,
+              "no_speech_prob": 0.0014668692601844668,
+              "compression_ratio": 1.247787610619469
+            },
+            {
+              "start": 5.76,
+              "end": 12.0,
+              "text": " you can still get to the south side of 200 South from there",
+              "avg_logprob": -0.12550472249003017,
+              "no_speech_prob": 0.0014668692601844668,
+              "compression_ratio": 1.247787610619469
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785261361.m4a": {
+      "index": 98,
+      "epoch": 1785261361,
+      "sha256": "2a4cd8e620ceb1ee3d2593d2612f60a6f79c05599f59e5c2ef089396a5742f15",
+      "passes": {
+        "original": {
+          "text": "Oh, good idea.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.36,
+              "text": " Oh, good idea.",
+              "avg_logprob": -0.7748716026544571,
+              "no_speech_prob": 0.010970045812427998,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Oh, good idea.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.36,
+              "text": " Oh, good idea.",
+              "avg_logprob": -0.6494510397315025,
+              "no_speech_prob": 0.006796679925173521,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "Good idea.",
+          "prompt": "Yeah, we got plenty. This is horrible I've been going down 100 East and cutting through the school parking lot and then you can still get to the south side of 200 South from there.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " Good idea.",
+              "avg_logprob": -0.6463291744391123,
+              "no_speech_prob": 0.01821165531873703,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785261521.m4a": {
+      "index": 99,
+      "epoch": 1785261521,
+      "sha256": "3d2a680298881f5323ea0ddc957dcdaeee077dc3e2b6c982165fa096d0ec233f",
+      "passes": {
+        "original": {
+          "text": "Yes. Yes.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yes.",
+              "avg_logprob": -0.8227376408047147,
+              "no_speech_prob": 0.18690776824951172,
+              "compression_ratio": 0.6
+            },
+            {
+              "start": 1.0,
+              "end": 1.5,
+              "text": " Yes.",
+              "avg_logprob": -0.8227376408047147,
+              "no_speech_prob": 0.18690776824951172,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yes, yes, yes.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yes, yes, yes.",
+              "avg_logprob": -1.053325441148546,
+              "no_speech_prob": 0.22690021991729736,
+              "compression_ratio": 0.875
+            }
+          ]
+        },
+        "context": {
+          "text": "Yes. Yes.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yes.",
+              "avg_logprob": -0.8227376408047147,
+              "no_speech_prob": 0.18690776824951172,
+              "compression_ratio": 0.6
+            },
+            {
+              "start": 1.0,
+              "end": 1.5,
+              "text": " Yes.",
+              "avg_logprob": -0.8227376408047147,
+              "no_speech_prob": 0.18690776824951172,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785261527.m4a": {
+      "index": 100,
+      "epoch": 1785261527,
+      "sha256": "b5e199ba3e5ed5ece2abe5389405e62fe44c00e04085ecbdf25b909cc1995253",
+      "passes": {
+        "original": {
+          "text": "Aiden",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Aiden",
+              "avg_logprob": -0.8200765609741211,
+              "no_speech_prob": 0.11794589459896088,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I didn't",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I didn't",
+              "avg_logprob": -0.9482974807421366,
+              "no_speech_prob": 0.2028627246618271,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "They didn't.",
+          "prompt": "Yes. Yes.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " They didn't.",
+              "avg_logprob": -0.8356849806649345,
+              "no_speech_prob": 0.04823721945285797,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    }
+  }
+}
