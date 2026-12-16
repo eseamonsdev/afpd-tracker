@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-29",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1785376572.m4a": {
+      "index": 71,
+      "epoch": 1785376572,
+      "sha256": "121cee6b1bae6cbe1bd455ebcff84fd09cca9a99c9f775b11644ce2ab26afd42",
+      "passes": {
+        "original": {
+          "text": "Hey, that was quick, dude. I saw him pull out of the parking lot. I was like two minutes, like not even two minutes. He was not out",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 35,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.24,
+              "text": " Hey, that was quick, dude. I saw him pull out of the parking lot. I was like two minutes, like not even two minutes. He was not out",
+              "avg_logprob": -0.3501468565728929,
+              "no_speech_prob": 0.0185630414634943,
+              "compression_ratio": 1.3232323232323233
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, that was quick, dude. I saw him pull me out of the parking lot. I was like two minutes, like, not even two minutes. He was",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 35,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.24,
+              "text": " Hey, that was quick, dude. I saw him pull me out of the parking lot. I was like two minutes, like, not even two minutes. He was",
+              "avg_logprob": -0.3719936145676507,
+              "no_speech_prob": 0.016408074647188187,
+              "compression_ratio": 1.2828282828282829
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, that was quick, dude. I saw him pull out of the parking lot. I was like two minutes, like not even two minutes. He was in and out of there.",
+          "prompt": "Southbound towards Main. I'm in the parking lot. All right. So we're entering the kitchen.",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 40,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Hey, that was quick, dude. I saw him pull out of the parking lot. I was like two minutes, like not even two minutes. He was in and out of there.",
+              "avg_logprob": -0.3028306437701714,
+              "no_speech_prob": 0.016580019146203995,
+              "compression_ratio": 1.3714285714285714
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785376598.m4a": {
+      "index": 72,
+      "epoch": 1785376598,
+      "sha256": "9e2220700d689b80f00066c2d6d6b66d3e767762e05eea5f54fa88b43778214d",
+      "passes": {
+        "original": {
+          "text": "This is Belmont, from the South, from 300 years ago.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5,
+              "text": " This is Belmont, from the South, from 300 years ago.",
+              "avg_logprob": -0.8922975203570198,
+              "no_speech_prob": 0.18146617710590363,
+              "compression_ratio": 0.9811320754716981
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The city is now on to the south from 300 feet.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " The city is now on to the south from 300 feet.",
+              "avg_logprob": -0.7683460235595703,
+              "no_speech_prob": 0.08399777114391327,
+              "compression_ratio": 0.8679245283018868
+            }
+          ]
+        },
+        "context": {
+          "text": "in the kitchen. He's been on to the south from 300 meters.",
+          "prompt": "I'm in the parking lot. All right. So we're entering the kitchen. Hey, that was quick, dude. I saw him pull out of the parking lot. I was like two minutes, like not even two minutes. He was not out",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " in the kitchen. He's been on to the south from 300 meters.",
+              "avg_logprob": -0.8759573135111067,
+              "no_speech_prob": 0.1556716114282608,
+              "compression_ratio": 0.9508196721311475
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785376614.m4a": {
+      "index": 73,
+      "epoch": 1785376614,
+      "sha256": "b796c272d828ff2126c0d65bc58753f8b66b248ee172f3c32e807a0176f39826",
+      "passes": {
+        "original": {
+          "text": "That you might be in court, Ash.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That you might be in court, Ash.",
+              "avg_logprob": -1.0442660947640736,
+              "no_speech_prob": 0.28193843364715576,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "That's right, there's more passion.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That's right, there's more passion.",
+              "avg_logprob": -1.0638812084992726,
+              "no_speech_prob": 0.2622319459915161,
+              "compression_ratio": 0.8536585365853658
+            }
+          ]
+        },
+        "context": {
+          "text": "He's such a much bigger core patch.",
+          "prompt": "All right. So we're entering the kitchen. Hey, that was quick, dude. I saw him pull out of the parking lot. I was like two minutes, like not even two minutes. He was not out This is Belmont, from the South, from 300 years ago.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " He's such a much bigger core patch.",
+              "avg_logprob": -0.979830781618754,
+              "no_speech_prob": 0.2093530148267746,
+              "compression_ratio": 0.875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785376618.m4a": {
+      "index": 74,
+      "epoch": 1785376618,
+      "sha256": "ae7b6208bb57169084e318f3a7767e2805da19cf635bddd0a7988a7583f145fc",
+      "passes": {
+        "original": {
+          "text": "We stopped on Portrait Avenue and it went about to 15,000.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " We stopped on Portrait Avenue and it went about to 15,000.",
+              "avg_logprob": -0.6492298973931206,
+              "no_speech_prob": 0.09997135400772095,
+              "compression_ratio": 0.90625
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We stopped on Orchard Avenue and it went about to 15,000 feet.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " We stopped on Orchard Avenue and it went about to 15,000 feet.",
+              "avg_logprob": -0.7819882694043612,
+              "no_speech_prob": 0.17435625195503235,
+              "compression_ratio": 0.8985507246376812
+            }
+          ]
+        },
+        "context": {
+          "text": "We stopped on Portrait Avenue and it went about to 15,000.",
+          "prompt": "Hey, that was quick, dude. I saw him pull out of the parking lot. I was like two minutes, like not even two minutes. He was not out This is Belmont, from the South, from 300 years ago. That you might be in court, Ash.",
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " We stopped on Portrait Avenue and it went about to 15,000.",
+              "avg_logprob": -0.6369206971592374,
+              "no_speech_prob": 0.02911395952105522,
+              "compression_ratio": 0.90625
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785376754.m4a": {
+      "index": 75,
+      "epoch": 1785376754,
+      "sha256": "500a29a84e3b8ddd11b52d084c01fce114e4caee9e626bc24fd18da1466b7853",
+      "passes": {
+        "original": {
+          "text": "As you pull in some more.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " As you pull in some more.",
+              "avg_logprob": -0.7996313095092773,
+              "no_speech_prob": 0.040433626621961594,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "As you pull in someone",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " As you pull in someone",
+              "avg_logprob": -0.7235376611351967,
+              "no_speech_prob": 0.06527774035930634,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "As you pull in some more.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " As you pull in some more.",
+              "avg_logprob": -0.7996313095092773,
+              "no_speech_prob": 0.040433626621961594,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785376758.m4a": {
+      "index": 76,
+      "epoch": 1785376758,
+      "sha256": "e5d5bc114269439575b0eea52f83e0ca436ff29ac1c71c7e211750cd3ec1daa4",
+      "passes": {
+        "original": {
+          "text": "He's back on the move. He's about to hit 300 to East and State going northbound on. He's going to turn right to go eastbound to the State.",
+          "prompt": null,
+          "duration_seconds": 10.368,
+          "token_limit": 107,
+          "token_count": 40,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " He's back on the move. He's about to hit 300 to East and State going northbound on.",
+              "avg_logprob": -0.5034108859736744,
+              "no_speech_prob": 0.030126743018627167,
+              "compression_ratio": 1.3018867924528301
+            },
+            {
+              "start": 7.0,
+              "end": 10.0,
+              "text": " He's going to turn right to go eastbound to the State.",
+              "avg_logprob": -0.5034108859736744,
+              "no_speech_prob": 0.030126743018627167,
+              "compression_ratio": 1.3018867924528301
+            }
+          ]
+        },
+        "filtered": {
+          "text": "He's back on the mode. He's about to hit 300 feet and stay going northbound long. I'm just going to turn right to eastbound and go to the state.",
+          "prompt": null,
+          "duration_seconds": 10.368,
+          "token_limit": 107,
+          "token_count": 41,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.5,
+              "text": " He's back on the mode. He's about to hit 300 feet and stay going northbound long.",
+              "avg_logprob": -0.6371744842756362,
+              "no_speech_prob": 0.025311781093478203,
+              "compression_ratio": 1.2972972972972974
+            },
+            {
+              "start": 6.5,
+              "end": 10.0,
+              "text": " I'm just going to turn right to eastbound and go to the state.",
+              "avg_logprob": -0.6371744842756362,
+              "no_speech_prob": 0.025311781093478203,
+              "compression_ratio": 1.2972972972972974
+            }
+          ]
+        },
+        "context": {
+          "text": "He's back on the move. He's about to hit 300 to east and state going northbound on. He's going to turn right to go eastbound to the state.",
+          "prompt": "As you pull in some more.",
+          "duration_seconds": 10.368,
+          "token_limit": 107,
+          "token_count": 40,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.640000000000001,
+              "text": " He's back on the move. He's about to hit 300 to east and state going northbound on.",
+              "avg_logprob": -0.5528373834563465,
+              "no_speech_prob": 0.010036349296569824,
+              "compression_ratio": 1.38
+            },
+            {
+              "start": 6.640000000000001,
+              "end": 9.84,
+              "text": " He's going to turn right to go eastbound to the state.",
+              "avg_logprob": -0.5528373834563465,
+              "no_speech_prob": 0.010036349296569824,
+              "compression_ratio": 1.38
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785376771.m4a": {
+      "index": 77,
+      "epoch": 1785376771,
+      "sha256": "12a532c9e50286f79170d4e18643e6ef487c2c4a3bc73ae5b6daf2bdec9a780f",
+      "passes": {
+        "original": {
+          "text": "He drops something off or is he trying to shake it?",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He drops something off or is he trying to shake it?",
+              "avg_logprob": -0.4073073307673136,
+              "no_speech_prob": 0.04237598553299904,
+              "compression_ratio": 0.8947368421052632
+            }
+          ]
+        },
+        "filtered": {
+          "text": "He drops something off or is he trying to shake it?",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He drops something off or is he trying to shake it?",
+              "avg_logprob": -0.5335617224375407,
+              "no_speech_prob": 0.024159399792551994,
+              "compression_ratio": 0.8947368421052632
+            }
+          ]
+        },
+        "context": {
+          "text": "He drops something off or is he trying to shake it?",
+          "prompt": "As you pull in some more. He's back on the move. He's about to hit 300 to East and State going northbound on. He's going to turn right to go eastbound to the State.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He drops something off or is he trying to shake it?",
+              "avg_logprob": -0.31219937403996784,
+              "no_speech_prob": 0.02514353208243847,
+              "compression_ratio": 0.8947368421052632
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785376775.m4a": {
+      "index": 78,
+      "epoch": 1785376775,
+      "sha256": "6ba8ab38cabf0214ff6f5c4aea0a11833757a91a1c9ccf8a9ec65c102a9f7521",
+      "passes": {
+        "original": {
+          "text": "It's hard to say, but I think he liked it with DoorDash worker and dropped off a drink.",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " It's hard to say, but I think he liked it with DoorDash worker and dropped off a drink.",
+              "avg_logprob": -0.5168535232543945,
+              "no_speech_prob": 0.06485649198293686,
+              "compression_ratio": 1.0481927710843373
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's hard to say, but I think he did the DoorDash warfare and dropped off his ring.",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " It's hard to say, but I think he did the DoorDash warfare and dropped off his ring.",
+              "avg_logprob": -0.5360534737507502,
+              "no_speech_prob": 0.05356790870428085,
+              "compression_ratio": 1.0375
+            }
+          ]
+        },
+        "context": {
+          "text": "It's hard to say, but I think he gives a door dash worker and drops off a drink.",
+          "prompt": "As you pull in some more. He's back on the move. He's about to hit 300 to East and State going northbound on. He's going to turn right to go eastbound to the State. He drops something off or is he trying to shake it?",
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " It's hard to say, but I think he gives a door dash worker and drops off a drink.",
+              "avg_logprob": -0.5137721821665764,
+              "no_speech_prob": 0.008104952983558178,
+              "compression_ratio": 1.0526315789473684
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785376835.m4a": {
+      "index": 79,
+      "epoch": 1785376835,
+      "sha256": "75b8b1758b77ea86bf11f95dfadaed576bb15dc6c87ca669f4c4654f872e7d67",
+      "passes": {
+        "original": {
+          "text": "Let me just turn it over and see if you have some",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Let me just turn it over and see if you have some",
+              "avg_logprob": -0.6387030363082886,
+              "no_speech_prob": 0.2391180396080017,
+              "compression_ratio": 0.9074074074074074
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Let me just check in there and see if you have one.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Let me just check in there and see if you have one.",
+              "avg_logprob": -0.6501798145473003,
+              "no_speech_prob": 0.27447766065597534,
+              "compression_ratio": 0.8947368421052632
+            }
+          ]
+        },
+        "context": {
+          "text": "Let me just turn it over and see if he has one.",
+          "prompt": "It's hard to say, but I think he liked it with DoorDash worker and dropped off a drink.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Let me just turn it over and see if he has one.",
+              "avg_logprob": -0.5762471817433834,
+              "no_speech_prob": 0.2683015763759613,
+              "compression_ratio": 0.9038461538461539
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1785377529.m4a": {
+      "index": 80,
+      "epoch": 1785377529,
+      "sha256": "a16be75cad1fd40a26ab64bb011716ca6d3a4c3bc17c0f5b16eee76583a64c07",
+      "passes": {
+        "original": {
+          "text": "I'll be we come back",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll be we come back",
+              "avg_logprob": -0.3159181276957194,
+              "no_speech_prob": 0.0047947438433766365,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be we come back",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll be we come back",
+              "avg_logprob": -0.23109706242879233,
+              "no_speech_prob": 0.000845167029183358,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll be we come back",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll be we come back",
+              "avg_logprob": -0.3159181276957194,
+              "no_speech_prob": 0.0047947438433766365,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    }
+  }
+}
