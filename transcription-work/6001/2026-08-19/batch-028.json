@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-19",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1787174054.m4a": {
+      "index": 271,
+      "epoch": 1787174054,
+      "sha256": "9dfa2785c83ae068d09011b4f372ad768f39fb4c29698b65582d1b6c76f130e3",
+      "passes": {
+        "original": {
+          "text": "Hey, just a heads up. Me and he are here at Target. We have this email who's going to the hospital for a pink sheet, but we'll stay until we need to go.",
+          "prompt": null,
+          "duration_seconds": 11.136,
+          "token_limit": 114,
+          "token_count": 42,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 11.0,
+              "text": " Hey, just a heads up. Me and he are here at Target. We have this email who's going to the hospital for a pink sheet, but we'll stay until we need to go.",
+              "avg_logprob": -0.2945248387580694,
+              "no_speech_prob": 0.047220680862665176,
+              "compression_ratio": 1.2459016393442623
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, just a heads up. Me and he are here at Target. We have this email that's going to the hospital for a pink sheet, but we'll stay until we need to go.",
+          "prompt": null,
+          "duration_seconds": 11.136,
+          "token_limit": 114,
+          "token_count": 42,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 11.0,
+              "text": " Hey, just a heads up. Me and he are here at Target. We have this email that's going to the hospital for a pink sheet, but we'll stay until we need to go.",
+              "avg_logprob": -0.32763154007667716,
+              "no_speech_prob": 0.036200013011693954,
+              "compression_ratio": 1.2644628099173554
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey just heads up me and he and are here at Target we have this email who's going to the hospital for a pink sheet but we'll stay until we need to go",
+          "prompt": "Mason it might not be a terrible idea to have him transfer then when we know he's coming out Good call",
+          "duration_seconds": 11.136,
+          "token_limit": 114,
+          "token_count": 39,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.6000000000000005,
+              "text": " Hey just heads up me and he and are here at Target we have this email who's going to",
+              "avg_logprob": -0.26552336364984513,
+              "no_speech_prob": 0.0015260193031281233,
+              "compression_ratio": 1.2956521739130435
+            },
+            {
+              "start": 6.6000000000000005,
+              "end": 12.36,
+              "text": " the hospital for a pink sheet but we'll stay until we need to go",
+              "avg_logprob": -0.26552336364984513,
+              "no_speech_prob": 0.0015260193031281233,
+              "compression_ratio": 1.2956521739130435
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787174072.m4a": {
+      "index": 272,
+      "epoch": 1787174072,
+      "sha256": "642cc1e8b8165c00d1b1ae19c38b0c13f32079c8135ab1f330d97363c7b34da5",
+      "passes": {
+        "original": {
+          "text": "I just finished that Colorado ranch. I'll move over to Walmart",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I just finished that Colorado ranch. I'll move over to Walmart",
+              "avg_logprob": -0.4001048393547535,
+              "no_speech_prob": 0.029682207852602005,
+              "compression_ratio": 0.9117647058823529
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I just finished the Cal Ranch. I'll move over to Walmart.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I just finished the Cal Ranch. I'll move over to Walmart.",
+              "avg_logprob": -0.5788608438828412,
+              "no_speech_prob": 0.026342060416936874,
+              "compression_ratio": 0.9047619047619048
+            }
+          ]
+        },
+        "context": {
+          "text": "I just finished that Cal Ranch. I'll move over to Walmart.",
+          "prompt": "Good call Hey, just a heads up. Me and he are here at Target. We have this email who's going to the hospital for a pink sheet, but we'll stay until we need to go.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I just finished that Cal Ranch. I'll move over to Walmart.",
+              "avg_logprob": -0.43883971606983857,
+              "no_speech_prob": 0.028653129935264587,
+              "compression_ratio": 0.90625
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787174089.m4a": {
+      "index": 273,
+      "epoch": 1787174089,
+      "sha256": "c85b3a3f84e8ac9b581399a0378df73ede0813cd52bf8e3c2b0a24bbef3ca287",
+      "passes": {
+        "original": {
+          "text": "Mason, if you have any good info, let us know.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Mason, if you have any good info, let us know.",
+              "avg_logprob": -0.44329896569252014,
+              "no_speech_prob": 0.07116653025150299,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        },
+        "filtered": {
+          "text": "If you have any good info, let us know.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.4,
+              "text": " If you have any good info, let us know.",
+              "avg_logprob": -0.5588314660957882,
+              "no_speech_prob": 0.13542339205741882,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        },
+        "context": {
+          "text": "Mason, if you have any good info, let us know.",
+          "prompt": "Hey, just a heads up. Me and he are here at Target. We have this email who's going to the hospital for a pink sheet, but we'll stay until we need to go. I just finished that Colorado ranch. I'll move over to Walmart",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " Mason, if you have any good info, let us know.",
+              "avg_logprob": -0.47887712717056274,
+              "no_speech_prob": 0.1316634863615036,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787174105.m4a": {
+      "index": 274,
+      "epoch": 1787174105,
+      "sha256": "45fbb2eda8b02e52df9078eec91452c859bb4a6205dfa7358c62cc87003f5186",
+      "passes": {
+        "original": {
+          "text": "I'm talking to Archie right now.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.28,
+              "text": " I'm talking to Archie right now.",
+              "avg_logprob": -0.5057988383553245,
+              "no_speech_prob": 0.028011253103613853,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm talking to Archie right now.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.28,
+              "text": " I'm talking to Archie right now.",
+              "avg_logprob": -0.46227753162384033,
+              "no_speech_prob": 0.01967552863061428,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm talking to Archie right now.",
+          "prompt": "Hey, just a heads up. Me and he are here at Target. We have this email who's going to the hospital for a pink sheet, but we'll stay until we need to go. I just finished that Colorado ranch. I'll move over to Walmart Mason, if you have any good info, let us know.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.28,
+              "text": " I'm talking to Archie right now.",
+              "avg_logprob": -0.4770676114342429,
+              "no_speech_prob": 0.049985770136117935,
+              "compression_ratio": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787174147.m4a": {
+      "index": 275,
+      "epoch": 1787174147,
+      "sha256": "f26f1aff343a7e21131376a23028a69462ecd9b854fc83569e6a4af7c8e5525f",
+      "passes": {
+        "original": {
+          "text": "This looks like near the pharmacy side.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " This looks like near the pharmacy side.",
+              "avg_logprob": -0.44316928495060315,
+              "no_speech_prob": 0.05608826130628586,
+              "compression_ratio": 0.8666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So it's like near the farms, he said.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " So it's like near the farms, he said.",
+              "avg_logprob": -0.5465782114437648,
+              "no_speech_prob": 0.058691222220659256,
+              "compression_ratio": 0.8604651162790697
+            }
+          ]
+        },
+        "context": {
+          "text": "This looks like near the pharmacy side.",
+          "prompt": "Mason, if you have any good info, let us know. I'm talking to Archie right now.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " This looks like near the pharmacy side.",
+              "avg_logprob": -0.4235564036802812,
+              "no_speech_prob": 0.08507366478443146,
+              "compression_ratio": 0.8666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787174152.m4a": {
+      "index": 276,
+      "epoch": 1787174152,
+      "sha256": "80b097e1ec93309d70ae05f3dc465985c900f7d824ab174f7e3215fef0712e61",
+      "passes": {
+        "original": {
+          "text": "Copy. Is that...I'm an idiot. Is that said closer to EJ?",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy. Is that...I'm an idiot. Is that said closer to EJ?",
+              "avg_logprob": -0.5179666905176072,
+              "no_speech_prob": 0.03716186434030533,
+              "compression_ratio": 0.9824561403508771
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy that. I'm going to get that set closer to EJ.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy that. I'm going to get that set closer to EJ.",
+              "avg_logprob": -0.6158965660466088,
+              "no_speech_prob": 0.031818196177482605,
+              "compression_ratio": 0.9803921568627451
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy. Is that...I'm an idiot. Is that said closer to EJ?",
+          "prompt": "I'm talking to Archie right now. This looks like near the pharmacy side.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy. Is that...I'm an idiot. Is that said closer to EJ?",
+              "avg_logprob": -0.46357183229355586,
+              "no_speech_prob": 0.025840183719992638,
+              "compression_ratio": 0.9824561403508771
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787174163.m4a": {
+      "index": 277,
+      "epoch": 1787174163,
+      "sha256": "236a4b26e44f6387d02f0d79e523c00342ccea357c220239d45d079b8d0fd4c2",
+      "passes": {
+        "original": {
+          "text": "Crouch.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Crouch.",
+              "avg_logprob": -1.0249961415926616,
+              "no_speech_prob": 0.0705680102109909,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Trust.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Trust.",
+              "avg_logprob": -1.201716136932373,
+              "no_speech_prob": 0.13966484367847443,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Crouch.",
+          "prompt": "I'm talking to Archie right now. This looks like near the pharmacy side. Copy. Is that...I'm an idiot. Is that said closer to EJ?",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Crouch.",
+              "avg_logprob": -1.012377142906189,
+              "no_speech_prob": 0.03535496070981026,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787174165.m4a": {
+      "index": 278,
+      "epoch": 1787174165,
+      "sha256": "ec4e1acd8f865bae5c0d1eadf0cedb7018d7ce6165fcc8524342d136570c1c2f",
+      "passes": {
+        "original": {
+          "text": "I'm going to use clips for the Home Depot.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm going to use clips for the Home Depot.",
+              "avg_logprob": -1.0073563541684831,
+              "no_speech_prob": 0.04665563628077507,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "filtered": {
+          "text": "All right, I'm going to use clips for the Home Depot.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " All right, I'm going to use clips for the Home Depot.",
+              "avg_logprob": -0.9955703510957605,
+              "no_speech_prob": 0.05069946125149727,
+              "compression_ratio": 0.8688524590163934
+            }
+          ]
+        },
+        "context": {
+          "text": "Pharmacy's close to a home depot.",
+          "prompt": "This looks like near the pharmacy side. Copy. Is that...I'm an idiot. Is that said closer to EJ? Crouch.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Pharmacy's close to a home depot.",
+              "avg_logprob": -0.6838881274064382,
+              "no_speech_prob": 0.01587820239365101,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787174193.m4a": {
+      "index": 279,
+      "epoch": 1787174193,
+      "sha256": "03b20c7a28a6d48285667ac250e406bac23c481d9d39f34e10118fa3f32066a7",
+      "passes": {
+        "original": {
+          "text": "Copy, I set up by the Home Depot.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy, I set up by the Home Depot.",
+              "avg_logprob": -0.7195420448596661,
+              "no_speech_prob": 0.041947007179260254,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy and set up by the Home Depot.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy and set up by the Home Depot.",
+              "avg_logprob": -0.736368735631307,
+              "no_speech_prob": 0.0234130397439003,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy. I set up by the Home Depot.",
+          "prompt": "Copy. Is that...I'm an idiot. Is that said closer to EJ? Crouch. I'm going to use clips for the Home Depot.",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy. I set up by the Home Depot.",
+              "avg_logprob": -0.4980858839475192,
+              "no_speech_prob": 0.009252136573195457,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787174206.m4a": {
+      "index": 280,
+      "epoch": 1787174206,
+      "sha256": "d27104ad460681df0ad1ea53e60a8beb6ef6e734d172ebe72236273c60ff8d69",
+      "passes": {
+        "original": {
+          "text": "My cat went down. What's the description?",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " My cat went down. What's the description?",
+              "avg_logprob": -0.31960715697361874,
+              "no_speech_prob": 0.014177700504660606,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        },
+        "filtered": {
+          "text": "My cat went down. What's the description?",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " My cat went down. What's the description?",
+              "avg_logprob": -0.33811957102555495,
+              "no_speech_prob": 0.007578766439110041,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        },
+        "context": {
+          "text": "My cat went down. What's the description?",
+          "prompt": "Crouch. I'm going to use clips for the Home Depot. Copy, I set up by the Home Depot.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " My cat went down. What's the description?",
+              "avg_logprob": -0.2899267398394071,
+              "no_speech_prob": 0.0582643523812294,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        }
+      }
+    }
+  }
+}
