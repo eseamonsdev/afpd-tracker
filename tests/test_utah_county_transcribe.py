@@ -30,6 +30,14 @@ class CountyTranscriptionTests(unittest.TestCase):
         self.assertEqual(merged[0]['coverage'],'incomplete')
         self.assertEqual(merged[0]['calls'][0]['original_filename'],'dcfems-6018-1793523600.m4a')
 
+    def test_complete_hour_window_does_not_mark_transcription_day_complete(self):
+        raw,summary=fixture()
+        window=county.archive.time_window(raw['date'],0,12)
+        raw['collectionWindow']=summary['collectionWindow']=window
+        data=county.archive.normalize(raw,summary,raw['date'],raw['talkgroup'],window=window)
+        self.assertEqual(data['coverage'],'window-complete')
+        self.assertEqual(county.merge_documents([('window',data)])[0]['coverage'],'incomplete')
+
     def test_conflicting_identity_and_source_urls_are_rejected(self):
         raw,_=fixture();other=copy.deepcopy(raw);other['calls'][0]['len']=10
         with self.assertRaises(ValueError):county.merge_documents([('a',raw),('b',other)])

@@ -1,5 +1,5 @@
-name: Collect Utah County OpenMHz on Pi
-run-name: Utah County ${{ inputs.day }} / TG ${{ inputs.talkgroup }} / ${{ inputs.collect_only && 'collect-only' || inputs.mode }}
+name: Collect OpenMHz — all or one talkgroup
+run-name: OpenMHz ${{ inputs.day }} / ${{ inputs.scope || 'single-talkgroup' }} / ${{ inputs.window || 'full-day' }} / ${{ inputs.collect_only && 'metadata-only' || inputs.mode }}
 
 'on':
   workflow_dispatch:
@@ -8,9 +8,27 @@ run-name: Utah County ${{ inputs.day }} / TG ${{ inputs.talkgroup }} / ${{ input
         description: Finished America/Denver date (YYYY-MM-DD)
         required: true
         type: string
+      scope:
+        description: Collect every talkgroup or one specified talkgroup
+        type: choice
+        default: single-talkgroup
+        options: [single-talkgroup, all-talkgroups]
+      window:
+        description: Mountain-time collection window
+        type: choice
+        default: full-day
+        options: [full-day, first-half, second-half]
+      start_hour:
+        description: 'Optional starting hour within that window (0–23)'
+        type: string
+        default: ''
+      end_hour:
+        description: 'Optional ending hour within that window (1–24, exclusive)'
+        type: string
+        default: ''
       talkgroup:
-        description: Utah County OpenMHz talkgroup ID (1-65535, including unidentified groups)
-        required: true
+        description: 'Talkgroup ID (1–65535); ignored when scope is all-talkgroups'
+        required: false
         default: '6018'
         type: string
       collect_only:
@@ -19,11 +37,12 @@ run-name: Utah County ${{ inputs.day }} / TG ${{ inputs.talkgroup }} / ${{ input
         default: false
         type: boolean
       mode:
-        description: Collect metadata and download, or resume stored metadata's audio
+        description: Save metadata only, collect and download audio, or resume saved audio downloads
         required: true
         default: collect-and-download
         type: choice
         options:
+          - metadata-only
           - collect-and-download
           - download-only
 
@@ -43,13 +62,17 @@ env:
   UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
   UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
   DATE: ${{ inputs.day }}
-  TALKGROUP: ${{ inputs.talkgroup }}
+  TALKGROUP: ${{ inputs.talkgroup || '6018' }}
+  SCOPE: ${{ inputs.scope || 'single-talkgroup' }}
+  WINDOW: ${{ inputs.window || 'full-day' }}
+  START_HOUR: ${{ inputs.start_hour }}
+  END_HOUR: ${{ inputs.end_hour }}
 
 jobs:
   collect:
-    if: inputs.collect_only || inputs.mode == 'collect-and-download'
+    if: inputs.collect_only || inputs.mode != 'download-only'
     runs-on: [self-hosted, Linux, ARM64, openmhz]
-    timeout-minutes: 120
+    timeout-minutes: 420
     # Same Pi and Chromium as AFPD: share its lock, but none of its output paths.
     concurrency:
       group: openmhz-pi-collection
@@ -67,11 +90,13 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /scripts/utah_county_openmhz.py
-            /scripts/openmhz-browser-test/package.json
-            /scripts/openmhz-browser-test/package-lock.json
-            /scripts/openmhz-browser-test/collect-openmhz.cjs
-            /scripts/openmhz-browser-test/browser-session.cjs
-            /scripts/openmhz-browser-test/run-diagnostics.cjs
+            /scripts/utah_county_unfiltered_inventory.py
+            /scripts/utah_county_collect.py
+            /scripts/openmhz-browser-test/
+            /tests/test_utah_county_openmhz.py
+            /tests/test_utah_county_unfiltered_inventory.py
+            /tests/test_utah_county_collect.py
+            /data/collection-requests/utah-county-unfiltered-dec9.json
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -86,18 +111,15 @@ jobs:
           npm ci --prefix scripts/openmhz-browser-test --no-audit --no-fund
           python3 -m pip install --target "$RUNNER_TEMP/utah-county-python" 'boto3>=1.40,<2'
           echo "PYTHONPATH=$RUNNER_TEMP/utah-county-python" >> "$GITHUB_ENV"
-      - name: Validate date and new bucket access before collection
-        run: python3 scripts/utah_county_openmhz.py check --date "$DATE" --talkgroup "$TALKGROUP"
-      - name: Collect metadata using existing Pi Chromium
+      - name: Verify collection and archive behavior
         run: |
-          node scripts/openmhz-browser-test/collect-openmhz.cjs \
-            --date="$DATE" --talkgroup="$TALKGROUP" --system=dcfems \
-            --timezone=America/Denver --output="$RUNNER_TEMP/utah-county-openmhz"
-      - name: Publish validated calls.json directly to new bucket
+          npm test --prefix scripts/openmhz-browser-test
+          python3 -m unittest discover -s tests -p 'test_utah_county*.py'
+      - name: Collect and checkpoint requested talkgroups and hours
         run: |
-          python3 scripts/utah_county_openmhz.py metadata --date "$DATE" --talkgroup "$TALKGROUP" \
-            --input "$RUNNER_TEMP/utah-county-openmhz/$DATE/calls.json" \
-            --summary "$RUNNER_TEMP/utah-county-openmhz/$DATE/summary.json"
+          python3 -u scripts/utah_county_collect.py --mode metadata-only \
+            --date "$DATE" --scope "$SCOPE" --talkgroup "$TALKGROUP" \
+            --window "$WINDOW" --start-hour "$START_HOUR" --end-hour "$END_HOUR"
       - name: Remove temporary browser results and Python dependencies
         if: always()
         run: rm -rf -- "$RUNNER_TEMP/utah-county-openmhz" "$RUNNER_TEMP/utah-county-python"
@@ -105,7 +127,7 @@ jobs:
   download:
     name: Download audio to utah-county-radio
     needs: collect
-    if: ${{ always() && !cancelled() && !inputs.collect_only && (needs.collect.result == 'success' || inputs.mode == 'download-only') }}
+    if: ${{ always() && !cancelled() && !inputs.collect_only && ((inputs.mode == 'collect-and-download' && needs.collect.result == 'success') || inputs.mode == 'download-only') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     # Honor the existing source-download lock to avoid competing with AFPD requests.
@@ -118,7 +140,11 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /scripts/utah_county_openmhz.py
+          sparse-checkout: |
+            /scripts/utah_county_openmhz.py
+            /scripts/utah_county_unfiltered_inventory.py
+            /scripts/utah_county_collect.py
+            /data/collection-requests/utah-county-unfiltered-dec9.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -131,5 +157,7 @@ jobs:
             sudo apt-get -o Acquire::Retries=0 -o Acquire::http::Timeout=30 install -y ffmpeg
           fi
       - name: Download, verify, and checkpoint audio and metadata in R2
-        run: python scripts/utah_county_openmhz.py download --date "$DATE" --talkgroup "$TALKGROUP" --pause-ms 1000
-
+        run: |
+          python -u scripts/utah_county_collect.py --mode download-only \
+            --date "$DATE" --scope "$SCOPE" --talkgroup "$TALKGROUP" \
+            --window "$WINDOW" --start-hour "$START_HOUR" --end-hour "$END_HOUR" --pause-ms 1000

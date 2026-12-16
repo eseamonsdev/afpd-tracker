@@ -47,8 +47,11 @@ def load_request():
     return request
 
 def summarize(raw, request, summary=None):
-    if raw.get('date') != request['date'] or raw.get('system') != 'dcfems' or raw.get('talkgroup') is not None:
-        raise ValueError('Unexpected unfiltered collection identity')
+    target = request.get('talkgroup')
+    if target is not None and (type(target) is not int or not 1 <= target <= 65535):
+        raise ValueError('Invalid target talkgroup')
+    if raw.get('date') != request['date'] or raw.get('system') != 'dcfems' or raw.get('talkgroup') != target:
+        raise ValueError('Unexpected collection identity')
     window = collection_window(request)
     if raw.get('collectionWindow', window if window['fullDay'] else None) != window:
         raise ValueError('Unexpected collection window')
@@ -67,6 +70,8 @@ def summarize(raw, request, summary=None):
         if timestamp.tzinfo is None or not start <= timestamp < end:
             raise ValueError('Call outside requested window')
         group=call['talkgroupNum']
+        if target is not None and group != target:
+            raise ValueError('Call outside requested talkgroup')
         if not isinstance(group,int) or not 1 <= group <= 65535 or call['_id'] in seen:
             raise ValueError('Invalid talkgroup or duplicate call')
         seen.add(call['_id'])
@@ -133,9 +138,12 @@ class BatchUploader:
                 'batch_manifest':list(self.manifest),'unique_uploaded_calls':len(self.saved),
                 'checkpoint_seconds':CHECKPOINT_SECONDS}
 
-def main():
-    request=load_request()
+def main(request=None):
+    request=load_request() if request is None else request
     window=collection_window(request)
+    target=request.get('talkgroup')
+    if target is not None and (type(target) is not int or not 1 <= target <= 65535):
+        raise ValueError('Invalid target talkgroup')
     s3=archive.client()
     base='investigations/'+request['id']
     if not window['fullDay']:
@@ -164,7 +172,8 @@ def main():
         if not window['fullDay']:
             folder=folder/f"hours-{window['startHour']:02d}-{window['endHour']:02d}"
         command=['node','scripts/openmhz-browser-test/collect-openmhz.cjs','--date='+request['date'],
-                 '--all-talkgroups','--system=dcfems','--timezone=America/Denver','--output='+tmp,
+                 *(['--all-talkgroups'] if target is None else ['--talkgroup='+str(target)]),
+                 '--system=dcfems','--timezone=America/Denver','--output='+tmp,
                  '--max-requests=5000','--max-scrolls=5000','--progress-seconds=30']
         command += [f"--start-hour={window['startHour']}", f"--end-hour={window['endHour']}"]
         process=subprocess.Popen(command)
@@ -229,5 +238,6 @@ def main():
                     out.write('| '+str(row['talkgroup'])+' | '+str(row['calls'])+' | '+str(row['outside_prior_inventory'])+' | '+str(row['watch_id_calls'])+' | '+', '.join(row['watch_radio_ids'])+' |\n')
         if report.get('coverage') != 'complete' or process.returncode:
             raise SystemExit('Unfiltered scan incomplete; partial evidence checkpointed separately.')
+        return report
 if __name__=='__main__':
     main()

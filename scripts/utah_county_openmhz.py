@@ -42,12 +42,43 @@ def source_url(url, group, epoch):
     return name
 
 
-def normalize(raw, summary, day, group):
-    start, end, prefix = identity(day, group)
+def time_window(day, start_hour=0, end_hour=24):
+    identity(day, 1)
+    if type(start_hour) is not int or type(end_hour) is not int or not 0 <= start_hour < end_hour <= 24:
+        raise ValueError('Use increasing whole hours within 0–24')
+    parsed = date.fromisoformat(day)
+    def boundary(hour):
+        local = datetime.combine(parsed + timedelta(days=hour // 24), day_time(hour % 24), ZONE)
+        utc = local.astimezone(timezone.utc)
+        if utc.astimezone(ZONE).replace(tzinfo=None) != local.replace(tzinfo=None):
+            raise ValueError(f'Hour {hour} does not exist on {day} in America/Denver')
+        return utc.isoformat(timespec='milliseconds').replace('+00:00', 'Z')
+    return dict(startHour=start_hour, endHour=end_hour, startUtc=boundary(start_hour),
+                endUtc=boundary(end_hour), fullDay=start_hour == 0 and end_hour == 24)
+
+
+def metadata_prefix(day, group, window=None):
+    prefix = identity(day, group)[2]
+    if window is not None:
+        if window != time_window(day, window['startHour'], window['endHour']):
+            raise ValueError('Invalid collection window')
+        if not window['fullDay']:
+            prefix += f"/windows/{window['startHour']:02d}-{window['endHour']:02d}"
+    return prefix
+
+
+def normalize(raw, summary, day, group, window=None):
+    identity(day, group)
+    expected = window or time_window(day)
+    metadata_prefix(day, group, expected)
+    start = datetime.fromisoformat(expected['startUtc'])
+    end = datetime.fromisoformat(expected['endUtc'])
     for data in (raw, summary):
-        window = data.get('collectionWindow')
-        if window and (not window.get('fullDay') or window.get('startHour') != 0 or window.get('endHour') != 24):
+        observed = data.get('collectionWindow')
+        if window is None and observed and not observed.get('fullDay'):
             raise ValueError('An hour window cannot be published as a complete day')
+        if observed != expected and (observed is not None or not expected['fullDay']):
+            raise ValueError('Collection window mismatch')
     for data in (raw, summary):
         if (data.get('date'), data.get('talkgroup'), data.get('system'),
                 data.get('timezone')) != (day, group, 'dcfems', 'America/Denver'):
@@ -55,7 +86,7 @@ def normalize(raw, summary, day, group):
     if (summary.get('status') != 'complete' or not summary.get('olderBoundaryReached')
             or not summary.get('newerBoundaryReached') or
             summary.get('count') != len(raw['calls'])):
-        raise ValueError('Both date boundaries must be collected before publication')
+        raise ValueError('Both requested window boundaries must be collected before publication')
     calls, ids = [], set()
     for original in raw['calls']:
         c = copy.deepcopy(original)
@@ -81,8 +112,9 @@ def normalize(raw, summary, day, group):
     agency, channel = GROUPS.get(group, ('Unidentified', f'Talkgroup {group}'))
     return dict(schema_version=1, system='dcfems', date=day,
                 timezone='America/Denver', talkgroup=group, agency=agency,
-                talkgroup_name=f'{agency} {channel}', coverage='complete',
-                coverage_note='Both source-exposed date boundaries reached; does not establish complete radio reception.',
+                talkgroup_name=f'{agency} {channel}', coverage='complete' if expected['fullDay'] else 'window-complete',
+                collection_window=expected, full_day_coverage=expected['fullDay'],
+                coverage_note='Both requested window boundaries reached; does not establish complete radio reception.',
                 start_utc=start.astimezone(timezone.utc).isoformat(),
                 end_utc_exclusive=end.astimezone(timezone.utc).isoformat(),
                 collected_at=summary.get('finishedAt'), count=len(calls),
@@ -129,6 +161,8 @@ def merge_metadata(new, old):
         return new
     if any(old.get(k) != new[k] for k in ('system', 'date', 'talkgroup')):
         raise ValueError('Stored metadata identity differs')
+    if old.get('collection_window', time_window(old['date'])) != new.get('collection_window', time_window(new['date'])):
+        raise ValueError('Stored metadata window differs')
     previous = {c['id']: c for c in old['calls']}
     if not set(previous) <= {c['id'] for c in new['calls']}:
         raise ValueError('Collection would remove previously archived calls')
@@ -150,13 +184,16 @@ def update_index(s3, data):
     if index.get('system') != 'dcfems':
         raise ValueError('Unexpected archive index')
     row = {k: data[k] for k in ('date', 'talkgroup', 'agency', 'talkgroup_name', 'count')}
-    row.update(metadata_key=f"dcfems/{data['talkgroup']}/{data['date']}/calls.json",
+    row.update(metadata_key=metadata_prefix(data['date'], data['talkgroup'], data.get('collection_window'))+'/calls.json',
+               collection_window=data.get('collection_window', time_window(data['date'])),
+               full_day_coverage=data.get('full_day_coverage', data.get('coverage') == 'complete'),
                downloaded=sum(c.get('audio_status') == 'downloaded' for c in data['calls']),
                failed=sum(c.get('audio_status') == 'failed' for c in data['calls']))
     row['remaining'] = row['count'] - row['downloaded'] - row['failed']
-    index['days'] = [r for r in index['days'] if
-                     (r['date'], r['talkgroup']) != (row['date'], row['talkgroup'])] + [row]
-    index['days'].sort(key=lambda r: (r['date'], r['talkgroup']), reverse=True)
+    # Existing day consumers must never mistake a completed slice for a day.
+    section = 'days' if row['full_day_coverage'] else 'windows'
+    index[section] = [r for r in index.get(section, []) if r.get('metadata_key') != row['metadata_key']] + [row]
+    index[section].sort(key=lambda r: (r['date'], r['talkgroup']), reverse=True)
     index['updated_at'] = datetime.now(timezone.utc).isoformat()
     write_json(s3, 'index.json', index, etag)
 

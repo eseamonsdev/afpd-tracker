@@ -38,6 +38,26 @@ The browser opens the normal filtered page at the midpoint of the requested wind
 
 ## Half days and custom hours
 
+The main **Collect OpenMHz — all or one talkgroup** workflow (`collection-utah-county-openmhz-pi.yml`) supports all combinations below:
+
+| Input | Choices |
+| --- | --- |
+| Scope | One talkgroup (1–65535) or every talkgroup, including patches and unidentified groups |
+| Window | Full day, midnight–noon, noon–midnight, or optional start/end hours within the selected window |
+| Mode | Metadata only, collect metadata and download audio, or resume audio downloads from saved metadata |
+
+The existing `collect_only` checkbox remains compatible and overrides the mode to metadata only. Single-group full-day archives and the older download-only path remain supported. The older AFPD Git-based workflow and the all-talkgroup investigation workflow also remain available.
+
+The main workflow checkpoints browser results in R2 every 30 seconds. After both requested boundaries are verified it publishes per-talkgroup metadata plus a manifest for the chosen scope/date/hours. Partial windows have their own metadata paths and index rows; completing one cannot mark a full day complete. All-group audio mode downloads every collected call, including calls without watchlist matches. Audio retains the existing URL, duration, checksum and stored-object verification. Rerun `download-only` with the same scope/date/hours to resume after an interruption; verified files are checked and skipped. Audio downloads run separately from the Pi collection and retain the hosted runner's six-hour timeout.
+
+Equivalent commands from the repository root:
+
+```sh
+python3 scripts/utah_county_collect.py --mode metadata-only --date 2026-12-08 --scope all-talkgroups --window second-half --start-hour 18
+python3 scripts/utah_county_collect.py --mode collect-and-download --date 2026-12-08 --scope single-talkgroup --talkgroup 6001
+python3 scripts/utah_county_collect.py --mode download-only --date 2026-12-08 --scope single-talkgroup --talkgroup 6001 --start-hour 8 --end-hour 11
+```
+
 Full-day collection remains the default. All hours below are local to `--timezone` (America/Denver by default). Start is inclusive; end is exclusive. Hour 24 is the following midnight.
 
 ```sh

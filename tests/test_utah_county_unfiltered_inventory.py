@@ -53,9 +53,15 @@ class WindowTests(unittest.TestCase):
             normalize({'collectionWindow':window},{},'2026-12-08',6001)
 
     def test_wrapper_passes_hours_and_isolates_complete_slice_in_r2(self):
+        self.check_wrapper()
+
+    def test_single_group_wrapper_uses_filtered_browser_and_same_hour_boundaries(self):
+        self.check_wrapper(6001)
+
+    def check_wrapper(self, target=None):
         import json
         from utah_county_unfiltered_inventory import main
-        request={'id':'test-request','date':'2026-12-08','window':'second-half','start_hour':18,'known_county_groups':[],'watch_radio_ids':['14590027']}
+        request={'id':'test-request','date':'2026-12-08','window':'second-half','start_hour':18,'talkgroup':target,'known_county_groups':[],'watch_radio_ids':['14590027']}
         window=collection_window(request)
         saved={}
         commands=[]
@@ -66,7 +72,7 @@ class WindowTests(unittest.TestCase):
                 tmp=next(arg.split('=',1)[1] for arg in command if arg.startswith('--output='))
                 folder=Path(tmp,request['date'],'hours-18-24')
                 folder.mkdir(parents=True)
-                raw={'date':request['date'],'system':'dcfems','talkgroup':None,'collectionWindow':window,'calls':[]}
+                raw={'date':request['date'],'system':'dcfems','talkgroup':target,'collectionWindow':window,'calls':[]}
                 summary={'status':'complete','count':0,'olderBoundaryReached':True,'newerBoundaryReached':True,'collectionWindow':window}
                 (folder/'calls.json').write_text(json.dumps(raw))
                 (folder/'summary.json').write_text(json.dumps(summary))
@@ -76,7 +82,11 @@ class WindowTests(unittest.TestCase):
             main()
         self.assertIn('--start-hour=18',commands[0])
         self.assertIn('--end-hour=24',commands[0])
-        self.assertIn('--all-talkgroups',commands[0])
+        if target is None:
+            self.assertIn('--all-talkgroups',commands[0])
+        else:
+            self.assertIn('--talkgroup='+str(target),commands[0])
+            self.assertNotIn('--all-talkgroups',commands[0])
         base='investigations/test-request/windows/18-24'
         self.assertEqual(saved[base+'/runs/123-1/status.json']['coverage'],'complete')
         self.assertFalse(saved[base+'/runs/123-1/status.json']['full_day_coverage'])
