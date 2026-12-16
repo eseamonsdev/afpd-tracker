@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-19",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1787153961.m4a": {
+      "index": 111,
+      "epoch": 1787153961,
+      "sha256": "8ea1e79c094adfb7c6e562683572086c7b543b6b778de898ac198fca271f46e5",
+      "passes": {
+        "original": {
+          "text": "She was very irritated that I called her though, she was like, you're not one, pig!",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.24,
+              "text": " She was very irritated that I called her though, she was like, you're not one, pig!",
+              "avg_logprob": -0.4843999321262042,
+              "no_speech_prob": 0.025235513225197792,
+              "compression_ratio": 1.0375
+            }
+          ]
+        },
+        "filtered": {
+          "text": "she was very irritated that I called her though she's like you're not one big",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.96,
+              "text": " she was very irritated that I called her though she's like you're not one big",
+              "avg_logprob": -0.3603862151503563,
+              "no_speech_prob": 0.031476426869630814,
+              "compression_ratio": 1.0547945205479452
+            }
+          ]
+        },
+        "context": {
+          "text": "she was very irritated that I called her though she's like you're not one pig",
+          "prompt": "Richardson, did she say why? because she's a thousand percent positive it's in Highland and she says I tried to tell dispatch that this is not American Ford problem this is a Highland problem I need lumpy",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.96,
+              "text": " she was very irritated that I called her though she's like you're not one pig",
+              "avg_logprob": -0.22591151669621468,
+              "no_speech_prob": 0.0001679728738963604,
+              "compression_ratio": 1.0547945205479452
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787153980.m4a": {
+      "index": 112,
+      "epoch": 1787153980,
+      "sha256": "aec8027585c35f3545cf76119e9f96ef15f9785d4b50d6af69472b3d80f3bbdf",
+      "passes": {
+        "original": {
+          "text": "I was concerned she may have had a problem because of North American twerk.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I was concerned she may have had a problem because of North American twerk.",
+              "avg_logprob": -0.46865187820635346,
+              "no_speech_prob": 0.02619832754135132,
+              "compression_ratio": 0.9868421052631579
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I was concerned she may have had a problem because they were American twerk, so.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.1000000000000005,
+              "text": " I was concerned she may have had a problem because they were American twerk, so.",
+              "avg_logprob": -0.5238375209626698,
+              "no_speech_prob": 0.03653346002101898,
+              "compression_ratio": 1.0256410256410255
+            }
+          ]
+        },
+        "context": {
+          "text": "I was concerned she may have had a problem because they're Americans work",
+          "prompt": "Richardson, did she say why? because she's a thousand percent positive it's in Highland and she says I tried to tell dispatch that this is not American Ford problem this is a Highland problem I need lumpy She was very irritated that I called her though, she was like, you're not one, pig!",
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.08,
+              "text": " I was concerned she may have had a problem because they're Americans work",
+              "avg_logprob": -0.3141339245964499,
+              "no_speech_prob": 0.00030724372481927276,
+              "compression_ratio": 1.0138888888888888
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787153988.m4a": {
+      "index": 113,
+      "epoch": 1787153988,
+      "sha256": "db0a70436d1f2af6679616e0da0490739b56863e92bd93fbec6703e457d21c2c",
+      "passes": {
+        "original": {
+          "text": "I mean, that still might be the case. She wasn't very jolly.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.24,
+              "text": " I mean, that still might be the case. She wasn't very jolly.",
+              "avg_logprob": -0.3615165799856186,
+              "no_speech_prob": 0.04018310457468033,
+              "compression_ratio": 0.9230769230769231
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I mean, that still might be the case. It was a very jolly...",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.24,
+              "text": " I mean, that still might be the case. It was a very jolly...",
+              "avg_logprob": -0.42165966182947157,
+              "no_speech_prob": 0.05808298662304878,
+              "compression_ratio": 0.9230769230769231
+            }
+          ]
+        },
+        "context": {
+          "text": "I mean that still might be the case she wasn't very jolly",
+          "prompt": "because she's a thousand percent positive it's in Highland and she says I tried to tell dispatch that this is not American Ford problem this is a Highland problem I need lumpy She was very irritated that I called her though, she was like, you're not one, pig! I was concerned she may have had a problem because of North American twerk.",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.2,
+              "text": " I mean that still might be the case she wasn't very jolly",
+              "avg_logprob": -0.21709296282599955,
+              "no_speech_prob": 0.004204084165394306,
+              "compression_ratio": 0.9193548387096774
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787155359.m4a": {
+      "index": 114,
+      "epoch": 1787155359,
+      "sha256": "e3e460f35354b2fc6d7a2348407666e030b2d0d6887ba083003920fee8dd6d33",
+      "passes": {
+        "original": {
+          "text": "Danson, are you good?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Danson, are you good?",
+              "avg_logprob": -0.8381785154342651,
+              "no_speech_prob": 0.19314980506896973,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Danson, you good?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Danson, you good?",
+              "avg_logprob": -0.9902618196275499,
+              "no_speech_prob": 0.10641680657863617,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "Danson, are you good?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Danson, are you good?",
+              "avg_logprob": -0.8381785154342651,
+              "no_speech_prob": 0.19314980506896973,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787155607.m4a": {
+      "index": 115,
+      "epoch": 1787155607,
+      "sha256": "f85292311f737ad7e1d2a41b2b85a095fd58885bee516edfb5de55ea54ff921b",
+      "passes": {
+        "original": {
+          "text": "5J, they're gone.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J, they're gone.",
+              "avg_logprob": -0.8250377833843231,
+              "no_speech_prob": 0.028298698365688324,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Five, two, three, nine.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Five, two, three, nine.",
+              "avg_logprob": -0.6389220194383101,
+              "no_speech_prob": 0.04108002036809921,
+              "compression_ratio": 0.8214285714285714
+            }
+          ]
+        },
+        "context": {
+          "text": "5J, they're gone.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J, they're gone.",
+              "avg_logprob": -0.8250377833843231,
+              "no_speech_prob": 0.028298698365688324,
+              "compression_ratio": 0.68
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787157067.m4a": {
+      "index": 116,
+      "epoch": 1787157067,
+      "sha256": "49e1fc5715bf6ef5bb1765e34d3c4deaec5fa79d1a82541d8d00a54f6e72151f",
+      "passes": {
+        "original": {
+          "text": "I'm going to run to hearts and grab some fuel and a drink if anyone wants to go.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'm going to run to hearts and grab some fuel and a drink if anyone wants to go.",
+              "avg_logprob": -0.22409931991411292,
+              "no_speech_prob": 0.00815508235245943,
+              "compression_ratio": 1.0526315789473684
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm going to run to hearts and grab some fuel and a drink if anyone wants to go.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'm going to run to hearts and grab some fuel and a drink if anyone wants to go.",
+              "avg_logprob": -0.26863946603692096,
+              "no_speech_prob": 0.004020396154373884,
+              "compression_ratio": 1.0526315789473684
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm going to run to hearts and grab some fuel and a drink if anyone wants to go.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'm going to run to hearts and grab some fuel and a drink if anyone wants to go.",
+              "avg_logprob": -0.22409931991411292,
+              "no_speech_prob": 0.00815508235245943,
+              "compression_ratio": 1.0526315789473684
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787157494.m4a": {
+      "index": 117,
+      "epoch": 1787157494,
+      "sha256": "589f0f583f8e7092f5ca98b43e756dfd29cf647ea9bee69b8ccbe706937ec4b2",
+      "passes": {
+        "original": {
+          "text": "Hey, Collep, I'm going to walk into hearts and grab a drink if you want to come in.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Hey, Collep, I'm going to walk into hearts and grab a drink if you want to come in.",
+              "avg_logprob": -0.419999639193217,
+              "no_speech_prob": 0.030558645725250244,
+              "compression_ratio": 1.0121951219512195
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, Collepia, I'm going to walk into hearts and grab a drink if you want to come in.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Hey, Collepia, I'm going to walk into hearts and grab a drink if you want to come in.",
+              "avg_logprob": -0.44179350563458036,
+              "no_speech_prob": 0.018660109490156174,
+              "compression_ratio": 1.0240963855421688
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, Collep, I'm going to walk into hearts and grab a drink if you want to come in.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Hey, Collep, I'm going to walk into hearts and grab a drink if you want to come in.",
+              "avg_logprob": -0.419999639193217,
+              "no_speech_prob": 0.030558645725250244,
+              "compression_ratio": 1.0121951219512195
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787157749.m4a": {
+      "index": 118,
+      "epoch": 1787157749,
+      "sha256": "1734b9272e64cdc268d298d35127c1f632a70c2885fcbf9b905271296da59bbc",
+      "passes": {
+        "original": {
+          "text": "5827, I'll be out of 52.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " 5827, I'll be out of 52.",
+              "avg_logprob": -0.6461873971498929,
+              "no_speech_prob": 0.039276737719774246,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5827 will be out at 52.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5827 will be out at 52.",
+              "avg_logprob": -0.5580265955491499,
+              "no_speech_prob": 0.024543318897485733,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "5827, I'll be out of 52.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " 5827, I'll be out of 52.",
+              "avg_logprob": -0.6461873971498929,
+              "no_speech_prob": 0.039276737719774246,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787157756.m4a": {
+      "index": 119,
+      "epoch": 1787157756,
+      "sha256": "9d713bc92044aad8c24ba8473f068e88f78198830e103ae5f8501e1f04500608",
+      "passes": {
+        "original": {
+          "text": "Call to court.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Call to court.",
+              "avg_logprob": -1.0075771808624268,
+              "no_speech_prob": 0.029010258615016937,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "protocol.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " protocol.",
+              "avg_logprob": -1.1198185920715331,
+              "no_speech_prob": 0.05192183703184128,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Call to court.",
+          "prompt": "5827, I'll be out of 52.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Call to court.",
+              "avg_logprob": -0.8925984927586147,
+              "no_speech_prob": 0.006702887360006571,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787157767.m4a": {
+      "index": 120,
+      "epoch": 1787157767,
+      "sha256": "36540efaaf44ad9dfcfaf12ff8aed62a50baca2c1425939e1a944de291e5f9bd",
+      "passes": {
+        "original": {
+          "text": "Hey Jensen, I'm waiting on him to find his insurance information.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.8,
+              "text": " Hey Jensen, I'm waiting on him to find his insurance information.",
+              "avg_logprob": -0.3079731885124655,
+              "no_speech_prob": 0.008073807694017887,
+              "compression_ratio": 0.9420289855072463
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey Jensen, I'm waiting on him to find his insurance information.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.8,
+              "text": " Hey Jensen, I'm waiting on him to find his insurance information.",
+              "avg_logprob": -0.308384755078484,
+              "no_speech_prob": 0.008843298070132732,
+              "compression_ratio": 0.9420289855072463
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, Jensen. I'm waiting on him to find his insurance information.",
+          "prompt": "5827, I'll be out of 52. Call to court.",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Hey, Jensen. I'm waiting on him to find his insurance information.",
+              "avg_logprob": -0.25256332755088806,
+              "no_speech_prob": 0.004349576774984598,
+              "compression_ratio": 0.9428571428571428
+            }
+          ]
+        }
+      }
+    }
+  }
+}
