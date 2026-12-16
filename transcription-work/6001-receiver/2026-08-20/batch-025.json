@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-20",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1787270838.m4a": {
+      "index": 241,
+      "epoch": 1787270838,
+      "sha256": "03474b1d06d98ca31305be4f201ec70da4dd0c95e73725b56bb71209931ffb88",
+      "passes": {
+        "original": {
+          "text": "I got jokes here on the west side at 200 West 300 the other guys are on the east side",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.2,
+              "text": " I got jokes here on the west side at 200 West 300 the other guys are on the east side",
+              "avg_logprob": -0.32096903220466944,
+              "no_speech_prob": 0.030713949352502823,
+              "compression_ratio": 1.1643835616438356
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I got chokes here on the west side at 200 west 300 the other guys are on the east side",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.26,
+              "text": " I got chokes here on the west side at 200 west 300 the other guys are on the east side",
+              "avg_logprob": -0.3528908391793569,
+              "no_speech_prob": 0.033494673669338226,
+              "compression_ratio": 1.1944444444444444
+            }
+          ]
+        },
+        "context": {
+          "text": "I got jokes here on the west side at 200 West 300 the other guys are on the east side",
+          "prompt": "where you on guys I got Mason out of your book I got jokes here on the west side at 200 West 300 the other guys are on the east",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.2,
+              "text": " I got jokes here on the west side at 200 West 300 the other guys are on the east side",
+              "avg_logprob": -0.20137108927187714,
+              "no_speech_prob": 0.006741861347109079,
+              "compression_ratio": 1.1643835616438356
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787270849.m4a": {
+      "index": 242,
+      "epoch": 1787270849,
+      "sha256": "8b6f736069abe961c88279f9c819b5791ba4d0d3c6dade23ce41f05be25768d2",
+      "passes": {
+        "original": {
+          "text": "I know you have two cars here, but they're blocked in by the hoses.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I know you have two cars here, but they're blocked in by the hoses.",
+              "avg_logprob": -0.34619544233594624,
+              "no_speech_prob": 0.06170441210269928,
+              "compression_ratio": 0.9571428571428572
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy I know you have two cars here but they're blocked in by the hoses",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.16,
+              "text": " copy I know you have two cars here but they're blocked in by the hoses",
+              "avg_logprob": -0.3004747271537781,
+              "no_speech_prob": 0.04933809116482735,
+              "compression_ratio": 1.0144927536231885
+            }
+          ]
+        },
+        "context": {
+          "text": "copy I know you have two cars here but they're blocked in by the hoses",
+          "prompt": "where you on guys I got Mason out of your book I got jokes here on the west side at 200 West 300 the other guys are on the east I got jokes here on the west side at 200 West 300 the other guys are on the east side",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.12,
+              "text": " copy I know you have two cars here but they're blocked in by the hoses",
+              "avg_logprob": -0.19049092233181,
+              "no_speech_prob": 0.012137357145547867,
+              "compression_ratio": 1.0144927536231885
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787270855.m4a": {
+      "index": 243,
+      "epoch": 1787270855,
+      "sha256": "429d391f65a2a6bfe57f3f4c01b0bd719e5c215a29bacedcb07e4dfccddbc946",
+      "passes": {
+        "original": {
+          "text": "I didn't know that",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I didn't know that",
+              "avg_logprob": -0.33146747574210167,
+              "no_speech_prob": 0.014505063183605671,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I didn't know that",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I didn't know that",
+              "avg_logprob": -0.45109546929597855,
+              "no_speech_prob": 0.02712979167699814,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "I didn't know that.",
+          "prompt": "where you on guys I got Mason out of your book I got jokes here on the west side at 200 West 300 the other guys are on the east I got jokes here on the west side at 200 West 300 the other guys are on the east side I know you have two cars here, but they're blocked in by the hoses.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I didn't know that.",
+              "avg_logprob": -0.3746749560038249,
+              "no_speech_prob": 0.0053916689939796925,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787270868.m4a": {
+      "index": 244,
+      "epoch": 1787270868,
+      "sha256": "de0482cd269903f305d4821ca05f7a6e045ac7628e88f3544bff37322f1e9c98",
+      "passes": {
+        "original": {
+          "text": "I'm locked in as well. I won't be leaving this until Fire leaves, so don't worry about me.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " I'm locked in as well. I won't be leaving this until Fire leaves, so don't worry about me.",
+              "avg_logprob": -0.28359772320146914,
+              "no_speech_prob": 0.045505303889513016,
+              "compression_ratio": 1.0843373493975903
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm locked in as well. I won't be leaving until fire leaves, so don't worry about me.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " I'm locked in as well. I won't be leaving until fire leaves, so don't worry about me.",
+              "avg_logprob": -0.32999045573748076,
+              "no_speech_prob": 0.02703554928302765,
+              "compression_ratio": 1.0759493670886076
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm blocked in as well. I won't be leaving this till fire leaves, so don't worry about me",
+          "prompt": "I got jokes here on the west side at 200 West 300 the other guys are on the east side I know you have two cars here, but they're blocked in by the hoses. I didn't know that",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.28,
+              "text": " I'm blocked in as well. I won't be leaving this till fire leaves, so don't worry about me",
+              "avg_logprob": -0.2954518565764794,
+              "no_speech_prob": 0.01790674403309822,
+              "compression_ratio": 1.0853658536585367
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787271096.m4a": {
+      "index": 245,
+      "epoch": 1787271096,
+      "sha256": "06de66f5c7bda80fc2d610b33c25719aca2fc65e30ead9475b9c2d58006b2a95",
+      "passes": {
+        "original": {
+          "text": "Thanks for your help with that.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Thanks for your help with that.",
+              "avg_logprob": -0.4552158236503601,
+              "no_speech_prob": 0.062116459012031555,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thanks for the help with that.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for the help with that.",
+              "avg_logprob": -0.5489144504070282,
+              "no_speech_prob": 0.05645100027322769,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "Thanks for your help with that.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Thanks for your help with that.",
+              "avg_logprob": -0.4552158236503601,
+              "no_speech_prob": 0.062116459012031555,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787271192.m4a": {
+      "index": 246,
+      "epoch": 1787271192,
+      "sha256": "536636da6203061f114b429b8a0291ed974787eb1ec9250da403936b880be176",
+      "passes": {
+        "original": {
+          "text": "Where do you guys need me?",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Where do you guys need me?",
+              "avg_logprob": -0.44940310120582583,
+              "no_speech_prob": 0.1866374909877777,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Where do you guys need me?",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Where do you guys need me?",
+              "avg_logprob": -0.43413105905056,
+              "no_speech_prob": 0.09733261913061142,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "Where do you guys need me?",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Where do you guys need me?",
+              "avg_logprob": -0.44940310120582583,
+              "no_speech_prob": 0.1866374909877777,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787271204.m4a": {
+      "index": 247,
+      "epoch": 1787271204,
+      "sha256": "03ae12c127763286cece4ef8c2b3fecbcf5b45496a9353fb8b4776b5678e9365",
+      "passes": {
+        "original": {
+          "text": "We're all stuck on the fire. Can't really be replaced because we're blocked in.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.08,
+              "text": " We're all stuck on the fire. Can't really be replaced because we're blocked in.",
+              "avg_logprob": -0.26191901889714325,
+              "no_speech_prob": 0.012193241156637669,
+              "compression_ratio": 1.025974025974026
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We're all stuck on fire, can't really be replaced because we're blocked in.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " We're all stuck on fire, can't really be replaced because we're blocked in.",
+              "avg_logprob": -0.3226911170142038,
+              "no_speech_prob": 0.015174588188529015,
+              "compression_ratio": 1.0135135135135136
+            }
+          ]
+        },
+        "context": {
+          "text": "We're all stuck on the fire. Can't really be replaced because we're blocked in.",
+          "prompt": "Where do you guys need me?",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.08,
+              "text": " We're all stuck on the fire. Can't really be replaced because we're blocked in.",
+              "avg_logprob": -0.2211373902179978,
+              "no_speech_prob": 0.0005663004121743143,
+              "compression_ratio": 1.025974025974026
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787271210.m4a": {
+      "index": 248,
+      "epoch": 1787271210,
+      "sha256": "d4709df0ab04ed3126092e3cd995efc2b446f60054af8dc4a00b99b0b2b3c1ce",
+      "passes": {
+        "original": {
+          "text": "So I might see maybe take some calls I guess.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.08,
+              "text": " So I might see maybe take some calls I guess.",
+              "avg_logprob": -0.5827240092413766,
+              "no_speech_prob": 0.01742970384657383,
+              "compression_ratio": 0.8653846153846154
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So I might see maybe take some calls I guess.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.12,
+              "text": " So I might see maybe take some calls I guess.",
+              "avg_logprob": -0.6349043250083923,
+              "no_speech_prob": 0.019835254177451134,
+              "compression_ratio": 0.8653846153846154
+            }
+          ]
+        },
+        "context": {
+          "text": "So I might see maybe take some calls I guess.",
+          "prompt": "Where do you guys need me? We're all stuck on the fire. Can't really be replaced because we're blocked in.",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.08,
+              "text": " So I might see maybe take some calls I guess.",
+              "avg_logprob": -0.4616194473845618,
+              "no_speech_prob": 0.013550085946917534,
+              "compression_ratio": 0.8653846153846154
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787271215.m4a": {
+      "index": 249,
+      "epoch": 1787271215,
+      "sha256": "2515fee546e7e0fc291047ef5aab6865f68ed82f908464e6b562bdc31791e57a",
+      "passes": {
+        "original": {
+          "text": "Okay, just catching up with Garcia up here right there.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Okay, just catching up with Garcia up here right there.",
+              "avg_logprob": -0.5335355202356974,
+              "no_speech_prob": 0.048647791147232056,
+              "compression_ratio": 0.9482758620689655
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, just catching up with, uh, Garcia, I'll be right back.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Okay, just catching up with, uh, Garcia, I'll be right back.",
+              "avg_logprob": -0.5539953023195267,
+              "no_speech_prob": 0.029635734856128693,
+              "compression_ratio": 0.9090909090909091
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay, just catching up with Garcia up here right there.",
+          "prompt": "Where do you guys need me? We're all stuck on the fire. Can't really be replaced because we're blocked in. So I might see maybe take some calls I guess.",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Okay, just catching up with Garcia up here right there.",
+              "avg_logprob": -0.5381209055582682,
+              "no_speech_prob": 0.0296468622982502,
+              "compression_ratio": 0.9482758620689655
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1787271291.m4a": {
+      "index": 250,
+      "epoch": 1787271291,
+      "sha256": "1b98dc203e694273636cd47306cfd883a2de16c54576f2c2f791abc7f1934c21",
+      "passes": {
+        "original": {
+          "text": "Tonga, I can take that follow-up.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Tonga, I can take that follow-up.",
+              "avg_logprob": -0.46018340970788685,
+              "no_speech_prob": 0.04439888894557953,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Tonga, I can take that follow-up.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Tonga, I can take that follow-up.",
+              "avg_logprob": -0.435435060943876,
+              "no_speech_prob": 0.01607375219464302,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "Tonga, I can take that follow-up.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Tonga, I can take that follow-up.",
+              "avg_logprob": -0.46018340970788685,
+              "no_speech_prob": 0.04439888894557953,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    }
+  }
+}
