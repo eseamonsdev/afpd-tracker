@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-01",
+  "talkgroup": 6001,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6001-1782967288.m4a": {
+      "index": 291,
+      "epoch": 1782967288,
+      "sha256": "20f2bc084729409cd7dcabd9c64919173ac035f242a5c58c9258f5e9e60d0574",
+      "passes": {
+        "original": {
+          "text": "If I can help you, we're getting Jack in the Box.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " If I can help you, we're getting Jack in the Box.",
+              "avg_logprob": -0.4594322372885311,
+              "no_speech_prob": 0.03242388740181923,
+              "compression_ratio": 0.8596491228070176
+            }
+          ]
+        },
+        "filtered": {
+          "text": "If I can help you, we're getting jack-of-the-box.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " If I can help you, we're getting jack-of-the-box.",
+              "avg_logprob": -0.42683218866586686,
+              "no_speech_prob": 0.024328390136361122,
+              "compression_ratio": 0.8596491228070176
+            }
+          ]
+        },
+        "context": {
+          "text": "If I can help you, we're getting Jack in the Box.",
+          "prompt": "Wait, McKay, did you say you're waiting for us or no? We're here. Oh, sorry. I'm waiting here at the PD.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " If I can help you, we're getting Jack in the Box.",
+              "avg_logprob": -0.4232882892384249,
+              "no_speech_prob": 0.008496178314089775,
+              "compression_ratio": 0.8596491228070176
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782967295.m4a": {
+      "index": 292,
+      "epoch": 1782967295,
+      "sha256": "a34b8d810689a9eb0ab0f64490f811cef784e805d67035c546608b0649b41dff",
+      "passes": {
+        "original": {
+          "text": "Yeah, I picked up food already and I came back to PD, but I'll wait for you guys",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.62,
+              "text": " Yeah, I picked up food already and I came back to PD, but I'll wait for you guys",
+              "avg_logprob": -0.2001413299391667,
+              "no_speech_prob": 0.005037147551774979,
+              "compression_ratio": 0.9876543209876543
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, I picked up food already, and I came back to PD, but I'll wait for you guys.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Yeah, I picked up food already, and I came back to PD, but I'll wait for you guys.",
+              "avg_logprob": -0.2885810744303923,
+              "no_speech_prob": 0.002910903189331293,
+              "compression_ratio": 0.9879518072289156
+            }
+          ]
+        },
+        "context": {
+          "text": "Yeah, I picked up food already and I came back to the PD, but I'll wait for you guys.",
+          "prompt": "We're here. Oh, sorry. I'm waiting here at the PD. If I can help you, we're getting Jack in the Box.",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " Yeah, I picked up food already and I came back to the PD, but I'll wait for you guys.",
+              "avg_logprob": -0.1948470393052468,
+              "no_speech_prob": 0.004521648399531841,
+              "compression_ratio": 1.0119047619047619
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782967302.m4a": {
+      "index": 293,
+      "epoch": 1782967302,
+      "sha256": "82a20a0b5ff3d154eacbdb52839e8c3577aafbbd15ffd92e8b417e282483e5fb",
+      "passes": {
+        "original": {
+          "text": "It's gonna mess up, but okay",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It's gonna mess up, but okay",
+              "avg_logprob": -0.28672871264544403,
+              "no_speech_prob": 0.03448403254151344,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's getting messed up, but okay",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It's getting messed up, but okay",
+              "avg_logprob": -0.34117238088087604,
+              "no_speech_prob": 0.04013325273990631,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "It's gonna mess up, but okay",
+          "prompt": "Oh, sorry. I'm waiting here at the PD. If I can help you, we're getting Jack in the Box. Yeah, I picked up food already and I came back to PD, but I'll wait for you guys",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It's gonna mess up, but okay",
+              "avg_logprob": -0.2161558378826488,
+              "no_speech_prob": 0.008824573829770088,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782967826.m4a": {
+      "index": 294,
+      "epoch": 1782967826,
+      "sha256": "e69e890bfff795e0a8359bed2ad9c4af708905965613aecbcb7060f78e707963",
+      "passes": {
+        "original": {
+          "text": "He's fighting again.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " He's fighting again.",
+              "avg_logprob": -0.8587025329470634,
+              "no_speech_prob": 0.10863591730594635,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Tony's fighting again.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.24,
+              "text": " Tony's fighting again.",
+              "avg_logprob": -0.822299100458622,
+              "no_speech_prob": 0.1401696354150772,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "He's fighting again.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " He's fighting again.",
+              "avg_logprob": -0.8587025329470634,
+              "no_speech_prob": 0.10863591730594635,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782967946.m4a": {
+      "index": 295,
+      "epoch": 1782967946,
+      "sha256": "2447ae6c14f75156d0444945b3a053fccda3412dd7c0d711bb756163f4452c26",
+      "passes": {
+        "original": {
+          "text": "He's breaking his promise. He's eating without you.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He's breaking his promise. He's eating without you.",
+              "avg_logprob": -0.48718966643015543,
+              "no_speech_prob": 0.1313520222902298,
+              "compression_ratio": 0.9444444444444444
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, he's breaking his promise. He's eating without you.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Okay, he's breaking his promise. He's eating without you.",
+              "avg_logprob": -0.4369969087488511,
+              "no_speech_prob": 0.08887428790330887,
+              "compression_ratio": 0.95
+            }
+          ]
+        },
+        "context": {
+          "text": "He's breaking his promise. He's eating without you.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He's breaking his promise. He's eating without you.",
+              "avg_logprob": -0.48718966643015543,
+              "no_speech_prob": 0.1313520222902298,
+              "compression_ratio": 0.9444444444444444
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782967956.m4a": {
+      "index": 296,
+      "epoch": 1782967956,
+      "sha256": "6c86a1a9706ac9792d2712601e675f9c2539b5598d73a6cb119c8e46599a530e",
+      "passes": {
+        "original": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.9356986795152936,
+              "no_speech_prob": 0.8787477612495422,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 0,
+          "token_cap_reached": false,
+          "segments": []
+        },
+        "context": {
+          "text": "He's eating without you. He's eating without you.",
+          "prompt": "He's breaking his promise. He's eating without you.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " He's eating without you. He's eating without you.",
+              "avg_logprob": -0.6582441488901775,
+              "no_speech_prob": 0.7993765473365784,
+              "compression_ratio": 1.3611111111111112
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782967958.m4a": {
+      "index": 297,
+      "epoch": 1782967958,
+      "sha256": "6b529cc8e44574c2defbdf5c3a9aa98c0c2054905776126660b03a3f3b2539b3",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.28,
+              "text": " Thank you.",
+              "avg_logprob": -0.8724051713943481,
+              "no_speech_prob": 0.6291661262512207,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.28,
+              "text": " Thank you.",
+              "avg_logprob": -0.9940114617347717,
+              "no_speech_prob": 0.6671512126922607,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Thanks for watching!",
+          "prompt": "He's breaking his promise. He's eating without you. Thanks for watching!",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.5305603061403547,
+              "no_speech_prob": 0.6518465280532837,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782967960.m4a": {
+      "index": 298,
+      "epoch": 1782967960,
+      "sha256": "65cd8ef9957f4192045334c321a594139ce8e0cece2faafdd16603d2a0866117",
+      "passes": {
+        "original": {
+          "text": "I'm not surprised.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm not surprised.",
+              "avg_logprob": -0.29999880865216255,
+              "no_speech_prob": 0.07350672781467438,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm not surprised.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm not surprised.",
+              "avg_logprob": -0.3220110051333904,
+              "no_speech_prob": 0.04924910143017769,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm not surprised.",
+          "prompt": "He's breaking his promise. He's eating without you. Thanks for watching! Thank you.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm not surprised.",
+              "avg_logprob": -0.2411613054573536,
+              "no_speech_prob": 0.04669827222824097,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782967971.m4a": {
+      "index": 299,
+      "epoch": 1782967971,
+      "sha256": "2fc1bbec4613252b9269b09e18bc85ac8da4db49b975d736b83e3e3b355dd1a6",
+      "passes": {
+        "original": {
+          "text": "Are you eating without us?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Are you eating without us?",
+              "avg_logprob": -0.36822165383232963,
+              "no_speech_prob": 0.07630375772714615,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Are you eating without us? Yes. Yes. Yes. Yes.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Are you eating without us?",
+              "avg_logprob": -0.551348648071289,
+              "no_speech_prob": 0.05053972825407982,
+              "compression_ratio": 1.15
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Yes.",
+              "avg_logprob": -0.551348648071289,
+              "no_speech_prob": 0.05053972825407982,
+              "compression_ratio": 1.15
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Yes.",
+              "avg_logprob": -0.551348648071289,
+              "no_speech_prob": 0.05053972825407982,
+              "compression_ratio": 1.15
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Yes.",
+              "avg_logprob": -0.551348648071289,
+              "no_speech_prob": 0.05053972825407982,
+              "compression_ratio": 1.15
+            },
+            {
+              "start": 4.0,
+              "end": 5.0,
+              "text": " Yes.",
+              "avg_logprob": -0.551348648071289,
+              "no_speech_prob": 0.05053972825407982,
+              "compression_ratio": 1.15
+            }
+          ]
+        },
+        "context": {
+          "text": "Are you eating without us?",
+          "prompt": "Thanks for watching! Thank you. I'm not surprised.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Are you eating without us?",
+              "avg_logprob": -0.30331624878777397,
+              "no_speech_prob": 0.06232135370373726,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6001-1782967979.m4a": {
+      "index": 300,
+      "epoch": 1782967979,
+      "sha256": "b728516a9f7012791c69e8a84c25bb4e8aa480fa22c16bc7515fbdcc86defe78",
+      "passes": {
+        "original": {
+          "text": "I already ate all my food.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I already ate all my food.",
+              "avg_logprob": -0.36164513826370237,
+              "no_speech_prob": 0.016176264733076096,
+              "compression_ratio": 0.8125
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I already ate all my food.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I already ate all my food.",
+              "avg_logprob": -0.3226503521203995,
+              "no_speech_prob": 0.020725317299365997,
+              "compression_ratio": 0.8125
+            }
+          ]
+        },
+        "context": {
+          "text": "I already ate all my food.",
+          "prompt": "Thank you. I'm not surprised. Are you eating without us?",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I already ate all my food.",
+              "avg_logprob": -0.24032973647117614,
+              "no_speech_prob": 0.002222557784989476,
+              "compression_ratio": 0.8125
+            }
+          ]
+        }
+      }
+    }
+  }
+}
