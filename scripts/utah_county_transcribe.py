@@ -107,8 +107,36 @@ def split_jobs(days, size=200):
     return jobs
 
 
+def select_requested_days(s3, days, request):
+    start = request.get('start_date')
+    excluded = set(request.get('exclude_talkgroups', []))
+    selected = []
+    for data in days:
+        if (start and data['date'] < start) or data['talkgroup'] in excluded:
+            continue
+        if request.get('saved_audio_only'):
+            calls = []
+            for call in data['calls']:
+                prefix = archive.identity(data['date'], data['talkgroup'])[2]
+                saved, _ = archive.read_json(s3, prefix+'/audio-metadata/'+call['id']+'.json')
+                storage = call.get('audio_storage', {})
+                if saved and saved.get('verified') is True:
+                    calls.append(call)
+                elif (storage.get('verified') is True and storage.get('bucket') == archive.BUCKET
+                      and storage.get('key') == prefix+'/'+call['original_filename']
+                      and storage.get('sha256') == call.get('sha256')
+                      and storage.get('size_bytes') == call.get('size_bytes')):
+                    calls.append(call)
+            data = dict(data, calls=calls, count=len(calls))
+        if data['calls']:
+            selected.append(data)
+    return selected
+
+
 def prepare(s3, root):
-    check_source_access(s3)
+    request = json.loads(REQUEST.read_text())
+    if not request.get('saved_audio_only'):
+        check_source_access(s3)
     existing, _ = archive.read_json(s3, root+'/plan.json')
     if existing:
         plan = existing
@@ -121,7 +149,7 @@ def prepare(s3, root):
                     if key.endswith('/calls.json'):
                         data, _ = archive.read_json(s3, key)
                         documents.append((key, data))
-        days = merge_documents(documents)
+        days = select_requested_days(s3, merge_documents(documents), request)
         cfg, signature = config()
         jobs = split_jobs(days)
         for data in days:
@@ -181,6 +209,17 @@ def audio(s3, call, day, group, folder):
     key = prefix+'/'+call['original_filename']
     metadata_key = prefix+'/audio-metadata/'+call['id']+'.json'
     saved, _ = archive.read_json(s3, metadata_key)
+    if not saved and json.loads(REQUEST.read_text()).get('saved_audio_only'):
+        storage = call.get('audio_storage', {})
+        if (storage.get('verified') is not True or storage.get('bucket') != archive.BUCKET
+                or storage.get('key') != key or storage.get('sha256') != call.get('sha256')
+                or storage.get('size_bytes') != call.get('size_bytes')):
+            raise ValueError('Requested saved audio is unavailable; source download disabled')
+        archive.verify_object(s3, key, storage['sha256'], storage['size_bytes'])
+        saved = {'call_id':call['id'], 'epoch':call['epoch'], 'bucket':archive.BUCKET,
+                 'key':key, 'sha256':storage['sha256'], 'size_bytes':storage['size_bytes'],
+                 'duration_seconds':call['audio_duration_seconds'], 'verified':True}
+        save(s3, metadata_key, saved)
     if not saved:
         reserve_download(s3)
         try:
