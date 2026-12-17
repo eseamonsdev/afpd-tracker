@@ -74,7 +74,9 @@ class CountyTranscriptionTests(unittest.TestCase):
         self.assertEqual(model.kwargs['initial_prompt'],'previous context')
         self.assertFalse(model.kwargs['condition_on_previous_text']);self.assertEqual(out['segments'][0]['no_speech_prob'],.2)
 
-    def test_access_denial_stops_all_future_source_requests(self):
+    @patch.object(county, 'REQUEST')
+    def test_access_denial_stops_all_future_source_requests(self, request):
+        request.read_text.return_value = '{}'
         raw,_=fixture();call=county.merge_documents([('partial',raw)])[0]['calls'][0]
         s3=FakeR2()
         with tempfile.TemporaryDirectory() as tmp, patch.object(county.archive,'fetch_audio',side_effect=HTTPError(call['media_url'],403,'Forbidden',{},None)) as fetch:
@@ -86,5 +88,15 @@ class CountyTranscriptionTests(unittest.TestCase):
         halt,_=county.archive.read_json(s3,county.SOURCE_HALT_KEY)
         self.assertTrue(halt['blocked']);self.assertEqual(halt['status'],403)
         with self.assertRaises(county.SourceAccessDenied):county.prepare(s3,'new-request')
+
+    @patch.object(county, 'REQUEST')
+    def test_saved_only_never_downloads_missing_audio(self, request):
+        request.read_text.return_value = '{"saved_audio_only":true}'
+        raw,_=fixture()
+        call=county.merge_documents([('partial',raw)])[0]['calls'][0]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(county.archive,'fetch_audio') as fetch:
+            with self.assertRaisesRegex(ValueError, 'source download disabled'):
+                county.audio(FakeR2(),call,raw['date'],raw['talkgroup'],Path(tmp))
+            fetch.assert_not_called()
 
 if __name__=='__main__':unittest.main()
