@@ -188,7 +188,10 @@ def run(args):
         clips.update(restore(directory, data, signature))
     else:
         folder, data = load_archive(args.date, args.talkgroup, require_complete=False)
-        directory = ROOT / 'transcription-work' / str(args.talkgroup) / args.date
+        namespace = getattr(args, 'checkpoint_namespace', str(args.talkgroup))
+        if namespace not in (str(args.talkgroup), '6036-receiver') or (namespace == '6036-receiver' and args.talkgroup != 6036):
+            raise ValueError('Invalid checkpoint namespace')
+        directory = ROOT / 'transcription-work' / namespace / args.date
         clips = restore(directory, data, signature)
     calls = data['calls']
     if data['count'] != len(calls):
