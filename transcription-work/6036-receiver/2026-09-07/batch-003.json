@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-07",
+  "talkgroup": 6036,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6036-1788812051.m4a": {
+      "index": 21,
+      "epoch": 1788812051,
+      "sha256": "c54bfe306161444c2f869369b8e416e560cb414d2086817e7787afc231fb2fb2",
+      "passes": {
+        "original": {
+          "text": "Peace. Go on.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Peace.",
+              "avg_logprob": -0.7873025894165039,
+              "no_speech_prob": 0.2082335650920868,
+              "compression_ratio": 0.6190476190476191
+            },
+            {
+              "start": 2.0,
+              "end": 4.0,
+              "text": " Go on.",
+              "avg_logprob": -0.7873025894165039,
+              "no_speech_prob": 0.2082335650920868,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Please, go around here a minute.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Please, go around here a minute.",
+              "avg_logprob": -0.8660639957948164,
+              "no_speech_prob": 0.13648004829883575,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "Peace. Go on.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Peace.",
+              "avg_logprob": -0.7873025894165039,
+              "no_speech_prob": 0.2082335650920868,
+              "compression_ratio": 0.6190476190476191
+            },
+            {
+              "start": 2.0,
+              "end": 4.0,
+              "text": " Go on.",
+              "avg_logprob": -0.7873025894165039,
+              "no_speech_prob": 0.2082335650920868,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1788812063.m4a": {
+      "index": 22,
+      "epoch": 1788812063,
+      "sha256": "f50d947412f9d23f8de9cee8d81f1a11f8f710ae973dfe41cbff93aad416a5e5",
+      "passes": {
+        "original": {
+          "text": "Hey, let's head up 24J.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, let's head up 24J.",
+              "avg_logprob": -0.3368055075407028,
+              "no_speech_prob": 0.023618215695023537,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, let's head up to 24J.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, let's head up to 24J.",
+              "avg_logprob": -0.41754308113685024,
+              "no_speech_prob": 0.02134404517710209,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, let's head up 24J.",
+          "prompt": "Peace. Go on.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, let's head up 24J.",
+              "avg_logprob": -0.24695144842068353,
+              "no_speech_prob": 0.004048132803291082,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    }
+  }
+}
