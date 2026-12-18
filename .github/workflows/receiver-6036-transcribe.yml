@@ -1,0 +1,100 @@
+name: Transcribe all remaining TG 6036 receiver recordings
+'on':
+  push:
+    branches: [staging]
+    paths: [records-pending-review/receiver-6036-transcription-request.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'staging' }}
+      - id: plan
+        shell: python
+        run: |
+          import json, os
+          from pathlib import Path
+          days=[]
+          for p in sorted(Path('records-pending-review/openmhz-metadata/6036').glob('*/receiver-metadata.json')):
+              source=json.loads(p.read_text())
+              public=Path('public/records/openmhz') / ('openmhz-afpd-6036-' + source['date']) / 'calls.json'
+              existing=json.loads(public.read_text())['calls'] if public.exists() else []
+              addressed={c['original_filename'] for c in existing if c.get('transcript') or c.get('validated')}
+              if any(r.get('normalized_call',{}).get('sha256') and r['normalized_call'].get('size_bytes') and r['normalized_call']['original_filename'] not in addressed for r in source['records']):
+                  days.append(source['date'])
+          if not days:
+              raise ValueError('No remaining receiver dates')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps({'day':days})+'\n')
+          print(f'Queued {len(days)} dates; account runner limits control concurrency.')
+  transcribe:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 256
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: TG 6036 / ${{ matrix.day }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: receiver-6036-transcription-${{ matrix.day }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME }}
+      R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+      DAY: ${{ matrix.day }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install transcription dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r scripts/requirements-radio.txt 'boto3>=1.40,<2'
+      - name: Verify archive and checkpoint safeguards
+        run: |
+          PYTHONPATH=scripts:tests python3 -m unittest test_receiver_6036_transcription test_radio_transcription test_radio_batch_checkpoints test_radio_available_audio test_receiver_transcription
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/radio-models
+          key: radio-whisper-${{ runner.os }}-${{ hashFiles('scripts/radio-transcription-settings.json') }}
+      - name: Verify R2 audio and save three transcription passes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -u scripts/receiver_6036_transcribe.py --day "$DAY" --audio-dir "$RUNNER_TEMP/radio-audio-6036" --model-dir "$RUNNER_TEMP/radio-models"
+      - name: Clean temporary audio
+        if: always()
+        shell: python
+        run: |
+          import os, shutil
+          from pathlib import Path
+          shutil.rmtree(Path(os.environ['RUNNER_TEMP'])/'radio-audio-6036',ignore_errors=True)
+      - name: Report saved drafts
+        if: always()
+        shell: python
+        run: |
+          import json, os
+          from pathlib import Path
+          p=Path('transcription-work/6036-receiver')/os.environ['DAY']/'status.json'
+          message='No draft checkpoint saved; see preceding steps.'
+          if p.exists():
+              d=json.loads(p.read_text())
+              message=f"{d['date']}: {d['three_pass_clips']} clips with three passes; {d['state']}. Reconciliation remains separate."
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write(message+'\n')
