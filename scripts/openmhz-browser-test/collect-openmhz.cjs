@@ -192,7 +192,7 @@ async function collect(date) {
     }
     await Promise.all([...pending]);check();
   }catch(e){fail(e.message)}finally{
-    closing=true;clearInterval(progressTimer);if(progressTask)await progressTask;phase='saving results';if(session){if(failure&&session.attached&&page&&!page.isClosed())log('Leaving the collection tab open for manual inspection and disconnecting Playwright.');try{await session.close({keepPage:!!failure})}catch(e){fail(`Browser cleanup failed: ${e.message}`)}}await Promise.allSettled([...pending]);await checkpoint();
+    closing=true;clearInterval(progressTimer);if(progressTask)await progressTask;phase='saving results';if(session){if(failure&&session.attached&&(args['keep-failed-tab']===true||args['keep-failed-tab']==='true'))log('Keeping the failed collection tab open as requested by --keep-failed-tab.');try{await session.close({failed:!!failure})}catch(e){fail(`Browser cleanup failed: ${e.message}`)}}await Promise.allSettled([...pending]);await checkpoint();
     await fs.writeFile(path.join(out,'network-diagnostics.json'),JSON.stringify({date,talkgroup:tg,startedAt:begun,events:networkDiagnostics},null,2)+'\n');
     await fs.writeFile(path.join(out,'browser-batches.json'),JSON.stringify(batches,null,2)+'\n');
     const b=bounds();const summary={date,timezone:zone,system,talkgroup:tg,collectionWindow:window,pageUrl,startedAt:begun,finishedAt:new Date().toISOString(),status:failure?'incomplete':'complete',error:failure,count:selected().length,listRequests:requests,bufferAfterResponseMs:gap,firstCallTimeoutMs:timeouts.firstCallMs,paginationTimeoutMs:timeouts.paginationMs,olderBoundaryReached:b.oldest<start,newerBoundaryReached:b.newest>=end,audioDownloaded:false};
