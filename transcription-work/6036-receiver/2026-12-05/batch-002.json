@@ -1,0 +1,632 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "talkgroup": 6036,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-6036-1796478486.m4a": {
+      "index": 11,
+      "epoch": 1796478486,
+      "sha256": "f31e0de12d78c7505459883604c3c0c02c476d1fe9beff6d985c43e3edfaf377",
+      "passes": {
+        "original": {
+          "text": "Hello there!",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hello there!",
+              "avg_logprob": -0.710152784983317,
+              "no_speech_prob": 0.007143717724829912,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hello there!",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hello there!",
+              "avg_logprob": -0.6533446907997131,
+              "no_speech_prob": 0.004477734211832285,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "Hello there",
+          "prompt": "Bye you Hello?",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hello there",
+              "avg_logprob": -0.3881887197494507,
+              "no_speech_prob": 0.0010008396347984672,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796478490.m4a": {
+      "index": 12,
+      "epoch": 1796478490,
+      "sha256": "97489033c123cf4fb0b340bf962db8539e941e418fcf3108c3330816d1bc7b64",
+      "passes": {
+        "original": {
+          "text": "Yeah",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah",
+              "avg_logprob": -0.7438214421272278,
+              "no_speech_prob": 0.2598932385444641,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.6163104325532913,
+              "no_speech_prob": 0.3803834915161133,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "You!",
+          "prompt": "you Hello? Hello there!",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You!",
+              "avg_logprob": -0.8649250030517578,
+              "no_speech_prob": 0.10907091200351715,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796478494.m4a": {
+      "index": 13,
+      "epoch": 1796478494,
+      "sha256": "a38c2e2adeddb019887be915730ecee968cb03f28276cc9c8c4174aea0cb9ffd",
+      "passes": {
+        "original": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.9544405255998883,
+              "no_speech_prob": 0.8395264744758606,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 0,
+          "token_cap_reached": false,
+          "segments": []
+        },
+        "context": {
+          "text": "Hi!",
+          "prompt": "Hello? Hello there! Yeah",
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Hi!",
+              "avg_logprob": -0.9024197578430175,
+              "no_speech_prob": 0.6893969774246216,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796478497.m4a": {
+      "index": 14,
+      "epoch": 1796478497,
+      "sha256": "c5c49ddf303af44754b5be33f33b54d7ef07441f25154b5169b2789ee8e9c23f",
+      "passes": {
+        "original": {
+          "text": "No?",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " No?",
+              "avg_logprob": -0.77853364944458,
+              "no_speech_prob": 0.07756411284208298,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "No?",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " No?",
+              "avg_logprob": -0.727802324295044,
+              "no_speech_prob": 0.10304033011198044,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "No?",
+          "prompt": "Hello there! Yeah Thanks for watching!",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " No?",
+              "avg_logprob": -0.6368580818176269,
+              "no_speech_prob": 0.012588715180754662,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796478499.m4a": {
+      "index": 15,
+      "epoch": 1796478499,
+      "sha256": "3adfdb4a54929c367483472f99e95c26b2ced2896edc91f7d47047649a68e197",
+      "passes": {
+        "original": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.7640792727470398,
+              "no_speech_prob": 0.8781753778457642,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.6360975354909897,
+              "no_speech_prob": 0.8823762536048889,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Thanks for watching!",
+          "prompt": "Yeah Thanks for watching! No?",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.5981309243610927,
+              "no_speech_prob": 0.7703248262405396,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796478507.m4a": {
+      "index": 16,
+      "epoch": 1796478507,
+      "sha256": "06e0bc4033bc790a6cdd6efea7c146ff255baaa7ec7cbc113fd26f3455eb7432",
+      "passes": {
+        "original": {
+          "text": "Who are you?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Who are you?",
+              "avg_logprob": -0.42921970571790424,
+              "no_speech_prob": 0.03517894819378853,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Who are you?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Who are you?",
+              "avg_logprob": -0.4562768595559256,
+              "no_speech_prob": 0.015231885947287083,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "Who are you?",
+          "prompt": "Thanks for watching! No? You",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Who are you?",
+              "avg_logprob": -0.3809822201728821,
+              "no_speech_prob": 0.0006672669551335275,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796478511.m4a": {
+      "index": 17,
+      "epoch": 1796478511,
+      "sha256": "b4970bdbddb086d6ddd86e82143edf696ef99667cfa257522cd1ea406298222f",
+      "passes": {
+        "original": {
+          "text": "Good morning!",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Good morning!",
+              "avg_logprob": -0.7112661997477213,
+              "no_speech_prob": 0.03985394909977913,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Good morning.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Good morning.",
+              "avg_logprob": -0.576156477133433,
+              "no_speech_prob": 0.04094768688082695,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "Good Morning!",
+          "prompt": "No? You Who are you?",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Good Morning!",
+              "avg_logprob": -0.5508731802304586,
+              "no_speech_prob": 0.0069918036460876465,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796478515.m4a": {
+      "index": 18,
+      "epoch": 1796478515,
+      "sha256": "d9866df5616e583cfc32d720c5171e2e622e5eae47843c3a9e922725f92b64b7",
+      "passes": {
+        "original": {
+          "text": "Well, I'm Santa Claus, of course.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Well, I'm Santa Claus, of course.",
+              "avg_logprob": -0.3777073805148785,
+              "no_speech_prob": 0.0027003255672752857,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Well, I'm Santa Claus, of course.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.44,
+              "text": " Well, I'm Santa Claus, of course.",
+              "avg_logprob": -0.3868259283212515,
+              "no_speech_prob": 0.005725820083171129,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "Well, I'm Santa Claus, of course!",
+          "prompt": "You Who are you? Good morning!",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Well, I'm Santa Claus, of course!",
+              "avg_logprob": -0.40075688178722674,
+              "no_speech_prob": 0.0005705691874027252,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796478519.m4a": {
+      "index": 19,
+      "epoch": 1796478519,
+      "sha256": "aaf24fab8eccf4d8501ef810f06c9e4c96618a525faaf83ca404daaf6eb582a0",
+      "passes": {
+        "original": {
+          "text": "I thought he was a cop.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I thought he was a cop.",
+              "avg_logprob": -0.3815619617700577,
+              "no_speech_prob": 0.05751406401395798,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I thought you were the cop.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I thought you were the cop.",
+              "avg_logprob": -0.4955931007862091,
+              "no_speech_prob": 0.07063254714012146,
+              "compression_ratio": 0.7941176470588235
+            }
+          ]
+        },
+        "context": {
+          "text": "I thought he was a cop.",
+          "prompt": "Who are you? Good morning! Well, I'm Santa Claus, of course.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I thought he was a cop.",
+              "avg_logprob": -0.26614497900009154,
+              "no_speech_prob": 0.0023369945120066404,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-6036-1796478526.m4a": {
+      "index": 20,
+      "epoch": 1796478526,
+      "sha256": "ec0d33d1533607f737a4bf79b5f9cec90dbe0cc5da00a91c8a0fa26e8a42b03e",
+      "passes": {
+        "original": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye.",
+              "avg_logprob": -1.0535478591918945,
+              "no_speech_prob": 0.10007142275571823,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Love?",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Love?",
+              "avg_logprob": -0.9956796646118165,
+              "no_speech_prob": 0.14705345034599304,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Well?",
+          "prompt": "Good morning! Well, I'm Santa Claus, of course. I thought he was a cop.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Well?",
+              "avg_logprob": -0.7261457920074463,
+              "no_speech_prob": 0.021001964807510376,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  }
+}
