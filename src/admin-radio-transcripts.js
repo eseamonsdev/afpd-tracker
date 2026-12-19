@@ -2,7 +2,7 @@ const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosnif
 const json = (data, status = 200) => Response.json(data, { status, headers });
 const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value || "") &&
   !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
-const validGroup = value => value === "6001" || value === "5922";
+const validGroup = value => value === "6001" || value === "5922" || value === "6036";
 
 export async function radioTranscripts(request, url, database) {
   if (!database) return json({ error: "D1 binding unavailable" }, 503);

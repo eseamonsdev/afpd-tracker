@@ -20,7 +20,8 @@ function database(){
       ('clip2','dcfems','2026-11-01',6001,2,'Yes?',0),
       ('clip3','dcfems','2026-11-01',6001,3,'Context.',1),
       ('clip4','dcfems','2026-11-02',6001,1,'Next day.',0),
-      ('law1','dcfems','2026-11-01',5922,1,'Law 2.',0);
+      ('law1','dcfems','2026-11-01',5922,1,'Law 2.',0),
+      ('car2','dcfems','2026-11-01',6036,1,'Car to Car 2.',0);
     INSERT INTO radio_clip_radio_ids VALUES ('clip1','14590027'),('clip2','14590028'),('law1','14590114');
   `);
   sqlite.exec(fs.readFileSync(new URL('../db/migrations/0007_association_evidence.sql',import.meta.url),'utf8'));
@@ -81,9 +82,22 @@ test('day membership includes context links to every associated group and a full
   assert.deepEqual(data.officers.map(o=>o.officer_key),['officer-one','officer-two']);
   assert.deepEqual(data.radio_ids,['14590027','14590028']);
 });
+test('6036 evidence can be added and loaded separately from the other talkgroups',async()=>{
+  const db=database();
+  const result=await add(db,body({talkgroup:6036,clip_ids:['car2']}));
+  assert.equal(result.status,200);
+  const created=await result.json();
+  assert.equal(created.added,1);
+  assert.notEqual(created.evidence_id,'legacy-group');
+  const url=new URL('/admin/api/radio-evidence?date=2026-11-01&talkgroup=6036',origin);
+  const response=await radioEvidence(new Request(url),url,db,'Eric');
+  assert.equal(response.status,200);
+  assert.deepEqual((await response.json()).memberships.map(m=>m.clip_id),['car2']);
+  assert.equal(group(db).reviewed,1);
+});
 test('invalid actions, origins, officers, radio IDs and cross-day clips cannot change evidence',async()=>{
   const db=database();assert.equal((await add(db,body(),'https://evil.example')).status,403);
-  for(const patch of [{action:'replace'},{officer_key:'unknown'},{radio_id:'999'},{radio_id:'x'},{date:'2026-02-30'},{talkgroup:6036},{clip_ids:['law1']},{clip_ids:['clip4']},{clip_ids:[]}]){
+  for(const patch of [{action:'replace'},{officer_key:'unknown'},{radio_id:'999'},{radio_id:'x'},{date:'2026-02-30'},{talkgroup:9999},{clip_ids:['law1']},{clip_ids:['clip4']},{clip_ids:[]}]){
     assert.equal((await add(db,body(patch))).status,400,JSON.stringify(patch));
   }
   assert.equal(group(db).revision,4);assert.equal(clips(db).length,1);

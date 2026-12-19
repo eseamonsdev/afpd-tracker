@@ -32,8 +32,8 @@ function database() {
   };
 }
 
-test("admin transcript API reads and saves with an optimistic baseline", async () => {
-  const url = new URL("https://example.org/admin/api/radio-transcripts?date=2026-11-22&talkgroup=5922");
+for (const talkgroup of [6001, 5922, 6036]) test(`admin transcript API reads and saves ${talkgroup} with an optimistic baseline`, async () => {
+  const url = new URL(`https://example.org/admin/api/radio-transcripts?date=2026-11-22&talkgroup=${talkgroup}`);
   const db = database();
   const get = await radioTranscripts(new Request(url), url, db);
   assert.deepEqual((await get.json()).clips, [{ id: "clip1", transcript: "original", validated: false }]);

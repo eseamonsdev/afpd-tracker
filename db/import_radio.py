@@ -19,7 +19,8 @@ def flag(value):
 
 def day_indexes():
     indexes = {}
-    for group, filename in ((5922, 'law-2-index.json'), (6001, 'index.json')):
+    for group, filename in ((5922, 'law-2-index.json'), (6001, 'index.json'),
+                            (6036, '6036-index.json')):
         data = json.loads((ARCHIVES / filename).read_text(encoding='utf-8'))
         days = {}
         for entry in data['days']:

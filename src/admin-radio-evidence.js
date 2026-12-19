@@ -4,7 +4,7 @@ const json=(value,status=200)=>Response.json(value,{status,headers});
 const validId=value=>typeof value==='string'&&/^[\w.-]{1,150}$/.test(value);
 const validDay=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&
   Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
-const validTalkgroup=value=>value===6001||value===5922;
+const validTalkgroup=value=>value===6001||value===5922||value===6036;
 const officerSql=`SELECT o.url_slug AS officer_key,n.name_text AS officer_name
   FROM officers o JOIN officer_names n ON n.id=o.display_name_id AND n.officer_id=o.id
   UNION ALL SELECT a.officer_key,MIN(a.officer_name) AS officer_name FROM radio_associations a
