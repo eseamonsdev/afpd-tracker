@@ -22,6 +22,7 @@ SOURCES_SCHEMA = Path(__file__).resolve().parent / 'migrations/0003_sources.sql'
 RADIO_DAYS_SCHEMA = Path(__file__).resolve().parent / 'migrations/0004_radio_archive_days.sql'
 RADIO_EXCERPTS_SCHEMA = Path(__file__).resolve().parent / 'migrations/0005_radio_excerpts.sql'
 ENTITY_SOURCE_LINKS_SCHEMA = Path(__file__).resolve().parent / 'migrations/0006_entity_source_links.sql'
+RADIO_REVIEWERS_SCHEMA = Path(__file__).resolve().parent / 'migrations/0008_radio_reviewers.sql'
 DEFAULT_OUTPUT = Path(__file__).resolve().parent / 'local/afpd.sqlite'
 
 # These aliases have explicit officer identification in the radio evidence.
@@ -136,6 +137,7 @@ def main():
         connection.executescript(RADIO_DAYS_SCHEMA.read_text(encoding='utf-8'))
         connection.executescript(RADIO_EXCERPTS_SCHEMA.read_text(encoding='utf-8'))
         connection.executescript(ENTITY_SOURCE_LINKS_SCHEMA.read_text(encoding='utf-8'))
+        connection.executescript(RADIO_REVIEWERS_SCHEMA.read_text(encoding='utf-8'))
         officers, names = import_data(connection)
         with connection:
             archives, clips, radio_sources = import_radio(connection)

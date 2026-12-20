@@ -37,6 +37,7 @@ def git(root, *args, check=True):
 def first_transcript_sql(connection, root):
     """Only fill blank database transcripts; a saved nonblank value always wins."""
     archives, statements = {}, []
+    has_reviewer = 'reviewer' in {row[1] for row in connection.execute('PRAGMA table_info(radio_clips)')}
     for clip_id, path, transcript, validated in connection.execute(
             'SELECT id,archive_path,transcript,transcript_validated FROM radio_clips ORDER BY archive_path,id'):
         if isinstance(transcript, str) and transcript.strip():
@@ -50,7 +51,8 @@ def first_transcript_sql(connection, root):
             continue
         if '\0' in local or len(local) > 30000 or type(call.get('validated', False)) is not bool:
             raise ValueError(f'Invalid first-time transcript for {clip_id} in {path}')
-        statements.append(f"UPDATE radio_clips SET transcript={quote(local)},transcript_validated={int(call.get('validated', False))} "
+        reviewer_assignment = ',reviewer='+quote(call['reviewer']) if has_reviewer and isinstance(call.get('reviewer'), str) and call['reviewer'].strip() else ''
+        statements.append(f"UPDATE radio_clips SET transcript={quote(local)},transcript_validated={int(call.get('validated', False))}{reviewer_assignment} "
                           f"WHERE id={quote(clip_id)} AND transcript IS {quote(transcript)} AND transcript_validated={int(validated)};")
     return '\n'.join(statements) + ('\n' if statements else '')
 

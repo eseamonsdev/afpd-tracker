@@ -31,7 +31,7 @@ TABLES = ('officers', 'officer_names', 'radio_talkgroups', 'radio_ids', 'radio_a
 SCHEMAS = tuple(HERE / f'migrations/{name}' for name in (
     '0001_officer_names.sql', '0002_radio.sql', '0003_sources.sql',
     '0004_radio_archive_days.sql', '0005_radio_excerpts.sql',
-    '0006_entity_source_links.sql'))
+    '0006_entity_source_links.sql', '0008_radio_reviewers.sql'))
 DROP_ORDER = ('entity_source_links', 'radio_excerpt_clips', 'radio_excerpts',
               'radio_clip_radio_ids', 'radio_clips', 'radio_archive_days',
               'radio_ids', 'radio_talkgroups', 'sources', 'officer_names', 'officers')
@@ -98,6 +98,9 @@ def write_import(database, output, modes):
             if modes[table] == 'recreate':
                 stream.write(f'DROP TABLE IF EXISTS {table};\n')
         for schema in SCHEMAS:
+            if schema.name == '0008_radio_reviewers.sql' and modes['radio_clips'] != 'recreate':
+                # Retained tables must have their migrations applied separately.
+                continue
             sql = schema.read_text(encoding='utf-8')
             sql = re.sub(r'\bCREATE TABLE\s+', 'CREATE TABLE IF NOT EXISTS ', sql)
             sql = re.sub(r'\bCREATE INDEX\s+', 'CREATE INDEX IF NOT EXISTS ', sql)

@@ -261,3 +261,14 @@ and `reference_json` preserves the complete reference, including any
 rows when they appear in different places. References between entities are
 excluded; entity IDs cannot yet have a foreign key until entity records have
 their own table.
+# Radio reviewer attribution
+
+`radio_clips.reviewer` stores the `reviewer` field from each archived call.
+The December 19 assignment sets this field to `Eric Seamons` on the 2,046 calls
+already marked verified. Existing `validated_by` and nested review records remain
+unchanged; duplicate attribution fields are listed in
+`records-pending-review/radio-reviewer-attribution/alternate-fields.csv`.
+The verification flag remains independent of attribution. Migration
+`0008_radio_reviewers.sql` adds the nullable column to an existing database.
+Preview builds, imports and DB-to-JSON synchronization preserve the new field;
+blank DB reviewer values do not erase existing attribution in JSON.

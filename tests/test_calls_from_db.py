@@ -12,6 +12,25 @@ spec.loader.exec_module(module)
 
 
 class ReconcileTests(unittest.TestCase):
+    def test_reviewer_round_trip_preserves_legacy_attribution_and_transcript(self):
+        with tempfile.TemporaryDirectory(dir=module.ROOT) as directory:
+            archives = Path(directory)
+            path = archives / 'calls.json'
+            legacy = {'validated_by': 'Eric', 'transcript_review': {'reviewer': 'Eric'}}
+            call = {'id': 'one', 'transcript': 'Same text', 'validated': True, **legacy}
+            path.write_text(json.dumps({'calls': [call]}))
+            with sqlite3.connect(':memory:') as connection:
+                connection.execute('CREATE TABLE radio_clips (id TEXT, archive_path TEXT, transcript TEXT, transcript_validated INTEGER)')
+                connection.executescript((module.ROOT / 'db/migrations/0008_radio_reviewers.sql').read_text())
+                connection.execute('INSERT INTO radio_clips VALUES (?, ?, ?, ?, ?)',
+                                   ('one', path.relative_to(module.ROOT).as_posix(), 'Same text', 1, 'Eric Seamons'))
+                module.reconcile(connection, archives)
+                after = json.loads(path.read_text())['calls'][0]
+                self.assertEqual(after, {**call, 'reviewer': 'Eric Seamons'})
+                connection.execute('UPDATE radio_clips SET reviewer=NULL')
+                module.reconcile(connection, archives)
+                self.assertEqual(json.loads(path.read_text())['calls'][0], after)
+
     def test_blank_database_transcripts_never_erase_completed_json_text(self):
         for blank in [None, '', '   ', '\n\t']:
             with self.subTest(blank=blank), tempfile.TemporaryDirectory(dir=module.ROOT) as directory:

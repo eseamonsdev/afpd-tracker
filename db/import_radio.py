@@ -91,8 +91,8 @@ def import_radio(connection):
                  frequency_hz, emergency, transcript, original_transcript,
                  transcript_validated, needs_review, audio_provider, audio_bucket, audio_key,
                  audio_sha256, audio_size_bytes, audio_verified, audio_downloaded,
-                 source_duration_matches, archive_path)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+                 source_duration_matches, archive_path, reviewer)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
                 (call['id'], system, group, day, number, call['timestamp_utc'],
                  call.get('original_filename'),
                  call.get('displayed_seconds'), call.get('audio_duration_seconds'),
@@ -103,7 +103,7 @@ def import_radio(connection):
                  storage.get('provider'), storage.get('bucket'), storage.get('key'),
                  storage.get('sha256'), storage.get('size_bytes'),
                  flag(storage.get('verified')), flag(call.get('audio_downloaded')),
-                 flag(call.get('source_duration_matches')), path))
+                 flag(call.get('source_duration_matches')), path, call.get('reviewer')))
             clips += 1
             positions = {str(src['src']): src.get('pos') for src in (call.get('srcList') or [])
                          if isinstance(src, dict) and src.get('src') is not None}

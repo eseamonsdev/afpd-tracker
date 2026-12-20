@@ -15,10 +15,13 @@ DATABASE = 'afpd-data-staging'
 
 def reconcile(connection, archives=ARCHIVES, root=ROOT, write=True):
     """Validate all matching IDs before writing any archive."""
-    rows = connection.execute('SELECT id, archive_path, transcript, transcript_validated FROM radio_clips').fetchall()
+    has_reviewer = 'reviewer' in {row[1] for row in connection.execute('PRAGMA table_info(radio_clips)')}
+    reviewer_column = 'reviewer' if has_reviewer else 'NULL'
+    rows = connection.execute('SELECT id, archive_path, transcript, transcript_validated, '
+                              + reviewer_column + ' FROM radio_clips').fetchall()
     by_path = {}
-    for clip_id, archive_path, transcript, validated in rows:
-        by_path.setdefault(archive_path, {})[clip_id] = (transcript, validated == 1)
+    for clip_id, archive_path, transcript, validated, reviewer in rows:
+        by_path.setdefault(archive_path, {})[clip_id] = (transcript, validated == 1, reviewer)
     if not rows:
         raise ValueError('No radio clips found in the D1 export')
     prepared = []
@@ -34,17 +37,20 @@ def reconcile(connection, archives=ARCHIVES, root=ROOT, write=True):
             raise ValueError(f'D1 and JSON clip IDs differ in {relative}; no files were written')
         changes = 0
         for call in data['calls']:
-            transcript, verified = clips[call['id']]
+            transcript, verified, reviewer = clips[call['id']]
             # A newly transcribed JSON clip may precede its first DB import.
             # Empty database fields must never erase that completed text.
             if not (isinstance(transcript, str) and transcript.strip()) and isinstance(call.get('transcript'), str) and call['transcript'].strip():
                 preserved += 1
                 continue
-            if call.get('transcript') != transcript or call.get('validated', False) is not verified:
+            reviewer_changed = isinstance(reviewer, str) and bool(reviewer.strip()) and call.get('reviewer') != reviewer
+            if call.get('transcript') != transcript or call.get('validated', False) is not verified or reviewer_changed:
                 if call.get('transcript') != transcript:
                     call['transcript'] = transcript
                 if call.get('validated', False) is not verified:
                     call['validated'] = verified
+                if reviewer_changed:
+                    call['reviewer'] = reviewer
                 changes += 1
         if changes:
             indent = 4 if '\n    "' in raw[:200] else 2
