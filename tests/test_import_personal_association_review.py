@@ -42,6 +42,8 @@ class PersonalReviewImportTests(unittest.TestCase):
             calls=json.loads(manifest.read_text())['calls']
             self.assertEqual(calls[0]['transcript'],'Mason, set up a landing zone.')
             self.assertTrue(calls[0]['validated']);self.assertEqual(calls[0]['original_transcript'],'earliest')
+            self.assertEqual(calls[0]['reviewer'], 'Eric Seamons')
+            self.assertEqual(calls[0]['validated_by'], 'Eric Seamons')
             self.assertEqual(calls[0]['original_transcript'],'earliest');self.assertNotIn('validated',calls[1])
             self.assertEqual(result['counts']['selected_evidence_clips'],2)
             source=json.loads((root/'data/officer-association-evidence.json').read_text())

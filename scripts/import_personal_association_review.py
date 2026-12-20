@@ -61,6 +61,7 @@ def import_review(export_file, root, officer_id):
             continue
         set_transcript(call, change['text'], validated=True)
         call['validated_by'] = change.get('edited_by') or reviewer
+        call['reviewer'] = call['validated_by']
         call['validated_at'] = change['edited_at']
         call['transcript_review'] = {**provenance, 'edited_at': change['edited_at'], 'previous_transcript': baseline, 'method': 'owner_corrected_review_export'}
         corrections.append({**change, 'date': date, 'talkgroup': tg, 'number': number, 'validated': True})
