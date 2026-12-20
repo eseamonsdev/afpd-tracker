@@ -155,8 +155,20 @@ def prepare(s3, root):
             if data is None:
                 raise ValueError('Frozen source metadata is missing: '+key)
             if selection is not None:
-                data = dict(data, coverage='selection-only', calls=[c for c in data['calls'] if c.get('id', c.get('_id')) in selection])
-            if data['calls']:
+                groups = {}
+                for call in data['calls']:
+                    expected = selection.get(call.get('id', call.get('_id')))
+                    if expected is None:
+                        continue
+                    day, group, _, _ = expected
+                    if data['date'] != day or data.get('talkgroup') not in (None, group):
+                        raise ValueError('Source document does not match selected date/talkgroup')
+                    groups.setdefault((day, group), []).append(call)
+                # Unfiltered snapshots store all talkgroups in one document.
+                for (day, group), calls in groups.items():
+                    documents.append((key, dict(data, date=day, talkgroup=group,
+                                               coverage='selection-only', calls=calls)))
+            elif data['calls']:
                 documents.append((key, data))
         days = select_requested_days(s3, merge_documents(documents), request)
         if selection is not None:

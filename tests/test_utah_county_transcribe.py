@@ -51,6 +51,24 @@ class CountyTranscriptionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'identity'):
             county.validate_call_selection(days,selected)
 
+    def test_matching_only_prepare_splits_unfiltered_multigroup_snapshots(self):
+        s3,raw,call,request=self.selection_fixture()
+        key='dcfems/6018/2026-11-01/calls.json'
+        second=copy.deepcopy(raw['calls'][0])
+        second.update(_id='second',talkgroupNum=6020,url=second['url'].replace('/6018/','/6020/').replace('-6018-','-6020-'))
+        raw.update(talkgroup=None,calls=raw['calls']+[second])
+        s3.objects[key]=json.dumps(raw).encode()
+        queue,_=county.archive.read_json(s3,request['call_selection_key'])
+        queue['jobs'].append({'date':raw['date'],'talkgroup':6020,'calls':[['second',call['epoch'],call['displayed_seconds']]]})
+        s3.objects[request['call_selection_key']]=json.dumps(queue).encode()
+        identity=sorted([(call['id'],6018,call['epoch']),('second',6020,call['epoch'])])
+        request.update(target_calls=2,call_selection_sha256=hashlib.sha256(json.dumps(identity,separators=(',',':')).encode()).hexdigest())
+        with patch.object(county,'REQUEST') as source:
+            source.read_text.return_value=json.dumps(request)
+            plan=county.prepare(s3,'transcription-runs/mixed')
+        self.assertEqual(plan['total_calls'],2)
+        self.assertEqual({j['talkgroup'] for j in plan['jobs']},{6018,6020})
+
     def test_union_deduplicates_call_identity_and_keeps_partial_context(self):
         raw,summary=fixture();complete=county.archive.normalize(raw,summary,raw['date'],raw['talkgroup'])
         merged=county.merge_documents([('partial',raw),('complete',complete),('retry',raw)])
