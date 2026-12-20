@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import importlib.util
 import json
 import sys
@@ -12,6 +13,44 @@ import utah_county_transcribe as county
 from test_utah_county_openmhz import fixture, FakeR2
 
 class CountyTranscriptionTests(unittest.TestCase):
+    def selection_fixture(self):
+        raw,_=fixture()
+        call=county.merge_documents([('source',raw)])[0]['calls'][0]
+        key='dcfems/6018/2026-11-01/calls.json'
+        row=[call['id'],call['epoch'],call['displayed_seconds']]
+        queue={'context_before':0,'context_after':0,'metadata_source_keys':[key],
+               'jobs':[{'date':raw['date'],'talkgroup':6018,'calls':[row]}]}
+        digest=hashlib.sha256(json.dumps([(call['id'],6018,call['epoch'])],separators=(',',':')).encode()).hexdigest()
+        request={'call_selection_key':'transcription-requests/test/queue.json','call_selection_sha256':digest,'target_calls':1}
+        s3=FakeR2()
+        county.archive.write_json(s3,key,raw,None)
+        county.archive.write_json(s3,request['call_selection_key'],queue,None)
+        return s3,raw,call,request
+
+    def test_matching_only_prepare_excludes_neighbors_and_preserves_exact_targets(self):
+        s3,raw,call,request=self.selection_fixture()
+        raw['calls'].append(dict(raw['calls'][0],_id='not-selected',url='https://example.com/not-a-source'))
+        s3.objects['dcfems/6018/2026-11-01/calls.json']=json.dumps(raw).encode()
+        with patch.object(county,'REQUEST') as source:
+            source.read_text.return_value=json.dumps(request)
+            plan=county.prepare(s3,'transcription-runs/test')
+        self.assertEqual(plan['total_calls'],1)
+        data,_=county.archive.read_json(s3,'transcription-runs/test/inputs/6018/2026-11-01.json')
+        self.assertEqual([c['id'] for c in data['calls']],[call['id']])
+        self.assertEqual(data['coverage'],'incomplete')
+
+    def test_matching_only_selection_rejects_changed_queue_or_missing_source_calls(self):
+        s3,raw,call,request=self.selection_fixture()
+        with self.assertRaisesRegex(ValueError,'selection changed'):
+            county.read_call_selection(s3,dict(request,target_calls=2))
+        selected,_=county.read_call_selection(s3,request)
+        with self.assertRaisesRegex(ValueError,'lack source metadata'):
+            county.validate_call_selection([],selected)
+        days=county.merge_documents([('source',raw)])
+        days[0]['calls'][0]['epoch']+=1
+        with self.assertRaisesRegex(ValueError,'identity'):
+            county.validate_call_selection(days,selected)
+
     def test_union_deduplicates_call_identity_and_keeps_partial_context(self):
         raw,summary=fixture();complete=county.archive.normalize(raw,summary,raw['date'],raw['talkgroup'])
         merged=county.merge_documents([('partial',raw),('complete',complete),('retry',raw)])

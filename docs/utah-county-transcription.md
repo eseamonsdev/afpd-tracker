@@ -45,3 +45,30 @@ The final report job takes the shared county archive lock and updates audio
 fields in existing canonical manifests and their index. It never converts a
 partial source day into a verified complete one, changes a saved transcript,
 or modifies the public website.
+
+## December 19 client identification repair
+
+The county downloader introduced December 3 did not send the descriptive
+`afpd-tracker-archive/1.0` User-Agent already used by the main downloader since
+October 12. The December 14 county transcription run failed on its first source
+audio request. On December 19, a controlled request to the metadata-specified
+`media2.openmhz.com` URL returned 403/error 1010 with Python's default client
+identification and 200 with the archive identification. The 24.448-second sample
+was validated independently in the workspace and on GitHub-hosted run
+50558516466; both copies have SHA256
+`23d477aefcf4fdf1debf671436baefd29f4c422ed06523771cef59902d074be2`.
+This identifies a client compatibility problem; it does not establish a personal
+or GitHub-account ban, a lifetime quota, or when the site's settings changed.
+Cloudflare documents this client configuration at
+https://developers.cloudflare.com/waf/tools/browser-integrity-check/.
+
+Explicit matching-only requests can reference a frozen R2 queue with
+`call_selection_key`, `call_selection_sha256` and `target_calls`. The digest binds
+the target call IDs, talkgroups and epochs. Preparation resolves those IDs against
+the frozen source metadata keys, verifies dates and displayed durations, and
+rejects missing or changed calls before any workers start. Complete drafts are
+excluded from this queue. Neighboring nonmatching calls are excluded from the
+input, including the context pass; the context pass can use preceding selected
+calls only. Selected snapshots are labeled incomplete, preserving full source
+manifests and coverage information. The current request targets 11,229 matching
+calls with up to 20 workers and keeps all output in `utah-county-radio`.

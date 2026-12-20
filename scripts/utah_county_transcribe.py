@@ -142,14 +142,25 @@ def prepare(s3, root):
         plan = existing
     else:
         documents = []
-        for prefix in ('dcfems/', 'investigations/'):
-            for page in s3.get_paginator('list_objects_v2').paginate(Bucket=archive.BUCKET, Prefix=prefix):
-                for item in page.get('Contents', []):
-                    key = item['Key']
-                    if key.endswith('/calls.json'):
-                        data, _ = archive.read_json(s3, key)
-                        documents.append((key, data))
+        selection = None
+        if request.get('call_selection_key'):
+            selection, keys = read_call_selection(s3, request)
+        else:
+            keys = []
+            for prefix in ('dcfems/', 'investigations/'):
+                for page in s3.get_paginator('list_objects_v2').paginate(Bucket=archive.BUCKET, Prefix=prefix):
+                    keys.extend(item['Key'] for item in page.get('Contents', []) if item['Key'].endswith('/calls.json'))
+        for key in keys:
+            data, _ = archive.read_json(s3, key)
+            if data is None:
+                raise ValueError('Frozen source metadata is missing: '+key)
+            if selection is not None:
+                data = dict(data, coverage='selection-only', calls=[c for c in data['calls'] if c.get('id', c.get('_id')) in selection])
+            if data['calls']:
+                documents.append((key, data))
         days = select_requested_days(s3, merge_documents(documents), request)
+        if selection is not None:
+            validate_call_selection(days, selection)
         cfg, signature = config()
         jobs = split_jobs(days)
         for data in days:
@@ -169,6 +180,42 @@ def prepare(s3, root):
             f.write('has_work='+str(bool(plan['jobs'])).lower()+'\n')
     print(json.dumps({'days':plan['days'],'calls':plan['total_calls'],'jobs':len(plan['jobs'])}), flush=True)
     return plan
+
+
+def read_call_selection(s3, request):
+    """Use only the explicitly frozen target IDs; completed drafts stay excluded."""
+    queue, _ = archive.read_json(s3, request['call_selection_key'])
+    if not queue or queue.get('context_before') != 0 or queue.get('context_after') != 0:
+        raise ValueError('Matching-only request requires an explicit zero-context queue')
+    selected = {}
+    for job in queue['jobs']:
+        archive.identity(job['date'], job['talkgroup'])
+        for cid, epoch, seconds in job['calls']:
+            if cid in selected:
+                raise ValueError('Duplicate selected call ID')
+            selected[cid] = (job['date'], job['talkgroup'], epoch, seconds)
+    identity = sorted((cid, group, epoch) for cid, (day, group, epoch, seconds) in selected.items())
+    digest = hashlib.sha256(json.dumps(identity, separators=(',', ':')).encode()).hexdigest()
+    if digest != request['call_selection_sha256'] or len(selected) != request['target_calls']:
+        raise ValueError('Frozen call selection changed')
+    keys = queue['metadata_source_keys']
+    if not keys or any(not k.startswith(('dcfems/', 'investigations/', 'transcription-runs/')) or not k.endswith('.json') for k in keys):
+        raise ValueError('Unexpected metadata source key')
+    return selected, keys
+
+
+def validate_call_selection(days, selected):
+    found = {}
+    for data in days:
+        for call in data['calls']:
+            identity = (data['date'], data['talkgroup'], call['epoch'], call['displayed_seconds'])
+            if selected.get(call['id']) != identity:
+                raise ValueError('Selected call identity does not match source metadata')
+            if call['id'] in found:
+                raise ValueError('Selected call occurs in multiple source days')
+            found[call['id']] = identity
+    if set(found) != set(selected):
+        raise ValueError(f'{len(set(selected)-set(found))} selected calls lack source metadata; no workers started')
 
 
 def reserve_download(s3):
