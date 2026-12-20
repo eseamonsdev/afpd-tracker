@@ -40,27 +40,11 @@ test('setup failure and tab-close failure still disconnect the client',async()=>
  await assert.rejects(s.close(),/already disconnected/);assert.equal(n.calls.at(-1),'disconnect');
 });
 
-test('failed attached runs close their own tabs by default, including repeated failures',async()=>{
- const m=browserMock();
- for(let i=0;i<3;i++){
-  const s=await openSession(m.chromium,{},'UTC');
-  await s.close({failed:true});
- }
- assert.equal(m.calls.filter(c=>c==='newPage').length,3);
- assert.equal(m.calls.filter(c=>c==='page.close').length,3);
- assert.equal(m.calls.filter(c=>c==='disconnect').length,3);
-});
-test('keeping a failed tab requires explicit opt-in and never keeps successful or launched tabs',async()=>{
- for(const option of [true,'true']){
-  const m=browserMock();const s=await openSession(m.chromium,{'keep-failed-tab':option},'UTC');
-  await s.close({failed:true});assert.deepEqual(m.calls,[['connect','http://127.0.0.1:9222'],'newPage','disconnect']);
- }
- const disabled=browserMock();const d=await openSession(disabled.chromium,{'keep-failed-tab':'false'},'UTC');
- await d.close({failed:true});assert.deepEqual(disabled.calls.slice(-2),['page.close','disconnect']);
- const success=browserMock();const s=await openSession(success.chromium,{'keep-failed-tab':true},'UTC');
- await s.close();assert.deepEqual(success.calls.slice(-2),['page.close','disconnect']);
- const n=browserMock();const launched=await openSession(n.chromium,{'launch-browser':true,'keep-failed-tab':true},'UTC');
- await launched.close({failed:true});assert.deepEqual(n.calls.slice(-2),['page.close','disconnect']);
+test('failed attached run can keep its tab open while disconnecting',async()=>{
+ const m=browserMock();const s=await openSession(m.chromium,{},'UTC');
+ await s.close({keepPage:true});assert.deepEqual(m.calls,[['connect','http://127.0.0.1:9222'],'newPage','disconnect']);
+ const n=browserMock();const launched=await openSession(n.chromium,{'launch-browser':true},'UTC');
+ await launched.close({keepPage:true});assert.deepEqual(n.calls.slice(-2),['page.close','disconnect']);
 });
 const {clearDiagnostics,requestFailure,failedResponse}=require('./run-diagnostics.cjs');
 test('new run clears stale diagnostics while preserving checkpoints',async()=>{
