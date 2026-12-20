@@ -1,0 +1,36 @@
+name: Verify one OpenMHz audio download
+run-name: Verify county downloader client identification
+'on':
+  push:
+    branches: [staging]
+    paths: [data/collection-requests/openmhz-audio-probe.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tests/test_utah_county*.py
+            /data/collection-requests/openmhz-audio-probe.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check county downloader regression tests
+        run: python -m unittest discover -s tests -p 'test_utah_county*.py'
+      - name: Download one source-metadata URL and verify audio and checksum
+        run: python -u scripts/probe_openmhz_audio.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openmhz-audio-probe-result
+          path: openmhz-audio-probe-result.json
+          retention-days: 7

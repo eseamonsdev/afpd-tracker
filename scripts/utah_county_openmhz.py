@@ -16,6 +16,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 BUCKET = 'utah-county-radio'
+AUDIO_USER_AGENT = 'afpd-tracker-archive/1.0'
 GROUPS = {6012: ('Lone Peak', 'Police Car-to-Car'),
           6018: ('Pleasant Grove', 'Police Car-to-Car')}
 ZONE = ZoneInfo('America/Denver')
@@ -208,7 +209,10 @@ def verify_object(s3, key, digest, size):
 
 def fetch_audio(c, group):
     source_url(c['media_url'], group, c['epoch'])
-    with urllib.request.urlopen(c['media_url'], timeout=60) as response:
+    # Identify the archive consistently with download_openmhz_manifest.Downloader.
+    # Cloudflare can reject urllib's default client signature with error 1010.
+    request = urllib.request.Request(c['media_url'], headers={'User-Agent': AUDIO_USER_AGENT})
+    with urllib.request.urlopen(request, timeout=60) as response:
         source_url(response.geturl(), group, c['epoch'])
         content = response.read(32 * 1024 * 1024 + 1)
     if not content or len(content) > 32 * 1024 * 1024:

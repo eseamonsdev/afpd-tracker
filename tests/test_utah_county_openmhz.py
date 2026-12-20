@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
@@ -60,6 +60,29 @@ class UtahCountyArchiveTests(unittest.TestCase):
     def normalized(self):
         raw, summary = fixture()
         return archive.normalize(raw, summary, raw['date'], raw['talkgroup'])
+
+    def test_audio_request_identifies_archive_and_preserves_source_url(self):
+        call = self.normalized()['calls'][0]
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.geturl.return_value = call['media_url']
+        response.read.return_value = b'original audio'
+        probe = json.dumps({'streams': [{'codec_type': 'audio'}], 'format': {'duration': '2.1'}}).encode()
+        with patch.object(archive.urllib.request, 'urlopen', return_value=response) as open_url, \
+                patch.object(archive.subprocess, 'check_output', return_value=probe):
+            self.assertEqual(archive.fetch_audio(call, 6018), (b'original audio', 2.1))
+        request = open_url.call_args.args[0]
+        self.assertEqual(request.full_url, call['media_url'])
+        self.assertEqual(request.get_header('User-agent'), 'afpd-tracker-archive/1.0')
+        self.assertEqual(open_url.call_args.kwargs['timeout'], 60)
+
+    def test_audio_denial_is_not_retried_or_sent_to_another_host(self):
+        call = self.normalized()['calls'][0]
+        error = HTTPError(call['media_url'], 403, 'Forbidden', {}, None)
+        with patch.object(archive.urllib.request, 'urlopen', side_effect=error) as open_url:
+            with self.assertRaises(HTTPError):
+                archive.fetch_audio(call, 6018)
+        self.assertEqual(open_url.call_count, 1)
 
     def test_dst_boundaries_and_identity(self):
         data = self.normalized()
