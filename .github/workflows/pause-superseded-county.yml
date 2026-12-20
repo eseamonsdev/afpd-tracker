@@ -1,0 +1,26 @@
+name: Pause superseded county transcription
+on:
+  push:
+    branches: [staging]
+    paths: [.github/workflows/pause-superseded-county.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  stop-superseded-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Stop only the explicitly superseded broad transcription run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          status="$(gh api "repos/$GH_REPO/actions/runs/50559003986" --jq .status)"
+          if [ "$status" != "completed" ]; then
+            gh api --method POST "repos/$GH_REPO/actions/runs/50559003986/force-cancel"
+          fi
+          echo "Superseded broad run stop requested; existing R2 checkpoints are untouched."
