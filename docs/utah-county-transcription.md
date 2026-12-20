@@ -72,3 +72,19 @@ input, including the context pass; the context pass can use preceding selected
 calls only. Selected snapshots are labeled incomplete, preserving full source
 manifests and coverage information. The current request targets 11,229 matching
 calls with up to 20 workers and keeps all output in `utah-county-radio`.
+
+## Explicitly approved reconciliation snapshots
+
+The cloud workflow continues to keep its raw output in R2. Separately, the user
+approved reconciling completed county passes and committing those review results,
+including sensitive transcript content, to staging on December 19. The first
+snapshot contains 1,934 completed records across 21 talkgroups and 36
+talkgroup/date combinations. Its review files are under
+`records-pending-review/utah-county-reconciliations/2026-12-19/`, with counts and
+provenance in `findings/utah-county-reconciliation-2026-12-19.json`.
+
+These are conservative text reconciliations, not human audio verification.
+Raw passes remain attached to each record, disagreements are bracketed, and
+uncertain text is marked for listening review. Source audio and resumable worker
+checkpoints remain in R2. This separate staging snapshot does not add calls to
+the website, modify D1, or change the running workflow.
