@@ -37,11 +37,11 @@ preserve the original player's single-element approach. Optional transcription
 is scoped to excerpt pages.
 
 Excerpt 1 contains September 12 morning calls 58–88, 90–123, 130–153,
-155–163, 170–176, 179–200, and 202–230 (156 calls). The unrelated gate/key
-exchange (124–129), separate Corolla-location exchange (164–169), and
-non-speech transmissions (89, 154, 177–178, 201) are excluded. Clips 170–171
-remain because their connection is uncertain. Later overlapping vehicle
-conversations remain for context; the possible afternoon follow-up is not
+155–163, 172–176, 179–200, and 202–230 (154 calls). The unrelated gate/key
+exchange (124–129), separate Corolla discussion and following plate exchange
+(164–171), and non-speech transmissions (89, 154, 177–178, 201) are excluded.
+Later overlapping vehicle conversations remain for context; the possible
+afternoon follow-up is not
 included. The public description identifies the omissions and skipped gaps.
 Section labels are organizational, not findings about legality.
 
