@@ -26,6 +26,10 @@ jobs:
           python-version: '3.11'
       - name: Check county downloader regression tests
         run: python -m unittest discover -s tests -p 'test_utah_county*.py'
+      - name: Install audio validator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
       - name: Download one source-metadata URL and verify audio and checksum
         run: python -u scripts/probe_openmhz_audio.py
       - uses: actions/upload-artifact@v4
