@@ -99,10 +99,13 @@ async function fixture(withTranscription = true, associations = null) {
 test("starter selects the intended calls and retains original archive numbering", () => {
   const excerpt = buildRadioExcerpt(entity);
   const numbers = excerpt.sections.flatMap(s => s.ranges.flatMap(r => r.calls.map(c => c.number)));
-  assert.equal(excerpt.total, 159);
-  assert.equal(excerpt.duration, "8 min 4 sec");
-  assert.deepEqual(excerpt.progress, [{ date: "09/12/2026", total: 159, transcribed: 159, verified: 159 }]);
-  assert.deepEqual(numbers, [...Array.from({length:66},(_,i)=>i+58), ...Array.from({length:34},(_,i)=>i+130), ...Array.from({length:59},(_,i)=>i+172)]);
+  assert.equal(excerpt.total, 156);
+  assert.equal(excerpt.duration, "7 min 56 sec");
+  assert.deepEqual(excerpt.progress, [{ date: "09/12/2026", total: 156, transcribed: 156, verified: 156 }]);
+  assert.deepEqual(numbers, Array.from({ length: 173 }, (_, i) => i + 58)
+    .filter(number => !(number >= 124 && number <= 129) &&
+      !(number >= 164 && number <= 169) && ![89, 154, 177, 178, 201].includes(number)));
+  assert.ok(numbers.includes(170) && numbers.includes(171), "retain the uncertain plate exchange");
 });
 
 test("coverage counts only the selected excerpt clips and keeps verification separate", () => {
@@ -120,7 +123,7 @@ test("transcription is opt-in per excerpt and rejects invalid configuration", ()
   const disabled = buildRadioExcerpt({ ...entity, enableTranscription: false });
   assert.equal(disabled.sections[0].ranges[0].calls[0].transcript, "");
   assert.equal(disabled.progress[0].transcribed, 0);
-  assert.equal(disabled.progress[0].verified, 159);
+  assert.equal(disabled.progress[0].verified, 156);
   assert.throws(() => buildRadioExcerpt({ ...entity, enableTranscription: "true" }), /must be a boolean/);
 });
 
@@ -203,7 +206,7 @@ test("excerpts without transcription controls retain normal playback", async () 
 test("multiple ranges, single calls and optional headings work; bad ranges fail closed", () => {
   const copy = structuredClone(entity);
   copy.sections = [{ ranges: entity.sections.flatMap(s => s.ranges) }];
-  assert.equal(buildRadioExcerpt(copy).total,159);
+  assert.equal(buildRadioExcerpt(copy).total,156);
   copy.sections[0].ranges = [{...copy.sections[0].ranges[0]}];
   delete copy.sections[0].ranges[0].last;
   assert.equal(buildRadioExcerpt(copy).total,1);
@@ -218,14 +221,14 @@ test("multiple ranges, single calls and optional headings work; bad ranges fail 
 test("autoplay defaults off; selected calls cross section gaps on the same audio element", async () => {
   const f = await fixture();
   assert.equal(f.audio.src,null);
-  f.select(65); f.finish();
+  f.select(64); f.finish();
   assert.match(f.get("current").textContent,/Clip 123$/);
-  f.get("autoplay").click(); f.select(65); await f.settle(); f.finish();
+  f.get("autoplay").click(); f.select(64); await f.settle(); f.finish();
   assert.match(f.get("current").textContent,/Clip 130$/);
   assert.equal(f.audio.paused,false);
-  f.select(99); await f.settle(); f.finish();
-  assert.match(f.get("current").textContent,/Clip 172$/);
-  f.select(158); f.finish();
+  f.select(97); await f.settle(); f.finish();
+  assert.match(f.get("current").textContent,/Clip 170$/);
+  f.select(155); f.finish();
   assert.equal(f.get("player-message").textContent,"End of excerpt.");
   assert.equal(f.audio.paused,true);
 });
