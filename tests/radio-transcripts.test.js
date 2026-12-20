@@ -31,6 +31,25 @@ test("export matches player ordering, Mountain time, IDs and transcript fallback
   assert.ok(winter.includes("7:31:43 AM — Clip 1"));
 });
 
+test("exports the recorded reviewer after verification without inventing attribution", () => {
+  for (const talkgroup of [6001, 6036, 5922]) {
+    const calls = [
+      { epoch: 1792566124, validated: true, reviewer: "Eric Seamons", transcript: "Reviewed." },
+      { epoch: 1792566125, validated: false, reviewer: "  Another Volunteer  ", transcript: "In progress." },
+      ...[undefined, null, "", "  ", 123].map((reviewer, index) => ({
+        epoch: 1792566126 + index, validated: true, reviewer, transcript: "No named reviewer."
+      }))
+    ];
+    const data = { date: "2026-10-21", talkgroup, calls };
+    const original = JSON.stringify(data);
+    const text = formatRadioTranscript(data);
+    assert.ok(text.includes("Verified: Yes\nReviewer: Eric Seamons\n\nReviewed."));
+    assert.ok(text.includes("Verified: No\nReviewer: Another Volunteer\n\nIn progress."));
+    assert.equal(text.split("Reviewer: ").length - 1, 2);
+    assert.equal(JSON.stringify(data), original);
+  }
+});
+
 test("build creates dated exports and regenerates corrections from calls.json", (t) => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "radio-transcripts-"));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
