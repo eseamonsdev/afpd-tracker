@@ -12,12 +12,12 @@ spec.loader.exec_module(module)
 
 
 class ReconcileTests(unittest.TestCase):
-    def test_reviewer_round_trip_preserves_legacy_attribution_and_transcript(self):
+    def test_reviewer_round_trip_preserves_review_history_and_transcript(self):
         with tempfile.TemporaryDirectory(dir=module.ROOT) as directory:
             archives = Path(directory)
             path = archives / 'calls.json'
-            legacy = {'validated_by': 'Eric', 'transcript_review': {'reviewer': 'Eric'}}
-            call = {'id': 'one', 'transcript': 'Same text', 'validated': True, **legacy}
+            history = {'validated_at': 'review-time', 'transcript_review': {'previous_transcript': 'Earlier text'}}
+            call = {'id': 'one', 'transcript': 'Same text', 'validated': True, **history}
             path.write_text(json.dumps({'calls': [call]}))
             with sqlite3.connect(':memory:') as connection:
                 connection.execute('CREATE TABLE radio_clips (id TEXT, archive_path TEXT, transcript TEXT, transcript_validated INTEGER)')

@@ -60,10 +60,10 @@ def import_review(export_file, root, officer_id):
         if change['text'] == baseline:
             continue
         set_transcript(call, change['text'], validated=True)
-        call['validated_by'] = change.get('edited_by') or reviewer
-        call['reviewer'] = call['validated_by']
+        call['reviewer'] = change.get('edited_by') or reviewer
+        call.pop('validated_by', None)
         call['validated_at'] = change['edited_at']
-        call['transcript_review'] = {**provenance, 'edited_at': change['edited_at'], 'previous_transcript': baseline, 'method': 'owner_corrected_review_export'}
+        call['transcript_review'] = {**{k: v for k, v in provenance.items() if k != 'reviewer'}, 'edited_at': change['edited_at'], 'previous_transcript': baseline, 'method': 'owner_corrected_review_export'}
         corrections.append({**change, 'date': date, 'talkgroup': tg, 'number': number, 'validated': True})
         changed_manifests.add((tg, date))
 

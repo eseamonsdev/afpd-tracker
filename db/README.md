@@ -265,9 +265,11 @@ their own table.
 
 `radio_clips.reviewer` stores the `reviewer` field from each archived call.
 The December 19 assignment sets this field to `Eric Seamons` on the 2,046 calls
-already marked verified. Existing `validated_by` and nested review records remain
-unchanged; duplicate attribution fields are listed in
-`records-pending-review/radio-reviewer-attribution/alternate-fields.csv`.
+already marked verified. Call attribution now uses only `reviewer`; duplicate
+`validated_by` and `transcript_review.reviewer` names were consolidated without
+changing the remaining review history. The original field audit remains in
+`records-pending-review/radio-reviewer-attribution/alternate-fields.csv`, and the
+removals are recorded in `records-pending-review/radio-reviewer-attribution/consolidation.json`.
 The verification flag remains independent of attribution. Migration
 `0008_radio_reviewers.sql` adds the nullable column to an existing database.
 Preview builds, imports and DB-to-JSON synchronization preserve the new field;
