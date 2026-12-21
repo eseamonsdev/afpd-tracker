@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796848309.m4a": {
+      "index": 611,
+      "epoch": 1796848309,
+      "sha256": "61f2b136b345450105dad68b573f59a5de2fa90eedbf2b1150e65debdb648335",
+      "passes": {
+        "original": {
+          "text": "18-06, can you show me 10-06, please?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 18-06, can you show me 10-06, please?",
+              "avg_logprob": -0.7010133406695198,
+              "no_speech_prob": 0.09146961569786072,
+              "compression_ratio": 0.8809523809523809
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18-06, can you show me 10-06 please?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " 18-06, can you show me 10-06 please?",
+              "avg_logprob": -0.8404863439500332,
+              "no_speech_prob": 0.09991264343261719,
+              "compression_ratio": 0.8372093023255814
+            }
+          ]
+        },
+        "context": {
+          "text": "18 to 16, show me 10-6 please.",
+          "prompt": "Wait till the 16th month of 15th. Last unit, you're unreadable.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " 18 to 16, show me 10-6 please.",
+              "avg_logprob": -0.8296697437763214,
+              "no_speech_prob": 0.14894907176494598,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796848312.m4a": {
+      "index": 612,
+      "epoch": 1796848312,
+      "sha256": "57019b9053449a802fe172275766f2e220cff18ed99c1112b25c371ef4d97733",
+      "passes": {
+        "original": {
+          "text": "A.J. 66.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " A.J. 66.",
+              "avg_logprob": -0.7541185484992133,
+              "no_speech_prob": 0.04269184544682503,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "A.J. 66.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " A.J.",
+              "avg_logprob": -0.7886143706061624,
+              "no_speech_prob": 0.04935593903064728,
+              "compression_ratio": 0.5
+            },
+            {
+              "start": 1.0,
+              "end": 1.5,
+              "text": " 66.",
+              "avg_logprob": -0.7886143706061624,
+              "no_speech_prob": 0.04935593903064728,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Yes. A.J. 66?",
+          "prompt": "Wait till the 16th month of 15th. Last unit, you're unreadable. 18-06, can you show me 10-06, please?",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yes.",
+              "avg_logprob": -0.6621073392721323,
+              "no_speech_prob": 0.1309552937746048,
+              "compression_ratio": 0.6190476190476191
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " A.J. 66?",
+              "avg_logprob": -0.6621073392721323,
+              "no_speech_prob": 0.1309552937746048,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796848316.m4a": {
+      "index": 613,
+      "epoch": 1796848316,
+      "sha256": "29516997ca8a241108045d236e65e7350da4fd67bb9a48983bcb31abff600650",
+      "passes": {
+        "original": {
+          "text": "1806",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 1806",
+              "avg_logprob": -0.9396455764770508,
+              "no_speech_prob": 0.05670635402202606,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "8006",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 8006",
+              "avg_logprob": -0.8043011665344239,
+              "no_speech_prob": 0.10559310019016266,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "18-06.",
+          "prompt": "Last unit, you're unreadable. 18-06, can you show me 10-06, please? A.J. 66.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18-06.",
+              "avg_logprob": -0.4324770825249808,
+              "no_speech_prob": 0.005403580144047737,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796848325.m4a": {
+      "index": 614,
+      "epoch": 1796848325,
+      "sha256": "755192997a4c3b83276470d17d8b3c2c1e1648d0dbdea4ad341218c23a059143",
+      "passes": {
+        "original": {
+          "text": "ATG6, go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " ATG6, go ahead.",
+              "avg_logprob": -0.5171303808689117,
+              "no_speech_prob": 0.005399247165769339,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "ATG6, go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " ATG6, go ahead.",
+              "avg_logprob": -0.553897887468338,
+              "no_speech_prob": 0.015727607533335686,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "18-06, go ahead.",
+          "prompt": "18-06, can you show me 10-06, please? A.J. 66. 1806",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.56,
+              "text": " 18-06, go ahead.",
+              "avg_logprob": -0.4175358831882477,
+              "no_speech_prob": 0.004906514659523964,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796848328.m4a": {
+      "index": 615,
+      "epoch": 1796848328,
+      "sha256": "5299144dfb8b818dc233f843381926bfb6bad38f128963478da908098aa998ac",
+      "passes": {
+        "original": {
+          "text": "Sorry, I've had an ABO issues. Can you show me 26, please?",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Sorry, I've had an ABO issues. Can you show me 26, please?",
+              "avg_logprob": -0.6082667623247419,
+              "no_speech_prob": 0.19828340411186218,
+              "compression_ratio": 0.90625
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We're having radio issues, communities from 0.6, please.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " We're having radio issues, communities from 0.6, please.",
+              "avg_logprob": -0.8295289207907284,
+              "no_speech_prob": 0.19358718395233154,
+              "compression_ratio": 0.875
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, I'm having an AVO issues. Can you show me 26, please?",
+          "prompt": "A.J. 66. 1806 ATG6, go ahead.",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Sorry, I'm having an AVO issues. Can you show me 26, please?",
+              "avg_logprob": -0.5814764613196963,
+              "no_speech_prob": 0.04377148672938347,
+              "compression_ratio": 0.9090909090909091
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796848332.m4a": {
+      "index": 616,
+      "epoch": 1796848332,
+      "sha256": "76d86b24f61cb0c7e56c71e15b866affb2d0a6f9b74d4abf2bd3d45c69a23549",
+      "passes": {
+        "original": {
+          "text": "Affirm. What's the location?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Affirm. What's the location?",
+              "avg_logprob": -0.3516773744062944,
+              "no_speech_prob": 0.016939623281359673,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Affirm. What's the location?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Affirm. What's the location?",
+              "avg_logprob": -0.42801277203993365,
+              "no_speech_prob": 0.045504841953516006,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "Affirm. What's the location?",
+          "prompt": "1806 ATG6, go ahead. Sorry, I've had an ABO issues. Can you show me 26, please?",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Affirm. What's the location?",
+              "avg_logprob": -0.26799245314164594,
+              "no_speech_prob": 0.010782917961478233,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796848405.m4a": {
+      "index": 617,
+      "epoch": 1796848405,
+      "sha256": "d59c49ec23fb99d452f56528bbd6c56503c7e84148b821ecd5dee018ad0ca5de",
+      "passes": {
+        "original": {
+          "text": "7J24 traffic",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J24 traffic",
+              "avg_logprob": -0.5589374644415719,
+              "no_speech_prob": 0.032918546348810196,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J24 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J24 traffic.",
+              "avg_logprob": -0.6303945705294609,
+              "no_speech_prob": 0.027110280469059944,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "7J24 traffic",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J24 traffic",
+              "avg_logprob": -0.5589374644415719,
+              "no_speech_prob": 0.032918546348810196,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796848408.m4a": {
+      "index": 618,
+      "epoch": 1796848408,
+      "sha256": "bad3757e0d5203ae858e6a4489178ae8cf4e1a46ebc88e535df6dd4094c978eb",
+      "passes": {
+        "original": {
+          "text": "7824",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7824",
+              "avg_logprob": -0.5480795860290527,
+              "no_speech_prob": 0.02207188867032528,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "78 24",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 78 24",
+              "avg_logprob": -0.6137054443359375,
+              "no_speech_prob": 0.027923474088311195,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "7J24",
+          "prompt": "7J24 traffic",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J24",
+              "avg_logprob": -0.28263889253139496,
+              "no_speech_prob": 0.006352516356855631,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796848411.m4a": {
+      "index": 619,
+      "epoch": 1796848411,
+      "sha256": "28332ace5b14dc9bb15197d570dcadc4deeb165d3f1212a4885833e3f77f9ea5",
+      "passes": {
+        "original": {
+          "text": "It's going to be 550 south, the boulevard. We're going to be in the parking lot of the Jones Dental Care on the Idaho Plate 1 Alpha Echo Tango 4 9 Picker.",
+          "prompt": null,
+          "duration_seconds": 11.264,
+          "token_limit": 115,
+          "token_count": 43,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 11.0,
+              "text": " It's going to be 550 south, the boulevard. We're going to be in the parking lot of the Jones Dental Care on the Idaho Plate 1 Alpha Echo Tango 4 9 Picker.",
+              "avg_logprob": -0.35671285539865494,
+              "no_speech_prob": 0.005292820278555155,
+              "compression_ratio": 1.232
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's going to be 550 south, the U Boulevard. We're going to be in the parking lot of the Jones Dental Care on the Idaho Plate 1 Alpha Echo Tango 4 9 picture.",
+          "prompt": null,
+          "duration_seconds": 11.264,
+          "token_limit": 115,
+          "token_count": 42,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 11.0,
+              "text": " It's going to be 550 south, the U Boulevard. We're going to be in the parking lot of the Jones Dental Care on the Idaho Plate 1 Alpha Echo Tango 4 9 picture.",
+              "avg_logprob": -0.3729732355406118,
+              "no_speech_prob": 0.006698075216263533,
+              "compression_ratio": 1.236220472440945
+            }
+          ]
+        },
+        "context": {
+          "text": "It's going to be 550 south, the boulevard. We're going to be in the parking lot of the Jones Dental Care on the Idaho Plate 1A Echo Tango 4 9 Picker.",
+          "prompt": "7J24 traffic 7824",
+          "duration_seconds": 11.264,
+          "token_limit": 115,
+          "token_count": 43,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 11.0,
+              "text": " It's going to be 550 south, the boulevard. We're going to be in the parking lot of the Jones Dental Care on the Idaho Plate 1A Echo Tango 4 9 Picker.",
+              "avg_logprob": -0.393480775708502,
+              "no_speech_prob": 0.050616830587387085,
+              "compression_ratio": 1.2113821138211383
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796848424.m4a": {
+      "index": 620,
+      "epoch": 1796848424,
+      "sha256": "203c2c8bb000a4696530486d3cb4dce56d0461d4151204430bd433488401a2a1",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6520326614379883,
+              "no_speech_prob": 0.03799385949969292,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6635970115661621,
+              "no_speech_prob": 0.04487091302871704,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7J24 traffic 7824 It's going to be 550 south, the boulevard. We're going to be in the parking lot of the Jones Dental Care on the Idaho Plate 1 Alpha Echo Tango 4 9 Picker.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4194193840026855,
+              "no_speech_prob": 0.047896068543195724,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  }
+}
