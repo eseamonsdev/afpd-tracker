@@ -1,0 +1,769 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1796862693.m4a": {
+      "index": 971,
+      "epoch": 1796862693,
+      "sha256": "312680a1cdac3c0db647c98e510cb6b02b3e315ca2e17844f9b9da6d2d45e5a2",
+      "passes": {
+        "original": {
+          "text": "Hey",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey",
+              "avg_logprob": -0.7564715445041656,
+              "no_speech_prob": 0.6890801787376404,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Oh",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Oh",
+              "avg_logprob": -0.8830989897251129,
+              "no_speech_prob": 0.5360143780708313,
+              "compression_ratio": 0.2
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you for watching!",
+          "prompt": "5J, 32 Central, copy, medical set.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you for watching!",
+              "avg_logprob": -0.9478743523359299,
+              "no_speech_prob": 0.4830830991268158,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796862695.m4a": {
+      "index": 972,
+      "epoch": 1796862695,
+      "sha256": "36503b8cc8b2bcda434785cd63f5d28b5795f8d024dd3dd6804ac9924ff19149",
+      "passes": {
+        "original": {
+          "text": "Thirty-two, this is another call, it's USDC. They're advising us at the Oak Ridge Melding, 812 East, 1,100 Horns for different patients. Thirty-four-year-olds now are participating with a mental health issue in apartment number eight.",
+          "prompt": null,
+          "duration_seconds": 14.592,
+          "token_limit": 141,
+          "token_count": 69,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " Thirty-two, this is another call, it's USDC.",
+              "avg_logprob": -0.5084458223411015,
+              "no_speech_prob": 0.007059177849441767,
+              "compression_ratio": 1.278688524590164
+            },
+            {
+              "start": 3.2,
+              "end": 5.8,
+              "text": " They're advising us at the Oak Ridge Melding,",
+              "avg_logprob": -0.5084458223411015,
+              "no_speech_prob": 0.007059177849441767,
+              "compression_ratio": 1.278688524590164
+            },
+            {
+              "start": 5.8,
+              "end": 9.0,
+              "text": " 812 East, 1,100 Horns for different patients.",
+              "avg_logprob": -0.5084458223411015,
+              "no_speech_prob": 0.007059177849441767,
+              "compression_ratio": 1.278688524590164
+            },
+            {
+              "start": 9.0,
+              "end": 11.0,
+              "text": " Thirty-four-year-olds now are participating",
+              "avg_logprob": -0.5084458223411015,
+              "no_speech_prob": 0.007059177849441767,
+              "compression_ratio": 1.278688524590164
+            },
+            {
+              "start": 11.0,
+              "end": 14.0,
+              "text": " with a mental health issue in apartment number eight.",
+              "avg_logprob": -0.5084458223411015,
+              "no_speech_prob": 0.007059177849441767,
+              "compression_ratio": 1.278688524590164
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thirty-two. This is another call. It's USDC. They're advising it to the Oak Ridge Melding in 812 East 1100 Orange for different stations. Thirty-four-year-olds now are participating with a mental health issue in apartment number eight.",
+          "prompt": null,
+          "duration_seconds": 14.592,
+          "token_limit": 141,
+          "token_count": 61,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Thirty-two. This is another call. It's USDC. They're advising it to the Oak Ridge Melding",
+              "avg_logprob": -0.45386083616364387,
+              "no_speech_prob": 0.007806774228811264,
+              "compression_ratio": 1.298342541436464
+            },
+            {
+              "start": 6.0,
+              "end": 11.0,
+              "text": " in 812 East 1100 Orange for different stations. Thirty-four-year-olds now are participating",
+              "avg_logprob": -0.45386083616364387,
+              "no_speech_prob": 0.007806774228811264,
+              "compression_ratio": 1.298342541436464
+            },
+            {
+              "start": 11.0,
+              "end": 14.0,
+              "text": " with a mental health issue in apartment number eight.",
+              "avg_logprob": -0.45386083616364387,
+              "no_speech_prob": 0.007806774228811264,
+              "compression_ratio": 1.298342541436464
+            }
+          ]
+        },
+        "context": {
+          "text": "32, this is another call. It's USDC. They're advising us that the Oak Ridge Melding, 812 East, 1100 Lawrenceford, different patients, 34-year-old males aren't just breeding with a mental health issue, and apartment number eight.",
+          "prompt": "5J, 32 Central, copy, medical set. Hey",
+          "duration_seconds": 14.592,
+          "token_limit": 141,
+          "token_count": 62,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.82,
+              "text": " 32, this is another call. It's USDC. They're advising us that the Oak Ridge Melding, 812 East,",
+              "avg_logprob": -0.5015814756905591,
+              "no_speech_prob": 0.031061090528964996,
+              "compression_ratio": 1.1923076923076923
+            },
+            {
+              "start": 6.82,
+              "end": 11.84,
+              "text": " 1100 Lawrenceford, different patients, 34-year-old males aren't just breeding with a mental",
+              "avg_logprob": -0.5015814756905591,
+              "no_speech_prob": 0.031061090528964996,
+              "compression_ratio": 1.1923076923076923
+            },
+            {
+              "start": 11.84,
+              "end": 14.16,
+              "text": " health issue, and apartment number eight.",
+              "avg_logprob": -0.5905221809040416,
+              "no_speech_prob": 0.0047504049725830555,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796862711.m4a": {
+      "index": 973,
+      "epoch": 1796862711,
+      "sha256": "6a250405a6e19b3113732b64beea10c27caeb7454143f0da41a45038d2b564ed",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.5298622995615005,
+              "no_speech_prob": 0.03408728539943695,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6945370197296142,
+              "no_speech_prob": 0.05166839808225632,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5J, 32 Central, copy, medical set. Hey Thirty-two, this is another call, it's USDC. They're advising us at the Oak Ridge Melding, 812 East, 1,100 Horns for different patients. Thirty-four-year-olds now are participating with a mental health issue in apartment number eight.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5699082851409912,
+              "no_speech_prob": 0.04287412017583847,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796862715.m4a": {
+      "index": 974,
+      "epoch": 1796862715,
+      "sha256": "1d09b723a998e8075d1ba5d1218bcef4a835bf92c54a29050f825c1b083107a0",
+      "passes": {
+        "original": {
+          "text": "5G, 17, 110, 42.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G, 17, 110, 42.",
+              "avg_logprob": -0.591500331958135,
+              "no_speech_prob": 0.08802920579910278,
+              "compression_ratio": 0.7272727272727273
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G, 17, 110, 42.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5G, 17, 110, 42.",
+              "avg_logprob": -0.6231274654467901,
+              "no_speech_prob": 0.08919870853424072,
+              "compression_ratio": 0.7272727272727273
+            }
+          ]
+        },
+        "context": {
+          "text": "5G, 1 7 1 10 42",
+          "prompt": "Hey Thirty-two, this is another call, it's USDC. They're advising us at the Oak Ridge Melding, 812 East, 1,100 Horns for different patients. Thirty-four-year-olds now are participating with a mental health issue in apartment number eight. copy",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.24,
+              "text": " 5G, 1 7 1 10 42",
+              "avg_logprob": -0.5664785341783003,
+              "no_speech_prob": 0.041236139833927155,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796862718.m4a": {
+      "index": 975,
+      "epoch": 1796862718,
+      "sha256": "feeb8a05893d7cb95b54866ab1b168e5dc447fca6445d8ebcd7ae4c85fcd0fca",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6693129539489746,
+              "no_speech_prob": 0.020796267315745354,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.7905800819396973,
+              "no_speech_prob": 0.016574926674365997,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "copy",
+          "prompt": "Thirty-two, this is another call, it's USDC. They're advising us at the Oak Ridge Melding, 812 East, 1,100 Horns for different patients. Thirty-four-year-olds now are participating with a mental health issue in apartment number eight. copy 5G, 17, 110, 42.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 2,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.1500000000000001,
+              "text": " copy",
+              "avg_logprob": -0.2598267396291097,
+              "no_speech_prob": 0.03946502134203911,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796862742.m4a": {
+      "index": 976,
+      "epoch": 1796862742,
+      "sha256": "cac1405b976200438c09c024ef2266ef875e6e9719cb4d24f5631ec91f3eff96",
+      "passes": {
+        "original": {
+          "text": "5G, 170, up to D.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G, 170, up to D.",
+              "avg_logprob": -0.778116171558698,
+              "no_speech_prob": 0.05951698124408722,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G, 170 afternoon.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G, 170 afternoon.",
+              "avg_logprob": -0.8992674085828993,
+              "no_speech_prob": 0.029549460858106613,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "5G, 170. Copy.",
+          "prompt": "copy 5G, 17, 110, 42. Copy.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G, 170. Copy.",
+              "avg_logprob": -0.4424696445465088,
+              "no_speech_prob": 0.04877873882651329,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796862745.m4a": {
+      "index": 977,
+      "epoch": 1796862745,
+      "sha256": "8b1e8f5e6db97e7ddbf04e0e38664d2bc19d2b3f51451ccb6e35aaf498aada86",
+      "passes": {
+        "original": {
+          "text": "170.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 170.",
+              "avg_logprob": -0.7040261268615723,
+              "no_speech_prob": 0.07113928347826004,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "One seventy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " One seventy.",
+              "avg_logprob": -0.6922008097171783,
+              "no_speech_prob": 0.044750891625881195,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "170.",
+          "prompt": "5G, 17, 110, 42. Copy. 5G, 170, up to D.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 170.",
+              "avg_logprob": -0.3934429168701172,
+              "no_speech_prob": 0.024624425917863846,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796862756.m4a": {
+      "index": 978,
+      "epoch": 1796862756,
+      "sha256": "c6094686b4e533a0b2b1e92ccaa72ab096454ff63331930c786c4f1c80300b36",
+      "passes": {
+        "original": {
+          "text": "Hi, J46 Central, copy us to the ship.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hi, J46 Central, copy us to the ship.",
+              "avg_logprob": -0.707734211285909,
+              "no_speech_prob": 0.027442991733551025,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hi, J46 Central, copy of suspicious.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hi, J46 Central, copy of suspicious.",
+              "avg_logprob": -0.6993238559136024,
+              "no_speech_prob": 0.020851753652095795,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "5G, 46, central, copy, squishish.",
+          "prompt": "Copy. 5G, 170, up to D. 170.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5G, 46, central, copy, squishish.",
+              "avg_logprob": -0.6247677840292454,
+              "no_speech_prob": 0.004342656582593918,
+              "compression_ratio": 0.868421052631579
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796862762.m4a": {
+      "index": 979,
+      "epoch": 1796862762,
+      "sha256": "ffa36ce4ba0288517ed9aab5aa73dd7550d9a48af3a3128b0369175c73a8e6e5",
+      "passes": {
+        "original": {
+          "text": "45, go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 45, go ahead.",
+              "avg_logprob": -0.7052317932248116,
+              "no_speech_prob": 0.053087785840034485,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "45, go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 45, go ahead.",
+              "avg_logprob": -0.703506276011467,
+              "no_speech_prob": 0.016192803159356117,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "45, go ahead.",
+          "prompt": "5G, 170, up to D. 170. Hi, J46 Central, copy us to the ship.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 45, go ahead.",
+              "avg_logprob": -0.5692519620060921,
+              "no_speech_prob": 0.033257171511650085,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1796862766.m4a": {
+      "index": 980,
+      "epoch": 1796862766,
+      "sha256": "b681969b1ac22f91d7e318fac13406713b2abaee7d2dc858557ba22010306c1d",
+      "passes": {
+        "original": {
+          "text": "So, it's going to be off to a 278, northbound off-ramp time-lapse of a couple of minutes for a gray Ford truck that appeared to be leaking blood from the back of the vehicle on the direction of travel from the exit. 28 was constructed.",
+          "prompt": null,
+          "duration_seconds": 13.952,
+          "token_limit": 136,
+          "token_count": 65,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.2,
+              "text": " So, it's going to be off to a 278, northbound off-ramp time-lapse of a couple of minutes",
+              "avg_logprob": -0.4427865946292877,
+              "no_speech_prob": 0.007795368786901236,
+              "compression_ratio": 1.291044776119403
+            },
+            {
+              "start": 6.2,
+              "end": 10.0,
+              "text": " for a gray Ford truck that appeared to be leaking blood from the back of the vehicle",
+              "avg_logprob": -0.4427865946292877,
+              "no_speech_prob": 0.007795368786901236,
+              "compression_ratio": 1.291044776119403
+            },
+            {
+              "start": 10.0,
+              "end": 12.18,
+              "text": " on the direction of travel from the exit.",
+              "avg_logprob": -0.661142455206977,
+              "no_speech_prob": 0.07379627227783203,
+              "compression_ratio": 0.9242424242424242
+            },
+            {
+              "start": 12.18,
+              "end": 13.26,
+              "text": " 28 was constructed.",
+              "avg_logprob": -0.661142455206977,
+              "no_speech_prob": 0.07379627227783203,
+              "compression_ratio": 0.9242424242424242
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So, it's going to be off to a 278, northbound off-ramp. Time lapse is a couple of minutes for a gray-forward truck that appears to be leaking blood from the back of the vehicle. on the direction of travel from the exit plane was constructed.",
+          "prompt": null,
+          "duration_seconds": 13.952,
+          "token_limit": 136,
+          "token_count": 65,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.96,
+              "text": " So, it's going to be off to a 278, northbound off-ramp.",
+              "avg_logprob": -0.4470252585860918,
+              "no_speech_prob": 0.010132893919944763,
+              "compression_ratio": 1.2919708029197081
+            },
+            {
+              "start": 4.96,
+              "end": 9.0,
+              "text": " Time lapse is a couple of minutes for a gray-forward truck that appears to be leaking blood from",
+              "avg_logprob": -0.4470252585860918,
+              "no_speech_prob": 0.010132893919944763,
+              "compression_ratio": 1.2919708029197081
+            },
+            {
+              "start": 9.0,
+              "end": 10.0,
+              "text": " the back of the vehicle.",
+              "avg_logprob": -0.4470252585860918,
+              "no_speech_prob": 0.010132893919944763,
+              "compression_ratio": 1.2919708029197081
+            },
+            {
+              "start": 10.0,
+              "end": 13.44,
+              "text": " on the direction of travel from the exit plane was constructed.",
+              "avg_logprob": -0.8309865872065226,
+              "no_speech_prob": 0.04932018369436264,
+              "compression_ratio": 0.984375
+            }
+          ]
+        },
+        "context": {
+          "text": "So, it's going to be off to a 278, northbound off-ramp time lapse of a couple of minutes, or a grade-four truck that appears to be leaking blood from the back of the vehicle, or in the direction of travel from the exit at 28 miles of truck pit.",
+          "prompt": "170. Hi, J46 Central, copy us to the ship. 45, go ahead.",
+          "duration_seconds": 13.952,
+          "token_limit": 136,
+          "token_count": 67,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.18,
+              "text": " So, it's going to be off to a 278, northbound off-ramp time lapse of a couple of minutes,",
+              "avg_logprob": -0.5148491017958697,
+              "no_speech_prob": 0.029347887262701988,
+              "compression_ratio": 1.4787878787878788
+            },
+            {
+              "start": 6.18,
+              "end": 10.36,
+              "text": " or a grade-four truck that appears to be leaking blood from the back of the vehicle, or in the",
+              "avg_logprob": -0.5148491017958697,
+              "no_speech_prob": 0.029347887262701988,
+              "compression_ratio": 1.4787878787878788
+            },
+            {
+              "start": 10.36,
+              "end": 13.36,
+              "text": " direction of travel from the exit at 28 miles of truck pit.",
+              "avg_logprob": -0.5148491017958697,
+              "no_speech_prob": 0.029347887262701988,
+              "compression_ratio": 1.4787878787878788
+            }
+          ]
+        }
+      }
+    }
+  }
+}
