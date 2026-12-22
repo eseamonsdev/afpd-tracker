@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1797628463.m4a": {
+      "index": 531,
+      "epoch": 1797628463,
+      "sha256": "0e73b61a6f453d6ce3726c33b813dba94388ca7ea5bfc4eefd561f8ce4ebeea0",
+      "passes": {
+        "original": {
+          "text": "2100 West Pleasant Grove Boulevard, 222100 West Pleasant Grove Boulevard. The car that's been parked outside for about 5 hours, the dog's left inside and keeps honking the horn. On the west side, Silver Ford Edge, Slate, Bravo Kilo 2, Charlie, Alpha, Lima, India.",
+          "prompt": null,
+          "duration_seconds": 20.864,
+          "token_limit": 191,
+          "token_count": 70,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 2100 West Pleasant Grove Boulevard, 222100 West Pleasant Grove Boulevard.",
+              "avg_logprob": -0.2975721565946456,
+              "no_speech_prob": 0.010979770682752132,
+              "compression_ratio": 1.453416149068323
+            },
+            {
+              "start": 6.0,
+              "end": 12.0,
+              "text": " The car that's been parked outside for about 5 hours, the dog's left inside and keeps honking the horn.",
+              "avg_logprob": -0.2975721565946456,
+              "no_speech_prob": 0.010979770682752132,
+              "compression_ratio": 1.453416149068323
+            },
+            {
+              "start": 12.0,
+              "end": 17.0,
+              "text": " On the west side, Silver Ford Edge, Slate, Bravo Kilo 2,",
+              "avg_logprob": -0.2975721565946456,
+              "no_speech_prob": 0.010979770682752132,
+              "compression_ratio": 1.453416149068323
+            },
+            {
+              "start": 17.0,
+              "end": 20.0,
+              "text": " Charlie, Alpha, Lima, India.",
+              "avg_logprob": -0.6435664133592085,
+              "no_speech_prob": 0.15709631145000458,
+              "compression_ratio": 0.8235294117647058
+            }
+          ]
+        },
+        "filtered": {
+          "text": "2,100 West Pleasant Grove Boulevard, 2,100 West Pleasant Grove Boulevard, the car that's been parked outside for about 5 hours, the dog's left inside and keeps honking the horn. On the west side, Silver Ford Edge, Slate, Bravo Kilo 2, Charlie Alpha, Lima, India.",
+          "prompt": null,
+          "duration_seconds": 20.864,
+          "token_limit": 191,
+          "token_count": 67,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 12.0,
+              "text": " 2,100 West Pleasant Grove Boulevard, 2,100 West Pleasant Grove Boulevard, the car that's been parked outside for about 5 hours, the dog's left inside and keeps honking the horn.",
+              "avg_logprob": -0.35715847024146247,
+              "no_speech_prob": 0.021342596039175987,
+              "compression_ratio": 1.4802259887005649
+            },
+            {
+              "start": 12.0,
+              "end": 21.0,
+              "text": " On the west side, Silver Ford Edge, Slate, Bravo Kilo 2, Charlie Alpha, Lima, India.",
+              "avg_logprob": -0.35715847024146247,
+              "no_speech_prob": 0.021342596039175987,
+              "compression_ratio": 1.4802259887005649
+            }
+          ]
+        },
+        "context": {
+          "text": "2100 West Pleasant Grove Boulevard, 222100 West Pleasant Grove Boulevard. The car that's been parked outside for about five hours, the dogs left inside and keep honking the horn. On the west side, Silver Ford Edge, Slate Bravo Kilo 2, Charlie Alpha, Lima, India.",
+          "prompt": "7J, 36 Central, copy of welfare text. 7J32 Central, copy of welfare check. Good",
+          "duration_seconds": 20.864,
+          "token_limit": 191,
+          "token_count": 65,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.76,
+              "text": " 2100 West Pleasant Grove Boulevard, 222100 West Pleasant Grove Boulevard. The car that's been parked",
+              "avg_logprob": -0.3525306261850126,
+              "no_speech_prob": 0.05215340480208397,
+              "compression_ratio": 1.4475138121546962
+            },
+            {
+              "start": 7.76,
+              "end": 12.96,
+              "text": " outside for about five hours, the dogs left inside and keep honking the horn. On the west",
+              "avg_logprob": -0.3525306261850126,
+              "no_speech_prob": 0.05215340480208397,
+              "compression_ratio": 1.4475138121546962
+            },
+            {
+              "start": 12.96,
+              "end": 20.400000000000002,
+              "text": " side, Silver Ford Edge, Slate Bravo Kilo 2, Charlie Alpha, Lima, India.",
+              "avg_logprob": -0.3525306261850126,
+              "no_speech_prob": 0.05215340480208397,
+              "compression_ratio": 1.4475138121546962
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797628487.m4a": {
+      "index": 532,
+      "epoch": 1797628487,
+      "sha256": "e49f7fe2bdda27bc857ec902d4a2deec732f18266e2bb278a98ec2038150dc01",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.5044605731964111,
+              "no_speech_prob": 0.13256745040416718,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.40826936066150665,
+              "no_speech_prob": 0.12508879601955414,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7J32 Central, copy of welfare check. Good 2100 West Pleasant Grove Boulevard, 222100 West Pleasant Grove Boulevard. The car that's been parked outside for about 5 hours, the dog's left inside and keeps honking the horn. On the west side, Silver Ford Edge, Slate, Bravo Kilo 2, Charlie, Alpha, Lima, India.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.6091026306152344,
+              "no_speech_prob": 0.07970541715621948,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797628579.m4a": {
+      "index": 533,
+      "epoch": 1797628579,
+      "sha256": "4ee2fba9818fb3121c815dec96c667a6274cd936a247e65df87cf63763b58fb8",
+      "passes": {
+        "original": {
+          "text": "5G46, copy your repo.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.48,
+              "text": " 5G46, copy your repo.",
+              "avg_logprob": -0.5598393353548917,
+              "no_speech_prob": 0.01734907552599907,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G46, copy your repo.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2800000000000002,
+              "text": " 5G46, copy your repo.",
+              "avg_logprob": -0.5639225244522095,
+              "no_speech_prob": 0.01444458868354559,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "5G46, copy your repo.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.48,
+              "text": " 5G46, copy your repo.",
+              "avg_logprob": -0.5598393353548917,
+              "no_speech_prob": 0.01734907552599907,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797628583.m4a": {
+      "index": 534,
+      "epoch": 1797628583,
+      "sha256": "5d1192e6bd0a9311dc23aa77ab6b0f48784f711156469d1123a34b17c6da22e3",
+      "passes": {
+        "original": {
+          "text": "I'll be clear when ready",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll be clear when ready",
+              "avg_logprob": -0.5807033114963107,
+              "no_speech_prob": 0.0029027198906987906,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be clear when ready.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll be clear when ready.",
+              "avg_logprob": -0.2975630879402161,
+              "no_speech_prob": 0.0014158200938254595,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, clear when ready.",
+          "prompt": "5G46, copy your repo.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, clear when ready.",
+              "avg_logprob": -0.46950599882337785,
+              "no_speech_prob": 0.02401457168161869,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797628596.m4a": {
+      "index": 535,
+      "epoch": 1797628596,
+      "sha256": "c602f6683bd66d91dc72ca36b6629e5326fdfd93e284dde2f1d81db375758656",
+      "passes": {
+        "original": {
+          "text": "All units, check bubble for attempt to locate Piedmont of 14J.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " All units, check bubble for attempt to locate Piedmont of 14J.",
+              "avg_logprob": -0.6528241508885434,
+              "no_speech_prob": 0.020016223192214966,
+              "compression_ratio": 0.8857142857142857
+            }
+          ]
+        },
+        "filtered": {
+          "text": "All units, check bubble for attempt to locate Piedmont at 14J.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " All units, check bubble for attempt to locate Piedmont at 14J.",
+              "avg_logprob": -0.6277532326547723,
+              "no_speech_prob": 0.006074027623981237,
+              "compression_ratio": 0.8985507246376812
+            }
+          ]
+        },
+        "context": {
+          "text": "All unit check mobile for attempt to locate paid model 14J",
+          "prompt": "5G46, copy your repo. I'll be clear when ready",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " All unit check mobile for attempt to locate paid model 14J",
+              "avg_logprob": -0.6767934163411459,
+              "no_speech_prob": 0.01644107885658741,
+              "compression_ratio": 0.8923076923076924
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797628785.m4a": {
+      "index": 536,
+      "epoch": 1797628785,
+      "sha256": "1a30c575e5ada1e7fec72b82b3f324003d8dae9718478876d411288949ff8301",
+      "passes": {
+        "original": {
+          "text": "Oh, yeah, that's...",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Oh, yeah, that's...",
+              "avg_logprob": -0.8337975561618804,
+              "no_speech_prob": 0.07561828941106796,
+              "compression_ratio": 0.76
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Oh, yes.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Oh, yes.",
+              "avg_logprob": -0.6177224942616054,
+              "no_speech_prob": 0.04620262607932091,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Oh, yeah, that's...",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Oh, yeah, that's...",
+              "avg_logprob": -0.8337975561618804,
+              "no_speech_prob": 0.07561828941106796,
+              "compression_ratio": 0.76
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797628787.m4a": {
+      "index": 537,
+      "epoch": 1797628787,
+      "sha256": "6ebcca747aba09bcb86fda489290680e63cafe04c0c1b5427ff16e2e5344077c",
+      "passes": {
+        "original": {
+          "text": "Check bubble for a text to locate Mr. Google out of 9-J.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " Check bubble for a text to locate Mr. Google out of 9-J.",
+              "avg_logprob": -0.6292233655327245,
+              "no_speech_prob": 0.021596843376755714,
+              "compression_ratio": 0.8888888888888888
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Check bubble for a text to locate. This is Google out of 9G.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Check bubble for a text to locate. This is Google out of 9G.",
+              "avg_logprob": -0.6011485990725065,
+              "no_speech_prob": 0.014248901978135109,
+              "compression_ratio": 0.9230769230769231
+            }
+          ]
+        },
+        "context": {
+          "text": "Check bubble for a text to locate, missing Google, out of 9-J.",
+          "prompt": "Oh, yeah, that's...",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " Check bubble for a text to locate, missing Google, out of 9-J.",
+              "avg_logprob": -0.5559567719697952,
+              "no_speech_prob": 0.02924388460814953,
+              "compression_ratio": 0.9117647058823529
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797628802.m4a": {
+      "index": 538,
+      "epoch": 1797628802,
+      "sha256": "af1b0792d7b7a00743d6be79a13c4e3b84020568c705814d313909374261836d",
+      "passes": {
+        "original": {
+          "text": "Stay PG18. Go for it.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Stay PG18. Go for it.",
+              "avg_logprob": -0.670656832781705,
+              "no_speech_prob": 0.005182233173400164,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you, Judy. Thank you so much. Thank you.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you, Judy.",
+              "avg_logprob": -0.5945365697145462,
+              "no_speech_prob": 0.007527502719312906,
+              "compression_ratio": 1.1794871794871795
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Thank you so much.",
+              "avg_logprob": -0.5945365697145462,
+              "no_speech_prob": 0.007527502719312906,
+              "compression_ratio": 1.1794871794871795
+            },
+            {
+              "start": 2.0,
+              "end": 2.5,
+              "text": " Thank you.",
+              "avg_logprob": -0.5945365697145462,
+              "no_speech_prob": 0.007527502719312906,
+              "compression_ratio": 1.1794871794871795
+            }
+          ]
+        },
+        "context": {
+          "text": "8-P-G-E-T-N-CO-4.",
+          "prompt": "Oh, yeah, that's... Check bubble for a text to locate Mr. Google out of 9-J.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 8-P-G-E-T-N-CO-4.",
+              "avg_logprob": -0.6233417611373099,
+              "no_speech_prob": 0.015513247810304165,
+              "compression_ratio": 0.68
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797628805.m4a": {
+      "index": 539,
+      "epoch": 1797628805,
+      "sha256": "25b6da2a48f123320ecc843e5f89df30ca0cd6b09d1ba291cf42873b8f8f0b09",
+      "passes": {
+        "original": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.6340509142194476,
+              "no_speech_prob": 0.04470844194293022,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.5207485301154,
+              "no_speech_prob": 0.018358616158366203,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Go for it.",
+          "prompt": "Oh, yeah, that's... Check bubble for a text to locate Mr. Google out of 9-J. Stay PG18. Go for it.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.2947288921901158,
+              "no_speech_prob": 0.010795763693749905,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797628888.m4a": {
+      "index": 540,
+      "epoch": 1797628888,
+      "sha256": "8fd4b11ac17cb27b51f6e1e4572e0a8c818f38b764c76f46ee0189420939fb48",
+      "passes": {
+        "original": {
+          "text": "7J29, 1041, 106, BYU game.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.36,
+              "text": " 7J29, 1041, 106, BYU game.",
+              "avg_logprob": -0.5772621743381023,
+              "no_speech_prob": 0.17250193655490875,
+              "compression_ratio": 0.8387096774193549
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J29, 1041, 106 BYU game.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.38,
+              "text": " 7J29, 1041, 106 BYU game.",
+              "avg_logprob": -0.5913406372070312,
+              "no_speech_prob": 0.20374006032943726,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "7J29, 1041, 106, BYU game.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.36,
+              "text": " 7J29, 1041, 106, BYU game.",
+              "avg_logprob": -0.5772621743381023,
+              "no_speech_prob": 0.17250193655490875,
+              "compression_ratio": 0.8387096774193549
+            }
+          ]
+        }
+      }
+    }
+  }
+}
