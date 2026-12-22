@@ -156,4 +156,74 @@ class CountyTranscriptionTests(unittest.TestCase):
                 county.audio(FakeR2(),call,raw['date'],raw['talkgroup'],Path(tmp))
             fetch.assert_not_called()
 
+
+class CountyReconciliationTests(unittest.TestCase):
+    def reconciliation_fixture(self):
+        s3 = FakeR2()
+        raw, _ = fixture()
+        data = county.merge_documents([('source', raw)])[0]
+        call = data['calls'][0]
+        call.update(sha256='a'*64, size_bytes=123)
+        day, group = data['date'], data['talkgroup']
+        root = 'transcription-runs/reconciliation-test'
+        signature = county.config()[1]
+        plan = {'bucket':county.archive.BUCKET, 'settings_sha256':signature,
+                'total_calls':1, 'jobs':[{'date':day, 'talkgroup':group}]}
+        aid = {'call_id':call['id'], 'epoch':call['epoch'], 'bucket':county.archive.BUCKET,
+               'key':f'dcfems/{group}/{day}/'+call['original_filename'],
+               'verified':True, 'sha256':'a'*64, 'size_bytes':123}
+        record = {'call_id':call['id'], 'epoch':call['epoch'], 'settings_sha256':signature,
+                  'audio':aid, 'passes':{k:{'text':t, 'segments':[]} for k,t in
+                  zip(('original','filtered','context'),('42.','43.','42.'))},
+                  'reconciled':False}
+        key = county.result_key(data, call, signature)
+        for path, value in [(root+'/plan.json',plan),
+                (f'{root}/inputs/{group}/{day}.json',data),(key,record)]:
+            county.archive.write_json(s3,path,value,None)
+        request = {'target_calls':1, 'dates':[day], 'talkgroups':[group]}
+        return s3,root,request,key
+
+    def test_reconciliation_preserves_raw_and_marks_numeric_disagreement(self):
+        s3,root,request,key = self.reconciliation_fixture()
+        before = s3.objects[key]
+        result = county.reconcile_saved_passes(s3,root,request)
+        self.assertEqual(result['reconciled_calls'],1)
+        self.assertEqual(result['needs_audio_review'],1)
+        self.assertTrue(result['verified_by_readback'])
+        self.assertEqual(s3.objects[key],before)
+        output,_ = county.archive.read_json(s3,result['outputs'][0]['key'])
+        call = output['calls'][0]
+        self.assertIn('42',call['transcript'])
+        self.assertIn('43',call['transcript'])
+        self.assertFalse(call['human_validated'])
+        self.assertTrue(call['reconciled'])
+        self.assertEqual(set(call['source_passes']),county.KINDS)
+
+    def test_reconciliation_rejects_missing_pass_before_any_writes(self):
+        s3,root,request,key = self.reconciliation_fixture()
+        record,_ = county.archive.read_json(s3,key)
+        del record['passes']['context']
+        s3.objects[key] = json.dumps(record).encode()
+        before = dict(s3.objects)
+        with self.assertRaisesRegex(ValueError,'Missing transcription pass'):
+            county.reconcile_saved_passes(s3,root,request)
+        self.assertEqual(s3.objects,before)
+
+    def test_reconciliation_rejects_changed_scope_audio_or_count(self):
+        for change in ('scope','audio','count'):
+            s3,root,request,key = self.reconciliation_fixture()
+            if change=='scope':
+                request['talkgroups']=[6027]
+            elif change=='count':
+                request['target_calls']=2
+            else:
+                record,_=county.archive.read_json(s3,key)
+                record['audio']['sha256']='b'*64
+                s3.objects[key]=json.dumps(record).encode()
+            before = dict(s3.objects)
+            with self.assertRaises(ValueError):
+                county.reconcile_saved_passes(s3,root,request)
+            self.assertEqual(s3.objects,before)
+
+
 if __name__=='__main__':unittest.main()
