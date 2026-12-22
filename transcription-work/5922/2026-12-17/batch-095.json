@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1797553600.m4a": {
+      "index": 941,
+      "epoch": 1797553600,
+      "sha256": "62fd658829c69ae2fff5521f3d687a0c4771e4498515e539d9917d1102516810",
+      "passes": {
+        "original": {
+          "text": "Two hundred south, thirteen hundred west. Tango, zero three zero Zulu Alpha. Copy, two hundred south, three zero west.",
+          "prompt": null,
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Two hundred south, thirteen hundred west. Tango, zero three zero Zulu Alpha.",
+              "avg_logprob": -0.44448742722020007,
+              "no_speech_prob": 0.08765864372253418,
+              "compression_ratio": 1.388235294117647
+            },
+            {
+              "start": 7.0,
+              "end": 9.0,
+              "text": " Copy, two hundred south, three zero west.",
+              "avg_logprob": -0.44448742722020007,
+              "no_speech_prob": 0.08765864372253418,
+              "compression_ratio": 1.388235294117647
+            }
+          ]
+        },
+        "filtered": {
+          "text": "200 South 1300 West Tango 030 Zulu Alpha Copy 200 South 300 West",
+          "prompt": null,
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 200 South 1300 West Tango 030 Zulu Alpha",
+              "avg_logprob": -0.5446682089851016,
+              "no_speech_prob": 0.08981966972351074,
+              "compression_ratio": 1.1228070175438596
+            },
+            {
+              "start": 7.0,
+              "end": 9.0,
+              "text": " Copy 200 South 300 West",
+              "avg_logprob": -0.5446682089851016,
+              "no_speech_prob": 0.08981966972351074,
+              "compression_ratio": 1.1228070175438596
+            }
+          ]
+        },
+        "context": {
+          "text": "200 south, 1300 west. Tango 030 Zulu alpha. Copy. 200 south, 020 west.",
+          "prompt": "2-4. He started at 29, 1060. Go ahead.",
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " 200 south, 1300 west. Tango 030 Zulu alpha. Copy. 200 south, 020 west.",
+              "avg_logprob": -0.48774996629128087,
+              "no_speech_prob": 0.005698734428733587,
+              "compression_ratio": 1.1111111111111112
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797553632.m4a": {
+      "index": 942,
+      "epoch": 1797553632,
+      "sha256": "99a46efa42cccfb83f09983f1978fb05aae1578c48360f0eeff0643955e41cba",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.8470196723937988,
+              "no_speech_prob": 0.01049048826098442,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.7349843978881836,
+              "no_speech_prob": 0.024997146800160408,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "He started at 29, 1060. Go ahead. Two hundred south, thirteen hundred west. Tango, zero three zero Zulu Alpha. Copy, two hundred south, three zero west.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.38381047248840333,
+              "no_speech_prob": 0.008525860495865345,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797553819.m4a": {
+      "index": 943,
+      "epoch": 1797553819,
+      "sha256": "da19dade7ae4326993ae86123c3a274f3fee158a1745d3565c2853ebc4d012de",
+      "passes": {
+        "original": {
+          "text": "All right, J-35.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " All right, J-35.",
+              "avg_logprob": -0.7353024423122406,
+              "no_speech_prob": 0.008482345379889011,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "All right, ladies and gentlemen.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " All right, ladies and gentlemen.",
+              "avg_logprob": -0.6298324048519135,
+              "no_speech_prob": 0.022965161129832268,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "All right, J-35.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " All right, J-35.",
+              "avg_logprob": -0.7353024423122406,
+              "no_speech_prob": 0.008482345379889011,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797553822.m4a": {
+      "index": 944,
+      "epoch": 1797553822,
+      "sha256": "cf38fd38c449f2d02852508757abc7397573270c075f4bcc89510e7cb27b44b2",
+      "passes": {
+        "original": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.23337625712156296,
+              "no_speech_prob": 0.24739612638950348,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.1912364959716797,
+              "no_speech_prob": 0.3229113817214966,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "But...",
+          "prompt": "All right, J-35.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But...",
+              "avg_logprob": -0.5103133201599122,
+              "no_speech_prob": 0.11498023569583893,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797553824.m4a": {
+      "index": 945,
+      "epoch": 1797553824,
+      "sha256": "d1a0698064c4d0a357184350d1be3f319d1cc87116d52d5695a574ac8d998851",
+      "passes": {
+        "original": {
+          "text": "medical is requesting PD respond. Apparently, the patient is becoming combative. He's trying to leave.",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " medical is requesting PD respond. Apparently, the patient is becoming combative. He's trying to leave.",
+              "avg_logprob": -0.33584244176745415,
+              "no_speech_prob": 0.008081546984612942,
+              "compression_ratio": 1.096774193548387
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The medical is requesting PD respond. Apparently, the patient is becoming combative. He's trying to leave.",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.52,
+              "text": " The medical is requesting PD respond.",
+              "avg_logprob": -0.3678453338557276,
+              "no_speech_prob": 0.007065990474075079,
+              "compression_ratio": 1.1041666666666667
+            },
+            {
+              "start": 2.52,
+              "end": 4.76,
+              "text": " Apparently, the patient is becoming combative.",
+              "avg_logprob": -0.3678453338557276,
+              "no_speech_prob": 0.007065990474075079,
+              "compression_ratio": 1.1041666666666667
+            },
+            {
+              "start": 4.76,
+              "end": 5.84,
+              "text": " He's trying to leave.",
+              "avg_logprob": -0.3678453338557276,
+              "no_speech_prob": 0.007065990474075079,
+              "compression_ratio": 1.1041666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "medical is requesting PD respond. Apparently, the patient is becoming combative. He's trying to leave.",
+          "prompt": "All right, J-35. But",
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.28,
+              "text": " medical is requesting PD respond. Apparently, the patient is becoming combative. He's trying",
+              "avg_logprob": -0.33908910476244414,
+              "no_speech_prob": 0.10230623185634613,
+              "compression_ratio": 1.096774193548387
+            },
+            {
+              "start": 5.28,
+              "end": 5.8,
+              "text": " to leave.",
+              "avg_logprob": -0.33908910476244414,
+              "no_speech_prob": 0.10230623185634613,
+              "compression_ratio": 1.096774193548387
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797553831.m4a": {
+      "index": 946,
+      "epoch": 1797553831,
+      "sha256": "7b039d722f4e09be411450d8ca8ae9a31aa7ad5d8efa1bf65c568b19e205fdc1",
+      "passes": {
+        "original": {
+          "text": "Don't be able to kill us for the basins.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't be able to kill us for the basins.",
+              "avg_logprob": -0.6345736583073934,
+              "no_speech_prob": 0.09190994501113892,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Don't be able to kill us for the nation.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't be able to kill us for the nation.",
+              "avg_logprob": -0.6417509913444519,
+              "no_speech_prob": 0.04450991377234459,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "Don't be able to kill us for the patients.",
+          "prompt": "All right, J-35. But medical is requesting PD respond. Apparently, the patient is becoming combative. He's trying to leave.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't be able to kill us for the patients.",
+              "avg_logprob": -0.6063894629478455,
+              "no_speech_prob": 0.0436154305934906,
+              "compression_ratio": 0.84
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797553938.m4a": {
+      "index": 947,
+      "epoch": 1797553938,
+      "sha256": "477db2eb449ffa2686cc142e1e0d589b8bb3f1a02affc16e79e26c3179a080c8",
+      "passes": {
+        "original": {
+          "text": "I J 54 showing the 35",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " I J 54 showing the 35",
+              "avg_logprob": -0.8251416418287489,
+              "no_speech_prob": 0.04091935604810715,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I did 54 showing the 35",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " I did 54 showing the 35",
+              "avg_logprob": -0.734045664469401,
+              "no_speech_prob": 0.041341181844472885,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "I J 54 showing the 35",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " I J 54 showing the 35",
+              "avg_logprob": -0.8251416418287489,
+              "no_speech_prob": 0.04091935604810715,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797553941.m4a": {
+      "index": 948,
+      "epoch": 1797553941,
+      "sha256": "a5136d540f48b97a93a99a864d51d9926022e7df97ddf41519df12669f8a0a14",
+      "passes": {
+        "original": {
+          "text": "So far.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " So far.",
+              "avg_logprob": -0.8693731824556986,
+              "no_speech_prob": 0.026890860870480537,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Good work.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Good work.",
+              "avg_logprob": -0.6824931999047598,
+              "no_speech_prob": 0.029349660500884056,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "2 4",
+          "prompt": "I J 54 showing the 35",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " 2 4",
+              "avg_logprob": -1.191788673400879,
+              "no_speech_prob": 0.1570364236831665,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797554004.m4a": {
+      "index": 949,
+      "epoch": 1797554004,
+      "sha256": "563885f39b6c66a0766f3f5875d54544a599ecc34acb643f9767ee12c1d10f4d",
+      "passes": {
+        "original": {
+          "text": "5J35 arriving",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J35 arriving",
+              "avg_logprob": -0.3505869678088597,
+              "no_speech_prob": 0.034675922244787216,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J35 arriving.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J35 arriving.",
+              "avg_logprob": -0.4404446706175804,
+              "no_speech_prob": 0.0306753758341074,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "5J35 arriving",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J35 arriving",
+              "avg_logprob": -0.3505869678088597,
+              "no_speech_prob": 0.034675922244787216,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797554007.m4a": {
+      "index": 950,
+      "epoch": 1797554007,
+      "sha256": "f05f9a58f13dad59222ecbcde56a1128e7c90cccf1b4b549e63bbe31cf2430c9",
+      "passes": {
+        "original": {
+          "text": "Bye-bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.9348300525120327,
+              "no_speech_prob": 0.07029657065868378,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So far.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " So far.",
+              "avg_logprob": -0.6681286295255026,
+              "no_speech_prob": 0.06481019407510757,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "5J35 arriving",
+          "prompt": "5J35 arriving",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J35 arriving",
+              "avg_logprob": -0.9894985812050956,
+              "no_speech_prob": 0.07187113165855408,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    }
+  }
+}
