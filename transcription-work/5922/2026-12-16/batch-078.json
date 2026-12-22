@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1797459326.m4a": {
+      "index": 771,
+      "epoch": 1797459326,
+      "sha256": "822b5b06ad46ebd8af3a6246b707007adbbdfe5be8fbe1302de2747161bf3274",
+      "passes": {
+        "original": {
+          "text": "852 East, 1050 South, it's a burg alarm, responsible pending.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.64,
+              "text": " 852 East, 1050 South, it's a burg alarm, responsible pending.",
+              "avg_logprob": -0.40808031433507014,
+              "no_speech_prob": 0.02505580149590969,
+              "compression_ratio": 0.8840579710144928
+            }
+          ]
+        },
+        "filtered": {
+          "text": "852 East, 1050 South. It's a burg alarm, responsible pending.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 852 East, 1050 South.",
+              "avg_logprob": -0.3977310089837937,
+              "no_speech_prob": 0.018211135640740395,
+              "compression_ratio": 0.8840579710144928
+            },
+            {
+              "start": 3.0,
+              "end": 6.0,
+              "text": " It's a burg alarm, responsible pending.",
+              "avg_logprob": -0.3977310089837937,
+              "no_speech_prob": 0.018211135640740395,
+              "compression_ratio": 0.8840579710144928
+            }
+          ]
+        },
+        "context": {
+          "text": "852 East, 1050 South. It's a burg alarm, responsible pending.",
+          "prompt": "7J28, the follow-up is for you. 20 to copy. 5J40, copy alarm.",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.52,
+              "text": " 852 East, 1050 South.",
+              "avg_logprob": -0.36689162254333496,
+              "no_speech_prob": 0.003280849661678076,
+              "compression_ratio": 0.8840579710144928
+            },
+            {
+              "start": 3.52,
+              "end": 5.64,
+              "text": " It's a burg alarm, responsible pending.",
+              "avg_logprob": -0.36689162254333496,
+              "no_speech_prob": 0.003280849661678076,
+              "compression_ratio": 0.8840579710144928
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797459369.m4a": {
+      "index": 772,
+      "epoch": 1797459369,
+      "sha256": "dd24e40a5f94afef61a93b29ba2a8c97bb91cb4da9c8866aa1fafec7d8518961",
+      "passes": {
+        "original": {
+          "text": "5G42, 10, 13 meters.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.44,
+              "text": " 5G42, 10, 13 meters.",
+              "avg_logprob": -0.8073199639717737,
+              "no_speech_prob": 0.03905376419425011,
+              "compression_ratio": 0.7692307692307693
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G42, 1013 meters.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.44,
+              "text": " 5G42, 1013 meters.",
+              "avg_logprob": -0.7179736549204047,
+              "no_speech_prob": 0.02985363081097603,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "5J42, 1013 U.S.",
+          "prompt": "5J40, copy alarm. 852 East, 1050 South, it's a burg alarm, responsible pending.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.48,
+              "text": " 5J42, 1013 U.S.",
+              "avg_logprob": -0.7388103741865891,
+              "no_speech_prob": 0.008512447588145733,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797459375.m4a": {
+      "index": 773,
+      "epoch": 1797459375,
+      "sha256": "86cfb691c419bb66967df1cc3dc5316a0b40d213bd7f17132ab3432b90041224",
+      "passes": {
+        "original": {
+          "text": "Confirming a right.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Confirming a right.",
+              "avg_logprob": -0.7053395956754684,
+              "no_speech_prob": 0.021210627630352974,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Confirming arrived.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Confirming arrived.",
+              "avg_logprob": -0.7495370762688773,
+              "no_speech_prob": 0.012468378990888596,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "Confirming arrived.",
+          "prompt": "5J40, copy alarm. 852 East, 1050 South, it's a burg alarm, responsible pending. 5G42, 10, 13 meters.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Confirming arrived.",
+              "avg_logprob": -0.5568991899490356,
+              "no_speech_prob": 0.005151514895260334,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797459378.m4a": {
+      "index": 774,
+      "epoch": 1797459378,
+      "sha256": "82ba71f2a31364f019dd48f727e5e8773024e8d29972761848a5b5cbe0593268",
+      "passes": {
+        "original": {
+          "text": "You can suspend checks.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You can suspend checks.",
+              "avg_logprob": -0.5810720548033714,
+              "no_speech_prob": 0.012643254362046719,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You can sit and check.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You can sit and check.",
+              "avg_logprob": -0.9013309478759766,
+              "no_speech_prob": 0.00923995766788721,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "You can suspend text.",
+          "prompt": "852 East, 1050 South, it's a burg alarm, responsible pending. 5G42, 10, 13 meters. Confirming a right.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.36,
+              "text": " You can suspend text.",
+              "avg_logprob": -0.5427835658192635,
+              "no_speech_prob": 0.011660722084343433,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797459381.m4a": {
+      "index": 775,
+      "epoch": 1797459381,
+      "sha256": "11d1690bbc992e65bc59f0a335ce462837b100cec05cc4d87768c44e9fd700ea",
+      "passes": {
+        "original": {
+          "text": "Cavi.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Cavi.",
+              "avg_logprob": -1.0280532638231914,
+              "no_speech_prob": 0.005943534895777702,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Bye.",
+              "avg_logprob": -0.7443745136260986,
+              "no_speech_prob": 0.013425732962787151,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5G42, 10, 13 meters. Confirming a right. You can suspend checks.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6100178718566894,
+              "no_speech_prob": 0.011430657468736172,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797459412.m4a": {
+      "index": 776,
+      "epoch": 1797459412,
+      "sha256": "3b3600440404eb3e480ca792c9d97a1c61aff7dcba056cc1aed7798593344ea8",
+      "passes": {
+        "original": {
+          "text": "18-15 clear.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18-15 clear.",
+              "avg_logprob": -0.851258896291256,
+              "no_speech_prob": 0.01831989735364914,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, P.J. 15, we're...",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.76,
+              "text": " Hey, P.J. 15, we're...",
+              "avg_logprob": -1.1253592882837569,
+              "no_speech_prob": 0.015268426388502121,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "18-15 clear.",
+          "prompt": "Confirming a right. You can suspend checks. Cavi.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18-15 clear.",
+              "avg_logprob": -0.7729074284434319,
+              "no_speech_prob": 0.0019495083251968026,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797459415.m4a": {
+      "index": 777,
+      "epoch": 1797459415,
+      "sha256": "049082e298f870e94a1c302b7f3436f64d795f42b6677537b53bb908762bbe5d",
+      "passes": {
+        "original": {
+          "text": "18 days, 15.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18 days, 15.",
+              "avg_logprob": -0.7031052634119987,
+              "no_speech_prob": 0.01994822919368744,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18 days, 15.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18 days, 15.",
+              "avg_logprob": -0.7571551278233528,
+              "no_speech_prob": 0.015165483579039574,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "18-15.",
+          "prompt": "You can suspend checks. Cavi. 18-15 clear.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18-15.",
+              "avg_logprob": -0.4342399835586548,
+              "no_speech_prob": 0.0026913434267044067,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797459473.m4a": {
+      "index": 778,
+      "epoch": 1797459473,
+      "sha256": "e7b5100cfbe92c3ce7aa43d9da10e12dee3a9c74a868e00b59675b06ae952afb",
+      "passes": {
+        "original": {
+          "text": "5J35 copy, PD accident.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J35 copy, PD accident.",
+              "avg_logprob": -0.5770353837446733,
+              "no_speech_prob": 0.011459817178547382,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J35, copy PD accident.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J35, copy PD accident.",
+              "avg_logprob": -0.6588168035853993,
+              "no_speech_prob": 0.005800256505608559,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "5J35, copy, PD accident.",
+          "prompt": "18 days, 15.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " 5J35, copy, PD accident.",
+              "avg_logprob": -0.5874489545822144,
+              "no_speech_prob": 0.014322401955723763,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797459479.m4a": {
+      "index": 779,
+      "epoch": 1797459479,
+      "sha256": "4bb28fc92bb4ebe348906ee00be48931a3641f7885b06d1ff5bab26d43504730",
+      "passes": {
+        "original": {
+          "text": "5J54, I'll take that one. 5J54, in and out, no injuries. It's a gray jetta and a white Subaru Forrester. They're in the parking lot next to Zoopas.",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 55,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J54, I'll take that one.",
+              "avg_logprob": -0.3352926511849676,
+              "no_speech_prob": 0.03544735535979271,
+              "compression_ratio": 1.2049180327868851
+            },
+            {
+              "start": 2.0,
+              "end": 5.0,
+              "text": " 5J54, in and out, no injuries.",
+              "avg_logprob": -0.3352926511849676,
+              "no_speech_prob": 0.03544735535979271,
+              "compression_ratio": 1.2049180327868851
+            },
+            {
+              "start": 5.0,
+              "end": 8.0,
+              "text": " It's a gray jetta and a white Subaru Forrester.",
+              "avg_logprob": -0.3352926511849676,
+              "no_speech_prob": 0.03544735535979271,
+              "compression_ratio": 1.2049180327868851
+            },
+            {
+              "start": 8.0,
+              "end": 10.0,
+              "text": " They're in the parking lot next to Zoopas.",
+              "avg_logprob": -0.3352926511849676,
+              "no_speech_prob": 0.03544735535979271,
+              "compression_ratio": 1.2049180327868851
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J54, I'll take that. 5J54, in and out, no injuries. It's a gray jetta and a white Subaru Forster. They're in the parking lot next to Zoopas.",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 49,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J54, I'll take that.",
+              "avg_logprob": -0.39339305758476256,
+              "no_speech_prob": 0.06274260580539703,
+              "compression_ratio": 1.184873949579832
+            },
+            {
+              "start": 2.0,
+              "end": 11.0,
+              "text": " 5J54, in and out, no injuries. It's a gray jetta and a white Subaru Forster. They're in the parking lot next to Zoopas.",
+              "avg_logprob": -0.39339305758476256,
+              "no_speech_prob": 0.06274260580539703,
+              "compression_ratio": 1.184873949579832
+            }
+          ]
+        },
+        "context": {
+          "text": "5J54, in and out, no injuries, it's a greyjetta and a white Subaru Forrester, they're in the parking lot next to Zoopas.",
+          "prompt": "5J35 copy, PD accident.",
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 39,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " 5J54, in and out, no injuries, it's a greyjetta and a white Subaru Forrester, they're in the parking lot next to Zoopas.",
+              "avg_logprob": -0.3841562122106552,
+              "no_speech_prob": 0.009708292782306671,
+              "compression_ratio": 1.1214953271028036
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797459491.m4a": {
+      "index": 780,
+      "epoch": 1797459491,
+      "sha256": "39528c14812babea5486875349672ce3445a0e032109d00f5ea6c6410831c6a9",
+      "passes": {
+        "original": {
+          "text": "Looks like they just called back. They no longer want an officer. They requested counsel.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Looks like they just called back. They no longer want an officer. They requested counsel.",
+              "avg_logprob": -0.2975591307594663,
+              "no_speech_prob": 0.010074647143483162,
+              "compression_ratio": 1.072289156626506
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It looks like they just called back. They no longer want an officer. They requested cancel.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.08,
+              "text": " It looks like they just called back.",
+              "avg_logprob": -0.35048557015565723,
+              "no_speech_prob": 0.003922442905604839,
+              "compression_ratio": 1.1097560975609757
+            },
+            {
+              "start": 2.08,
+              "end": 3.7600000000000002,
+              "text": " They no longer want an officer.",
+              "avg_logprob": -0.35048557015565723,
+              "no_speech_prob": 0.003922442905604839,
+              "compression_ratio": 1.1097560975609757
+            },
+            {
+              "start": 3.7600000000000002,
+              "end": 5.64,
+              "text": " They requested cancel.",
+              "avg_logprob": -0.35048557015565723,
+              "no_speech_prob": 0.003922442905604839,
+              "compression_ratio": 1.1097560975609757
+            }
+          ]
+        },
+        "context": {
+          "text": "Looks like they just called back. They no longer want an officer. They requested counsel.",
+          "prompt": "5J35 copy, PD accident. 5J54, I'll take that one. 5J54, in and out, no injuries. It's a gray jetta and a white Subaru Forrester. They're in the parking lot next to Zoopas.",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Looks like they just called back. They no longer want an officer. They requested counsel.",
+              "avg_logprob": -0.2676355271112351,
+              "no_speech_prob": 0.0075398762710392475,
+              "compression_ratio": 1.072289156626506
+            }
+          ]
+        }
+      }
+    }
+  }
+}
