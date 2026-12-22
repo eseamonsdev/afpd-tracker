@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1797714239.m4a": {
+      "index": 631,
+      "epoch": 1797714239,
+      "sha256": "1a2dcf47cd359c29dd6d29cfd3baf21021fc3608bd53a6124d954360fb17c534",
+      "passes": {
+        "original": {
+          "text": "The patient is in the bathroom having a hard time breathing, 57-year-old female conscious breathing.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7,
+              "text": " The patient is in the bathroom having a hard time breathing,",
+              "avg_logprob": -0.24642560344475967,
+              "no_speech_prob": 0.0037133870646357536,
+              "compression_ratio": 1.1494252873563218
+            },
+            {
+              "start": 2.7,
+              "end": 4.94,
+              "text": " 57-year-old female conscious breathing.",
+              "avg_logprob": -0.24642560344475967,
+              "no_speech_prob": 0.0037133870646357536,
+              "compression_ratio": 1.1494252873563218
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The patient is in the bathroom having a hard time breathing, 57-year-old female conscious breathing.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7,
+              "text": " The patient is in the bathroom having a hard time breathing,",
+              "avg_logprob": -0.2554851369215892,
+              "no_speech_prob": 0.004021641798317432,
+              "compression_ratio": 1.1494252873563218
+            },
+            {
+              "start": 2.7,
+              "end": 4.94,
+              "text": " 57-year-old female conscious breathing.",
+              "avg_logprob": -0.2554851369215892,
+              "no_speech_prob": 0.004021641798317432,
+              "compression_ratio": 1.1494252873563218
+            }
+          ]
+        },
+        "context": {
+          "text": "The patient is in the bathroom having a hard time breathing. 57-year-old female conscious breathing.",
+          "prompt": "10-4. 7J32 central copy medical assist. 23, go ahead.",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " The patient is in the bathroom having a hard time breathing. 57-year-old female conscious breathing.",
+              "avg_logprob": -0.20658743381500244,
+              "no_speech_prob": 0.012095038779079914,
+              "compression_ratio": 1.1627906976744187
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797714256.m4a": {
+      "index": 632,
+      "epoch": 1797714256,
+      "sha256": "7c0a5edf53f2a5c1f6cd5aea531489b29276a530f9089ac4359bbbeab189c4f2",
+      "passes": {
+        "original": {
+          "text": "7j23 and copy",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7j23 and copy",
+              "avg_logprob": -0.517644576728344,
+              "no_speech_prob": 0.06356120854616165,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G23, I copy.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G23, I copy.",
+              "avg_logprob": -0.7270655393600464,
+              "no_speech_prob": 0.020488770678639412,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "7J23 in copy.",
+          "prompt": "7J32 central copy medical assist. 23, go ahead. The patient is in the bathroom having a hard time breathing, 57-year-old female conscious breathing.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J23 in copy.",
+              "avg_logprob": -0.462793509165446,
+              "no_speech_prob": 0.006298879161477089,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797714307.m4a": {
+      "index": 633,
+      "epoch": 1797714307,
+      "sha256": "31f3a50a2bb7dfcac67bfe1df624f1b8fcdca2945983fc8aaceb419f8b2fddc2",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -1.0487358768781025,
+              "no_speech_prob": 0.1371796429157257,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Come",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Come",
+              "avg_logprob": -0.6021376848220825,
+              "no_speech_prob": 0.05513681843876839,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you",
+          "prompt": "7j23 and copy",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.64,
+              "text": " Thank you",
+              "avg_logprob": -1.1322959899902343,
+              "no_speech_prob": 0.13502612709999084,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797714338.m4a": {
+      "index": 634,
+      "epoch": 1797714338,
+      "sha256": "68c0b8a014163b131240874101807dfec1ff5d2e79965e6f7b809750aa0767ab",
+      "passes": {
+        "original": {
+          "text": "Happy?",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy?",
+              "avg_logprob": -0.6018174648284912,
+              "no_speech_prob": 0.02492522820830345,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy?",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy?",
+              "avg_logprob": -0.6462781429290771,
+              "no_speech_prob": 0.017918478697538376,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy?",
+          "prompt": "Thank you.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Happy?",
+              "avg_logprob": -0.41243901252746584,
+              "no_speech_prob": 0.030505122616887093,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797714346.m4a": {
+      "index": 635,
+      "epoch": 1797714346,
+      "sha256": "395a0f77241576b6dca21d908cdc6d9511f6549595e5c20c013e49dafad531fe",
+      "passes": {
+        "original": {
+          "text": "7-8-23-10-8",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7-8-23-10-8",
+              "avg_logprob": -0.6177321126063665,
+              "no_speech_prob": 0.038965854793787,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J2310A",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J2310A",
+              "avg_logprob": -0.8616584166884422,
+              "no_speech_prob": 0.03524046018719673,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "7-8-23-10-8",
+          "prompt": "Thank you. Happy?",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7-8-23-10-8",
+              "avg_logprob": -0.6763604333003362,
+              "no_speech_prob": 0.06387563794851303,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797714348.m4a": {
+      "index": 636,
+      "epoch": 1797714348,
+      "sha256": "4ea32dccb947da51b0ca4dc44668a3f080ed7bd10b5f1cb9a5a897f0c45dde89",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6289116382598877,
+              "no_speech_prob": 0.023221855983138084,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " copy",
+              "avg_logprob": -0.7384253740310669,
+              "no_speech_prob": 0.07181549072265625,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Thank you. Happy? 7-8-23-10-8",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6240565299987793,
+              "no_speech_prob": 0.06036563217639923,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797714356.m4a": {
+      "index": 637,
+      "epoch": 1797714356,
+      "sha256": "fc8ca91692ee591b3d4adcf89d1b0bb95b49d6682a689a74d7d1db44d2cc8a38",
+      "passes": {
+        "original": {
+          "text": "7-J 23rd discount for American Cleral.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " 7-J 23rd discount for American Cleral.",
+              "avg_logprob": -0.7859628583703723,
+              "no_speech_prob": 0.10080771148204803,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7-j 23rd discount for Mac and Cleral.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " 7-j 23rd discount for Mac and Cleral.",
+              "avg_logprob": -0.9968432426452637,
+              "no_speech_prob": 0.07133965194225311,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "context": {
+          "text": "7-8-23, discount for American Cleral.",
+          "prompt": "Happy? 7-8-23-10-8 Copy.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " 7-8-23, discount for American Cleral.",
+              "avg_logprob": -0.6784313599268595,
+              "no_speech_prob": 0.010403694584965706,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797714368.m4a": {
+      "index": 638,
+      "epoch": 1797714368,
+      "sha256": "cafcc313e590782c44309afae94502dcd900da401d3022bbf723fb4dad8d33ca",
+      "passes": {
+        "original": {
+          "text": "7j89 units go for it.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " 7j89 units go for it.",
+              "avg_logprob": -0.6659108942205255,
+              "no_speech_prob": 0.030470354482531548,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7-89 units go for it.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7-89 units go for it.",
+              "avg_logprob": -0.8175396377390082,
+              "no_speech_prob": 0.01822604425251484,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "7-J 89 units, go for it.",
+          "prompt": "7-8-23-10-8 Copy. 7-J 23rd discount for American Cleral.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.4,
+              "text": " 7-J 89 units, go for it.",
+              "avg_logprob": -0.47972791011516863,
+              "no_speech_prob": 0.009190279990434647,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797714371.m4a": {
+      "index": 639,
+      "epoch": 1797714371,
+      "sha256": "848b99207fab82783a97983f9c3923dd29df529e79b066252a8d77a298082f3d",
+      "passes": {
+        "original": {
+          "text": "Bye-bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.7297123329980033,
+              "no_speech_prob": 0.016368430107831955,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye-bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.6467398064477103,
+              "no_speech_prob": 0.01158617902547121,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Go for it.",
+          "prompt": "Copy. 7-J 23rd discount for American Cleral. 7j89 units go for it.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.5525752135685512,
+              "no_speech_prob": 0.013111479580402374,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797714372.m4a": {
+      "index": 640,
+      "epoch": 1797714372,
+      "sha256": "5bcce093469948aafdc0c38f3ae55a14ea643f2cfc724a5e5e596d501b871d32",
+      "passes": {
+        "original": {
+          "text": "Time for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Time for",
+              "avg_logprob": -0.27341556549072266,
+              "no_speech_prob": 0.024062559008598328,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Time for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Time for",
+              "avg_logprob": -0.6149978160858154,
+              "no_speech_prob": 0.024024441838264465,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Time for it.",
+          "prompt": "7-J 23rd discount for American Cleral. 7j89 units go for it. Bye-bye.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for it.",
+              "avg_logprob": -0.503128205026899,
+              "no_speech_prob": 0.05092304199934006,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    }
+  }
+}
