@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1797641939.m4a": {
+      "index": 831,
+      "epoch": 1797641939,
+      "sha256": "b4377c22e9e123d4764e192994addf60584bbe6e709e540d1d6138643ae00c1b",
+      "passes": {
+        "original": {
+          "text": "He's now in the operating parking lot. He'll be in a white dog truck.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.5,
+              "text": " He's now in the operating parking lot. He'll be in a white dog truck.",
+              "avg_logprob": -0.38938536530449275,
+              "no_speech_prob": 0.006632239557802677,
+              "compression_ratio": 0.9857142857142858
+            }
+          ]
+        },
+        "filtered": {
+          "text": "He's now in the operating parking lot. He'll be in a white dog truck.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " He's now in the operating parking lot.",
+              "avg_logprob": -0.4895955946134484,
+              "no_speech_prob": 0.008029433898627758,
+              "compression_ratio": 0.9857142857142858
+            },
+            {
+              "start": 2.0,
+              "end": 4.0,
+              "text": " He'll be in a white dog truck.",
+              "avg_logprob": -0.4895955946134484,
+              "no_speech_prob": 0.008029433898627758,
+              "compression_ratio": 0.9857142857142858
+            }
+          ]
+        },
+        "context": {
+          "text": "He's now in the operating parking lot. He'll be in a white dog truck.",
+          "prompt": "I guess it's a two door for the criminal mission. Concurrent on Main Street and State in 5J. Repeat biting someone through a rock through the back window in his vehicle.",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.5,
+              "text": " He's now in the operating parking lot. He'll be in a white dog truck.",
+              "avg_logprob": -0.3241252331506638,
+              "no_speech_prob": 0.024500347673892975,
+              "compression_ratio": 0.9857142857142858
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797641967.m4a": {
+      "index": 832,
+      "epoch": 1797641967,
+      "sha256": "2a60eb6c12dd00a21d750785f0a2bea0416714a5a4ed0d25c5051b32ff1821f1",
+      "passes": {
+        "original": {
+          "text": "5J21 on duty",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J21 on duty",
+              "avg_logprob": -0.40089908614754677,
+              "no_speech_prob": 0.040080346167087555,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J21 on duty",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J21 on duty",
+              "avg_logprob": -0.5409662052989006,
+              "no_speech_prob": 0.018981004133820534,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "5J21 on duty.",
+          "prompt": "Concurrent on Main Street and State in 5J. Repeat biting someone through a rock through the back window in his vehicle. He's now in the operating parking lot. He'll be in a white dog truck.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J21 on duty.",
+              "avg_logprob": -0.31431561046176487,
+              "no_speech_prob": 0.011309180408716202,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797641970.m4a": {
+      "index": 833,
+      "epoch": 1797641970,
+      "sha256": "3ab1b8b5575cdc21797f054305ac6a949305e5f6ed72d00f043a1aae007caa5e",
+      "passes": {
+        "original": {
+          "text": "Bye, Day 21.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye, Day 21.",
+              "avg_logprob": -0.6120916232466698,
+              "no_speech_prob": 0.010506208054721355,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye, Day 21.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye, Day 21.",
+              "avg_logprob": -0.5531718730926514,
+              "no_speech_prob": 0.017584670335054398,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "5J21",
+          "prompt": "Repeat biting someone through a rock through the back window in his vehicle. He's now in the operating parking lot. He'll be in a white dog truck. 5J21 on duty",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5J21",
+              "avg_logprob": -0.2228000263373057,
+              "no_speech_prob": 0.04928932711482048,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797642076.m4a": {
+      "index": 834,
+      "epoch": 1797642076,
+      "sha256": "c54a8f9905915235a2f80088124cb1fa857620d31eaf920c6bdf743b31d41afa",
+      "passes": {
+        "original": {
+          "text": "10-14-J and its funds en route for the 10-51.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 10-14-J and its funds en route for the 10-51.",
+              "avg_logprob": -0.7979671766883448,
+              "no_speech_prob": 0.06344110518693924,
+              "compression_ratio": 0.8490566037735849
+            }
+          ]
+        },
+        "filtered": {
+          "text": "10-14, JN and Sun's en route for the 10-51.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.5,
+              "text": " 10-14, JN and Sun's en route for the 10-51.",
+              "avg_logprob": -0.8165142327547074,
+              "no_speech_prob": 0.026804307475686073,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "context": {
+          "text": "10-14-J and its funds en route for the 10-51.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 10-14-J and its funds en route for the 10-51.",
+              "avg_logprob": -0.7979671766883448,
+              "no_speech_prob": 0.06344110518693924,
+              "compression_ratio": 0.8490566037735849
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797642081.m4a": {
+      "index": 835,
+      "epoch": 1797642081,
+      "sha256": "0575ee5d7646c1dceaef4890d860f961ffde07d34a6ae01f607b11085eb9c5a2",
+      "passes": {
+        "original": {
+          "text": "Here it is.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Here it is.",
+              "avg_logprob": -1.0805416447775704,
+              "no_speech_prob": 0.47147834300994873,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8814557393391927,
+              "no_speech_prob": 0.4601204991340637,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "10-11-J.",
+          "prompt": "10-14-J and its funds en route for the 10-51.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-11-J.",
+              "avg_logprob": -1.046004295349121,
+              "no_speech_prob": 0.4052883982658386,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797642151.m4a": {
+      "index": 836,
+      "epoch": 1797642151,
+      "sha256": "7dac250b2b9e9c96bca5f8f71c791ddcc72131d1af73a95737e50cddfb566307",
+      "passes": {
+        "original": {
+          "text": "5J21 Motors, this is",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J21 Motors, this is",
+              "avg_logprob": -0.6003468811511994,
+              "no_speech_prob": 0.027699174359440804,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J21 Motors, this is...",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " 5J21 Motors, this is...",
+              "avg_logprob": -0.6234705448150635,
+              "no_speech_prob": 0.026824068278074265,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "5J21 Motors, this is",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J21 Motors, this is",
+              "avg_logprob": -0.6003468811511994,
+              "no_speech_prob": 0.027699174359440804,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797642155.m4a": {
+      "index": 837,
+      "epoch": 1797642155,
+      "sha256": "4e36a43fa6f86e0c6eeb06a9f07bd86022f13d12f67ff89ca04b9307493b0598",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.4805748661359151,
+              "no_speech_prob": 0.03443916141986847,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.4813737670580546,
+              "no_speech_prob": 0.029153117910027504,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "5J21 Motors, this is",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.7998279730478922,
+              "no_speech_prob": 0.0804331973195076,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797642158.m4a": {
+      "index": 838,
+      "epoch": 1797642158,
+      "sha256": "c25d868de527b9b36cfaaa73957a5437107b9c6836d9ed08a8e1fb8814ce6c51",
+      "passes": {
+        "original": {
+          "text": "West Main Street in Maine, right in front of Mitsubishi Motors, RP's black Honda CR-V broke down in the left turn lane, hazards are on.",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " West Main Street in Maine, right in front of Mitsubishi Motors, RP's black Honda CR-V broke down in the left turn lane, hazards are on.",
+              "avg_logprob": -0.4101624456611839,
+              "no_speech_prob": 0.039308417588472366,
+              "compression_ratio": 1.173913043478261
+            }
+          ]
+        },
+        "filtered": {
+          "text": "West 8th Street in Maine, right in front of Mitsubishi Motors, R.P.'s black Honda CR-V broke down in the left turn lane, hathers are on.",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 44,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.38,
+              "text": " West 8th Street in Maine, right in front of Mitsubishi Motors, R.P.'s black Honda CR-V",
+              "avg_logprob": -0.4662280718485514,
+              "no_speech_prob": 0.060182299464941025,
+              "compression_ratio": 1.1623931623931625
+            },
+            {
+              "start": 6.38,
+              "end": 8.5,
+              "text": " broke down in the left turn lane, hathers are on.",
+              "avg_logprob": -0.4662280718485514,
+              "no_speech_prob": 0.060182299464941025,
+              "compression_ratio": 1.1623931623931625
+            }
+          ]
+        },
+        "context": {
+          "text": "West Main Street in Maine, right in front of Mitsubishi Motors, R.P.'s black Honda CR-V broke down in the left turn lane, hazards are on.",
+          "prompt": "5J21 Motors, this is Go ahead.",
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 39,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " West Main Street in Maine, right in front of Mitsubishi Motors, R.P.'s black Honda CR-V broke down in the left turn lane, hazards are on.",
+              "avg_logprob": -0.3591205604374409,
+              "no_speech_prob": 0.06835073232650757,
+              "compression_ratio": 1.170940170940171
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797642171.m4a": {
+      "index": 839,
+      "epoch": 1797642171,
+      "sha256": "c3ba6ded3d76e06d1a2a899a26fce15a65060d8c63c395a53711662475b6fca0",
+      "passes": {
+        "original": {
+          "text": "I do 52 right",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I do 52 right",
+              "avg_logprob": -0.919109548841204,
+              "no_speech_prob": 0.04275737330317497,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Project 52 right",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Project 52 right",
+              "avg_logprob": -0.9547751148541769,
+              "no_speech_prob": 0.034013740718364716,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "5J52",
+          "prompt": "5J21 Motors, this is Go ahead. West Main Street in Maine, right in front of Mitsubishi Motors, RP's black Honda CR-V broke down in the left turn lane, hazards are on.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 26.98,
+              "text": " 5J52",
+              "avg_logprob": -0.8906154831250509,
+              "no_speech_prob": 0.04916214197874069,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797642173.m4a": {
+      "index": 840,
+      "epoch": 1797642173,
+      "sha256": "773411b23130d70b07faa7686a2c32038c107ef9aaffc6d981ddc74b3b6c7fe7",
+      "passes": {
+        "original": {
+          "text": "copyright",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copyright",
+              "avg_logprob": -0.47091610729694366,
+              "no_speech_prob": 0.037918571382761,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copyright",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copyright",
+              "avg_logprob": -0.7423912435770035,
+              "no_speech_prob": 0.019399091601371765,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "copyright.",
+          "prompt": "Go ahead. West Main Street in Maine, right in front of Mitsubishi Motors, RP's black Honda CR-V broke down in the left turn lane, hazards are on. I do 52 right",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.68,
+              "text": " copyright.",
+              "avg_logprob": -0.6230212211608886,
+              "no_speech_prob": 0.07238960266113281,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    }
+  }
+}
