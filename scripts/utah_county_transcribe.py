@@ -137,8 +137,99 @@ def select_requested_days(s3, days, request):
     return selected
 
 
+
+def reconcile_saved_passes(s3, root, request):
+    """Reconcile the frozen request into separate R2 records; preserve raw ASR."""
+    from reconcile_utah_county_snapshot import conservative_text, concerns
+    plan, _ = archive.read_json(s3, root+'/plan.json')
+    _, signature = config()
+    if not plan or plan['bucket'] != archive.BUCKET or plan['settings_sha256'] != signature:
+        raise ValueError('Missing or incompatible frozen transcription plan')
+    if plan['total_calls'] != request['target_calls']:
+        raise ValueError('Frozen plan count differs from reconciliation request')
+    pairs = sorted({(j['date'], j['talkgroup']) for j in plan['jobs']})
+    if set(pairs) != {(d, g) for d in request['dates'] for g in request['talkgroups']}:
+        raise ValueError('Frozen plan scope differs from reconciliation request')
+    pending = []
+    seen = set()
+    methods = {}
+    review = 0
+    for day, group in pairs:
+        prefix = archive.identity(day, group)[2]
+        data, _ = archive.read_json(s3, f'{root}/inputs/{group}/{day}.json')
+        if not data or (data['date'], data['talkgroup'], data['system']) != (day, group, 'dcfems'):
+            raise ValueError('Frozen input identity mismatch')
+        calls = []
+        for raw in sorted(data['calls'], key=lambda v: (v['epoch'], v['id'])):
+            call = normalize_call(raw, day, group)
+            if call['id'] in seen:
+                raise ValueError('Duplicate reconciliation call')
+            seen.add(call['id'])
+            key = result_key(data, call, signature)
+            record, _ = archive.read_json(s3, key)
+            validate_result(record, call, signature)
+            if not record or set(record.get('passes', {})) != KINDS:
+                raise ValueError('Missing transcription pass for '+call['id'])
+            aid = record['audio']
+            if (aid.get('call_id'), aid.get('epoch'), aid.get('bucket'), aid.get('key'), aid.get('verified')) != (
+                    call['id'], call['epoch'], archive.BUCKET, prefix+'/'+call['original_filename'], True):
+                raise ValueError('Reconciliation audio identity mismatch')
+            if (not re.fullmatch(r'[0-9a-f]{64}', aid.get('sha256', ''))
+                    or not isinstance(aid.get('size_bytes'), int) or aid['size_bytes'] <= 0
+                    or aid['sha256'] != call.get('sha256') or aid['size_bytes'] != call.get('size_bytes')):
+                raise ValueError('Reconciliation audio digest or size mismatch')
+            text, method = conservative_text(record['passes'])
+            flags = concerns(record)
+            if flags and '[' not in text:
+                text = '['+text.rstrip('.')+'?]'
+            needs_review = bool(flags or '[' in text)
+            review += needs_review
+            methods[method] = methods.get(method, 0)+1
+            calls.append(dict(id=call['id'], epoch=call['epoch'],
+                timestamp_mountain=call['timestamp_mountain'],
+                original_filename=call['original_filename'], radio_ids=call['radio_ids'],
+                transcript=text, original_transcript=text, reconciled=True,
+                reconciliation_method=method, confidence_flags=flags, needs_review=needs_review,
+                validated=False, human_validated=False, audio_listening_verified=False,
+                settings_sha256=signature, audio=aid, source_passes=record['passes'],
+                source_checkpoint={'bucket':archive.BUCKET, 'key':key}))
+        output = dict(schema_version=1, system='dcfems', talkgroup=group, date=day,
+            timezone='America/Denver', count=len(calls), coverage='frozen-request-calls',
+            coverage_note='Covers the frozen request; does not establish complete radio reception.',
+            method='Conservative automated comparison of three ASR passes. Disagreements are bracketed; no audio listening or human verification.',
+            reconciled=True, human_validated=False, source_request=root,
+            settings_sha256=signature, calls=calls)
+        pending.append((prefix+'/reconciled/'+signature+'/calls.json', output))
+    if len(seen) != plan['total_calls']:
+        raise ValueError('Reconciliation input count differs from frozen plan')
+    outputs = []
+    for key, output in pending:
+        save(s3, key, output)
+        stored, _ = archive.read_json(s3, key)
+        if stored != output:
+            raise ValueError('Reconciliation output failed read-back verification')
+        outputs.append({'key':key, 'count':output['count'],
+                        'sha256':hashlib.sha256(json.dumps(output,sort_keys=True).encode()).hexdigest()})
+    result = dict(reconciled_calls=len(seen), target_calls=plan['total_calls'],
+        needs_audio_review=review, human_verified=0, methods=methods,
+        bucket=archive.BUCKET, outputs=outputs, raw_passes_preserved=True,
+        verified_by_readback=True, completed_at=datetime.now(timezone.utc).isoformat())
+    save(s3, root+'/reconciliation-status.json', result)
+    print('County reconciliation: '+json.dumps(result), flush=True)
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+            f.write('Reconciled '+str(len(seen))+' calls; '+str(review)+' flagged for audio review. All results saved and read back in R2.\n')
+    return result
+
+
 def prepare(s3, root):
     request = json.loads(REQUEST.read_text())
+    if request.get('action') == 'reconcile':
+        result = reconcile_saved_passes(s3, root, request)
+        if os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+                f.write('matrix={"include":[]}\nhas_work=false\n')
+        return result
     if not request.get('saved_audio_only'):
         check_source_access(s3)
     existing, _ = archive.read_json(s3, root+'/plan.json')
@@ -429,6 +520,12 @@ def worker(s3, root, part, model_dir):
 
 
 def report(s3, root):
+    if json.loads(REQUEST.read_text()).get('action') == 'reconcile':
+        result, _ = archive.read_json(s3, root+'/reconciliation-status.json')
+        if not result or not result.get('verified_by_readback'):
+            raise ValueError('Missing verified reconciliation report')
+        print('County reconciliation: '+json.dumps(result), flush=True)
+        return result
     plan,_=archive.read_json(s3,root+'/plan.json');rows=[]
     for job in plan['jobs']:
         state,_=archive.read_json(s3,f"{root}/shards/{job['part']:03d}.json")
