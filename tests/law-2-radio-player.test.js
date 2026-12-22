@@ -206,7 +206,7 @@ test("query dates outside the enabled index cannot load an unlisted day", async 
 });
 
 test("Law 2 uses the same dated names, strength labels and SVG evidence controls as 6001", async () => {
-  for (const [status, label] of [['confirmed', 'Confirmed this day'], ['strong', 'Strong association'], ['single-day', 'Single-day association']]) {
+  for (const [status, label] of [['confirmed', 'Confirmed for this date'], ['strong', 'Strong association'], ['single-day', 'Single-day association']]) {
     const associations = { schema_version: 3, associations: status === 'strong' ? { '14590026': [{ name: 'Test Officer', status, evidence_days: 4 }] } : {}, days: { '2026-09-12': {
       '14590026': { name: 'Test Officer', status, evidence_days: 2, evidence_dates: ['2026-09-11', '2026-09-12'] }
     } } };
@@ -243,7 +243,7 @@ test("904 IDs show Dispatch without person associations in rows, labels and curr
   const row = f.get("clips").children[0], ids = row.children[1];
   assert.match(ids.textContent, /9040011 · Dispatch/);
   assert.match(ids.textContent, /9040007 · Dispatch/);
-  assert.match(ids.textContent, /14590400 · Field Officer · Confirmed this day/);
+  assert.match(ids.textContent, /14590400 · Field Officer · Confirmed for this date/);
   assert.equal(ids.children[1].children.length, 2, "dispatch has only its numeric ID and role label");
   assert.equal(ids.children[3].children.length, 2);
   assert.doesNotMatch(ids.textContent, /Must not appear/);
@@ -263,7 +263,7 @@ test("Law 2 AFPD fallback follows 6001 membership while Dispatch and dated names
   } } }, false, ['9040011', '14590026', '14590027', 'bad', 0]);
   const ids = f.get('clips').children[0].children[1];
   assert.match(ids.textContent, /9040011 · Dispatch/);
-  assert.match(ids.textContent, /14590026 · Test Officer · Confirmed this day/);
+  assert.match(ids.textContent, /14590026 · Test Officer · Confirmed for this date/);
   assert.match(ids.textContent, /14590027 · AFPD/);
   assert.equal(ids.children[5].children.length, 2, 'AFPD has just the number and fallback label');
   assert.equal(ids.children[7].textContent, '14590028', 'unknown IDs remain numeric');
@@ -315,9 +315,9 @@ test("September 27 owner confirmation renders Garcia as confirmed on radio 14590
   const f = await playerFixture([
     { epoch: 1790535600, displayed_seconds: 2, original_filename: 'one.m4a', radio_ids: [14590111] }
   ], undefined, '2026-09-27', '', false, associations, false, [], {});
-  assert.match(f.get('clips').children[0].children[1].textContent, /14590111 · Diego O. Garcia · Confirmed this day/);
+  assert.match(f.get('clips').children[0].children[1].textContent, /14590111 · Diego O. Garcia · Confirmed for this date/);
   f.select(0); await f.settle();
-  assert.match(f.get('current-radio-ids').textContent, /Diego O. Garcia · Confirmed this day/);
+  assert.match(f.get('current-radio-ids').textContent, /Diego O. Garcia · Confirmed for this date/);
 });
 
 

@@ -603,10 +603,10 @@ test("confirmed names follow the date in rows, accessible labels and the player"
   const row = i => f.get("clips").children[i].children[0];
   const ids = f.get("clips").children[0].children[1];
   assert.equal(ids.children[1].children[1].textContent, " · Greg B. Mecham");
-  assert.equal(ids.children[1].children[2].textContent, " · Confirmed this day");
+  assert.equal(ids.children[1].children[2].textContent, " · Confirmed for this date");
   assert.equal(ids.children[1].children[0].tag, "strong");
   assert.match(row(0).getAttribute("aria-label"), /Greg B. Mecham/);
-  assert.match(row(1).getAttribute("aria-label"), /14590098 · Greg B. Mecham · Confirmed this day, 14590026/);
+  assert.match(row(1).getAttribute("aria-label"), /14590098 · Greg B. Mecham · Confirmed for this date, 14590026/);
   f.select(0);
   assert.equal(f.get("current-radio-ids").textContent, ids.textContent);
   f.get("day").value = "2026-09-10";
@@ -730,7 +730,7 @@ test("904 IDs show Dispatch without person associations in rows, labels and curr
   const row = f.get("clips").children[0], ids = row.children[1];
   assert.match(ids.textContent, /9040011 · Dispatch/);
   assert.match(ids.textContent, /9040007 · Dispatch/);
-  assert.match(ids.textContent, /14590400 · Field Officer · Confirmed this day/);
+  assert.match(ids.textContent, /14590400 · Field Officer · Confirmed for this date/);
   assert.equal(ids.children[1].children.length, 2, "dispatch has only its numeric ID and role label");
   assert.equal(ids.children[3].children.length, 2);
   assert.doesNotMatch(ids.textContent, /Must not appear/);
@@ -806,7 +806,7 @@ test("a one-day possible label shows its evidence date and yields to the confirm
   f.get("day").value = "2026-09-10";
   f.get("day").emit("change");
   await f.settle();
-  assert.match(f.get("clips").children[0].textContent, /One Day Officer · Confirmed this day/);
+  assert.match(f.get("clips").children[0].textContent, /One Day Officer · Confirmed for this date/);
 });
 
 test("pair confirmation carries to an unreviewed date without labeling its clips confirmed", async () => {
@@ -818,13 +818,13 @@ test("pair confirmation carries to an unreviewed date without labeling its clips
   } });
   const text=f.get("clips").children[0].textContent;
   assert.match(text,/Jaclyn G\. Strong · Personally confirmed association/);
-  assert.doesNotMatch(text,/Confirmed this day|CSV-only candidate/);
+  assert.doesNotMatch(text,/Confirmed for this date|CSV-only candidate/);
 });
 
 test("a confirmed day overrides another officer's strong association and a historical hold, then returns to the usual identity", async () => {
   const associations={schema_version:4,withheld_dates:{'2026-09-11':['14590104']},days:{'2026-09-11':{'14590104':[{officer_id:'two',name:'Confirmed Officer',status:'confirmed'}]}},associations:{'14590104':[{officer_id:'one',name:'Usual Officer',status:'strong',evidence_days:8},{officer_id:'three',name:'Possible Officer',status:'possible',evidence_days:2}]}};
   const f=await playerFixture([{epoch:1789100000,displayed_seconds:5,original_filename:'known.m4a',radio_ids:['14590104']}],undefined,'2026-09-11','',true,associations);
-  assert.match(f.get('clips').children[0].textContent,/Confirmed Officer · Confirmed this day/);
+  assert.match(f.get('clips').children[0].textContent,/Confirmed Officer · Confirmed for this date/);
   assert.doesNotMatch(f.get('clips').children[0].textContent,/Usual Officer|Possible Officer/);
   f.get('day').value='2026-09-10';f.get('day').emit('change');await f.settle();
   assert.match(f.get('clips').children[0].textContent,/Usual Officer · Strong association/);
@@ -893,7 +893,7 @@ test("date exclusions show the compiled fallback or just the radio ID, while cli
   assert.match(first.textContent, /14590067 · Override Officer · Confirmed for this clip/);
   assert.match(second.textContent, /14590104 · Fallback Officer · Possible association/);
   assert.match(second.textContent, /14590221,/);
-  assert.match(second.textContent, /14590067 · Usual Officer · Confirmed this day/);
+  assert.match(second.textContent, /14590067 · Usual Officer · Confirmed for this date/);
   const images = node => node.children.flatMap(child => child.tag === "img" ? [child] : images(child));
   assert.deepEqual(images(first).map(image => image.src), [
     "/officer-photos/thumbnails/usual-thumbnail.webp",
@@ -959,7 +959,7 @@ test("clip confirmation takes priority on a shared date and both popups show the
     assert.equal(popup.children[3].href, `/police-radio-resources/#shared-radio-${date}-${shared}`);
     button.click();
     assert.equal(popup.hidden, true);
-    assert.match(row.textContent, /14590043 · Test Officer · Confirmed this day/);
+    assert.match(row.textContent, /14590043 · Test Officer · Confirmed for this date/);
     assert.match(row.children[0].getAttribute("aria-label"), confirmed
       ? /14590343 · First Officer · Confirmed for this clip, 14590043/
       : /14590343 · First Officer · Second Officer · Shared Use, 14590043/);

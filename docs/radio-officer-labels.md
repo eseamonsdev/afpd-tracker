@@ -56,7 +56,7 @@ General strength counts distinct dates with explicitly accepted evidence:
 
 - **Possible association:** two or three accepted dates, or one confirmed date when there is no reviewed evidence or general confirmation for a different officer on that radio.
 - **Strong association:** four or more accepted dates.
-- **Confirmed this day:** owner confirmation for the selected date.
+- **Confirmed for this date:** owner confirmation for the selected date.
 - A single day of supporting evidence needs a dated confirmation to qualify for the general label. Unreviewed and rejected candidates do not block it.
 
 The player displays a single confidence tier for each radio ID. With no dated exclusion, accepted strong associations take priority over possible alternatives. Otherwise two accepted possible associations can coexist. Unreviewed additions cannot change an established strength, introduce another name, or replace a confirmed instance. `display_policy.accepted_general_pairs` retains the accepted general mappings: even newly accepted evidence for a competing general pair cannot replace those mappings until that pair is explicitly accepted too. Non-conflicting new pairs remain eligible after individual evidence review. Dated owner confirmations are independent of this general-pair guard.

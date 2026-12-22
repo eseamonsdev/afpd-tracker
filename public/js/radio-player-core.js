@@ -28,7 +28,7 @@ function createIdentity(getDate) {
     if (activeInformation && !activeInformation.contains(event.target)) closeInformation?.();
   });
   const associationLabels = {
-    confirmed: "Confirmed this day",
+    confirmed: "Confirmed for this date",
     "confirmed-clip": "Confirmed for this clip",
     "confirmed-association": "Personally confirmed association",
     observed: "Association this day",
