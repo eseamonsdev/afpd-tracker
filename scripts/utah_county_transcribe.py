@@ -149,6 +149,11 @@ def prepare(s3, root):
         selection = None
         if request.get('call_selection_key'):
             selection, keys = read_call_selection(s3, request)
+        elif request.get('dates') and request.get('talkgroups'):
+            # Explicit day/group requests use canonical manifests only. Broad
+            # investigation snapshots can contain unrelated or mixed groups.
+            keys = [archive.identity(day, group)[2]+'/calls.json'
+                    for day in request['dates'] for group in request['talkgroups']]
         else:
             keys = []
             for prefix in ('dcfems/', 'investigations/'):
