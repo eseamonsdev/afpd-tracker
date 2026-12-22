@@ -112,6 +112,10 @@ def select_requested_days(s3, days, request):
     excluded = set(request.get('exclude_talkgroups', []))
     selected = []
     for data in days:
+        if request.get('dates') and data['date'] not in request['dates']:
+            continue
+        if request.get('talkgroups') and data['talkgroup'] not in request['talkgroups']:
+            continue
         if (start and data['date'] < start) or data['talkgroup'] in excluded:
             continue
         if request.get('saved_audio_only'):
@@ -173,6 +177,8 @@ def prepare(s3, root):
         days = select_requested_days(s3, merge_documents(documents), request)
         if selection is not None:
             validate_call_selection(days, selection)
+        if request.get('target_calls') is not None and sum(d['count'] for d in days) != request['target_calls']:
+            raise ValueError('Selected call count differs from explicit request; no workers started')
         cfg, signature = config()
         jobs = split_jobs(days)
         for data in days:
