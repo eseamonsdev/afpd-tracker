@@ -96,12 +96,13 @@ def merge_documents(documents):
     return list(days.values())
 
 
-def split_jobs(days, size=200):
+def split_jobs(days, size=200, one_per_day=False):
     jobs = []
     for data in sorted(days, key=lambda d:(d['date'], d['talkgroup'])):
-        for start in range(0, len(data['calls']), size):
+        step = max(1, len(data['calls'])) if one_per_day else size
+        for start in range(0, len(data['calls']), step):
             jobs.append({'part': len(jobs), 'date': data['date'], 'talkgroup': data['talkgroup'],
-                         'start': start, 'end': min(start+size, len(data['calls']))})
+                         'start': start, 'end': min(start+step, len(data['calls']))})
     if len(jobs) > 256:
         raise ValueError('Request exceeds GitHub matrix limit; split request explicitly')
     return jobs
@@ -276,7 +277,7 @@ def prepare(s3, root):
         if request.get('target_calls') is not None and sum(d['count'] for d in days) != request['target_calls']:
             raise ValueError('Selected call count differs from explicit request; no workers started')
         cfg, signature = config()
-        jobs = split_jobs(days)
+        jobs = split_jobs(days, one_per_day=request.get('one_runner_per_day') is True)
         for data in days:
             save(s3, f"{root}/inputs/{data['talkgroup']}/{data['date']}.json", data)
         plan = {'schema_version': 1, 'bucket': archive.BUCKET, 'settings': cfg,
