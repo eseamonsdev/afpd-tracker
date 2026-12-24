@@ -1,0 +1,45 @@
+name: Isolated Law 2 WAV versus M4A comparison
+run-name: December 24 Law 2 / 80 paired clips / three passes
+'on':
+  push:
+    branches: [experiment/law2-wav-m4a-dec24]
+    paths: [.github/workflows/law2-wav-m4a-experiment.yml, scripts/law2_wav_m4a_experiment.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: law2-wav-m4a-dec24-v1
+  cancel-in-progress: false
+jobs:
+  paired-comparison:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+      UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+      UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r scripts/requirements-radio.txt 'boto3>=1.40,<2'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/county-radio-models
+          key: county-whisper-${{ runner.os }}-${{ hashFiles('scripts/radio-transcription-settings.json') }}
+      - name: Run isolated paired three-pass experiment
+        run: python -u scripts/law2_wav_m4a_experiment.py --part ${{ matrix.part }}
