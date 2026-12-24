@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1797974929.m4a": {
+      "index": 751,
+      "epoch": 1797974929,
+      "sha256": "6b93063917d571700c4a389e26097fe4bb48ec942391219e34cb0816c49bcfa7",
+      "passes": {
+        "original": {
+          "text": "It's a Red GMC Denali. It's going to be local. November Echo Papa Alpha Whiskey.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " It's a Red GMC Denali. It's going to be local. November Echo Papa Alpha Whiskey.",
+              "avg_logprob": -0.4628768334021935,
+              "no_speech_prob": 0.04233577102422714,
+              "compression_ratio": 0.9411764705882353
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Red GMC Denali. It's going to be local November Echo Papa Alpha Liski.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Red GMC Denali. It's going to be local November Echo Papa Alpha Liski.",
+              "avg_logprob": -0.49538083180137304,
+              "no_speech_prob": 0.04510505497455597,
+              "compression_ratio": 0.9090909090909091
+            }
+          ]
+        },
+        "context": {
+          "text": "It's a red GMC Denali. It's going to be local. November Echo, Papa, Alpha, Whiskey.",
+          "prompt": "35, I can tell you. 35 copy, North County and State. I'll say Northbound. Our case is advising. They passed the truck, and they pulled out again as they were passing. RPs no longer falling, lasting northbound on North County two minutes ago.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " It's a red GMC Denali. It's going to be local. November Echo, Papa, Alpha, Whiskey.",
+              "avg_logprob": -0.400402936442145,
+              "no_speech_prob": 0.027086196467280388,
+              "compression_ratio": 0.9540229885057471
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797974957.m4a": {
+      "index": 752,
+      "epoch": 1797974957,
+      "sha256": "b204fef9f8cf60d105b2c0fed8a9abfd1965c4b8bf0be0da1c987915fc18da83",
+      "passes": {
+        "original": {
+          "text": "5G-42ing ramp.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G-42ing ramp.",
+              "avg_logprob": -0.9057922840118409,
+              "no_speech_prob": 0.037911076098680496,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G, 42nd rep.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G, 42nd rep.",
+              "avg_logprob": -0.8554766714572907,
+              "no_speech_prob": 0.03885911777615547,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "5G-42 in route.",
+          "prompt": "35 copy, North County and State. I'll say Northbound. Our case is advising. They passed the truck, and they pulled out again as they were passing. RPs no longer falling, lasting northbound on North County two minutes ago. It's a Red GMC Denali. It's going to be local. November Echo Papa Alpha Whiskey.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.44,
+              "text": " 5G-42 in route.",
+              "avg_logprob": -0.8103387951850891,
+              "no_speech_prob": 0.03327544778585434,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797974960.m4a": {
+      "index": 753,
+      "epoch": 1797974960,
+      "sha256": "2c0997cd5f5ca1b43da496a668c43c07c839fc9d4377c2ee0c8a9fdf031aedbf",
+      "passes": {
+        "original": {
+          "text": "Bye, J-42.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye, J-42.",
+              "avg_logprob": -0.9642001258002387,
+              "no_speech_prob": 0.033945582807064056,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5-5-5-5-5-5-5-5-5-",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.28,
+              "text": " 5-5-5-5-5-5-5-5-5-",
+              "avg_logprob": -0.44517484605312346,
+              "no_speech_prob": 0.05399877578020096,
+              "compression_ratio": 1.5
+            }
+          ]
+        },
+        "context": {
+          "text": "5G-42.",
+          "prompt": "They passed the truck, and they pulled out again as they were passing. RPs no longer falling, lasting northbound on North County two minutes ago. It's a Red GMC Denali. It's going to be local. November Echo Papa Alpha Whiskey. 5G-42ing ramp.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5G-42.",
+              "avg_logprob": -0.3209689147770405,
+              "no_speech_prob": 0.03697024658322334,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797974963.m4a": {
+      "index": 754,
+      "epoch": 1797974963,
+      "sha256": "fda98631a8d30907ef69f4740c94f4b469912ec95b3140088bd113fe0fc52f7a",
+      "passes": {
+        "original": {
+          "text": "5J35, open route to the register address.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J35, open route to the register address.",
+              "avg_logprob": -0.6337162980011531,
+              "no_speech_prob": 0.029194854199886322,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Project 35, open route to the registered address.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Project 35, open route to the registered address.",
+              "avg_logprob": -0.6011242499718299,
+              "no_speech_prob": 0.015410812571644783,
+              "compression_ratio": 0.8596491228070176
+            }
+          ]
+        },
+        "context": {
+          "text": "5G-35, open route to the register address.",
+          "prompt": "It's a Red GMC Denali. It's going to be local. November Echo Papa Alpha Whiskey. 5G-42ing ramp. Bye, J-42.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5G-35, open route to the register address.",
+              "avg_logprob": -0.4813579797744751,
+              "no_speech_prob": 0.007033559028059244,
+              "compression_ratio": 0.84
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797974967.m4a": {
+      "index": 755,
+      "epoch": 1797974967,
+      "sha256": "2ca4a53b9ec7468c8de5dd1b4a644ef69616ff8b701da29c1d9504e95c6acfff",
+      "passes": {
+        "original": {
+          "text": "I copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy.",
+              "avg_logprob": -0.5455077191193899,
+              "no_speech_prob": 0.033801961690187454,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.5596702297528585,
+              "no_speech_prob": 0.03630823269486427,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy.",
+          "prompt": "5G-42ing ramp. Bye, J-42. 5J35, open route to the register address.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.5246366063753763,
+              "no_speech_prob": 0.07559303939342499,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797975057.m4a": {
+      "index": 756,
+      "epoch": 1797975057,
+      "sha256": "dc895ab5171d39a7618898a73a000b932835a101ac8ea47b347bc5acbcd2397f",
+      "passes": {
+        "original": {
+          "text": "5J54, copy, harassment.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J54, copy, harassment.",
+              "avg_logprob": -0.5114610628648237,
+              "no_speech_prob": 0.007094604894518852,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J54, copy, harassment.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J54, copy, harassment.",
+              "avg_logprob": -0.5672678080472079,
+              "no_speech_prob": 0.015040343627333641,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "5J54, copy, harassment.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J54, copy, harassment.",
+              "avg_logprob": -0.5114610628648237,
+              "no_speech_prob": 0.007094604894518852,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797975068.m4a": {
+      "index": 757,
+      "epoch": 1797975068,
+      "sha256": "83d8a3fe5951ef3be25bc464f691d05d6de4b83f66c833bbf627a8b8a8b0824d",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7019462684790293,
+              "no_speech_prob": 0.026865890249609947,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.5112406611442566,
+              "no_speech_prob": 0.03337029367685318,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy.",
+          "prompt": "5J54, copy, harassment.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.72,
+              "text": " I copy.",
+              "avg_logprob": -0.7350823283195496,
+              "no_speech_prob": 0.053367938846349716,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797975073.m4a": {
+      "index": 758,
+      "epoch": 1797975073,
+      "sha256": "a92fb0d31959bc07464676a0d53fc0bcc929202c9e354881bf2256658c47f62f",
+      "passes": {
+        "original": {
+          "text": "7-0-29, clear stop.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7-0-29, clear stop.",
+              "avg_logprob": -0.7283456971247991,
+              "no_speech_prob": 0.028182487934827805,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7-8-29, clear stop.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " 7-8-29, clear stop.",
+              "avg_logprob": -0.624262124300003,
+              "no_speech_prob": 0.0315566323697567,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "7J29, clear stop.",
+          "prompt": "5J54, copy, harassment. Thank you.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " 7J29, clear stop.",
+              "avg_logprob": -0.38085887432098386,
+              "no_speech_prob": 0.04419168829917908,
+              "compression_ratio": 0.68
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797975076.m4a": {
+      "index": 759,
+      "epoch": 1797975076,
+      "sha256": "03ba489232733ef1f65896d3403593b1368a59fdfac4fd68396268264b77fcd9",
+      "passes": {
+        "original": {
+          "text": "7J29 coming.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J29 coming.",
+              "avg_logprob": -0.5465095564723015,
+              "no_speech_prob": 0.08705146610736847,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J29 coming.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.4000000000000001,
+              "text": " 7J29 coming.",
+              "avg_logprob": -0.5812582448124886,
+              "no_speech_prob": 0.03973950818181038,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "7-0-29, coming.",
+          "prompt": "5J54, copy, harassment. Thank you. 7-0-29, clear stop.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.5,
+              "text": " 7-0-29, coming.",
+              "avg_logprob": -0.422039194540544,
+              "no_speech_prob": 0.006140982266515493,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797975120.m4a": {
+      "index": 760,
+      "epoch": 1797975120,
+      "sha256": "3a43de58830f09dfaf760d9e34cfc71f593bfef880ba5d782d8f6ee3aff8b0cc",
+      "passes": {
+        "original": {
+          "text": "18G14 in the area.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18G14 in the area.",
+              "avg_logprob": -0.4445412218570709,
+              "no_speech_prob": 0.004054370801895857,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18G14 in the area.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18G14 in the area.",
+              "avg_logprob": -0.5353121101856232,
+              "no_speech_prob": 0.00556638790294528,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "18J14 in the area.",
+          "prompt": "Thank you. 7-0-29, clear stop. 7J29 coming.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J14 in the area.",
+              "avg_logprob": -0.4329576462507248,
+              "no_speech_prob": 0.017691725865006447,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    }
+  }
+}
