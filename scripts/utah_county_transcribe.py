@@ -14,7 +14,7 @@ import subprocess
 import tempfile
 import time
 import urllib.error
-from datetime import datetime, timezone
+from datetime import date, datetime, time as day_time, timedelta, timezone
 import utah_county_openmhz as archive
 from transcribe_afpd_radio import context_indices
 
@@ -44,18 +44,42 @@ def save(s3, key, data):
     return archive.write_json(s3, key, data, etag)
 
 
+def transcription_identity(day, group):
+    """A transcription snapshot may cover a partial/current day on any talkgroup."""
+    parsed = date.fromisoformat(day)
+    if str(parsed) != day or type(group) is not int or not 1 <= group <= 65535:
+        raise ValueError('Unsupported transcription date or talkgroup')
+    start = datetime.combine(parsed, day_time(), archive.ZONE)
+    end = datetime.combine(parsed+timedelta(days=1), day_time(), archive.ZONE)
+    if start > datetime.now(timezone.utc):
+        raise ValueError('Future transcription date')
+    return start, end, f'dcfems/{group}/{day}'
+
+
 def normalize_call(call, day, group):
     c = copy.deepcopy(call)
     stamp = c.get('timestamp_utc') or c.get('time')
     dt = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
-    start, end, _ = archive.identity(day, group)
+    start, end, prefix = transcription_identity(day, group)
     if dt.tzinfo is None or not start <= dt < end:
         raise ValueError('Call outside requested Mountain day')
     epoch = int(dt.timestamp())
     if c.get('talkgroup', c.get('talkgroupNum', group)) != group:
         raise ValueError('Call talkgroup mismatch')
     url = c.get('media_url', c.get('url'))
-    name = archive.source_url(url, group, epoch)
+    if isinstance(url, str) and url.startswith('r2://'):
+        name = c.get('original_filename', '')
+        storage = c.get('audio_storage', {})
+        key = prefix+'/'+name
+        if (not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:m4a|wav|mp3|flac|ogg|opus)', name)
+                or url != 'r2://'+archive.BUCKET+'/'+key
+                or (storage.get('bucket'), storage.get('key'), storage.get('verified')) != (archive.BUCKET, key, True)
+                or storage.get('sha256') != c.get('sha256') or storage.get('size_bytes') != c.get('size_bytes')
+                or not re.fullmatch(r'[0-9a-f]{64}', c.get('sha256', ''))
+                or not isinstance(c.get('size_bytes'), int) or c['size_bytes'] <= 0):
+            raise ValueError('Invalid saved R2 audio identity')
+    else:
+        name = archive.source_url(url, group, epoch)
     cid = c.get('id', c.get('_id'))
     if not isinstance(cid, str) or not re.fullmatch(r'[A-Za-z0-9_-]+', cid):
         raise ValueError('Invalid source call identifier')
@@ -75,7 +99,7 @@ def merge_documents(documents):
         day, group = data['date'], data['talkgroup']
         if data.get('system') != 'dcfems':
             raise ValueError('Unexpected source system')
-        archive.identity(day, group)
+        transcription_identity(day, group)
         entry = days.setdefault((day, group), {'date': day, 'talkgroup': group,
             'system': 'dcfems', 'sources': [], 'coverage': 'incomplete', 'calls': {}})
         entry['sources'].append(key)
@@ -122,7 +146,7 @@ def select_requested_days(s3, days, request):
         if request.get('saved_audio_only'):
             calls = []
             for call in data['calls']:
-                prefix = archive.identity(data['date'], data['talkgroup'])[2]
+                prefix = transcription_identity(data['date'], data['talkgroup'])[2]
                 saved, _ = archive.read_json(s3, prefix+'/audio-metadata/'+call['id']+'.json')
                 storage = call.get('audio_storage', {})
                 if saved and saved.get('verified') is True:
@@ -164,7 +188,7 @@ def reconcile_saved_passes(s3, root, request):
     methods = {}
     review = 0
     for day, group in pairs:
-        prefix = archive.identity(day, group)[2]
+        prefix = transcription_identity(day, group)[2]
         data, _ = archive.read_json(s3, f'{root}/inputs/{group}/{day}.json')
         if not data or (data['date'], data['talkgroup'], data['system']) != (day, group, 'dcfems'):
             raise ValueError('Frozen input identity mismatch')
@@ -252,7 +276,7 @@ def prepare(s3, root):
         elif request.get('dates') and request.get('talkgroups'):
             # Explicit day/group requests use canonical manifests only. Broad
             # investigation snapshots can contain unrelated or mixed groups.
-            keys = [archive.identity(day, group)[2]+'/calls.json'
+            keys = [transcription_identity(day, group)[2]+'/calls.json'
                     for day in request['dates'] for group in request['talkgroups']]
         else:
             keys = []
@@ -312,7 +336,7 @@ def read_call_selection(s3, request):
         raise ValueError('Matching-only request requires an explicit zero-context queue')
     selected = {}
     for job in queue['jobs']:
-        archive.identity(job['date'], job['talkgroup'])
+        transcription_identity(job['date'], job['talkgroup'])
         for cid, epoch, seconds in job['calls']:
             if cid in selected:
                 raise ValueError('Duplicate selected call ID')
@@ -375,9 +399,7 @@ def cooldown(s3, seconds):
 
 
 def audio(s3, call, day, group, folder):
-    request = json.loads(REQUEST.read_text())
-    # Pi snapshots are validated/frozen by prepare and can cover a partial day.
-    prefix = f'dcfems/{group}/{day}' if request.get('source') == 'raspberry-pi' else archive.identity(day, group)[2]
+    prefix = transcription_identity(day, group)[2]
     key = prefix+'/'+call['original_filename']
     metadata_key = prefix+'/audio-metadata/'+call['id']+'.json'
     saved, _ = archive.read_json(s3, metadata_key)
@@ -544,8 +566,8 @@ def report(s3, root):
     # This final reporting job holds the county archive/index lock.
     # Update existing canonical manifests only; partial source days stay partial.
     for day,group in sorted({(j['date'],j['talkgroup']) for j in plan['jobs']}):
-        if json.loads(REQUEST.read_text()).get('source') == 'raspberry-pi':
-            continue  # The verified Pi manifests are already canonical; retain their partial coverage.
+        if json.loads(REQUEST.read_text()).get('canonical_audio_verified') is True:
+            continue  # A verified frozen manifest requires no canonical audio/index rewrite.
         key=f'dcfems/{group}/{day}/calls.json';data,etag=archive.read_json(s3,key)
         if data is None:continue
         changed=False
@@ -556,7 +578,9 @@ def report(s3, root):
                     audio_storage={'provider':'r2','bucket':archive.BUCKET,'key':aid['key'],'sha256':aid['sha256'],'size_bytes':aid['size_bytes'],'verified':True})
                 changed=True
         if changed:
-            archive.write_json(s3,key,data,etag);archive.update_index(s3,data)
+            archive.write_json(s3,key,data,etag)
+            if day < datetime.now(archive.ZONE).date().isoformat() and all(k in data for k in ('agency','talkgroup_name')):
+                archive.update_index(s3,data)
     result={'total_calls':plan['total_calls'],'three_pass_clips':sum(r['completed'] for r in rows),
             'shards':rows,'reconciled':False,'audio_bucket':archive.BUCKET,'results_bucket':archive.BUCKET}
     save(s3,root+'/status.json',result)

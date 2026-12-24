@@ -15,7 +15,16 @@ KINDS = ('original', 'filtered', 'context')
 
 
 def digest(data):
-    return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(',', ':'),
+    # JSON transports may round-trip 1.0 as 1; that does not change the manifest.
+    def normalize(value):
+        if isinstance(value, dict):
+            return {k: normalize(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [normalize(v) for v in value]
+        if isinstance(value, float) and value.is_integer():
+            return int(value)
+        return value
+    return hashlib.sha256(json.dumps(normalize(data), sort_keys=True, separators=(',', ':'),
                                     allow_nan=False).encode()).hexdigest()
 
 

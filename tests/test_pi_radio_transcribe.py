@@ -8,7 +8,7 @@ import types
 import unittest
 from unittest.mock import patch
 import wave
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 import pi_radio_transcribe as pi
@@ -37,6 +37,34 @@ class PiR2(FakeR2):
 
 
 class PiTranscriptionTests(unittest.TestCase):
+    def test_manifest_hash_survives_integral_float_json_round_trip(self):
+        self.assertEqual(pi.digest({'duration': 1.0, 'nested': [2.0, 2.25]}),
+                         pi.digest({'duration': 1, 'nested': [2, 2.25]}))
+
+    def test_current_partial_day_saved_audio_is_accepted_generically(self):
+        now = datetime.now(timezone.utc).replace(microsecond=0)
+        day = now.astimezone(pi.archive.ZONE).date().isoformat()
+        start, end, base = pi.shared.transcription_identity(day, 2261)
+        self.assertLessEqual(start, now)
+        self.assertGreater(end, now)
+        call = dict(id='saved-test', epoch=int(now.timestamp()), timestamp_utc=now.isoformat(),
+            original_filename='receiver-test.m4a', displayed_seconds=1.0, sha256='1'*64,
+            size_bytes=10, media_url='r2://'+pi.archive.BUCKET+'/'+base+'/receiver-test.m4a',
+            audio_storage=dict(bucket=pi.archive.BUCKET, key=base+'/receiver-test.m4a',
+                               verified=True, sha256='1'*64, size_bytes=10))
+        doc = dict(system='dcfems', date=day, talkgroup=2261, coverage='partial', calls=[call])
+        days = pi.shared.merge_documents([('snapshot', doc)])
+        self.assertEqual(days[0]['count'], 1)
+        self.assertNotEqual(days[0]['coverage'], 'complete')
+        call['audio_storage']['verified'] = False
+        with self.assertRaisesRegex(ValueError, 'Invalid saved R2'):
+            pi.shared.normalize_call(call, day, 2261)
+
+    def test_future_transcription_date_still_rejected(self):
+        tomorrow = (datetime.now(pi.archive.ZONE).date()+timedelta(days=1)).isoformat()
+        with self.assertRaisesRegex(ValueError, 'Future'):
+            pi.shared.transcription_identity(tomorrow, 2261)
+
     def fixture(self, groups=(2261, 2923)):
         s3 = PiR2()
         buffer = io.BytesIO()
