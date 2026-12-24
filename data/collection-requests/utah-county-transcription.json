@@ -1,23 +1,35 @@
 {
-  "id": "tg6027-citizen-review-dec11-22-2026-12-23",
-  "scope": "Generate the existing original, filtered and context transcription passes for all saved TG 6027 audio on December 11–22 so ChatGPT can perform the requested citizen-perspective review. Save privately to utah-county-radio. Review remains direct and separate; do not automatically reconcile or publish.",
+  "id": "pi-m4a-dec24-2026-three-pass-v1",
+  "source": "raspberry-pi",
+  "scope": "Transcribe all 474 uploaded Raspberry Pi M4A recordings from both supplied archives, using the existing original, filtered, and context passes. One worker per talkgroup. Preserve all raw source files, including WAVs, for analysis. Keep transcripts in R2 without reconciliation or publication.",
   "dates": [
-    "2026-12-11",
-    "2026-12-12",
-    "2026-12-13",
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-16",
-    "2026-12-17",
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-20",
-    "2026-12-21",
-    "2026-12-22"
+    "2026-12-24"
   ],
   "talkgroups": [
-    6027
+    2261,
+    2876,
+    2923,
+    5922,
+    5935,
+    63485
   ],
+  "expected_counts": {
+    "2261": 11,
+    "2876": 61,
+    "2923": 55,
+    "5922": 80,
+    "5935": 13,
+    "63485": 254
+  },
+  "manifest_sha256": {
+    "2261": "180c525afc1f2f44e48a0a734d72a2f2340f8f4bfa8a19684e96145544c7cff2",
+    "2876": "033bd89d674ffdbedf1c06333ee3878e11b4fc0a2ca533b095d9d503b02ab170",
+    "2923": "25a333f0c3c8c0b6e078c2e74129e8e6d56836af76fa1ff1da67493475196ff5",
+    "5922": "119fe6b7ba4644482c1cb2f95ab93f1755fb507ecd26f08758bc3e8254d6ee3c",
+    "5935": "3c5a80f8fbe9cf1afd4b94ebfa7ab19dd25a7c5abe2ad4e70e30df884e23b00e",
+    "63485": "3970f0991426a297e8da28fdda95317d10f18f394136fe99fd5196a9b8b92ed8"
+  },
+  "target_calls": 474,
   "saved_audio_only": true,
   "one_runner_per_day": true,
   "passes": [
@@ -26,7 +38,8 @@
     "context"
   ],
   "results_bucket": "utah-county-radio",
-  "maximum_parallel_jobs": 20,
+  "maximum_parallel_jobs": 6,
   "action": "transcribe",
-  "revision": 1
+  "revision": 1,
+  "input_prefix": "transcription-runs/pi-m4a-dec24-2026-three-pass-v1/source-inputs"
 }

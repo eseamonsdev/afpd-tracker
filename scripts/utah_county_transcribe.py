@@ -375,7 +375,9 @@ def cooldown(s3, seconds):
 
 
 def audio(s3, call, day, group, folder):
-    prefix = archive.identity(day, group)[2]
+    request = json.loads(REQUEST.read_text())
+    # Pi snapshots are validated/frozen by prepare and can cover a partial day.
+    prefix = f'dcfems/{group}/{day}' if request.get('source') == 'raspberry-pi' else archive.identity(day, group)[2]
     key = prefix+'/'+call['original_filename']
     metadata_key = prefix+'/audio-metadata/'+call['id']+'.json'
     saved, _ = archive.read_json(s3, metadata_key)
@@ -542,6 +544,8 @@ def report(s3, root):
     # This final reporting job holds the county archive/index lock.
     # Update existing canonical manifests only; partial source days stay partial.
     for day,group in sorted({(j['date'],j['talkgroup']) for j in plan['jobs']}):
+        if json.loads(REQUEST.read_text()).get('source') == 'raspberry-pi':
+            continue  # The verified Pi manifests are already canonical; retain their partial coverage.
         key=f'dcfems/{group}/{day}/calls.json';data,etag=archive.read_json(s3,key)
         if data is None:continue
         changed=False
@@ -567,8 +571,12 @@ def main():
     request=json.loads(REQUEST.read_text());identifier=request['id']
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,79}',identifier):raise ValueError('Invalid request ID')
     root='transcription-runs/'+identifier;s3=archive.client();s3.head_bucket(Bucket=archive.BUCKET)
+    if request.get('source') == 'raspberry-pi' and args.mode == 'prepare':
+        from pi_radio_transcribe import prepare as prepare_pi
+        return prepare_pi(s3, root, request)
     if args.mode=='prepare':prepare(s3,root)
     elif args.mode=='worker':worker(s3,root,args.part,args.model_dir)
     else:report(s3,root)
 
 if __name__=='__main__':main()
+

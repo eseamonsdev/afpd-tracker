@@ -32,13 +32,16 @@ jobs:
           sparse-checkout: |
             /scripts/
             /tests/test_utah_county*.py
+            /tests/test_pi_radio_transcribe.py
             /data/collection-requests/
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python -m pip install 'boto3>=1.40,<2'
       - name: Verify bucket isolation, source identity and checkpoint safeguards
-        run: python -m unittest discover -s tests -p 'test_utah_county*.py'
+        run: |
+          python -m unittest discover -s tests -p 'test_utah_county*.py'
+          python -m unittest discover -s tests -p 'test_pi_radio_transcribe.py'
       - name: Freeze and deduplicate all saved county metadata in R2
         id: plan
         run: python -u scripts/utah_county_transcribe.py prepare
@@ -100,3 +103,4 @@ jobs:
       - run: python -m pip install 'boto3>=1.40,<2'
       - name: Save final progress and verified audio metadata in R2
         run: python -u scripts/utah_county_transcribe.py report
+
