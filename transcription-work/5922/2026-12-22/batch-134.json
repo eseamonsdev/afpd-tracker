@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1797996819.m4a": {
+      "index": 1331,
+      "epoch": 1797996819,
+      "sha256": "be871f4ffe231e9d5150dbdc0fffe6fca72f13107544a113140e741b438c8ad3",
+      "passes": {
+        "original": {
+          "text": "Affirm. State Street, Main Street. So I'm here.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Affirm. State Street, Main Street.",
+              "avg_logprob": -0.6788297201457777,
+              "no_speech_prob": 0.09715235233306885,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " So I'm here.",
+              "avg_logprob": -0.6788297201457777,
+              "no_speech_prob": 0.09715235233306885,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "State Street, Main Street. So I'm just...",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " State Street, Main Street.",
+              "avg_logprob": -0.7593156024813652,
+              "no_speech_prob": 0.02783564291894436,
+              "compression_ratio": 0.9534883720930233
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " So I'm just...",
+              "avg_logprob": -0.7593156024813652,
+              "no_speech_prob": 0.02783564291894436,
+              "compression_ratio": 0.9534883720930233
+            }
+          ]
+        },
+        "context": {
+          "text": "Affirm. State Street, Main Street. So I'm here.",
+          "prompt": "Copy. Main Street and State, 5, Victor 3, uniform Victor. Confirming main in state.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Affirm. State Street, Main Street. So I'm here.",
+              "avg_logprob": -0.4760069005629596,
+              "no_speech_prob": 0.0023347099777311087,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797996823.m4a": {
+      "index": 1332,
+      "epoch": 1797996823,
+      "sha256": "b7a36b92dc9a70ea28853629430696201d8f966b0763d1cac95e697ff13d918f",
+      "passes": {
+        "original": {
+          "text": "Time for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for it.",
+              "avg_logprob": -0.7649862425667899,
+              "no_speech_prob": 0.01738748885691166,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Stand for.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Stand for.",
+              "avg_logprob": -0.7802069187164307,
+              "no_speech_prob": 0.013801446184515953,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Stand for.",
+          "prompt": "Main Street and State, 5, Victor 3, uniform Victor. Confirming main in state. Affirm. State Street, Main Street. So I'm here.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Stand for.",
+              "avg_logprob": -0.6346781055132548,
+              "no_speech_prob": 0.003041365882381797,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797996857.m4a": {
+      "index": 1333,
+      "epoch": 1797996857,
+      "sha256": "3ed299c55735f7d476bc8320e8da4420bb2d0742de011a507c106fc8f0927bce",
+      "passes": {
+        "original": {
+          "text": "5J36, go ahead and sign the 9-1-1-7-8.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J36, go ahead and sign the 9-1-1-7-8.",
+              "avg_logprob": -0.42686015367507935,
+              "no_speech_prob": 0.049829497933387756,
+              "compression_ratio": 0.8636363636363636
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J36, go ahead and sign the night law. It's alternate.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J36, go ahead and sign the night law. It's alternate.",
+              "avg_logprob": -0.5150304342571058,
+              "no_speech_prob": 0.058362044394016266,
+              "compression_ratio": 0.8709677419354839
+            }
+          ]
+        },
+        "context": {
+          "text": "5J36, go ahead and sign the 9-1-1-7-8.",
+          "prompt": "Confirming main in state. Affirm. State Street, Main Street. So I'm here. Time for it.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.28,
+              "text": " 5J36, go ahead and sign the 9-1-1-7-8.",
+              "avg_logprob": -0.4476381621577523,
+              "no_speech_prob": 0.01354107353836298,
+              "compression_ratio": 0.8636363636363636
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797996862.m4a": {
+      "index": 1334,
+      "epoch": 1797996862,
+      "sha256": "8458a7c17b2d2fb2c8054c9725784545004f6b1753270b07896d2ec9e526f6f0",
+      "passes": {
+        "original": {
+          "text": "Time for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for it.",
+              "avg_logprob": -0.7383628402437482,
+              "no_speech_prob": 0.013357305899262428,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Time for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Time for",
+              "avg_logprob": -0.3022465705871582,
+              "no_speech_prob": 0.009085046127438545,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Time for it.",
+          "prompt": "Affirm. State Street, Main Street. So I'm here. Time for it. 5J36, go ahead and sign the 9-1-1-7-8.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for it.",
+              "avg_logprob": -0.31990418263844084,
+              "no_speech_prob": 0.019586127251386642,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797997022.m4a": {
+      "index": 1335,
+      "epoch": 1797997022,
+      "sha256": "e86896e848df7f28ee2337fc61ea641bfcccf82dc10fb527a3669c41f9bf538a",
+      "passes": {
+        "original": {
+          "text": "5J55, copy DB in progress.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J55, copy DB in progress.",
+              "avg_logprob": -0.4665992905696233,
+              "no_speech_prob": 0.013172184117138386,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J55, copy DB in progress.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J55, copy DB in progress.",
+              "avg_logprob": -0.38003190110127133,
+              "no_speech_prob": 0.018468540161848068,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "5J55, copy DB in progress.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J55, copy DB in progress.",
+              "avg_logprob": -0.4665992905696233,
+              "no_speech_prob": 0.013172184117138386,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797997026.m4a": {
+      "index": 1336,
+      "epoch": 1797997026,
+      "sha256": "100f8a0a73a2d7d2497807da8f6fbb8679a2a30378b88ef899ecfdc00704fb24",
+      "passes": {
+        "original": {
+          "text": "Good",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Good",
+              "avg_logprob": -0.49577245116233826,
+              "no_speech_prob": 0.04730664938688278,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Good",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Good",
+              "avg_logprob": -0.6775061935186386,
+              "no_speech_prob": 0.07452557235956192,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Good.",
+          "prompt": "5J55, copy DB in progress.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Good.",
+              "avg_logprob": -0.5915570259094238,
+              "no_speech_prob": 0.09682930260896683,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797997027.m4a": {
+      "index": 1337,
+      "epoch": 1797997027,
+      "sha256": "35a002d28ecb2d649942bcfeff987c7d89c4a0c42cec7ee8b1794adb355f54da",
+      "passes": {
+        "original": {
+          "text": "754 West Brown's Leaf Road.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7,
+              "text": " 754 West Brown's Leaf Road.",
+              "avg_logprob": -0.693288120356473,
+              "no_speech_prob": 0.011064757592976093,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "754 West Brown Sleeves Road",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " 754 West Brown Sleeves Road",
+              "avg_logprob": -0.7234973799098622,
+              "no_speech_prob": 0.012012804858386517,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "754 West Brown Sleeff Road",
+          "prompt": "5J55, copy DB in progress. Good",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.48,
+              "text": " 754 West Brown Sleeff Road",
+              "avg_logprob": -0.842351805080067,
+              "no_speech_prob": 0.04718250781297684,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797997031.m4a": {
+      "index": 1338,
+      "epoch": 1797997031,
+      "sha256": "8fc0670a36d9c049ea2dbf678139d6178694409d3fe28b0205e9b056f61f14ea",
+      "passes": {
+        "original": {
+          "text": "R.P. was on the phone with her friend, can hear arguing with her boyfriends on physical. There is a history of physical abuse. Time lapse is five minutes. Our friend is Aaliyah Hunt.",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 54,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.92,
+              "text": " R.P. was on the phone with her friend,",
+              "avg_logprob": -0.2224244569477282,
+              "no_speech_prob": 0.003602364333346486,
+              "compression_ratio": 1.3834586466165413
+            },
+            {
+              "start": 1.92,
+              "end": 4.6000000000000005,
+              "text": " can hear arguing with her boyfriends on physical.",
+              "avg_logprob": -0.2224244569477282,
+              "no_speech_prob": 0.003602364333346486,
+              "compression_ratio": 1.3834586466165413
+            },
+            {
+              "start": 4.6000000000000005,
+              "end": 6.76,
+              "text": " There is a history of physical abuse.",
+              "avg_logprob": -0.2224244569477282,
+              "no_speech_prob": 0.003602364333346486,
+              "compression_ratio": 1.3834586466165413
+            },
+            {
+              "start": 6.76,
+              "end": 8.48,
+              "text": " Time lapse is five minutes.",
+              "avg_logprob": -0.2224244569477282,
+              "no_speech_prob": 0.003602364333346486,
+              "compression_ratio": 1.3834586466165413
+            },
+            {
+              "start": 8.48,
+              "end": 10.200000000000001,
+              "text": " Our friend is Aaliyah Hunt.",
+              "avg_logprob": -0.5858450586145575,
+              "no_speech_prob": 0.0014357047621160746,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "If he was on the phone with her friend, you can hear arguing with her boyfriends on physical. There is a history of physical abuse. Time lapse is five minutes. If he's friend is a Leah Hunt.",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 52,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " If he was on the phone with her friend, you can hear arguing with her boyfriends on physical.",
+              "avg_logprob": -0.2955983877182007,
+              "no_speech_prob": 0.006861960515379906,
+              "compression_ratio": 1.4179104477611941
+            },
+            {
+              "start": 4.0,
+              "end": 6.0,
+              "text": " There is a history of physical abuse.",
+              "avg_logprob": -0.2955983877182007,
+              "no_speech_prob": 0.006861960515379906,
+              "compression_ratio": 1.4179104477611941
+            },
+            {
+              "start": 6.0,
+              "end": 8.0,
+              "text": " Time lapse is five minutes.",
+              "avg_logprob": -0.2955983877182007,
+              "no_speech_prob": 0.006861960515379906,
+              "compression_ratio": 1.4179104477611941
+            },
+            {
+              "start": 8.0,
+              "end": 10.0,
+              "text": " If he's friend is a Leah Hunt.",
+              "avg_logprob": -0.2955983877182007,
+              "no_speech_prob": 0.006861960515379906,
+              "compression_ratio": 1.4179104477611941
+            }
+          ]
+        },
+        "context": {
+          "text": "R.P. was on the phone with her friend, can hear arguing with her boyfriends on physical. There is a history of physical abuse. Time lapse is 5 minutes. R.P.'s friend is Aliyah Hunt.",
+          "prompt": "5J55, copy DB in progress. Good 754 West Brown's Leaf Road.",
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 51,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.5,
+              "text": " R.P. was on the phone with her friend, can hear arguing with her boyfriends on physical. There is a history of physical abuse.",
+              "avg_logprob": -0.23163044080138206,
+              "no_speech_prob": 0.012927955016493797,
+              "compression_ratio": 1.3609022556390977
+            },
+            {
+              "start": 6.5,
+              "end": 10.5,
+              "text": " Time lapse is 5 minutes. R.P.'s friend is Aliyah Hunt.",
+              "avg_logprob": -0.23163044080138206,
+              "no_speech_prob": 0.012927955016493797,
+              "compression_ratio": 1.3609022556390977
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797997042.m4a": {
+      "index": 1339,
+      "epoch": 1797997042,
+      "sha256": "934be1be578cd43727bba8d9ae57fd601edb0701bf1337f66827cba19f7959a2",
+      "passes": {
+        "original": {
+          "text": "There's a phone number for her, and I know it's still gathering.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.32,
+              "text": " There's a phone number for her, and I know it's still gathering.",
+              "avg_logprob": -0.3512759836096513,
+              "no_speech_prob": 0.01602022908627987,
+              "compression_ratio": 0.9411764705882353
+            }
+          ]
+        },
+        "filtered": {
+          "text": "There's a phone number for her, and I know it's still gathering.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.32,
+              "text": " There's a phone number for her, and I know it's still gathering.",
+              "avg_logprob": -0.4230455724816573,
+              "no_speech_prob": 0.01908748224377632,
+              "compression_ratio": 0.9411764705882353
+            }
+          ]
+        },
+        "context": {
+          "text": "714 of 02, there's a phone number for her and I know it's still gathering.",
+          "prompt": "Good 754 West Brown's Leaf Road. R.P. was on the phone with her friend, can hear arguing with her boyfriends on physical. There is a history of physical abuse. Time lapse is five minutes. Our friend is Aaliyah Hunt.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 714 of 02, there's a phone number for her and I know it's still gathering.",
+              "avg_logprob": -0.31754590635714325,
+              "no_speech_prob": 0.02028035931289196,
+              "compression_ratio": 0.9487179487179487
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1797997074.m4a": {
+      "index": 1340,
+      "epoch": 1797997074,
+      "sha256": "608ae36fb12b3d930d950344dc0437560c96c704f9209d19d89cc55b67b111f4",
+      "passes": {
+        "original": {
+          "text": "5J55, Leah advised RP that her boyfriend smashed her foot in the door. I think her toes are broken. She is aware that police have been called. Would you like us to have medical hold short?",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 47,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.16,
+              "text": " 5J55, Leah advised RP that her boyfriend smashed her foot in the door. I think her toes are broken.",
+              "avg_logprob": -0.19583356970300278,
+              "no_speech_prob": 0.013815518468618393,
+              "compression_ratio": 1.3146853146853146
+            },
+            {
+              "start": 6.16,
+              "end": 10.16,
+              "text": " She is aware that police have been called. Would you like us to have medical hold short?",
+              "avg_logprob": -0.19583356970300278,
+              "no_speech_prob": 0.013815518468618393,
+              "compression_ratio": 1.3146853146853146
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J55. Leah advised RP that her boyfriend smashed her foot in the door. I think her toes are broken. She is aware that police have been called. Would you like us to have medical hold short?",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 47,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.18,
+              "text": " 5J55. Leah advised RP that her boyfriend smashed her foot in the door. I think her toes are broken.",
+              "avg_logprob": -0.2255801089728872,
+              "no_speech_prob": 0.01331283524632454,
+              "compression_ratio": 1.323943661971831
+            },
+            {
+              "start": 6.18,
+              "end": 10.18,
+              "text": " She is aware that police have been called. Would you like us to have medical hold short?",
+              "avg_logprob": -0.2255801089728872,
+              "no_speech_prob": 0.01331283524632454,
+              "compression_ratio": 1.323943661971831
+            }
+          ]
+        },
+        "context": {
+          "text": "5J55. Leah advised R.P. that her boyfriend smashed her foot in the door. I think her toes are broken. She is aware that police have been called. Would you like us to have medical hold short?",
+          "prompt": "754 West Brown's Leaf Road. R.P. was on the phone with her friend, can hear arguing with her boyfriends on physical. There is a history of physical abuse. Time lapse is five minutes. Our friend is Aaliyah Hunt. There's a phone number for her, and I know it's still gathering.",
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 50,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.16,
+              "text": " 5J55. Leah advised R.P. that her boyfriend smashed her foot in the door. I think her toes are broken.",
+              "avg_logprob": -0.16982326028393765,
+              "no_speech_prob": 0.004046441521495581,
+              "compression_ratio": 1.3286713286713288
+            },
+            {
+              "start": 6.16,
+              "end": 10.16,
+              "text": " She is aware that police have been called. Would you like us to have medical hold short?",
+              "avg_logprob": -0.16982326028393765,
+              "no_speech_prob": 0.004046441521495581,
+              "compression_ratio": 1.3286713286713288
+            }
+          ]
+        }
+      }
+    }
+  }
+}
