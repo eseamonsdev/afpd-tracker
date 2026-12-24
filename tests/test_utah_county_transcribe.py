@@ -183,6 +183,31 @@ class CountyReconciliationTests(unittest.TestCase):
         request = {'target_calls':1, 'dates':[day], 'talkgroups':[group]}
         return s3,root,request,key
 
+    def test_reconciliation_selected_dates_excludes_other_frozen_days(self):
+        s3,root,request,key = self.reconciliation_fixture()
+        day = request['dates'][0]
+        extra = '2026-11-02'
+        request.update(dates=[day,extra], target_calls=2,
+                       reconcile_dates=[day], reconcile_target_calls=1)
+        plan,_ = county.archive.read_json(s3,root+'/plan.json')
+        plan['total_calls']=2
+        plan['jobs'].append({'date':extra,'talkgroup':request['talkgroups'][0]})
+        s3.objects[root+'/plan.json']=json.dumps(plan).encode()
+        result=county.reconcile_saved_passes(s3,root,request)
+        self.assertEqual(result['reconciled_calls'],1)
+        self.assertEqual(result['target_calls'],1)
+        self.assertEqual(len(result['outputs']),1)
+        self.assertIn(day,result['outputs'][0]['key'])
+
+    def test_reconciliation_selection_rejects_bad_scope_and_count_without_writes(self):
+        for selection,count in [([],1),(['2026-11-02'],1),(['2026-11-01'],2)]:
+            s3,root,request,key = self.reconciliation_fixture()
+            request.update(reconcile_dates=selection,reconcile_target_calls=count)
+            before=dict(s3.objects)
+            with self.assertRaises(ValueError):
+                county.reconcile_saved_passes(s3,root,request)
+            self.assertEqual(s3.objects,before)
+
     def test_reconciliation_preserves_raw_and_marks_numeric_disagreement(self):
         s3,root,request,key = self.reconciliation_fixture()
         before = s3.objects[key]

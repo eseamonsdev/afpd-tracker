@@ -151,6 +151,14 @@ def reconcile_saved_passes(s3, root, request):
     pairs = sorted({(j['date'], j['talkgroup']) for j in plan['jobs']})
     if set(pairs) != {(d, g) for d in request['dates'] for g in request['talkgroups']}:
         raise ValueError('Frozen plan scope differs from reconciliation request')
+    selected_dates = request.get('reconcile_dates')
+    if selected_dates is not None:
+        if not selected_dates or not set(selected_dates) <= set(request['dates']):
+            raise ValueError('Reconciliation selection is outside frozen scope')
+        pairs = [(d, g) for d, g in pairs if d in selected_dates]
+    expected_calls = request.get('reconcile_target_calls', plan['total_calls'])
+    if not isinstance(expected_calls, int) or expected_calls <= 0:
+        raise ValueError('Invalid reconciliation target count')
     pending = []
     seen = set()
     methods = {}
@@ -201,7 +209,7 @@ def reconcile_saved_passes(s3, root, request):
             reconciled=True, human_validated=False, source_request=root,
             settings_sha256=signature, calls=calls)
         pending.append((prefix+'/reconciled/'+signature+'/calls.json', output))
-    if len(seen) != plan['total_calls']:
+    if len(seen) != expected_calls:
         raise ValueError('Reconciliation input count differs from frozen plan')
     outputs = []
     for key, output in pending:
@@ -211,7 +219,7 @@ def reconcile_saved_passes(s3, root, request):
             raise ValueError('Reconciliation output failed read-back verification')
         outputs.append({'key':key, 'count':output['count'],
                         'sha256':hashlib.sha256(json.dumps(output,sort_keys=True).encode()).hexdigest()})
-    result = dict(reconciled_calls=len(seen), target_calls=plan['total_calls'],
+    result = dict(reconciled_calls=len(seen), target_calls=expected_calls,
         needs_audio_review=review, human_verified=0, methods=methods,
         bucket=archive.BUCKET, outputs=outputs, raw_passes_preserved=True,
         verified_by_readback=True, completed_at=datetime.now(timezone.utc).isoformat())
