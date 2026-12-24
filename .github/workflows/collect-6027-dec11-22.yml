@@ -1,0 +1,136 @@
+# User approved saving TG 6027 audio and metadata to existing utah-county-radio R2 bucket.
+name: Archive TG 6027 December 11–22
+run-name: TG 6027 / December 11–22 / metadata and audio
+'on':
+  push:
+    branches: [staging]
+    paths: ['.github/workflows/collect-6027-dec11-22.yml']
+  workflow_dispatch:
+
+# Archive output never enters Git or GitHub artifacts.
+permissions:
+  contents: read
+
+# Serialize updates to the new bucket's discovery index.
+concurrency:
+  group: utah-county-openmhz-archive
+  cancel-in-progress: false
+  queue: max
+
+env:
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  TALKGROUP: '6027'
+  SCOPE: single-talkgroup
+  WINDOW: full-day
+  START_HOUR: ''
+  END_HOUR: ''
+
+jobs:
+  collect:
+    name: Collect TG 6027 / ${{ matrix.day }}
+    env:
+      DATE: ${{ matrix.day }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        day: ["2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22"]
+    runs-on: [self-hosted, Linux, ARM64, openmhz]
+    timeout-minutes: 420
+    # Same Pi and Chromium as AFPD: share its lock, but none of its output paths.
+    concurrency:
+      group: openmhz-pi-collection
+      cancel-in-progress: false
+      queue: max
+    defaults:
+      run:
+        shell: bash
+        working-directory: utah-county-collector
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: utah-county-collector
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/utah_county_openmhz.py
+            /scripts/utah_county_unfiltered_inventory.py
+            /scripts/utah_county_collect.py
+            /scripts/openmhz-browser-test/
+            /tests/test_utah_county_openmhz.py
+            /tests/test_utah_county_unfiltered_inventory.py
+            /tests/test_utah_county_collect.py
+            /data/collection-requests/utah-county-unfiltered-dec9.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Use the Pi's installed Python
+        run: |
+          set -euo pipefail
+          python3 -c 'import sys; assert sys.version_info >= (3, 11), "Python 3.11+ required"'
+          python3 -m pip --version
+      - name: Install isolated collector dependencies
+        run: |
+          set -euo pipefail
+          npm ci --prefix scripts/openmhz-browser-test --no-audit --no-fund
+          python3 -m pip install --target "$RUNNER_TEMP/utah-county-python" 'boto3>=1.40,<2'
+          echo "PYTHONPATH=$RUNNER_TEMP/utah-county-python" >> "$GITHUB_ENV"
+      - name: Verify collection and archive behavior
+        run: |
+          npm test --prefix scripts/openmhz-browser-test
+          python3 -m unittest discover -s tests -p 'test_utah_county*.py'
+      - name: Collect and checkpoint requested talkgroups and hours
+        run: |
+          python3 -u scripts/utah_county_collect.py --mode metadata-only \
+            --date "$DATE" --scope "$SCOPE" --talkgroup "$TALKGROUP" \
+            --window "$WINDOW" --start-hour "$START_HOUR" --end-hour "$END_HOUR"
+      - name: Remove temporary browser results and Python dependencies
+        if: always()
+        run: rm -rf -- "$RUNNER_TEMP/utah-county-openmhz" "$RUNNER_TEMP/utah-county-python"
+
+  download:
+    name: Download TG 6027 / ${{ matrix.day }}
+    needs: collect
+    env:
+      DATE: ${{ matrix.day }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        day: ["2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    # Honor the existing source-download lock to avoid competing with AFPD requests.
+    concurrency:
+      group: openmhz-zip-import
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/utah_county_openmhz.py
+            /scripts/utah_county_unfiltered_inventory.py
+            /scripts/utah_county_collect.py
+            /data/collection-requests/utah-county-unfiltered-dec9.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install R2 client and audio validator
+        run: |
+          set -euo pipefail
+          python -m pip install 'boto3>=1.40,<2'
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get -o Acquire::Retries=0 -o Acquire::http::Timeout=30 update
+            sudo apt-get -o Acquire::Retries=0 -o Acquire::http::Timeout=30 install -y ffmpeg
+          fi
+      - name: Download, verify, and checkpoint audio and metadata in R2
+        run: |
+          python -u scripts/utah_county_collect.py --mode download-only \
+            --date "$DATE" --scope "$SCOPE" --talkgroup "$TALKGROUP" \
+            --window "$WINDOW" --start-hour "$START_HOUR" --end-hour "$END_HOUR" --pause-ms 1000
