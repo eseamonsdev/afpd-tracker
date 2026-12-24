@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1798007265.m4a": {
+      "index": 1501,
+      "epoch": 1798007265,
+      "sha256": "a3bbcb32e9f0b865c863cc2f9cde1ec2ab045cdec3582376373ea4b1d5f270a8",
+      "passes": {
+        "original": {
+          "text": "47 East 600 North for a 79 year old female. Conscious breathing, she has fallen unable to get up.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 47 East 600 North for a 79 year old female. Conscious breathing, she has fallen unable to get up.",
+              "avg_logprob": -0.31625264167785644,
+              "no_speech_prob": 0.02259288914501667,
+              "compression_ratio": 1.043010752688172
+            }
+          ]
+        },
+        "filtered": {
+          "text": "47 East, 600 North for a 79-year-old female, conscious breathing. She has fallen and he goes to get up.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.88,
+              "text": " 47 East, 600 North for a 79-year-old female, conscious breathing.",
+              "avg_logprob": -0.3682310674339533,
+              "no_speech_prob": 0.020330116152763367,
+              "compression_ratio": 1.0404040404040404
+            },
+            {
+              "start": 5.88,
+              "end": 7.16,
+              "text": " She has fallen and he goes to get up.",
+              "avg_logprob": -0.3682310674339533,
+              "no_speech_prob": 0.020330116152763367,
+              "compression_ratio": 1.0404040404040404
+            }
+          ]
+        },
+        "context": {
+          "text": "47 East 600 North for a 79-year-old female. Conscious breathing. She has fallen unable to get up.",
+          "prompt": "Okay, J-55 copy medical assist. Good.",
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 47 East 600 North for a 79-year-old female. Conscious breathing. She has fallen unable to get up.",
+              "avg_logprob": -0.21279217247609739,
+              "no_speech_prob": 0.046972546726465225,
+              "compression_ratio": 1.043010752688172
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1798007275.m4a": {
+      "index": 1502,
+      "epoch": 1798007275,
+      "sha256": "858b90f493b4e890551583bcc567ba1a01b203601835c983f75932a8b75c990c",
+      "passes": {
+        "original": {
+          "text": "Her door is locked and she is alone.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " Her door is locked and she is alone.",
+              "avg_logprob": -0.2851339454452197,
+              "no_speech_prob": 0.026964517310261726,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Her door is locked and she is alone.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " Her door is locked and she is alone.",
+              "avg_logprob": -0.2532895728945732,
+              "no_speech_prob": 0.009716910310089588,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "context": {
+          "text": "Her door is locked and she is alone.",
+          "prompt": "Okay, J-55 copy medical assist. Good. 47 East 600 North for a 79 year old female. Conscious breathing, she has fallen unable to get up.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " Her door is locked and she is alone.",
+              "avg_logprob": -0.2739601209759712,
+              "no_speech_prob": 0.0012799625983461738,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1798007281.m4a": {
+      "index": 1503,
+      "epoch": 1798007281,
+      "sha256": "9c58c85b90da4202f636100bc86875050ac8f4451b6e52ee0ad1e11657d2819b",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.9213337898254395,
+              "no_speech_prob": 0.024511221796274185,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7508099555969239,
+              "no_speech_prob": 0.016074327751994133,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Good. 47 East 600 North for a 79 year old female. Conscious breathing, she has fallen unable to get up. Her door is locked and she is alone.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5329189300537109,
+              "no_speech_prob": 0.012399143539369106,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1798007539.m4a": {
+      "index": 1504,
+      "epoch": 1798007539,
+      "sha256": "e9dcfc8a66fd78c47d9b7f8f4449643d7b6c4b339da4c8407d96ae4e21490465",
+      "passes": {
+        "original": {
+          "text": "5G48",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G48",
+              "avg_logprob": -0.49388935168584186,
+              "no_speech_prob": 0.10242363065481186,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I do for you",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I do for you",
+              "avg_logprob": -0.7315625463213239,
+              "no_speech_prob": 0.06469964236021042,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "5G48",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G48",
+              "avg_logprob": -0.49388935168584186,
+              "no_speech_prob": 0.10242363065481186,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1798007542.m4a": {
+      "index": 1505,
+      "epoch": 1798007542,
+      "sha256": "4ee8463696862354ce05290a71b163cc19358c2fda885d76f4d8a7c65eb99fbe",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5379720528920492,
+              "no_speech_prob": 0.013581866398453712,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5216758946577708,
+              "no_speech_prob": 0.011311876587569714,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead",
+          "prompt": "5G48",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead",
+              "avg_logprob": -0.35261833667755127,
+              "no_speech_prob": 0.08014868199825287,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1798007555.m4a": {
+      "index": 1506,
+      "epoch": 1798007555,
+      "sha256": "8f694d01d7496bd5d19137485113a8e3e4f7b8702d5dd88eebbdabf81c86e20b",
+      "passes": {
+        "original": {
+          "text": "am I",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " am I",
+              "avg_logprob": -0.7236723899841309,
+              "no_speech_prob": 0.05288415402173996,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "am I",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.08,
+              "text": " am I",
+              "avg_logprob": -0.7126074314117432,
+              "no_speech_prob": 0.038358502089977264,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Am I?",
+          "prompt": "5G48 Go ahead.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Am I?",
+              "avg_logprob": -0.7058387498060862,
+              "no_speech_prob": 0.039465222507715225,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1798007635.m4a": {
+      "index": 1507,
+      "epoch": 1798007635,
+      "sha256": "9118c2ad3627a886dd898c3d94bbd57eee570c378fda48e9512cabf03f717691",
+      "passes": {
+        "original": {
+          "text": "Updated address will be 49 North Kievan Boulevard against 49 North Kievan.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Updated address will be 49 North Kievan Boulevard against 49 North Kievan.",
+              "avg_logprob": -0.552649736404419,
+              "no_speech_prob": 0.04345907270908356,
+              "compression_ratio": 1.121212121212121
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Updated address will be 49 North Kievan Boulevard against 490 North Kievan.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Updated address will be 49 North Kievan Boulevard against 490 North Kievan.",
+              "avg_logprob": -0.5917295387813023,
+              "no_speech_prob": 0.019915524870157242,
+              "compression_ratio": 1.0869565217391304
+            }
+          ]
+        },
+        "context": {
+          "text": "Updated address will be 49 North Kievan Boulevard against 49 North Kievan.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Updated address will be 49 North Kievan Boulevard against 49 North Kievan.",
+              "avg_logprob": -0.552649736404419,
+              "no_speech_prob": 0.04345907270908356,
+              "compression_ratio": 1.121212121212121
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1798007642.m4a": {
+      "index": 1508,
+      "epoch": 1798007642,
+      "sha256": "acad4b748b33e2ac37087b2e3164d01715d51eb2f13242cd9cf7524d6d4c1c52",
+      "passes": {
+        "original": {
+          "text": "I copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.6748070816198984,
+              "no_speech_prob": 0.00909402221441269,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.5421974261601766,
+              "no_speech_prob": 0.0041801235638558865,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy.",
+          "prompt": "Updated address will be 49 North Kievan Boulevard against 49 North Kievan.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.4707661271095276,
+              "no_speech_prob": 0.029355134814977646,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1798007907.m4a": {
+      "index": 1509,
+      "epoch": 1798007907,
+      "sha256": "3b5f45551a9bf87faa9b00cad4005f98f67e2e0e2acf8829dceced31205acb5a",
+      "passes": {
+        "original": {
+          "text": "7G, 21 puppy heaps.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G, 21 puppy heaps.",
+              "avg_logprob": -0.6137623570182107,
+              "no_speech_prob": 0.030635671690106392,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Seven days, only one puppy, Keith.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Seven days, only one puppy, Keith.",
+              "avg_logprob": -0.681431512037913,
+              "no_speech_prob": 0.02223920077085495,
+              "compression_ratio": 0.85
+            }
+          ]
+        },
+        "context": {
+          "text": "7G, 21 puppy heaps.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G, 21 puppy heaps.",
+              "avg_logprob": -0.6137623570182107,
+              "no_speech_prob": 0.030635671690106392,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1798007910.m4a": {
+      "index": 1510,
+      "epoch": 1798007910,
+      "sha256": "27df619e9e07e15dd31f65bc055680d6d8316600ef8c98a69be491cf15099bbf",
+      "passes": {
+        "original": {
+          "text": "5G48-95 arrived on the medical",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.82,
+              "text": " 5G48-95 arrived on the medical",
+              "avg_logprob": -0.5917076269785563,
+              "no_speech_prob": 0.029637794941663742,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G48, 55 arrived on the medical.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5G48, 55 arrived on the medical.",
+              "avg_logprob": -0.5920507907867432,
+              "no_speech_prob": 0.0321335643529892,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "5G, 48, 55 arrived on the medical.",
+          "prompt": "7G, 21 puppy heaps.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.84,
+              "text": " 5G, 48, 55 arrived on the medical.",
+              "avg_logprob": -0.4858558348246983,
+              "no_speech_prob": 0.0050546335987746716,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        }
+      }
+    }
+  }
+}
