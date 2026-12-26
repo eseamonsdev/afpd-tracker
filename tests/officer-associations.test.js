@@ -184,7 +184,10 @@ test("owner-accepted Neil evidence leaves unassigned leads and generates the cor
   assert.ok(reviewedRadio.evidence_dates.includes(date), date);
  }
  assert.ok(neil.find(r => r.radio_id === "14590097").prior_source_confirmed_dates.includes('2026-11-09'));
- assert.ok(result.labels.days['2026-10-30']['14590027'].some(r=>r.officer_id==='anthony-s-neil' && r.evidence.some(e=>e.confirmed_by==='Eric' && e.clips.includes(304))));
+ const neilArchive=JSON.parse(fs.readFileSync('public/records/openmhz/openmhz-afpd-law-2-2026-10-30/calls.json','utf8'));
+ const neilClip=neilArchive.calls.findIndex(c=>c.id==='6ae4b254b4f715390cd3f3e3')+1;
+ assert.ok(neilClip>0);
+ assert.ok(result.labels.days['2026-10-30']['14590027'].some(r=>r.officer_id==='anthony-s-neil' && r.evidence.some(e=>e.confirmed_by==='Eric' && e.clips.includes(neilClip))));
  assert.ok(result.labels.days["2026-10-03"]["14590027"].some(r=>r.officer_id==="anthony-s-neil" && r.evidence.some(e=>e.clips.includes(91) && e.clips.includes(92))));
  assert.equal(reviewedRadio.confirmed,false);
  assert.equal(result.labels.associations["14590268"]?.some(r=>r.officer_id==="anthony-s-neil")??false,false);

@@ -57,6 +57,12 @@ test("R2 proof must match the filename, size and checksum", t => {
   assert.equal(f.build().days.length, 0);
 });
 
+test("appending an earlier recording cannot publish nonchronological clip numbers", t => {
+  const f = fixture(t);
+  f.data.calls.push({ ...f.call, original_filename: "earlier.m4a", epoch: f.call.epoch - 1 });
+  assert.throws(f.build, /Nonchronological Law 2 manifest/);
+});
+
 test("transcript settings are independent and downloads require available text", t => {
   const f = fixture(t);
   fs.writeFileSync(f.audio, "audio");
