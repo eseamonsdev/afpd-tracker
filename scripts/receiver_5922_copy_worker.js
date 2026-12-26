@@ -44,15 +44,17 @@ export async function copyOne(env, key) {
   const utc=new Date(epoch*1000);
   if(utc.getUTCMonth()+1!==Number(match[1])||utc.getUTCDate()!==Number(match[2]))throw new Error('Source folder/time discrepancy');
   const source=await env.SOURCE.get(key);
-  if(!source||source.size>131072)throw new Error('Missing or oversized source metadata');
-  const raw=await source.json();
-  if(raw.talkgroup!==5922||!Number.isFinite(raw.call_length)||raw.call_length<0||!Number.isFinite(raw.start_time)||Math.abs(raw.start_time-epoch)>5)throw new Error('Invalid receiver metadata');
+  if(source&&source.size>131072)throw new Error('Oversized source metadata');
+  const raw=source?await source.json():{};
+  if(source&&(raw.talkgroup!==5922||!Number.isFinite(raw.call_length)||raw.call_length<0||!Number.isFinite(raw.start_time)||Math.abs(raw.start_time-epoch)>5))throw new Error('Invalid receiver metadata');
   const audioKey=key.replace(/\.json$/,'.m4a');
   const object=await env.SOURCE.get(audioKey);
   if(!object)return {status:'missing_source_audio',source_key:key};
   if(object.size<12||object.size>16777216)throw new Error('Unexpected audio size');
   const bytes=await object.arrayBuffer();
   if(String.fromCharCode(...new Uint8Array(bytes,4,4))!=='ftyp')throw new Error('Not an M4A');
+  const audioDuration=duration(bytes);
+  if(!source&&audioDuration===null)return {status:'missing_source_metadata',source_key:key};
   const sha256=await digest(bytes), size=bytes.byteLength;
   const filename=`dcfems-5922-${epoch}.m4a`, folder=`openmhz-afpd-law-2-${date}`, target=`openmhz/${folder}/${filename}`;
   let existing=await env.TARGET.get(target), status='existing';
@@ -63,10 +65,9 @@ export async function copyOne(env, key) {
   }
   if(!existing||existing.size!==size)return {status:'conflict',source_key:key,target_key:target,reason:'Destination size differs; retained existing object'};
   if(await digest(await existing.arrayBuffer())!==sha256)return {status:'conflict',source_key:key,target_key:target,reason:'Destination hash differs; retained existing object'};
-  const audioDuration=duration(bytes);
   const radioIds=[...new Set((raw.srcList||[]).map(x=>String(x.src)).filter(x=>/^[1-9]\d*$/.test(x)&&x!=='1'))];
   const sourceHash=await digest(new TextEncoder().encode(match[3]));
-  const call={id:`trunk-recorder-5922-${epoch}-${sourceHash.slice(0,12)}`,epoch,timestamp_utc:utc.toISOString().replace('.000Z','Z'),timestamp_mountain:timeFormat.format(utc),displayed_seconds:raw.call_length,talkgroup:5922,talkgroup_name:'Law 2 Northeast',original_filename:filename,radio_ids:radioIds,srcList:raw.srcList||[],freqList:raw.freqList||[],frequency_hz:raw.freq,emergency:raw.emergency,encrypted:raw.encrypted,source_metadata_bucket:'afpd-private-media',source_metadata_path:key,source_audio_key:audioKey,receiver_original_filename:match[3]+'.m4a',receiver_start_time:raw.start_time,receiver_stop_time:raw.stop_time,source:'Trunk Recorder archive supplied by contributor',radio_metadata_status:radioIds.length?'available':'unavailable',sha256,size_bytes:size,audio_downloaded:true,audio_duration_seconds:audioDuration,source_duration_matches:audioDuration===null?null:Math.abs(audioDuration-raw.call_length)<=1,transcript:null,original_transcript:null,validated:false,audio_storage:{provider:'r2',bucket:'afpd-public-media',key:target,sha256,size_bytes:size,verified:true}};
+  const call={id:`trunk-recorder-5922-${epoch}-${sourceHash.slice(0,12)}`,epoch,timestamp_utc:utc.toISOString().replace('.000Z','Z'),timestamp_mountain:timeFormat.format(utc),displayed_seconds:source?raw.call_length:audioDuration,duration_source:source?'Trunk Recorder sidecar':'M4A movie header',talkgroup:5922,talkgroup_name:'Law 2 Northeast',original_filename:filename,radio_ids:radioIds,srcList:raw.srcList||[],freqList:raw.freqList||[],frequency_hz:raw.freq??(Number.isFinite(Number(match[5]))?Number(match[5]):null),emergency:raw.emergency,encrypted:raw.encrypted,source_metadata_bucket:'afpd-private-media',source_metadata_path:source?key:null,source_metadata_status:source?'available':'unavailable',source_audio_key:audioKey,receiver_original_filename:match[3]+'.m4a',receiver_start_time:raw.start_time??null,receiver_stop_time:raw.stop_time??null,source:'Trunk Recorder archive supplied by contributor',radio_metadata_status:radioIds.length?'available':'unavailable',sha256,size_bytes:size,audio_downloaded:true,audio_duration_seconds:audioDuration,source_duration_matches:source&&audioDuration!==null?Math.abs(audioDuration-raw.call_length)<=1:null,transcript:null,original_transcript:null,validated:false,audio_storage:{provider:'r2',bucket:'afpd-public-media',key:target,sha256,size_bytes:size,verified:true}};
   return {status,date,call};
 }
 export default {
@@ -77,7 +78,7 @@ export default {
       const args=await request.json(), route=new URL(request.url).pathname;
       if(route==='/list') {
         const prefix=args.prefix||PREFIX;
-        if(prefix!==PREFIX&&!/^afpd-talkgroup-zips\/5922\/(7|8|9|10|11|12)\/$/.test(prefix))return new Response('Invalid prefix',{status:400});
+        if(prefix!==PREFIX&&!/^afpd-talkgroup-zips\/5922\/(7|8|9|10|11|12)\/(?:(?:[1-9]|[12]\d|3[01])\/)?$/.test(prefix))return new Response('Invalid prefix',{status:400});
         const result=await env.SOURCE.list({prefix,cursor:args.cursor||undefined,limit:1000});
         return Response.json({objects:result.objects.map(x=>({key:x.key,size:x.size,etag:x.etag,uploaded:x.uploaded})),truncated:result.truncated,cursor:result.cursor},{headers:{'Cache-Control':'no-store'}});
       }

@@ -6,6 +6,7 @@ Source archives and any conflicting destination recordings are retained.
 """
 import argparse
 import collections
+import copy
 import concurrent.futures
 import datetime
 import json
@@ -26,6 +27,17 @@ def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(path.suffix + '.tmp-' + uuid.uuid4().hex)
     temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+    temp.replace(path)
+
+
+def write_manifest(path, data):
+    """Keep one complete call per line, matching the existing receiver archives."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    header = json.dumps({k:v for k,v in data.items() if k != 'calls'}, ensure_ascii=False, indent=2)
+    content = header[:-2] + ',\n  "calls": [\n' + ',\n'.join(
+        '    ' + json.dumps(c, ensure_ascii=False, separators=(',', ':')) for c in data['calls']) + '\n  ]\n}\n'
+    temp = path.with_suffix(path.suffix + '.tmp-' + uuid.uuid4().hex)
+    temp.write_text(content)
     temp.replace(path)
 
 
@@ -67,12 +79,12 @@ def merge(day, recovered, old=None):
     """Append new calls; retain old identities, order, transcripts and reviews."""
     if old and (old['date'] != day or old['talkgroup'] != 5922 or old['count'] != len(old['calls'])):
         raise ValueError('Invalid existing Law 2 manifest')
-    calls = [dict(c) for c in (old or {}).get('calls', [])]
+    calls = copy.deepcopy((old or {}).get('calls', []))
     by_name = {c['original_filename']: c for c in calls}
     if len(by_name) != len(calls):
         raise ValueError('Duplicate existing filename')
     stats = collections.Counter(existing_calls=len(calls))
-    for c in sorted(recovered, key=lambda c: (c['epoch'], c['source_metadata_path'])):
+    for c in sorted(recovered, key=lambda c: (c['epoch'], c.get('source_metadata_path') or c['source_audio_key'])):
         stamp = datetime.datetime.fromtimestamp(c['epoch'], MOUNTAIN)
         storage = c.get('audio_storage') or {}
         if (stamp.date().isoformat() != day or c['talkgroup'] != 5922
@@ -98,6 +110,9 @@ def merge(day, recovered, old=None):
                     source_list.append(source)
                     seen.add(str(source.get('src')))
             previous['srcList'] = source_list
+            for field in ('frequency_hz', 'emergency', 'encrypted'):
+                if previous.get(field) is None and c.get(field) is not None:
+                    previous[field] = c[field]
             previous['radio_metadata_status'] = 'available' if previous['radio_ids'] else previous.get('radio_metadata_status', 'unavailable')
             previous.setdefault('receiver_sources', [])
             reference = {'bucket': 'afpd-private-media', 'metadata_key': c['source_metadata_path'],
@@ -119,11 +134,14 @@ def merge(day, recovered, old=None):
             'system': 'dcfems', 'talkgroup': 5922, 'talkgroup_name': 'Law 2 Northeast',
             'start_utc': start.astimezone(datetime.timezone.utc).isoformat().replace('+00:00', 'Z'),
             'end_utc_exclusive': end.astimezone(datetime.timezone.utc).isoformat().replace('+00:00', 'Z'),
-            'count': len(calls), 'calls': calls, 'coverage': (old or {}).get('coverage', 'unknown'),
+            'count': len(calls), 'calls': calls,
+            'source_call_count': max((old or {}).get('source_call_count') or 0, len(calls), len(recovered)),
+            'coverage': (old or {}).get('coverage', 'unknown'),
             'enableTranscription': (old or {}).get('enableTranscription', False),
             'receiver_coverage_note': 'Supplemented with all available uploaded TG5922 receiver recordings. Source reception and the ongoing upload may be incomplete. Existing clip order is retained; supplemental calls are appended.',
             'receiver_import': {'source_bucket': 'afpd-private-media', 'source_prefix': PREFIX,
-                                'verified_source_records': len(recovered), 'new_calls': stats['new_verified']}}
+                                'verified_source_records': len({c['source_audio_key'] for c in recovered}),
+                                'receiver_clips': sum(c['id'].startswith('trunk-recorder-5922-') for c in calls)}}
     if old and old.get('archive_scope') and stats['new_verified']:
         data.setdefault('original_archive_scope', old['archive_scope'])
         data['archive_scope'] = 'Existing archive supplemented with available uploaded Law 2 receiver recordings'
@@ -148,10 +166,18 @@ def prepare_manifests(root, work):
         path = root / f'public/records/openmhz/openmhz-afpd-law-2-{day}/calls.json'
         old = json.loads(path.read_text()) if path.exists() else None
         data, counts = merge(day, calls, old)
-        write_json(path, data)
+        write_manifest(path, data)
         stats.update(counts)
         days[day] = dict(counts)
+    available = {(day, c['original_filename']) for day, calls in by_day.items() for c in calls}
+    unique_sources = {c['source_audio_key'] for calls in by_day.values() for c in calls}
+    receiver_clips = 0
+    for day in days:
+        data = json.loads((root / f'public/records/openmhz/openmhz-afpd-law-2-{day}/calls.json').read_text())
+        receiver_clips += data['receiver_import']['receiver_clips']
     report = {'source_prefix': PREFIX, 'outcomes': dict(outcomes), 'totals': dict(stats), 'days': days,
+              'verified_source_audio_files': len(unique_sources), 'verified_canonical_audio_files': len(available),
+              'receiver_clips_added': receiver_clips,
               'issues': issues, 'coverage': 'Only files available at the saved inventory snapshot; not a complete reception claim.'}
     write_json(root / 'records-pending-review/receiver-5922-import-summary.json', report)
     print(json.dumps({'manifests_prepared': len(days), 'outcomes': dict(outcomes), 'totals': dict(stats), 'issues': len(issues)}), flush=True)
