@@ -30,6 +30,8 @@ jobs:
         run: |
           node --test tests/receiver-5922-copy.test.js tests/law-2-radio-index.test.js tests/r2-radio-audio.test.js
           python -m unittest discover -s tests -p 'test_receiver_5922_import.py'
+          python -m unittest discover -s tests -p 'test_law2_chronology.py'
+          node --test tests/officer-associations.test.js tests/admin-association-evidence.test.js
           make build
       - name: Commit verified manifests to staging
         run: |
