@@ -32,7 +32,9 @@ jobs:
           python -m unittest discover -s tests -p 'test_receiver_5922_import.py'
           python -m unittest discover -s tests -p 'test_law2_chronology.py'
           node --test tests/officer-associations.test.js tests/admin-association-evidence.test.js
+          python -m unittest discover -s tests -p 'test_law2_deduplication.py'
           make build
+          node --test tests/*.test.js
       - name: Commit verified manifests to staging
         run: |
           git config user.name 'github-actions[bot]'
