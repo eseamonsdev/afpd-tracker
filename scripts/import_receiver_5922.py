@@ -83,6 +83,10 @@ def merge(day, recovered, old=None):
     by_name = {c['original_filename']: c for c in calls}
     if len(by_name) != len(calls):
         raise ValueError('Duplicate existing filename')
+    by_hash = collections.defaultdict(list)
+    for previous in calls:
+        if previous.get('sha256') and previous.get('audio_storage', {}).get('verified') is True:
+            by_hash[previous['sha256']].append(previous)
     stats = collections.Counter(existing_calls=len(calls))
     for c in sorted(recovered, key=lambda c: (c['epoch'], c.get('source_metadata_path') or c['source_audio_key'])):
         stamp = datetime.datetime.fromtimestamp(c['epoch'], MOUNTAIN)
@@ -93,6 +97,22 @@ def merge(day, recovered, old=None):
                 or storage.get('key') != f'openmhz/openmhz-afpd-law-2-{day}/' + c['original_filename']):
             raise ValueError('Unverified or inconsistent recovered recording')
         previous = by_name.get(c['original_filename'])
+        if previous is None:
+            identical = [p for p in by_hash.get(c['sha256'], [])
+                         if abs(p['epoch'] - c['epoch']) <= 2 and p.get('size_bytes') == c['size_bytes']]
+            if identical:
+                previous = min(identical, key=lambda p: abs(p['epoch'] - c['epoch']))
+                # Recorder/OpenMHz timestamps can differ by one second. Keep
+                # the original identity and audio key, and attach its ZIP source.
+                previous['radio_ids'] = list(dict.fromkeys(str(v) for v in (previous.get('radio_ids') or []) + c['radio_ids']))
+                seen = {str(v.get('src')) for v in previous.get('srcList', [])}
+                previous.setdefault('srcList', []).extend(v for v in c['srcList'] if str(v.get('src')) not in seen)
+                reference = {'bucket': 'afpd-private-media', 'metadata_key': c['source_metadata_path'],
+                             'audio_key': c['source_audio_key'], 'id': c['id']}
+                if reference not in previous.setdefault('receiver_sources', []):
+                    previous['receiver_sources'].append(reference)
+                stats['duplicate_audio_merged'] += 1
+                continue
         if previous:
             if previous.get('sha256') and previous['sha256'] != c['sha256']:
                 raise ValueError('Existing manifest hash conflicts with recovered recording')
@@ -123,6 +143,7 @@ def merge(day, recovered, old=None):
         else:
             calls.append(dict(c))
             by_name[c['original_filename']] = calls[-1]
+            by_hash[c['sha256']].append(calls[-1])
             stats['new_verified'] += 1
     if len({c['id'] for c in calls}) != len(calls):
         raise ValueError('Duplicate clip ID')

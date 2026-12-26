@@ -17,6 +17,27 @@ def call(epoch=1782864153):
                              'key':'openmhz/openmhz-afpd-law-2-2026-06-30/'+name,'sha256':'a'*64,'size_bytes':13535}}
 
 class Tests(unittest.TestCase):
+    def test_timestamp_offset_copy_keeps_original_identity_and_audio_url(self):
+        c=call();original=call(c['epoch']+1)
+        original.update(id='original-openmhz',transcript='Reviewed speech',validated=True,reviewer='Eric')
+        old={'date':'2026-06-30','talkgroup':5922,'count':1,'calls':[original]}
+        result,stats=merge('2026-06-30',[c],old)
+        self.assertEqual(result['count'],1)
+        kept=result['calls'][0]
+        self.assertEqual(kept['id'],original['id'])
+        self.assertEqual(kept['original_filename'],original['original_filename'])
+        self.assertEqual(kept['audio_storage'],original['audio_storage'])
+        self.assertEqual(kept['transcript'],'Reviewed speech')
+        self.assertTrue(kept['validated'])
+        self.assertEqual(kept['receiver_sources'][0]['audio_key'],c['source_audio_key'])
+        self.assertEqual(stats['duplicate_audio_merged'],1)
+
+    def test_nearby_different_bytes_are_not_automatically_substituted(self):
+        c=call();different=call(c['epoch']+1)
+        different['sha256']='b'*64;different['audio_storage']['sha256']='b'*64
+        old={'date':'2026-06-30','talkgroup':5922,'count':1,'calls':[different]}
+        result,_=merge('2026-06-30',[c],old)
+        self.assertEqual(result['count'],2)
     def test_merge_preserves_existing_id_text_review_and_clip_order(self):
         c=call();existing=copy.deepcopy(c)
         existing.update(id='openmhz-id',transcript='Reviewed wording',original_transcript='Original wording',validated=True,reviewer='Eric')

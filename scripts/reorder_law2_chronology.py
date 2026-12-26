@@ -10,7 +10,7 @@ FILENAME=re.compile(r'dcfems-5922-(\d+)\.m4a')
 NUMBER_FIELDS={'clip','clip_number','number'}
 NUMBER_LISTS={'clips','cue_clips','evidence_clips','candidate_speaker_clips','name_clips','reply_clips','response_clips'}
 VERBATIM={'transcript','original_transcript','current_source_transcript','edited_transcript','original','filtered','context','question','reply','text'}
-CLIP_TEXT=re.compile(r'\b(clips?\s*(?:(?:references?|numbers?|numbered)\s*)?:?\s*#?\s*)(\d+(?:(?:\s*[-–—]\s*|\s*,\s*(?:and\s+)?|\s+and\s+)\d+)*)',re.I)
+CLIP_TEXT=re.compile(r'\b(clips?\s*(?:(?:references?|numbers?|numbered)\s*)?:?\s*#?\s*)(\d+(?:(?:\s*[-–]\s*|\s*,\s*(?:and\s+)?|\s+and\s+)\d+)*)',re.I)
 URL=re.compile(r'(?:https?://[^\s<>"\)]+)?/police-radio/\?[^\s<>"\)]+')
 MONTH_DATE=re.compile(r'(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(2026)',re.I)
 
@@ -45,8 +45,9 @@ def talkgroup(value):
     return None
 
 class Remapper:
-    def __init__(self,days):
+    def __init__(self,days,aliases=None,filename_aliases=None):
         self.days=days;self.by_id={};self.by_name={};self.changes=[];self.unresolved=[]
+        self.aliases=aliases or {};self.filename_aliases=filename_aliases or {}
         for day,rows in days.items():
             for row in rows:
                 self.by_id[row['id']]=(day,row)
@@ -90,6 +91,8 @@ class Remapper:
         if isinstance(value,list):return [self.walk(x,day,tg,f'{at}/{i}',field) for i,x in enumerate(value)]
         if isinstance(value,str):
             if field in VERBATIM:return value
+            if value in self.aliases:return self.aliases[value]
+            if field in {'filename','original_filename'} and value in self.filename_aliases:return self.filename_aliases[value]
             if field and field.endswith('_json'):
                 try:parsed=json.loads(value)
                 except (ValueError,TypeError):return value
@@ -117,7 +120,7 @@ class Remapper:
             child_day=key if DATE.fullmatch(key) else day
             if tg==5922 and day in self.numbers:
                 if key in NUMBER_LISTS and isinstance(v,list) and all(type(n)==int for n in v):
-                    out[key]=[self.number(day,n,at+'/'+key) for n in v];continue
+                    out[key]=list(dict.fromkeys(self.number(day,n,at+'/'+key) for n in v));continue
                 if (key in NUMBER_FIELDS or (key=='report_number' and anchor)) and type(v)==int:
                     out[key]=anchor[1]['new'] if anchor else self.number(day,v,at+'/'+key);continue
                 if key=='position' and type(v)==int and anchor:

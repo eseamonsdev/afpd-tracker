@@ -46,6 +46,19 @@ class ChronologyReferences(unittest.TestCase):
         item={'date':self.day,'talkgroup':5922,'evidence':'Owner-provided clip references: 2. Clip numbers: 3.'}
         self.assertEqual(self.m.walk(item)['evidence'],'Owner-provided clip references: 3. Clip numbers: 2.')
 
+    def test_call_sign_after_em_dash_is_not_a_clip_range(self):
+        item={'date':self.day,'talkgroup':5922,'source_label':'Law 2 clip 2 — 32'}
+        self.assertEqual(self.m.walk(item)['source_label'],'Law 2 clip 3 — 32')
+
+    def test_duplicate_aliases_resolve_to_canonical_ids_and_single_clip_selections(self):
+        mapper=module.Remapper({self.day:[{'id':'a','filename':'original.m4a','old':1,'new':1},
+                                             {'id':'duplicate','filename':'duplicate.m4a','old':2,'new':1}]},
+                              {'duplicate':'a'},{'duplicate.m4a':'original.m4a'})
+        item={'date':self.day,'talkgroup':5922,'clips':[1,2],'clip_id':'duplicate','filename':'duplicate.m4a','clip_number':2}
+        result=mapper.walk(item)
+        self.assertEqual(result['clips'],[1]);self.assertEqual(result['clip_id'],'a')
+        self.assertEqual(result['filename'],'original.m4a');self.assertEqual(result['clip_number'],1)
+
     def test_oxford_lists_and_radio_ids_are_not_confused(self):
         item={'date':self.day,'talkgroup':5922,'evidence':'Clips 1, 2, and 3. In clip 2, 14590319 answers.'}
         out=self.m.walk(item)
