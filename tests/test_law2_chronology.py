@@ -42,6 +42,10 @@ class ChronologyReferences(unittest.TestCase):
         item={'url':'/police-radio/?talkgroup=5922&date=2026-10-01&clips=2','label':'Law 2 · Clip 2'}
         out=self.m.walk(item);self.assertEqual(out['label'],'Law 2 · Clip 3')
 
+    def test_note_reference_labels_and_colons_are_renumbered(self):
+        item={'date':self.day,'talkgroup':5922,'evidence':'Owner-provided clip references: 2. Clip numbers: 3.'}
+        self.assertEqual(self.m.walk(item)['evidence'],'Owner-provided clip references: 3. Clip numbers: 2.')
+
     def test_oxford_lists_and_radio_ids_are_not_confused(self):
         item={'date':self.day,'talkgroup':5922,'evidence':'Clips 1, 2, and 3. In clip 2, 14590319 answers.'}
         out=self.m.walk(item)

@@ -10,7 +10,7 @@ FILENAME=re.compile(r'dcfems-5922-(\d+)\.m4a')
 NUMBER_FIELDS={'clip','clip_number','number'}
 NUMBER_LISTS={'clips','cue_clips','evidence_clips','candidate_speaker_clips','name_clips','reply_clips','response_clips'}
 VERBATIM={'transcript','original_transcript','current_source_transcript','edited_transcript','original','filtered','context','question','reply','text'}
-CLIP_TEXT=re.compile(r'\b(clips?\s*#?\s*)(\d+(?:(?:\s*[-–—]\s*|\s*,\s*(?:and\s+)?|\s+and\s+)\d+)*)',re.I)
+CLIP_TEXT=re.compile(r'\b(clips?\s*(?:(?:references?|numbers?|numbered)\s*)?:?\s*#?\s*)(\d+(?:(?:\s*[-–—]\s*|\s*,\s*(?:and\s+)?|\s+and\s+)\d+)*)',re.I)
 URL=re.compile(r'(?:https?://[^\s<>"\)]+)?/police-radio/\?[^\s<>"\)]+')
 MONTH_DATE=re.compile(r'(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(2026)',re.I)
 
