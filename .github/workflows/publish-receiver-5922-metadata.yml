@@ -1,0 +1,52 @@
+name: Publish verified TG 5922 receiver metadata
+'on':
+  push:
+    branches: [staging]
+    paths: [records-pending-review/receiver-5922-publish-request.json]
+permissions:
+  contents: write
+concurrency:
+  group: receiver-5922-metadata-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Verify and apply only the prepared TG5922 files
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: afpd-public-media
+          R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+        run: python scripts/publish_receiver_5922_metadata.py
+      - run: npm ci --ignore-scripts
+      - name: Validate metadata and build the staging site
+        run: |
+          node --test tests/receiver-5922-copy.test.js tests/law-2-radio-index.test.js tests/r2-radio-audio.test.js
+          python -m unittest discover -s tests -p 'test_receiver_5922_import.py'
+          make build
+      - name: Commit verified manifests to staging
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          request=json.loads(Path('records-pending-review/receiver-5922-publish-request.json').read_text())
+          subprocess.run(['git','add','--',*request['files']],check=True)
+          PY
+          git diff --cached --stat
+          git commit -m 'Register verified TG 5922 receiver recordings and radio IDs'
+          git push origin HEAD:staging
