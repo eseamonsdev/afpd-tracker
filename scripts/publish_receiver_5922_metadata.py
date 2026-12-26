@@ -7,6 +7,8 @@ import re
 import subprocess
 import tarfile
 import tempfile
+import urllib.request
+import shutil
 
 ROOT=Path.cwd()
 REQUEST=ROOT/'records-pending-review/receiver-5922-publish-request.json'
@@ -31,11 +33,11 @@ def main():
         if index.get(path)!=meta['base_sha']:raise ValueError('Staging file changed since preparation: '+path)
     with tempfile.TemporaryDirectory() as temp:
         package=Path(temp)/'metadata.tar.gz'
-        if req['source_bucket']!='afpd-private-media' or not re.fullmatch(r'staging/receiver-5922-metadata-[a-f0-9]{64}\.tar\.gz',req['source_key']):
-            raise ValueError('Unexpected private transfer source')
-        from r2_audio import client_and_bucket
-        client,_=client_and_bucket()
-        client.download_file(req['source_bucket'],req['source_key'],str(package))
+        url='https://afpd-5922-metadata-download-temp.ericseamonsdeveloper.workers.dev/metadata.tar.gz'
+        if req['archive_url']!=url:raise ValueError('Unexpected temporary transfer source')
+        request=urllib.request.Request(url,headers={'User-Agent':'AFPD-5922-Archive-Import/1.0'})
+        with urllib.request.urlopen(request,timeout=120) as response,package.open('wb') as output:
+            shutil.copyfileobj(response,output)
         with package.open('rb') as source:
             if hashlib.file_digest(source,'sha256').hexdigest()!=req['archive_sha256']:
                 raise ValueError('Transfer archive integrity mismatch')

@@ -23,13 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python -m pip install 'boto3>=1.40,<2'
       - name: Verify and apply only the prepared TG5922 files
-        env:
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_BUCKET_NAME: afpd-public-media
-          R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
         run: python scripts/publish_receiver_5922_metadata.py
       - run: npm ci --ignore-scripts
       - name: Validate metadata and build the staging site
