@@ -67,6 +67,20 @@ def selected_indices(data, selection='all'):
             and not (isinstance(call.get('transcript'), str) and call['transcript'].strip())]
 
 
+
+def filter_radio_targets(data, targets, radio_ids_csv):
+    """Restrict targets by recorded radio IDs without changing archive order."""
+    if not radio_ids_csv:
+        return targets
+    if data.get('talkgroup') != 5922:
+        raise ValueError('Radio ID targeting is restricted to Law 2')
+    values = radio_ids_csv.split(',')
+    if not all(re.fullmatch(r'[1-9]\d*', value) for value in values):
+        raise ValueError('Provide comma-separated numeric radio IDs')
+    selected = set(values)
+    return [i for i in targets if radio_ids(data['calls'][i]) & selected]
+
+
 def available_targets(folder, data, targets, cfg, clips):
     """Leave unavailable selected audio pending without stopping other clips."""
     ready, blocked = [], []
@@ -203,6 +217,7 @@ def run(args):
     if data['count'] != len(calls):
         raise ValueError('Archive count mismatch')
     targets = selected_indices(data, selection)
+    targets = filter_radio_targets(data, targets, getattr(args, 'radio_ids', ''))
     print(f'SELECTION: {selection}; {len(targets)} target clips; full archive indices/context preserved.', flush=True)
     blocked = []
     if selection in ('afpd_missing', 'dispatch_missing', 'missing', receiver.SELECTION):
@@ -318,6 +333,7 @@ def main():
     parser.add_argument('--talkgroup', type=int, default=6001)
     parser.add_argument('--target-branch', default='staging')
     parser.add_argument('--selection', choices=['all', 'afpd_missing', 'dispatch_missing', 'missing', receiver.SELECTION], default='all')
+    parser.add_argument('--radio-ids', default='', help='Optional comma-separated Law 2 radio IDs')
     parser.add_argument('--batch-size', type=int, default=200)
     parser.add_argument('--audio-dir', required=True)
     parser.add_argument('--model-dir', required=True)
