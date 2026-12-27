@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-16",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1786920580.m4a": {
+      "index": 911,
+      "epoch": 1786920580,
+      "sha256": "b62f2bc611446a09842f7d2f8fbe103d70a8e8d9e2ede5abca6d97d46e7b343c",
+      "passes": {
+        "original": {
+          "text": "Me 1000 West State, 7J.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " Me 1000 West State, 7J.",
+              "avg_logprob": -0.859140320257707,
+              "no_speech_prob": 0.023765312507748604,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Me 1000 West, state 700.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " Me 1000 West, state 700.",
+              "avg_logprob": -0.8288831591606141,
+              "no_speech_prob": 0.02382713183760643,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "Me, 1000 West, state, 700.",
+          "prompt": "Twenty eight. 28, copy. 7028, what was the address again?",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " Me, 1000 West, state, 700.",
+              "avg_logprob": -0.6326540211836497,
+              "no_speech_prob": 0.013253296725451946,
+              "compression_ratio": 0.7878787878787878
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786920584.m4a": {
+      "index": 912,
+      "epoch": 1786920584,
+      "sha256": "5a9424d95a35609c10ebdd31bc724fadde0f0354cfa9418fb4c18e9c3ccb33a9",
+      "passes": {
+        "original": {
+          "text": "I'll see you next time. Bye.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'll see you next time.",
+              "avg_logprob": -0.9745104653494698,
+              "no_speech_prob": 0.04749047011137009,
+              "compression_ratio": 0.7777777777777778
+            },
+            {
+              "start": 1.0,
+              "end": 1.02,
+              "text": " Bye.",
+              "avg_logprob": -0.9745104653494698,
+              "no_speech_prob": 0.04749047011137009,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll talk to you soon. Bye bye.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'll talk to you soon.",
+              "avg_logprob": -0.8743757645289103,
+              "no_speech_prob": 0.014558050781488419,
+              "compression_ratio": 0.7948717948717948
+            },
+            {
+              "start": 1.0,
+              "end": 1.02,
+              "text": " Bye bye.",
+              "avg_logprob": -0.8743757645289103,
+              "no_speech_prob": 0.014558050781488419,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "28, copy. 7028, what was the address again? Me 1000 West State, 7J.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.5680805683135987,
+              "no_speech_prob": 0.09632363170385361,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786920621.m4a": {
+      "index": 913,
+      "epoch": 1786920621,
+      "sha256": "0b892a4e7ec2111f7db1c9d90f49fce2073aee6c256e78d2a0320a6b4518d28f",
+      "passes": {
+        "original": {
+          "text": "7J7, can you confirm that location on that traffic stop at 13J7? That area in there is over here.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.44,
+              "text": " 7J7, can you confirm that location on that traffic stop at 13J7? That area in there is over here.",
+              "avg_logprob": -0.4455602703423336,
+              "no_speech_prob": 0.027332857251167297,
+              "compression_ratio": 1.1022727272727273
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J7, can you confirm that location on that traffic stop? 13J7, that area in there is over here.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 7J7, can you confirm that location on that traffic stop? 13J7, that area in there is over here.",
+              "avg_logprob": -0.3833764257102177,
+              "no_speech_prob": 0.03900789096951485,
+              "compression_ratio": 1.1046511627906976
+            }
+          ]
+        },
+        "context": {
+          "text": "7J 7. Can you confirm that location on that traffic stop with RTG? Some of that area in there is over here.",
+          "prompt": "7028, what was the address again? Me 1000 West State, 7J. I'll see you next time. Bye.",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.5,
+              "text": " 7J 7. Can you confirm that location on that traffic stop with RTG? Some of that area in there is over here.",
+              "avg_logprob": -0.5119101603825887,
+              "no_speech_prob": 0.005240937694907188,
+              "compression_ratio": 1.1263157894736842
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786920627.m4a": {
+      "index": 914,
+      "epoch": 1786920627,
+      "sha256": "73dbe8be9abb74a787a81ac81fb9351f2914ed40e9b9917c29a072afb9c093d5",
+      "passes": {
+        "original": {
+          "text": "There you have it, a 1,000 West State will have them confirmed.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " There you have it, a 1,000 West State will have them confirmed.",
+              "avg_logprob": -0.4806791857669228,
+              "no_speech_prob": 0.007024703081697226,
+              "compression_ratio": 0.9402985074626866
+            }
+          ]
+        },
+        "filtered": {
+          "text": "There you have it, a 1,000 West State will have them confirmed.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " There you have it, a 1,000 West State will have them confirmed.",
+              "avg_logprob": -0.5786032488471583,
+              "no_speech_prob": 0.01790786348283291,
+              "compression_ratio": 0.9402985074626866
+            }
+          ]
+        },
+        "context": {
+          "text": "There you have it, at 1000 West State, we'll have them confirm.",
+          "prompt": "Me 1000 West State, 7J. I'll see you next time. Bye. 7J7, can you confirm that location on that traffic stop at 13J7? That area in there is over here.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " There you have it, at 1000 West State, we'll have them confirm.",
+              "avg_logprob": -0.4041841375200372,
+              "no_speech_prob": 0.01875751093029976,
+              "compression_ratio": 0.9402985074626866
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786920649.m4a": {
+      "index": 915,
+      "epoch": 1786920649,
+      "sha256": "0e2fa502e1ae3d1adc1de2440f5c37f481d80b8019f90fcacc7a1f61a554af39",
+      "passes": {
+        "original": {
+          "text": "object 49 clear",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.36,
+              "text": " object 49 clear",
+              "avg_logprob": -0.9591145316759745,
+              "no_speech_prob": 0.01657678186893463,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll give you 49 clear.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll give you 49 clear.",
+              "avg_logprob": -0.5902044296264648,
+              "no_speech_prob": 0.03080490417778492,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "5J49 clear.",
+          "prompt": "7J7, can you confirm that location on that traffic stop at 13J7? That area in there is over here. There you have it, a 1,000 West State will have them confirmed.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J49 clear.",
+              "avg_logprob": -0.6363729387521744,
+              "no_speech_prob": 0.015372702851891518,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786920698.m4a": {
+      "index": 916,
+      "epoch": 1786920698,
+      "sha256": "0c843f60ca250ba8c42bbfb7f4cd7906d01df9c1a6c01fe146f022ea12838845",
+      "passes": {
+        "original": {
+          "text": "Thank you for watching!",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you for watching!",
+              "avg_logprob": -0.8704808726906776,
+              "no_speech_prob": 0.9043370485305786,
+              "compression_ratio": 0.9193548387096774
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.9600371973855155,
+              "no_speech_prob": 0.7117258310317993,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll see you in the next video!",
+          "prompt": "object 49 clear",
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll see you in the next video!",
+              "avg_logprob": -1.1541841427485149,
+              "no_speech_prob": 0.45793020725250244,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786920702.m4a": {
+      "index": 917,
+      "epoch": 1786920702,
+      "sha256": "9dbc1d585a8f8e1f99433a7aa8407fa5e5fc3f1537a0d05d630e85493ec9b7d3",
+      "passes": {
+        "original": {
+          "text": "7J28, 7J7, they advise there on the hover pass.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J28, 7J7, they advise there on the hover pass.",
+              "avg_logprob": -0.42582914076353373,
+              "no_speech_prob": 0.017477579414844513,
+              "compression_ratio": 0.94
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G, 2877, they advise there on the overpass.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.28,
+              "text": " 7G, 2877, they advise there on the overpass.",
+              "avg_logprob": -0.5565886777990005,
+              "no_speech_prob": 0.033959418535232544,
+              "compression_ratio": 0.9361702127659575
+            }
+          ]
+        },
+        "context": {
+          "text": "7J28, 7J7, they advised they're on the hover pass.",
+          "prompt": "object 49 clear Thank you for watching!",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.24,
+              "text": " 7J28, 7J7, they advised they're on the hover pass.",
+              "avg_logprob": -0.5501694172620774,
+              "no_speech_prob": 0.09009376168251038,
+              "compression_ratio": 0.9615384615384616
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786920743.m4a": {
+      "index": 918,
+      "epoch": 1786920743,
+      "sha256": "db807d95ea48b793043abf41d3fa63687874329185811f2d2d90b4c1014a6f48",
+      "passes": {
+        "original": {
+          "text": "77, I'm out of 13J, slash 3, 150 West State.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 77, I'm out of 13J, slash 3, 150 West State.",
+              "avg_logprob": -0.8764909631327579,
+              "no_speech_prob": 0.03588211163878441,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        },
+        "filtered": {
+          "text": "77, I'm out of 13, Jay. I'm actually at 150 West State.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 77, I'm out of 13, Jay.",
+              "avg_logprob": -0.8114394934281058,
+              "no_speech_prob": 0.011061223223805428,
+              "compression_ratio": 0.9166666666666666
+            },
+            {
+              "start": 2.0,
+              "end": 6.0,
+              "text": " I'm actually at 150 West State.",
+              "avg_logprob": -0.8114394934281058,
+              "no_speech_prob": 0.011061223223805428,
+              "compression_ratio": 0.9166666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "7J7, I'm out at 13J, slash 3, 150 West State.",
+          "prompt": "Thank you for watching! 7J28, 7J7, they advise there on the hover pass.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.12,
+              "text": " 7J7, I'm out at 13J, slash 3, 150 West State.",
+              "avg_logprob": -0.7125642753782726,
+              "no_speech_prob": 0.02555346116423607,
+              "compression_ratio": 0.8490566037735849
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786920751.m4a": {
+      "index": 919,
+      "epoch": 1786920751,
+      "sha256": "9f99250f5c3de5f7fcd74f91862b035fdeed0c4627447f99f87a5e61e20cef71",
+      "passes": {
+        "original": {
+          "text": "7J7, I copy 1-5-0 West State.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J7, I copy 1-5-0 West State.",
+              "avg_logprob": -0.5464047263650333,
+              "no_speech_prob": 0.025333542376756668,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J7, I copy, 150 West State.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " 7J7, I copy, 150 West State.",
+              "avg_logprob": -0.5801940900938851,
+              "no_speech_prob": 0.012077996507287025,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "7J7, I copy, 150 West State.",
+          "prompt": "Thank you for watching! 7J28, 7J7, they advise there on the hover pass. 77, I'm out of 13J, slash 3, 150 West State.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " 7J7, I copy, 150 West State.",
+              "avg_logprob": -0.1823118765439306,
+              "no_speech_prob": 0.01641019806265831,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786920755.m4a": {
+      "index": 920,
+      "epoch": 1786920755,
+      "sha256": "4624ed9660b7b41007f29da8198d0ce0a2eb6f42f71af99c49b2c3e024aab4e2",
+      "passes": {
+        "original": {
+          "text": "7J20, you're right.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J20, you're right.",
+              "avg_logprob": -1.0277050191705877,
+              "no_speech_prob": 0.018171923235058784,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm 70, 20, I arrived.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.4000000000000001,
+              "text": " I'm 70, 20, I arrived.",
+              "avg_logprob": -0.927705317735672,
+              "no_speech_prob": 0.0070309508591890335,
+              "compression_ratio": 0.7857142857142857
+            }
+          ]
+        },
+        "context": {
+          "text": "7J28 arrived.",
+          "prompt": "7J28, 7J7, they advise there on the hover pass. 77, I'm out of 13J, slash 3, 150 West State. 7J7, I copy 1-5-0 West State.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.52,
+              "text": " 7J28 arrived.",
+              "avg_logprob": -0.5099846050143242,
+              "no_speech_prob": 0.003113549668341875,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    }
+  }
+}
