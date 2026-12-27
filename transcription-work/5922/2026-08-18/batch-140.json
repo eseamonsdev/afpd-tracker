@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-18",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1787099582.m4a": {
+      "index": 1391,
+      "epoch": 1787099582,
+      "sha256": "8b18f4aad47714789360e10fc100b2866fe9e4440bad819a589b9894b2f029a9",
+      "passes": {
+        "original": {
+          "text": "A-H-N-G-4-A-PAPA traffic events.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " A-H-N-G-4-A-PAPA traffic events.",
+              "avg_logprob": -0.7141150747026715,
+              "no_speech_prob": 0.02594366855919361,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, H&G, before I come to traffic, please.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hey, H&G, before I come to traffic, please.",
+              "avg_logprob": -1.026483086978688,
+              "no_speech_prob": 0.06361160427331924,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "context": {
+          "text": "A-H-N-G-4A-PAPA traffic events.",
+          "prompt": "OK. Can we confirm that RP is 21? Bye bye.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " A-H-N-G-4A-PAPA traffic events.",
+              "avg_logprob": -0.7176231503486633,
+              "no_speech_prob": 0.018684491515159607,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787099588.m4a": {
+      "index": 1392,
+      "epoch": 1787099588,
+      "sha256": "5ae3a8c97fd6ae6b0b9de05ebd7e7302e5fe6b0d0c3f3c04cde6e6d8c66c67db",
+      "passes": {
+        "original": {
+          "text": "Hi, copy. This will be 10-400 North, 50-50 West, 10 lapses came in for multiple juveniles driving a red Jeep Wrangler using their feet to steer, lasting heading northbound.",
+          "prompt": null,
+          "duration_seconds": 12.032,
+          "token_limit": 121,
+          "token_count": 44,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 12.0,
+              "text": " Hi, copy. This will be 10-400 North, 50-50 West, 10 lapses came in for multiple juveniles driving a red Jeep Wrangler using their feet to steer, lasting heading northbound.",
+              "avg_logprob": -0.42207743061913383,
+              "no_speech_prob": 0.030660081654787064,
+              "compression_ratio": 1.2198581560283688
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hi, copy, copy, 10-400 North, 1550 West, 10 lapses came in it for multiple juveniles driving a red Jeep Wrangler using their feet to steer, lasting heading northbound.",
+          "prompt": null,
+          "duration_seconds": 12.032,
+          "token_limit": 121,
+          "token_count": 43,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 12.0,
+              "text": " Hi, copy, copy, 10-400 North, 1550 West, 10 lapses came in it for multiple juveniles driving a red Jeep Wrangler using their feet to steer, lasting heading northbound.",
+              "avg_logprob": -0.5405591848221692,
+              "no_speech_prob": 0.16427239775657654,
+              "compression_ratio": 1.255639097744361
+            }
+          ]
+        },
+        "context": {
+          "text": "Hi, copy. This will be at 10400 North, 1550 West. Ten lapses came in it for multiple juveniles driving a red Jeep Wrangler using their feet to steer, lasting heading northbound.",
+          "prompt": "Can we confirm that RP is 21? Bye bye. A-H-N-G-4-A-PAPA traffic events.",
+          "duration_seconds": 12.032,
+          "token_limit": 121,
+          "token_count": 44,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 12.0,
+              "text": " Hi, copy. This will be at 10400 North, 1550 West. Ten lapses came in it for multiple juveniles driving a red Jeep Wrangler using their feet to steer, lasting heading northbound.",
+              "avg_logprob": -0.37539545165167915,
+              "no_speech_prob": 0.0457010455429554,
+              "compression_ratio": 1.2464788732394365
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787099604.m4a": {
+      "index": 1393,
+      "epoch": 1787099604,
+      "sha256": "9ddff48252688c5816e0924c7fc374d9dd60677fc8fc8ed2e92046aa87e307a2",
+      "passes": {
+        "original": {
+          "text": "All in their late teens, shortlist, and blonde. Therapy's willing to sign.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " All in their late teens, shortlist, and blonde.",
+              "avg_logprob": -0.5602996401164843,
+              "no_speech_prob": 0.003042368683964014,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 2.64,
+              "end": 4.0,
+              "text": " Therapy's willing to sign.",
+              "avg_logprob": -0.5602996401164843,
+              "no_speech_prob": 0.003042368683964014,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "All in their late teens, shirtless, and blond. Everybody's willing to sign.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.56,
+              "text": " All in their late teens, shirtless, and blond.",
+              "avg_logprob": -0.6124271517214568,
+              "no_speech_prob": 0.00286925514228642,
+              "compression_ratio": 0.9868421052631579
+            },
+            {
+              "start": 2.56,
+              "end": 4.0,
+              "text": " Everybody's willing to sign.",
+              "avg_logprob": -0.6124271517214568,
+              "no_speech_prob": 0.00286925514228642,
+              "compression_ratio": 0.9868421052631579
+            }
+          ]
+        },
+        "context": {
+          "text": "All in their late teens, shirtless and blonde. Therapy's willing to sign.",
+          "prompt": "Bye bye. A-H-N-G-4-A-PAPA traffic events. Hi, copy. This will be 10-400 North, 50-50 West, 10 lapses came in for multiple juveniles driving a red Jeep Wrangler using their feet to steer, lasting heading northbound.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " All in their late teens, shirtless and blonde. Therapy's willing to sign.",
+              "avg_logprob": -0.3941675752401352,
+              "no_speech_prob": 0.00038674077950417995,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787099610.m4a": {
+      "index": 1394,
+      "epoch": 1787099610,
+      "sha256": "c840ea4cbfe1a8ea0de7f2a2149e6b1812624417aaba7994d773490bd8520e43",
+      "passes": {
+        "original": {
+          "text": "COVID.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " COVID.",
+              "avg_logprob": -0.6868907809257507,
+              "no_speech_prob": 0.03489674627780914,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Ciao.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Ciao.",
+              "avg_logprob": -1.0189112027486165,
+              "no_speech_prob": 0.033171411603689194,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "A-H-N-G-4-A-PAPA traffic events. Hi, copy. This will be 10-400 North, 50-50 West, 10 lapses came in for multiple juveniles driving a red Jeep Wrangler using their feet to steer, lasting heading northbound. All in their late teens, shortlist, and blonde. Therapy's willing to sign.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.44207324981689455,
+              "no_speech_prob": 0.02836100570857525,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787099645.m4a": {
+      "index": 1395,
+      "epoch": 1787099645,
+      "sha256": "76a56a957141f6455ee13be519622850a747bec3412c33b4393352bdca03b42b",
+      "passes": {
+        "original": {
+          "text": "by J53 Central.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " by J53 Central.",
+              "avg_logprob": -0.6721014976501465,
+              "no_speech_prob": 0.006536086089909077,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye, J53 Central.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.76,
+              "text": " Bye, J53 Central.",
+              "avg_logprob": -0.6835916307237413,
+              "no_speech_prob": 0.003042934462428093,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "By J53 Central.",
+          "prompt": "Hi, copy. This will be 10-400 North, 50-50 West, 10 lapses came in for multiple juveniles driving a red Jeep Wrangler using their feet to steer, lasting heading northbound. All in their late teens, shortlist, and blonde. Therapy's willing to sign. COVID.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.8,
+              "text": " By J53 Central.",
+              "avg_logprob": -0.5044955983757973,
+              "no_speech_prob": 0.014493883587419987,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787099648.m4a": {
+      "index": 1396,
+      "epoch": 1787099648,
+      "sha256": "ab2030e07099014b17d73cc9e3b2cb22d78c993c4251c07392fe73d2d73817b2",
+      "passes": {
+        "original": {
+          "text": "Go ahead",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead",
+              "avg_logprob": -0.14157605171203613,
+              "no_speech_prob": 0.013937124982476234,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead",
+              "avg_logprob": -0.17218881845474243,
+              "no_speech_prob": 0.0261376965790987,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "All in their late teens, shortlist, and blonde. Therapy's willing to sign. COVID. by J53 Central.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.27399661640326184,
+              "no_speech_prob": 0.015125204809010029,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787099649.m4a": {
+      "index": 1397,
+      "epoch": 1787099649,
+      "sha256": "45a044c7f22486cc9580a967d710ff2f235a1b716d56c1a5f45a7b3ad164f1b6",
+      "passes": {
+        "original": {
+          "text": "That's my crack number.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That's my crack number.",
+              "avg_logprob": -0.6077122688293457,
+              "no_speech_prob": 0.026743847876787186,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "That's the correct number.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That's the correct number.",
+              "avg_logprob": -0.3997219933403863,
+              "no_speech_prob": 0.010381062515079975,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "That's the correct number.",
+          "prompt": "COVID. by J53 Central. Go ahead",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.2,
+              "text": " That's the correct number.",
+              "avg_logprob": -0.6887302928500705,
+              "no_speech_prob": 0.010829135775566101,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787099651.m4a": {
+      "index": 1398,
+      "epoch": 1787099651,
+      "sha256": "7aebbb497ea71df9c38708155e7e656d5b9ef4a61a13f09f5b824500e9334465",
+      "passes": {
+        "original": {
+          "text": "Copy. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Thank you.",
+              "avg_logprob": -0.48028896749019623,
+              "no_speech_prob": 0.02452060393989086,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Thank you.",
+              "avg_logprob": -0.49268510192632675,
+              "no_speech_prob": 0.022095801308751106,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy. Thank you.",
+          "prompt": "by J53 Central. Go ahead That's my crack number.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Thank you.",
+              "avg_logprob": -0.4189525544643402,
+              "no_speech_prob": 0.017534399405121803,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787099654.m4a": {
+      "index": 1399,
+      "epoch": 1787099654,
+      "sha256": "049925613b85a4be993f734a40e910c0ee8ddbf6ce7204a08b31627f91e8bc6d",
+      "passes": {
+        "original": {
+          "text": "cover",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " cover",
+              "avg_logprob": -0.8229670822620392,
+              "no_speech_prob": 0.02665773592889309,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Good work.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Good work.",
+              "avg_logprob": -0.6427993377049764,
+              "no_speech_prob": 0.012629834935069084,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Cover.",
+          "prompt": "Go ahead That's my crack number. Copy. Thank you.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Cover.",
+              "avg_logprob": -0.7400703430175781,
+              "no_speech_prob": 0.014105827547609806,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787099681.m4a": {
+      "index": 1400,
+      "epoch": 1787099681,
+      "sha256": "8ffaf7dbd41fc5735098b88d82e568b6dce2b372fc46c7b79ffe81d8b4435e17",
+      "passes": {
+        "original": {
+          "text": "Sorry.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Sorry.",
+              "avg_logprob": -0.9140542030334473,
+              "no_speech_prob": 0.05483692139387131,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Charlie?",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Charlie?",
+              "avg_logprob": -0.9080305099487305,
+              "no_speech_prob": 0.02337658405303955,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry.",
+          "prompt": "That's my crack number. Copy. Thank you. cover",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.64,
+              "text": " Sorry.",
+              "avg_logprob": -0.9315943717956543,
+              "no_speech_prob": 0.07310498505830765,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    }
+  }
+}
