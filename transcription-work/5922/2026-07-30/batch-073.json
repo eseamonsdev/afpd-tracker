@@ -1,0 +1,777 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-30",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1785447299.m4a": {
+      "index": 721,
+      "epoch": 1785447299,
+      "sha256": "fa41cd0819d78df4444288e903d2a61856682c75970ba6104338c0b9583aea59",
+      "passes": {
+        "original": {
+          "text": "So the 930 North Knoxville Drive, 930 North Knoxville Drive, that is 78-year-old female, she's conscious of breathing, possibly having a heart attack. The RP's not on scene, but she's just about a minute away.",
+          "prompt": null,
+          "duration_seconds": 15.232,
+          "token_limit": 146,
+          "token_count": 63,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " So the 930 North Knoxville Drive,",
+              "avg_logprob": -0.2352779097855091,
+              "no_speech_prob": 0.005653799045830965,
+              "compression_ratio": 1.3841059602649006
+            },
+            {
+              "start": 3.0,
+              "end": 6.0,
+              "text": " 930 North Knoxville Drive,",
+              "avg_logprob": -0.2352779097855091,
+              "no_speech_prob": 0.005653799045830965,
+              "compression_ratio": 1.3841059602649006
+            },
+            {
+              "start": 6.0,
+              "end": 9.0,
+              "text": " that is 78-year-old female, she's conscious of breathing,",
+              "avg_logprob": -0.2352779097855091,
+              "no_speech_prob": 0.005653799045830965,
+              "compression_ratio": 1.3841059602649006
+            },
+            {
+              "start": 9.0,
+              "end": 11.0,
+              "text": " possibly having a heart attack.",
+              "avg_logprob": -0.2352779097855091,
+              "no_speech_prob": 0.005653799045830965,
+              "compression_ratio": 1.3841059602649006
+            },
+            {
+              "start": 11.0,
+              "end": 15.0,
+              "text": " The RP's not on scene, but she's just about a minute away.",
+              "avg_logprob": -0.2352779097855091,
+              "no_speech_prob": 0.005653799045830965,
+              "compression_ratio": 1.3841059602649006
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So, the 930 North Knoxville Drive, 930 North Knoxville Drive, that is 78-year-old female. She's conscious of breathing, possibly having a heart attack. The RP is not unseen, but she's just about a minute away.",
+          "prompt": null,
+          "duration_seconds": 15.232,
+          "token_limit": 146,
+          "token_count": 59,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.640000000000001,
+              "text": " So, the 930 North Knoxville Drive, 930 North Knoxville Drive, that is 78-year-old female.",
+              "avg_logprob": -0.3336351598302523,
+              "no_speech_prob": 0.01010227482765913,
+              "compression_ratio": 1.3660130718954249
+            },
+            {
+              "start": 7.640000000000001,
+              "end": 11.24,
+              "text": " She's conscious of breathing, possibly having a heart attack.",
+              "avg_logprob": -0.3336351598302523,
+              "no_speech_prob": 0.01010227482765913,
+              "compression_ratio": 1.3660130718954249
+            },
+            {
+              "start": 11.24,
+              "end": 14.48,
+              "text": " The RP is not unseen, but she's just about a minute away.",
+              "avg_logprob": -0.3336351598302523,
+              "no_speech_prob": 0.01010227482765913,
+              "compression_ratio": 1.3660130718954249
+            }
+          ]
+        },
+        "context": {
+          "text": "the 930 North Knoxville Drive, 930 North Knoxville Drive, that is 78-year-old female, she's conscious of breathing, possibly having a heart attack. The RP is not on scene, but she's just about a minute away. Bye.",
+          "prompt": "5K40, copy medical. But",
+          "duration_seconds": 15.232,
+          "token_limit": 146,
+          "token_count": 62,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.76,
+              "text": " the 930 North Knoxville Drive, 930 North Knoxville Drive, that is 78-year-old female, she's",
+              "avg_logprob": -0.30392738183339435,
+              "no_speech_prob": 0.04616476222872734,
+              "compression_ratio": 1.38
+            },
+            {
+              "start": 7.76,
+              "end": 13.44,
+              "text": " conscious of breathing, possibly having a heart attack. The RP is not on scene, but she's just",
+              "avg_logprob": -0.30392738183339435,
+              "no_speech_prob": 0.04616476222872734,
+              "compression_ratio": 1.38
+            },
+            {
+              "start": 13.44,
+              "end": 14.44,
+              "text": " about a minute away.",
+              "avg_logprob": -0.30392738183339435,
+              "no_speech_prob": 0.04616476222872734,
+              "compression_ratio": 1.38
+            },
+            {
+              "start": 14.44,
+              "end": 15.28,
+              "text": " Bye.",
+              "avg_logprob": -0.6293898582458496,
+              "no_speech_prob": 0.5442336797714233,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785447316.m4a": {
+      "index": 722,
+      "epoch": 1785447316,
+      "sha256": "82ace7ecc0511e11d2fe2dce52c89764f408c00407609dfc1112e92085db33bd",
+      "passes": {
+        "original": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.6836705207824707,
+              "no_speech_prob": 0.009186966344714165,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.841456413269043,
+              "no_speech_prob": 0.019164031371474266,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5K40, copy medical. But So the 930 North Knoxville Drive, 930 North Knoxville Drive, that is 78-year-old female, she's conscious of breathing, possibly having a heart attack. The RP's not on scene, but she's just about a minute away.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.5817997932434082,
+              "no_speech_prob": 0.03151542693376541,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785447833.m4a": {
+      "index": 723,
+      "epoch": 1785447833,
+      "sha256": "275693beba6ccd58f505dcd10da105b67dc39e7ddd368e928fedc65cd731ae5a",
+      "passes": {
+        "original": {
+          "text": "7G26.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7G26.",
+              "avg_logprob": -0.34330783571515766,
+              "no_speech_prob": 0.04522298648953438,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G26.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G26.",
+              "avg_logprob": -0.5505905321666172,
+              "no_speech_prob": 0.03551466390490532,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "7G26.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7G26.",
+              "avg_logprob": -0.34330783571515766,
+              "no_speech_prob": 0.04522298648953438,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785447836.m4a": {
+      "index": 724,
+      "epoch": 1785447836,
+      "sha256": "ffd13c149a2557936f7abea63cf718ddc3d179008bb1385955219691d952c02e",
+      "passes": {
+        "original": {
+          "text": "600 North, 1300 West, Gulf 024, Mike.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 600 North, 1300 West, Gulf 024, Mike.",
+              "avg_logprob": -0.5608193556467692,
+              "no_speech_prob": 0.0630321279168129,
+              "compression_ratio": 0.8604651162790697
+            }
+          ]
+        },
+        "filtered": {
+          "text": "600 north, 1300 west, call 024, Mike. Mike.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 600 north, 1300 west, call 024, Mike.",
+              "avg_logprob": -0.5509025234925119,
+              "no_speech_prob": 0.07521921396255493,
+              "compression_ratio": 0.9555555555555556
+            },
+            {
+              "start": 5.0,
+              "end": 6.0,
+              "text": " Mike.",
+              "avg_logprob": -0.5509025234925119,
+              "no_speech_prob": 0.07521921396255493,
+              "compression_ratio": 0.9555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "600 North, 1300 West, Gulf 024, Mike.",
+          "prompt": "7G26.",
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.28,
+              "text": " 600 North, 1300 West, Gulf 024, Mike.",
+              "avg_logprob": -0.604280964533488,
+              "no_speech_prob": 0.022958049550652504,
+              "compression_ratio": 0.8604651162790697
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785447842.m4a": {
+      "index": 725,
+      "epoch": 1785447842,
+      "sha256": "39818ca3b464dc17c7fc1e4e63619846975c5a6cbd9ec438f8b887d722e66ed6",
+      "passes": {
+        "original": {
+          "text": "Coffee, coffee.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Coffee, coffee.",
+              "avg_logprob": -0.6429648910249982,
+              "no_speech_prob": 0.02182464487850666,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Coffee, coffee.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Coffee, coffee.",
+              "avg_logprob": -0.6971209389822823,
+              "no_speech_prob": 0.014830060303211212,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "context": {
+          "text": "Coffee, coffee.",
+          "prompt": "7G26. 600 North, 1300 West, Gulf 024, Mike.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.36,
+              "text": " Coffee, coffee.",
+              "avg_logprob": -0.5130023104803902,
+              "no_speech_prob": 0.0014357368927448988,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785447956.m4a": {
+      "index": 726,
+      "epoch": 1785447956,
+      "sha256": "d76d03722f3f6d1cc8e3032439eceec60b0d0faa4b67f875cad90354f4085ef8",
+      "passes": {
+        "original": {
+          "text": "5G40E and this is on screen. They're good for us.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " 5G40E and this is on screen.",
+              "avg_logprob": -0.6990826697576613,
+              "no_speech_prob": 0.0652768537402153,
+              "compression_ratio": 0.8909090909090909
+            },
+            {
+              "start": 2.8000000000000003,
+              "end": 3.8000000000000003,
+              "text": " They're good for us.",
+              "avg_logprob": -0.6990826697576613,
+              "no_speech_prob": 0.0652768537402153,
+              "compression_ratio": 0.8909090909090909
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, J40E, and this is on screen. They're good for us.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7800000000000002,
+              "text": " Sorry, J40E, and this is on screen.",
+              "avg_logprob": -0.7107887838197791,
+              "no_speech_prob": 0.08697459101676941,
+              "compression_ratio": 0.9032258064516129
+            },
+            {
+              "start": 2.7800000000000002,
+              "end": 3.7800000000000002,
+              "text": " They're good for us.",
+              "avg_logprob": -0.7107887838197791,
+              "no_speech_prob": 0.08697459101676941,
+              "compression_ratio": 0.9032258064516129
+            }
+          ]
+        },
+        "context": {
+          "text": "5G40E and this is on screen. They're good for us.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " 5G40E and this is on screen.",
+              "avg_logprob": -0.6990826697576613,
+              "no_speech_prob": 0.0652768537402153,
+              "compression_ratio": 0.8909090909090909
+            },
+            {
+              "start": 2.8000000000000003,
+              "end": 3.8000000000000003,
+              "text": " They're good for us.",
+              "avg_logprob": -0.6990826697576613,
+              "no_speech_prob": 0.0652768537402153,
+              "compression_ratio": 0.8909090909090909
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785447961.m4a": {
+      "index": 727,
+      "epoch": 1785447961,
+      "sha256": "dd9f8eb157f8e531f574106083bc5a5133318a3424b98b7a5a880e7eac6bbf03",
+      "passes": {
+        "original": {
+          "text": "I'll be clear",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll be clear",
+              "avg_logprob": -0.6322661978857858,
+              "no_speech_prob": 0.014084362424910069,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be clear",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll be clear",
+              "avg_logprob": -0.5741454362869263,
+              "no_speech_prob": 0.01696847192943096,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, I'll be clear.",
+          "prompt": "5G40E and this is on screen. They're good for us.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, I'll be clear.",
+              "avg_logprob": -0.5879636585712433,
+              "no_speech_prob": 0.014703277498483658,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785447963.m4a": {
+      "index": 728,
+      "epoch": 1785447963,
+      "sha256": "615c2d75a9a997f8e893be422e0d44f6da6cc1b423c30e0ddce7fcf1ed9231cf",
+      "passes": {
+        "original": {
+          "text": "Stay over.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Stay over.",
+              "avg_logprob": -0.8264651397864023,
+              "no_speech_prob": 0.01191654335707426,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Stanford",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Stanford",
+              "avg_logprob": -0.7353545576334,
+              "no_speech_prob": 0.02342686988413334,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Stay over.",
+          "prompt": "5G40E and this is on screen. They're good for us. I'll be clear",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Stay over.",
+              "avg_logprob": -0.5660524964332581,
+              "no_speech_prob": 0.004862178582698107,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785447980.m4a": {
+      "index": 729,
+      "epoch": 1785447980,
+      "sha256": "fd39891514ccb8b39e052b9effd2c1dea310c79b667774a9ec278bfd5853e500",
+      "passes": {
+        "original": {
+          "text": "Let's see, Team JT, copy event.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.44,
+              "text": " Let's see, Team JT, copy event.",
+              "avg_logprob": -0.8167235979012081,
+              "no_speech_prob": 0.09393030405044556,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "See you in 2018. Copy as in. All right. Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " See you in 2018.",
+              "avg_logprob": -0.5893543342749278,
+              "no_speech_prob": 0.0615788958966732,
+              "compression_ratio": 1.1090909090909091
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Copy as in.",
+              "avg_logprob": -0.5893543342749278,
+              "no_speech_prob": 0.0615788958966732,
+              "compression_ratio": 1.1090909090909091
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " All right.",
+              "avg_logprob": -0.5893543342749278,
+              "no_speech_prob": 0.0615788958966732,
+              "compression_ratio": 1.1090909090909091
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.5893543342749278,
+              "no_speech_prob": 0.0615788958966732,
+              "compression_ratio": 1.1090909090909091
+            },
+            {
+              "start": 4.0,
+              "end": 5.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.5893543342749278,
+              "no_speech_prob": 0.0615788958966732,
+              "compression_ratio": 1.1090909090909091
+            }
+          ]
+        },
+        "context": {
+          "text": "See you soon, JT. Copy event.",
+          "prompt": "5G40E and this is on screen. They're good for us. I'll be clear Stay over.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.5,
+              "text": " See you soon, JT. Copy event.",
+              "avg_logprob": -0.8060386364276593,
+              "no_speech_prob": 0.059471167623996735,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785447985.m4a": {
+      "index": 730,
+      "epoch": 1785447985,
+      "sha256": "3c37dc035a6689d85ce79ae534b74b71814f6b674f5f20f8c5652530737667f5",
+      "passes": {
+        "original": {
+          "text": "I got me.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I got me.",
+              "avg_logprob": -0.6548127957752773,
+              "no_speech_prob": 0.06339508295059204,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I got me.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I got me.",
+              "avg_logprob": -0.5625186477388654,
+              "no_speech_prob": 0.04429568350315094,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy.",
+          "prompt": "I'll be clear Stay over. Let's see, Team JT, copy event.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.43368175625801086,
+              "no_speech_prob": 0.006387855391949415,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    }
+  }
+}
