@@ -1,0 +1,94 @@
+name: Transcribe one priority radio day
+run-name: Priority ${{ inputs.day }} / TG ${{ inputs.talkgroup }} / three passes
+'on':
+  workflow_dispatch:
+    inputs:
+      day:
+        description: Mountain calendar date (YYYY-MM-DD)
+        required: true
+        type: string
+      talkgroup:
+        description: Numeric talkgroup, such as 5922, 6001, 6036 or 6010
+        required: true
+        default: '5922'
+        type: string
+      archive:
+        description: Auto uses project for 6001/5922/6036 and county for other groups
+        required: true
+        default: auto
+        type: choice
+        options: [auto, project, county]
+      selection:
+        description: Project clip selection; county always reuses saved passes
+        required: true
+        default: missing
+        type: choice
+        options: [missing, all, afpd_missing, dispatch_missing]
+permissions:
+  contents: write
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    # Match the existing writer locks; different project dates can run beside the backlog.
+    concurrency:
+      group: ${{ (inputs.archive == 'county' || (inputs.archive == 'auto' && !contains(fromJSON('["6001","5922","6036"]'), inputs.talkgroup))) && 'utah-county-three-pass-transcription' || format('radio-transcription-staging-{0}-{1}', inputs.talkgroup, inputs.day) }}
+      cancel-in-progress: false
+      queue: max
+    env:
+      DAY: ${{ inputs.day }}
+      TALKGROUP: ${{ inputs.talkgroup }}
+      PRIORITY_ARCHIVE: ${{ inputs.archive }}
+      SELECTION: ${{ inputs.selection }}
+      OPENMHZ_TARGET_BRANCH: staging
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME }}
+      R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+      UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+      UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+      UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate the single priority date and archive
+        id: request
+        run: python3 scripts/priority_radio_transcription.py prepare
+      - name: Install the pinned transcription engine and R2 client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r scripts/requirements-radio.txt 'boto3>=1.40,<2' 'PyYAML>=6,<7'
+      - name: Verify priority routing and existing checkpoint safeguards
+        run: >-
+          PYTHONPATH=scripts:tests python3 -m unittest
+          test_priority_radio_transcription test_radio_transcription
+          test_radio_batch_checkpoints test_radio_available_audio
+          test_radio_workflows test_law2_radio_transcription
+          test_receiver_transcription test_utah_county_transcribe
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/radio-models
+          key: radio-whisper-${{ runner.os }}-${{ hashFiles('scripts/radio-transcription-settings.json') }}
+      - name: Generate original, filtered and context passes in this job
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -u scripts/priority_radio_transcription.py run --model-dir "$RUNNER_TEMP/radio-models"
+      - name: Remove temporary project audio
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os, shutil
+          from pathlib import Path
+          shutil.rmtree(Path(os.environ['RUNNER_TEMP']) / 'radio-audio-priority', ignore_errors=True)
+          PY
+      - name: Report saved progress
+        if: ${{ always() && steps.request.outcome == 'success' }}
+        run: python3 scripts/priority_radio_transcription.py report
