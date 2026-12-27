@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-03",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783139575.m4a": {
+      "index": 2921,
+      "epoch": 1783139575,
+      "sha256": "890a68ddedc91dcaeef1f7c1e81e235e34b7122cd96409eaa77192a6c4987e9b",
+      "passes": {
+        "original": {
+          "text": "Copy. Is there another unit to respond? 1745 North, 600 West.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Copy. Is there another unit to respond? 1745 North, 600 West.",
+              "avg_logprob": -0.5931246155186704,
+              "no_speech_prob": 0.03776610270142555,
+              "compression_ratio": 0.9242424242424242
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm happy as I know that you need to respond to something forward by North 600 West.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.32,
+              "text": " I'm happy as I know that you need to respond to something forward by North 600 West.",
+              "avg_logprob": -0.7107120996171777,
+              "no_speech_prob": 0.019143879413604736,
+              "compression_ratio": 1.0120481927710843
+            }
+          ]
+        },
+        "context": {
+          "text": "1745 North 600 West.",
+          "prompt": "H.A. 49 from 34, go to sea. AJ six show me out on this accident on 600 West and if there's another unit can respond",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " 1745 North 600 West.",
+              "avg_logprob": -0.6217481046915054,
+              "no_speech_prob": 0.009754852391779423,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783139583.m4a": {
+      "index": 2922,
+      "epoch": 1783139583,
+      "sha256": "fd894fdfd9dcec498aa6d40e6ee024719fc91ef969549c078d90e025eb4f15c1",
+      "passes": {
+        "original": {
+          "text": "H-A-50, I'm always out, but I can go.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.52,
+              "text": " H-A-50, I'm always out, but I can go.",
+              "avg_logprob": -0.589118524601585,
+              "no_speech_prob": 0.0031606806442141533,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "H.A. 50, I'm on a week's out, but I can go.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " H.A. 50, I'm on a week's out, but I can go.",
+              "avg_logprob": -0.5405995195562189,
+              "no_speech_prob": 0.0030846772715449333,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "context": {
+          "text": "H.A. 50, I'm always out but I can go.",
+          "prompt": "H.A. 49 from 34, go to sea. AJ six show me out on this accident on 600 West and if there's another unit can respond Copy. Is there another unit to respond? 1745 North, 600 West.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " H.A. 50, I'm always out but I can go.",
+              "avg_logprob": -0.36436182922787136,
+              "no_speech_prob": 0.0014209991786628962,
+              "compression_ratio": 0.8604651162790697
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783139587.m4a": {
+      "index": 2923,
+      "epoch": 1783139587,
+      "sha256": "df91fbfa6fc99537916cc9672ae4b14fb83f54935feee5951bb445b096484f3f",
+      "passes": {
+        "original": {
+          "text": "I'll be.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " I'll be.",
+              "avg_logprob": -0.9094540051051548,
+              "no_speech_prob": 0.0552019402384758,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Copy.",
+              "avg_logprob": -0.6615769863128662,
+              "no_speech_prob": 0.03469283878803253,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "AJ six show me out on this accident on 600 West and if there's another unit can respond Copy. Is there another unit to respond? 1745 North, 600 West. H-A-50, I'm always out, but I can go.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.5406840324401856,
+              "no_speech_prob": 0.02396452985703945,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783139620.m4a": {
+      "index": 2924,
+      "epoch": 1783139620,
+      "sha256": "7267bef1196020d3911bd3af292b76234b6857601932c839fe966663016b9100",
+      "passes": {
+        "original": {
+          "text": "Hey, can you turn in the escapade for me?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, can you turn in the escapade for me?",
+              "avg_logprob": -0.6171685829758644,
+              "no_speech_prob": 0.04060477390885353,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, can you turn on the f4?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, can you turn on the f4?",
+              "avg_logprob": -0.734693142083975,
+              "no_speech_prob": 0.017336705699563026,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, can you turn in the escapade for me?",
+          "prompt": "Copy. Is there another unit to respond? 1745 North, 600 West. H-A-50, I'm always out, but I can go. I'll be.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, can you turn in the escapade for me?",
+              "avg_logprob": -0.6735726445913315,
+              "no_speech_prob": 0.007455224636942148,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783139623.m4a": {
+      "index": 2925,
+      "epoch": 1783139623,
+      "sha256": "d601fa59f935daed5beba407e57f6e6e72adbd5e2b67e30bbb67f17e2663eb3e",
+      "passes": {
+        "original": {
+          "text": "Go for it, suspend.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go for it, suspend.",
+              "avg_logprob": -0.8515888849894205,
+              "no_speech_prob": 0.060430463403463364,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "No forces, man.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.4000000000000001,
+              "text": " No forces, man.",
+              "avg_logprob": -0.8576764538884163,
+              "no_speech_prob": 0.02799760177731514,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "Go for suspend.",
+          "prompt": "H-A-50, I'm always out, but I can go. I'll be. Hey, can you turn in the escapade for me?",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go for suspend.",
+              "avg_logprob": -0.6752367189952305,
+              "no_speech_prob": 0.009855497628450394,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783139625.m4a": {
+      "index": 2926,
+      "epoch": 1783139625,
+      "sha256": "f999ba23eb76113ab803052d64e3e4d57098835717e0a70be548bfa3a1cd78d1",
+      "passes": {
+        "original": {
+          "text": "Copy to the front.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy to the front.",
+              "avg_logprob": -0.8640553131699562,
+              "no_speech_prob": 0.020667510107159615,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye-bye. Bye-bye. Bye-bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.4878108124983938,
+              "no_speech_prob": 0.012492396868765354,
+              "compression_ratio": 1.3
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.4878108124983938,
+              "no_speech_prob": 0.012492396868765354,
+              "compression_ratio": 1.3
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.4878108124983938,
+              "no_speech_prob": 0.012492396868765354,
+              "compression_ratio": 1.3
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, suspend.",
+          "prompt": "I'll be. Hey, can you turn in the escapade for me? Go for it, suspend.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy, suspend.",
+              "avg_logprob": -0.6998663459505353,
+              "no_speech_prob": 0.02399407885968685,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783139633.m4a": {
+      "index": 2927,
+      "epoch": 1783139633,
+      "sha256": "e2b55b3864b8e897bcde319e49e035446e15e260165c385b015af525f3705b69",
+      "passes": {
+        "original": {
+          "text": "So I'm doing a teen puppy animal complaint.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " So I'm doing a teen puppy animal complaint.",
+              "avg_logprob": -0.8380551888392522,
+              "no_speech_prob": 0.011249668896198273,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So I'm doing a keen copy of Animal Complaints.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " So I'm doing a keen copy of Animal Complaints.",
+              "avg_logprob": -0.5645162026087444,
+              "no_speech_prob": 0.015441222116351128,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        },
+        "context": {
+          "text": "7-2-19, copy, animal complaint.",
+          "prompt": "Hey, can you turn in the escapade for me? Go for it, suspend. Copy to the front.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7-2-19, copy, animal complaint.",
+              "avg_logprob": -0.7294526781354632,
+              "no_speech_prob": 0.027313316240906715,
+              "compression_ratio": 0.8378378378378378
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783139640.m4a": {
+      "index": 2928,
+      "epoch": 1783139640,
+      "sha256": "bfe55f83c86baf99713e279b1da3f314791055f5192364228ddd02ad435606a2",
+      "passes": {
+        "original": {
+          "text": "going",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " going",
+              "avg_logprob": -0.5860142111778259,
+              "no_speech_prob": 0.05364055186510086,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "going",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " going",
+              "avg_logprob": -0.36916738003492355,
+              "no_speech_prob": 0.056557703763246536,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Go in.",
+          "prompt": "Go for it, suspend. Copy to the front. So I'm doing a teen puppy animal complaint.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Go in.",
+              "avg_logprob": -0.46763236323992413,
+              "no_speech_prob": 0.033483050763607025,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783139642.m4a": {
+      "index": 2929,
+      "epoch": 1783139642,
+      "sha256": "3b59e6f7c492ff1642fb4142b6ed7778389a03bae22afdee7b074e7ea857747e",
+      "passes": {
+        "original": {
+          "text": "165 North, 1650 West, Unit Golf 306, there's a count on the 3rd story balcony, has been in distress, meowing for the past few nights.",
+          "prompt": null,
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 39,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.76,
+              "text": " 165 North, 1650 West, Unit Golf 306, there's a count on the 3rd story balcony, has been",
+              "avg_logprob": -0.34810108691453934,
+              "no_speech_prob": 0.020379384979605675,
+              "compression_ratio": 1.146551724137931
+            },
+            {
+              "start": 6.76,
+              "end": 9.28,
+              "text": " in distress, meowing for the past few nights.",
+              "avg_logprob": -0.34810108691453934,
+              "no_speech_prob": 0.020379384979605675,
+              "compression_ratio": 1.146551724137931
+            }
+          ]
+        },
+        "filtered": {
+          "text": "165 North, 1650 West, Unit Golf 306, there's a count on the third-story balcony, has been in distress, meowing for the past few nights.",
+          "prompt": null,
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 39,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "text": " 165 North, 1650 West, Unit Golf 306, there's a count on the third-story balcony, has been",
+              "avg_logprob": -0.36702672243118284,
+              "no_speech_prob": 0.012664093635976315,
+              "compression_ratio": 1.125
+            },
+            {
+              "start": 6.8,
+              "end": 9.32,
+              "text": " in distress, meowing for the past few nights.",
+              "avg_logprob": -0.36702672243118284,
+              "no_speech_prob": 0.012664093635976315,
+              "compression_ratio": 1.125
+            }
+          ]
+        },
+        "context": {
+          "text": "165 North 1650 West Unit Golf 306. There's a cat on the third story balcony has been in distress, meowing for the past few nights.",
+          "prompt": "Copy to the front. So I'm doing a teen puppy animal complaint. going",
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 35,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.86,
+              "text": " 165 North 1650 West Unit Golf 306. There's a cat on the third story balcony has been in",
+              "avg_logprob": -0.3640577652388149,
+              "no_speech_prob": 0.13186568021774292,
+              "compression_ratio": 1.1206896551724137
+            },
+            {
+              "start": 6.86,
+              "end": 9.28,
+              "text": " distress, meowing for the past few nights.",
+              "avg_logprob": -0.3640577652388149,
+              "no_speech_prob": 0.13186568021774292,
+              "compression_ratio": 1.1206896551724137
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783139652.m4a": {
+      "index": 2930,
+      "epoch": 1783139652,
+      "sha256": "b6efa6fe336db1cb10fb27e5c5cec1b0ffc6fb69e6f4739ceea65bc065703edf",
+      "passes": {
+        "original": {
+          "text": "Sorry if you haven't seen anyone at the apartment.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " Sorry if you haven't seen anyone at the apartment.",
+              "avg_logprob": -0.5413572021893093,
+              "no_speech_prob": 0.006322271656244993,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm sorry if you haven't seen anyone at the apartment.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm sorry if you haven't seen anyone at the apartment.",
+              "avg_logprob": -0.5872449651360512,
+              "no_speech_prob": 0.005396160762757063,
+              "compression_ratio": 0.9
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry if you haven't seen anyone at the apartments.",
+          "prompt": "So I'm doing a teen puppy animal complaint. going 165 North, 1650 West, Unit Golf 306, there's a count on the 3rd story balcony, has been in distress, meowing for the past few nights.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " Sorry if you haven't seen anyone at the apartments.",
+              "avg_logprob": -0.4591341657297952,
+              "no_speech_prob": 0.009092098101973534,
+              "compression_ratio": 0.8947368421052632
+            }
+          ]
+        }
+      }
+    }
+  }
+}
