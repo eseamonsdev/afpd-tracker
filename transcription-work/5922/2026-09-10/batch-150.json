@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-10",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789088562.m4a": {
+      "index": 1491,
+      "epoch": 1789088562,
+      "sha256": "9acf31c6f693ef4ab49feb513fa8bb965570bc44a9c77ff230e7db14a6009c7a",
+      "passes": {
+        "original": {
+          "text": "A dog is contained in the dog park. It's a poodle. It's not aggressive.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.24,
+              "text": " A dog is contained in the dog park.",
+              "avg_logprob": -0.24763960970772636,
+              "no_speech_prob": 0.03822915256023407,
+              "compression_ratio": 1.0289855072463767
+            },
+            {
+              "start": 3.24,
+              "end": 4.24,
+              "text": " It's a poodle.",
+              "avg_logprob": -0.24763960970772636,
+              "no_speech_prob": 0.03822915256023407,
+              "compression_ratio": 1.0289855072463767
+            },
+            {
+              "start": 4.24,
+              "end": 5.24,
+              "text": " It's not aggressive.",
+              "avg_logprob": -0.24763960970772636,
+              "no_speech_prob": 0.03822915256023407,
+              "compression_ratio": 1.0289855072463767
+            }
+          ]
+        },
+        "filtered": {
+          "text": "A dog is contained in the dog park, it's a poodle, it's not aggressive.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.32,
+              "text": " A dog is contained in the dog park, it's a poodle, it's not aggressive.",
+              "avg_logprob": -0.270819277867027,
+              "no_speech_prob": 0.021353768184781075,
+              "compression_ratio": 1.0441176470588236
+            }
+          ]
+        },
+        "context": {
+          "text": "A dog is contained in the dog park. It's a poodle. It's not aggressive.",
+          "prompt": "So, J27 copy and welcome link. It's good. 165 North, 1650 West.",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.5,
+              "text": " A dog is contained in the dog park. It's a poodle. It's not aggressive.",
+              "avg_logprob": -0.1759501708590466,
+              "no_speech_prob": 0.014894885011017323,
+              "compression_ratio": 1.0289855072463767
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789088569.m4a": {
+      "index": 1492,
+      "epoch": 1789088569,
+      "sha256": "eef88a4df02c4e021ec679272e525e99770cc13e5912fc31a2d7daa504482e58",
+      "passes": {
+        "original": {
+          "text": "I know who I'm from.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I know who I'm from.",
+              "avg_logprob": -0.6777801632881164,
+              "no_speech_prob": 0.02457854151725769,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "and then who wants to.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " and then who wants to.",
+              "avg_logprob": -0.6745947731865777,
+              "no_speech_prob": 0.01290117483586073,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "I know who I'm from.",
+          "prompt": "It's good. 165 North, 1650 West. A dog is contained in the dog park. It's a poodle. It's not aggressive.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I know who I'm from.",
+              "avg_logprob": -0.57288299202919,
+              "no_speech_prob": 0.04183368384838104,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789088572.m4a": {
+      "index": 1493,
+      "epoch": 1789088572,
+      "sha256": "dc68eb859388a7557d770a6c157e5735bad9f0911ec2c49e5ef7b80c7d5df476",
+      "passes": {
+        "original": {
+          "text": "I'll talk to you now.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'll talk to you now.",
+              "avg_logprob": -0.6016364872455597,
+              "no_speech_prob": 0.041838180273771286,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy now",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy now",
+              "avg_logprob": -0.2834977149963379,
+              "no_speech_prob": 0.021524673327803612,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll talk to you now.",
+          "prompt": "165 North, 1650 West. A dog is contained in the dog park. It's a poodle. It's not aggressive. I know who I'm from.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'll talk to you now.",
+              "avg_logprob": -0.5226110994815827,
+              "no_speech_prob": 0.04117203876376152,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789088574.m4a": {
+      "index": 1494,
+      "epoch": 1789088574,
+      "sha256": "40db242cd476a0a931be65d5823a91f8ee06ae1642ada6f3ccd9e258b1a15c8a",
+      "passes": {
+        "original": {
+          "text": "7J18, you can assign that to me. I'll take it.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J18, you can assign that to me. I'll take it.",
+              "avg_logprob": -0.2985282822659141,
+              "no_speech_prob": 0.05226168781518936,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J18, you can assign that to me. I'll take it.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J18, you can assign that to me. I'll take it.",
+              "avg_logprob": -0.33468008355090495,
+              "no_speech_prob": 0.04557172209024429,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        },
+        "context": {
+          "text": "7J18, you can assign that to me. I'll take it.",
+          "prompt": "A dog is contained in the dog park. It's a poodle. It's not aggressive. I know who I'm from. I'll talk to you now.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J18, you can assign that to me. I'll take it.",
+              "avg_logprob": -0.27572422592263474,
+              "no_speech_prob": 0.04628009721636772,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789088582.m4a": {
+      "index": 1495,
+      "epoch": 1789088582,
+      "sha256": "5bc8194eab5090098307fdba8401145e8559ec2006ed48735e9e6508d0b195b1",
+      "passes": {
+        "original": {
+          "text": "27, I copy, thank you.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 27, I copy, thank you.",
+              "avg_logprob": -0.6123215501958673,
+              "no_speech_prob": 0.008243062533438206,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "27, I copy, thank you.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.6,
+              "text": " 27, I copy, thank you.",
+              "avg_logprob": -0.5534549192948774,
+              "no_speech_prob": 0.015563464723527431,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "27, I copy. Thank you.",
+          "prompt": "I know who I'm from. I'll talk to you now. 7J18, you can assign that to me. I'll take it.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.72,
+              "text": " 27, I copy. Thank you.",
+              "avg_logprob": -0.5285518819635565,
+              "no_speech_prob": 0.0037568751722574234,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789088590.m4a": {
+      "index": 1496,
+      "epoch": 1789088590,
+      "sha256": "a55ed180b5620eb1a0e9b22addf0c801bae20941a28cca3bc6f232821ab5eb5a",
+      "passes": {
+        "original": {
+          "text": "9310A",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 9310A",
+              "avg_logprob": -0.6622780859470367,
+              "no_speech_prob": 0.12970909476280212,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "3-10-8",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 3-10-8",
+              "avg_logprob": -0.8274090513586998,
+              "no_speech_prob": 0.20651912689208984,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "9310A.",
+          "prompt": "I'll talk to you now. 7J18, you can assign that to me. I'll take it. 27, I copy, thank you.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 9310A.",
+              "avg_logprob": -0.6377440861293248,
+              "no_speech_prob": 0.07216470688581467,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789088593.m4a": {
+      "index": 1497,
+      "epoch": 1789088593,
+      "sha256": "abda34ddcc84a52443d058aa8f2e40f56d2b76f6ed052dd0728a1f4c5b779a3a",
+      "passes": {
+        "original": {
+          "text": "It'll be.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " It'll be.",
+              "avg_logprob": -0.6104472194399152,
+              "no_speech_prob": 0.012984586879611015,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You'll be.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You'll be.",
+              "avg_logprob": -0.7635185377938407,
+              "no_speech_prob": 0.017314428463578224,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7J18, you can assign that to me. I'll take it. 27, I copy, thank you. 9310A",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.6462486267089844,
+              "no_speech_prob": 0.02662651799619198,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789088667.m4a": {
+      "index": 1498,
+      "epoch": 1789088667,
+      "sha256": "2203d0024b4dc11c0938d88551dc906b706eebe52a5537b4d900610b043b9caf",
+      "passes": {
+        "original": {
+          "text": "This is 7G, 18 arriving.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " This is 7G, 18 arriving.",
+              "avg_logprob": -0.6299979578364979,
+              "no_speech_prob": 0.012092350050807,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "This is 7G, 18R Iving.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " This is 7G, 18R Iving.",
+              "avg_logprob": -0.8618263831505408,
+              "no_speech_prob": 0.020857814699411392,
+              "compression_ratio": 0.7857142857142857
+            }
+          ]
+        },
+        "context": {
+          "text": "This is 7G, 18 arriving.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " This is 7G, 18 arriving.",
+              "avg_logprob": -0.6299979578364979,
+              "no_speech_prob": 0.012092350050807,
+              "compression_ratio": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789088669.m4a": {
+      "index": 1499,
+      "epoch": 1789088669,
+      "sha256": "0ce5b054b95a0f84767f462aaeb8795478563d42a8a5c886b75f531f3a992a36",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5758984565734864,
+              "no_speech_prob": 0.010685931891202927,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.5240315914154052,
+              "no_speech_prob": 0.004766059573739767,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "This is 7G, 18 arriving.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.45187926292419434,
+              "no_speech_prob": 0.010266730561852455,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789088783.m4a": {
+      "index": 1500,
+      "epoch": 1789088783,
+      "sha256": "b3db06285076bfac478ffc939149471ef895daa752c6e8fea40fe3e8b401fdb1",
+      "passes": {
+        "original": {
+          "text": "Heard you could see copy of all of those 21.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " Heard you could see copy of all of those 21.",
+              "avg_logprob": -1.008672399180276,
+              "no_speech_prob": 0.005656548775732517,
+              "compression_ratio": 0.9166666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Do you have any questions? I do. Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Do you have any questions?",
+              "avg_logprob": -0.8218420222401619,
+              "no_speech_prob": 0.005553337745368481,
+              "compression_ratio": 1.08
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " I do.",
+              "avg_logprob": -0.8218420222401619,
+              "no_speech_prob": 0.005553337745368481,
+              "compression_ratio": 1.08
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8218420222401619,
+              "no_speech_prob": 0.005553337745368481,
+              "compression_ratio": 1.08
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8218420222401619,
+              "no_speech_prob": 0.005553337745368481,
+              "compression_ratio": 1.08
+            }
+          ]
+        },
+        "context": {
+          "text": "Heard you could see copy of all of those 21.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " Heard you could see copy of all of those 21.",
+              "avg_logprob": -1.008672399180276,
+              "no_speech_prob": 0.005656548775732517,
+              "compression_ratio": 0.9166666666666666
+            }
+          ]
+        }
+      }
+    }
+  }
+}
