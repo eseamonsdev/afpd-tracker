@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-04",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1788577770.m4a": {
+      "index": 1461,
+      "epoch": 1788577770,
+      "sha256": "2d9351fbc04cf0aa7363a311354e576e44f214e9d957f4cd5a65db7e66ef0a58",
+      "passes": {
+        "original": {
+          "text": "H&J 23.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.36,
+              "text": " H&J 23.",
+              "avg_logprob": -0.7902480810880661,
+              "no_speech_prob": 0.0462125800549984,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.788265737620267,
+              "no_speech_prob": 0.015594882890582085,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 1.5,
+              "text": " Thank you.",
+              "avg_logprob": -0.788265737620267,
+              "no_speech_prob": 0.015594882890582085,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "18J23.",
+          "prompt": "5G, 47, clear. 547. 18J23 traffic.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.36,
+              "text": " 18J23.",
+              "avg_logprob": -0.39353526490075247,
+              "no_speech_prob": 0.009187258780002594,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788577772.m4a": {
+      "index": 1462,
+      "epoch": 1788577772,
+      "sha256": "d2970fcebc7fed2a7126d54438f8821e6d103e28afd0bd3d155885f1d4b16eae",
+      "passes": {
+        "original": {
+          "text": "5,730 West, 10 minutes away from the local coal, 7-2, 3 whiskey echo.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.2,
+              "text": " 5,730 West, 10 minutes away from the local coal, 7-2, 3 whiskey echo.",
+              "avg_logprob": -0.7753648534417152,
+              "no_speech_prob": 0.02944559045135975,
+              "compression_ratio": 0.9324324324324325
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5,730 west and we're still waiting for the local goal, 7-2-3, Biscuit Echo.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 5,730 west and we're still waiting for the local goal, 7-2-3, Biscuit Echo.",
+              "avg_logprob": -0.628419788820403,
+              "no_speech_prob": 0.06503094732761383,
+              "compression_ratio": 0.9493670886075949
+            }
+          ]
+        },
+        "context": {
+          "text": "5,730 West. 10 minutes always for local call. 7-2. Three whiskey echo.",
+          "prompt": "547. 18J23 traffic. H&J 23.",
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.94,
+              "text": " 5,730 West. 10 minutes always for local call. 7-2. Three whiskey echo.",
+              "avg_logprob": -0.8342621948408044,
+              "no_speech_prob": 0.06536523252725601,
+              "compression_ratio": 0.9333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788577782.m4a": {
+      "index": 1463,
+      "epoch": 1788577782,
+      "sha256": "1c06334379af6f0b69bd2df346bc4b8b51ef48cdaa1fca6e8e7c6f8fa31e75b7",
+      "passes": {
+        "original": {
+          "text": "Copy 5730, tension on the highway.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Copy 5730, tension on the highway.",
+              "avg_logprob": -0.7954828937848409,
+              "no_speech_prob": 0.0501503124833107,
+              "compression_ratio": 0.85
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy 5730, attention on the highway.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy 5730, attention on the highway.",
+              "avg_logprob": -0.7967627793550491,
+              "no_speech_prob": 0.08064460754394531,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, 5730, tension on the highway.",
+          "prompt": "18J23 traffic. H&J 23. 5,730 West, 10 minutes away from the local coal, 7-2, 3 whiskey echo.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " Copy, 5730, tension on the highway.",
+              "avg_logprob": -0.754302978515625,
+              "no_speech_prob": 0.03822518512606621,
+              "compression_ratio": 0.8536585365853658
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788577787.m4a": {
+      "index": 1464,
+      "epoch": 1788577787,
+      "sha256": "c10461b783928ed1bce8c1188fa16b97124aa7aaa8f07b376272daa946f02d50",
+      "passes": {
+        "original": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.7763134922300067,
+              "no_speech_prob": 0.8938701748847961,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.9250836712973458,
+              "no_speech_prob": 0.8792892694473267,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "H&J 23. 5,730 West, 10 minutes away from the local coal, 7-2, 3 whiskey echo. Copy 5730, tension on the highway. Copy 5730, tension on the highway",
+          "prompt": "H&J 23. 5,730 West, 10 minutes away from the local coal, 7-2, 3 whiskey echo. Copy 5730, tension on the highway.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 44,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0700000000000003,
+              "text": " H&J 23. 5,730 West, 10 minutes away from the local coal, 7-2, 3 whiskey echo. Copy 5730, tension on the highway. Copy 5730, tension on the highway",
+              "avg_logprob": -0.37126202318403456,
+              "no_speech_prob": 0.8206250071525574,
+              "compression_ratio": 1.3272727272727274
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788577796.m4a": {
+      "index": 1465,
+      "epoch": 1788577796,
+      "sha256": "d9f0b75070d2b016ed5baf7089526229793ab64ac0faadfad05dc0842f904ba4",
+      "passes": {
+        "original": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.7684966027736664,
+              "no_speech_prob": 0.3543698787689209,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.7268053293228149,
+              "no_speech_prob": 0.2814050316810608,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye!",
+          "prompt": "5,730 West, 10 minutes away from the local coal, 7-2, 3 whiskey echo. Copy 5730, tension on the highway. Thanks for watching!",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye!",
+              "avg_logprob": -0.7703010559082031,
+              "no_speech_prob": 0.5225998163223267,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788578048.m4a": {
+      "index": 1466,
+      "epoch": 1788578048,
+      "sha256": "4cb234a17071dfcfa27ecc93c6c7e04d4ab7a549885819257fd3debe7dff94d3",
+      "passes": {
+        "original": {
+          "text": "5J31 traffic.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J31 traffic.",
+              "avg_logprob": -0.6099708303809166,
+              "no_speech_prob": 0.02182011865079403,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J31 traffic.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.44,
+              "text": " 5J31 traffic.",
+              "avg_logprob": -0.6749105677008629,
+              "no_speech_prob": 0.06438273191452026,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "5J31 traffic.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J31 traffic.",
+              "avg_logprob": -0.6099708303809166,
+              "no_speech_prob": 0.02182011865079403,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788578050.m4a": {
+      "index": 1467,
+      "epoch": 1788578050,
+      "sha256": "882a31176222ac625f6b197c83c87e169a3383ccb5b81d2f00ffb5f1144c5cc5",
+      "passes": {
+        "original": {
+          "text": "5, J31.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5, J31.",
+              "avg_logprob": -1.0169987231492996,
+              "no_speech_prob": 0.028287453576922417,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I do 31",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I do 31",
+              "avg_logprob": -0.8895987272262573,
+              "no_speech_prob": 0.03407008945941925,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "5J31.",
+          "prompt": "5J31 traffic.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5J31.",
+              "avg_logprob": -0.26924351283482145,
+              "no_speech_prob": 0.031449977308511734,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788578052.m4a": {
+      "index": 1468,
+      "epoch": 1788578052,
+      "sha256": "16667e16791f6a785e9b5eda20697315094f410de97a1e05fd414d6285c6eba8",
+      "passes": {
+        "original": {
+          "text": "860 Eastern State it's going to be local 410 November Papa Charlie",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " 860 Eastern State it's going to be local 410 November Papa Charlie",
+              "avg_logprob": -0.3670965362997616,
+              "no_speech_prob": 0.016904357820749283,
+              "compression_ratio": 0.8918918918918919
+            }
+          ]
+        },
+        "filtered": {
+          "text": "860 Easton State, it's going to be local 410 November Papa Charlie.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " 860 Easton State, it's going to be local 410 November Papa Charlie.",
+              "avg_logprob": -0.37887796461582185,
+              "no_speech_prob": 0.017077187076210976,
+              "compression_ratio": 0.8933333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "860 Eastern State. It's going to be local 410 November Papa Charlie.",
+          "prompt": "5J31 traffic. 5, J31.",
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.6000000000000005,
+              "text": " 860 Eastern State. It's going to be local 410 November Papa Charlie.",
+              "avg_logprob": -0.3576256475950542,
+              "no_speech_prob": 0.044504810124635696,
+              "compression_ratio": 0.8947368421052632
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788578060.m4a": {
+      "index": 1469,
+      "epoch": 1788578060,
+      "sha256": "b5a5e5fba0f66acb2da9426ea4c1e81ed49c96b6f5bdc1c43ad27977b5390e27",
+      "passes": {
+        "original": {
+          "text": "Copy, 860EC.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, 860EC.",
+              "avg_logprob": -0.43585779931810165,
+              "no_speech_prob": 0.01316795777529478,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy, 860EC.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, 860EC.",
+              "avg_logprob": -0.4375656975640191,
+              "no_speech_prob": 0.01715010032057762,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "copy 860 Eastern State",
+          "prompt": "5J31 traffic. 5, J31. 860 Eastern State it's going to be local 410 November Papa Charlie",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.52,
+              "text": " copy 860 Eastern State",
+              "avg_logprob": -0.6624806374311447,
+              "no_speech_prob": 0.011812944896519184,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788578117.m4a": {
+      "index": 1470,
+      "epoch": 1788578117,
+      "sha256": "d5700709c4733320fb95e144c407112ee59bbaf82d36779c209ae2c481667dd4",
+      "passes": {
+        "original": {
+          "text": "18J23 Central, go for it.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 18J23 Central, go for it.",
+              "avg_logprob": -0.4578437805175781,
+              "no_speech_prob": 0.057099469006061554,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J 23, Central, go for it.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J 23, Central, go for it.",
+              "avg_logprob": -0.7048404583564172,
+              "no_speech_prob": 0.03601881489157677,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "18J23 Central, go for it.",
+          "prompt": "Copy, 860EC.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 18J23 Central, go for it.",
+              "avg_logprob": -0.5320755044619242,
+              "no_speech_prob": 0.004911564290523529,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    }
+  }
+}
