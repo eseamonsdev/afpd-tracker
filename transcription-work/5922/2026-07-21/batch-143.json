@@ -1,0 +1,655 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-21",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1784681882.m4a": {
+      "index": 1421,
+      "epoch": 1784681882,
+      "sha256": "3f7ca67bda34ba38d695d58915e905f85446295a0a63ae7baa4ee9becb76019d",
+      "passes": {
+        "original": {
+          "text": "Fire J83, 83 south and 500 east.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Fire J83, 83 south and 500 east.",
+              "avg_logprob": -0.537196947978093,
+              "no_speech_prob": 0.14100465178489685,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "53, 83 South and 500 East.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 53, 83 South and 500 East.",
+              "avg_logprob": -0.8424698222767223,
+              "no_speech_prob": 0.16630686819553375,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "5J83, 83 south and 500 east",
+          "prompt": "5J43, go ahead with that one. I copy 93 will you show me at a hazard 83 south hundred east",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 5J83, 83 south and 500 east",
+              "avg_logprob": -0.43164674937725067,
+              "no_speech_prob": 0.07186973839998245,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784681887.m4a": {
+      "index": 1422,
+      "epoch": 1784681887,
+      "sha256": "466c36fd3ac2a0f15cd5f908d08d917f5b9abc8c0921207fea970edb47918c0b",
+      "passes": {
+        "original": {
+          "text": "A hundred cells and a hundred yeast. Correction.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " A hundred cells and a hundred yeast.",
+              "avg_logprob": -0.5837377707163492,
+              "no_speech_prob": 0.08484899997711182,
+              "compression_ratio": 0.9795918367346939
+            },
+            {
+              "start": 4.04,
+              "end": 8.040000000000001,
+              "text": " Correction.",
+              "avg_logprob": -0.5837377707163492,
+              "no_speech_prob": 0.08484899997711182,
+              "compression_ratio": 0.9795918367346939
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Ah, a hundred cells and a hundred east. Correction.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Ah, a hundred cells and a hundred east.",
+              "avg_logprob": -0.9106118258307961,
+              "no_speech_prob": 0.0974649041891098,
+              "compression_ratio": 1.02
+            },
+            {
+              "start": 4.0200000000000005,
+              "end": 8.02,
+              "text": " Correction.",
+              "avg_logprob": -0.9106118258307961,
+              "no_speech_prob": 0.0974649041891098,
+              "compression_ratio": 1.02
+            }
+          ]
+        },
+        "context": {
+          "text": "A hundred south and a hundred east correction.",
+          "prompt": "I copy 93 will you show me at a hazard 83 south hundred east Fire J83, 83 south and 500 east.",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.9,
+              "text": " A hundred south and a hundred east correction.",
+              "avg_logprob": -0.4892091453075409,
+              "no_speech_prob": 0.018112150952219963,
+              "compression_ratio": 0.9787234042553191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784681893.m4a": {
+      "index": 1423,
+      "epoch": 1784681893,
+      "sha256": "edfe169bebdbf6a172a3337dc6693efa0063518e0bd719c95a1b49e8909bbc97",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.68,
+              "text": " Thank you.",
+              "avg_logprob": -0.5908905466397604,
+              "no_speech_prob": 0.01112313661724329,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.68,
+              "text": " Thank you.",
+              "avg_logprob": -0.4968557258447011,
+              "no_speech_prob": 0.008697199635207653,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you.",
+          "prompt": "93 will you show me at a hazard 83 south hundred east Fire J83, 83 south and 500 east. A hundred cells and a hundred yeast. Correction.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.68,
+              "text": " Thank you.",
+              "avg_logprob": -0.6249157090981802,
+              "no_speech_prob": 0.023200739175081253,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784682203.m4a": {
+      "index": 1424,
+      "epoch": 1784682203,
+      "sha256": "469bba565b24a75540336d373fd2b717953b1e491541597bd1d043f79d325ad2",
+      "passes": {
+        "original": {
+          "text": "5G8 some arrived on the alarm.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.96,
+              "text": " 5G8 some arrived on the alarm.",
+              "avg_logprob": -0.627246156334877,
+              "no_speech_prob": 0.04223044589161873,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G8 some arrived on the alert.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5G8 some arrived on the alert.",
+              "avg_logprob": -0.7777287364006042,
+              "no_speech_prob": 0.04734659194946289,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "5G8 some arrived on the alarm.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.96,
+              "text": " 5G8 some arrived on the alarm.",
+              "avg_logprob": -0.627246156334877,
+              "no_speech_prob": 0.04223044589161873,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784682207.m4a": {
+      "index": 1425,
+      "epoch": 1784682207,
+      "sha256": "dea5700fe8c1f9ff242ffb4a1b357ee47f50aa2e8bfa0657886af9f406d6ce6b",
+      "passes": {
+        "original": {
+          "text": "At first.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " At first.",
+              "avg_logprob": -1.0034384330113728,
+              "no_speech_prob": 0.03295307233929634,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yes, sir.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yes, sir.",
+              "avg_logprob": -0.8812662873949323,
+              "no_speech_prob": 0.06611035019159317,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "It worked.",
+          "prompt": "5G8 some arrived on the alarm.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " It worked.",
+              "avg_logprob": -0.7966001828511556,
+              "no_speech_prob": 0.11685702949762344,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784682250.m4a": {
+      "index": 1426,
+      "epoch": 1784682250,
+      "sha256": "48b2f25e5bd932a54b403f638c026d9498ae33c7d2816485d8251ce25b4db0c9",
+      "passes": {
+        "original": {
+          "text": "",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 0,
+          "token_cap_reached": false,
+          "segments": []
+        },
+        "filtered": {
+          "text": "beep beep beep beep",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " beep beep beep beep",
+              "avg_logprob": -0.7172592119737105,
+              "no_speech_prob": 0.8193011283874512,
+              "compression_ratio": 1.2666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "",
+          "prompt": "5G8 some arrived on the alarm. At first.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 0,
+          "token_cap_reached": false,
+          "segments": []
+        }
+      }
+    },
+    "dcfems-5922-1784682263.m4a": {
+      "index": 1427,
+      "epoch": 1784682263,
+      "sha256": "61f337a6f4aa6265552bc59ff5c3a70ac8bcbb04cf4925ce95c54359416573cc",
+      "passes": {
+        "original": {
+          "text": "5343",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5343",
+              "avg_logprob": -0.6875312805175782,
+              "no_speech_prob": 0.03649497777223587,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5-3-43.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5-3-43.",
+              "avg_logprob": -0.7529161241319444,
+              "no_speech_prob": 0.018306223675608635,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "5343.",
+          "prompt": "5G8 some arrived on the alarm. At first.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5343.",
+              "avg_logprob": -0.6841723124186198,
+              "no_speech_prob": 0.07689676433801651,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784682294.m4a": {
+      "index": 1428,
+      "epoch": 1784682294,
+      "sha256": "ef784ebfc422a00973da7cd6b0d158ae74a716626f3297e25e1d61104fd30cc6",
+      "passes": {
+        "original": {
+          "text": "I have J11 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have J11 traffic.",
+              "avg_logprob": -0.44357453452216256,
+              "no_speech_prob": 0.06725199520587921,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I have J11 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have J11 traffic.",
+              "avg_logprob": -0.5192239549424913,
+              "no_speech_prob": 0.04359763115644455,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "Hi, I'm Jay Love in traffic",
+          "prompt": "5343",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hi, I'm Jay Love in traffic",
+              "avg_logprob": -0.6406824697147716,
+              "no_speech_prob": 0.10141816735267639,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784682297.m4a": {
+      "index": 1429,
+      "epoch": 1784682297,
+      "sha256": "0e6f59bd150a20b1ae46a53c5a3ba1193f138e30121b4bde843a76310054acaa",
+      "passes": {
+        "original": {
+          "text": "Bye, Kayla.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye, Kayla.",
+              "avg_logprob": -0.6675758808851242,
+              "no_speech_prob": 0.04632364585995674,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay. Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.7385459423065186,
+              "no_speech_prob": 0.06289994716644287,
+              "compression_ratio": 1.08
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7385459423065186,
+              "no_speech_prob": 0.06289994716644287,
+              "compression_ratio": 1.08
+            },
+            {
+              "start": 2.0,
+              "end": 2.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.7385459423065186,
+              "no_speech_prob": 0.06289994716644287,
+              "compression_ratio": 1.08
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you.",
+          "prompt": "5343 I have J11 traffic.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.6880392134189606,
+              "no_speech_prob": 0.09114301949739456,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784682300.m4a": {
+      "index": 1430,
+      "epoch": 1784682300,
+      "sha256": "3938f63d7ac52020e2bf89378e659d285cb3e2fb52eca71b41452d6d304120af",
+      "passes": {
+        "original": {
+          "text": "600 East, 620 South on X-ray India Alpha zero whiskey Delta whiskey",
+          "prompt": null,
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.08,
+              "text": " 600 East, 620 South on X-ray India Alpha zero whiskey Delta whiskey",
+              "avg_logprob": -0.5558047327730391,
+              "no_speech_prob": 0.05002661421895027,
+              "compression_ratio": 0.9852941176470589
+            }
+          ]
+        },
+        "filtered": {
+          "text": "600 East, 620 South on x-ray India Alpha zero whiskey Delta whiskey",
+          "prompt": null,
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.120000000000001,
+              "text": " 600 East, 620 South on x-ray India Alpha zero whiskey Delta whiskey",
+              "avg_logprob": -0.45268763932916856,
+              "no_speech_prob": 0.04466637223958969,
+              "compression_ratio": 0.9852941176470589
+            }
+          ]
+        },
+        "context": {
+          "text": "600E, 620 south on X-ray India Alpha zero whiskey Delta whiskey.",
+          "prompt": "5343 I have J11 traffic. Bye, Kayla.",
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.1,
+              "text": " 600E, 620 south on X-ray India Alpha zero whiskey Delta whiskey.",
+              "avg_logprob": -0.5042357005571064,
+              "no_speech_prob": 0.011689768172800541,
+              "compression_ratio": 0.9846153846153847
+            }
+          ]
+        }
+      }
+    }
+  }
+}
