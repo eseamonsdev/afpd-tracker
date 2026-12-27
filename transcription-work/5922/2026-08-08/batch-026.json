@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-08",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1786200264.m4a": {
+      "index": 251,
+      "epoch": 1786200264,
+      "sha256": "f489e8367cd20c08c12b3cd93a2ff255d63242abc98393a6164b53e703a39790",
+      "passes": {
+        "original": {
+          "text": "Good.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Good.",
+              "avg_logprob": -0.6948539733886718,
+              "no_speech_prob": 0.0617794468998909,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Good",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Good",
+              "avg_logprob": -0.5913424640893936,
+              "no_speech_prob": 0.05263345316052437,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Good.",
+          "prompt": "7J13, copy 9-1-1 cell.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Good.",
+              "avg_logprob": -0.43239798545837405,
+              "no_speech_prob": 0.048923324793577194,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786200266.m4a": {
+      "index": 252,
+      "epoch": 1786200266,
+      "sha256": "02e4622887f083a566ec24e78064175db3d50243b9637434e5189dcb26f88d4b",
+      "passes": {
+        "original": {
+          "text": "This is at Alpine Valley Care Center. A male called 911 saying he locked his hip up. He was not making sense, and also saying he was in prison. He was verified multiple times at the male if he needed any assistance or an ambulance, and he denied any Medicare PD. This advised his name was Jeff, and he didn't know the last.",
+          "prompt": null,
+          "duration_seconds": 22.784,
+          "token_limit": 207,
+          "token_count": 80,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " This is at Alpine Valley Care Center. A male called 911 saying he locked his hip up.",
+              "avg_logprob": -0.22732555130381643,
+              "no_speech_prob": 0.006564359646290541,
+              "compression_ratio": 1.5308056872037914
+            },
+            {
+              "start": 6.0,
+              "end": 11.0,
+              "text": " He was not making sense, and also saying he was in prison.",
+              "avg_logprob": -0.22732555130381643,
+              "no_speech_prob": 0.006564359646290541,
+              "compression_ratio": 1.5308056872037914
+            },
+            {
+              "start": 11.0,
+              "end": 17.0,
+              "text": " He was verified multiple times at the male if he needed any assistance or an ambulance, and he denied any Medicare PD.",
+              "avg_logprob": -0.22732555130381643,
+              "no_speech_prob": 0.006564359646290541,
+              "compression_ratio": 1.5308056872037914
+            },
+            {
+              "start": 17.0,
+              "end": 21.0,
+              "text": " This advised his name was Jeff, and he didn't know the last.",
+              "avg_logprob": -0.22732555130381643,
+              "no_speech_prob": 0.006564359646290541,
+              "compression_ratio": 1.5308056872037914
+            }
+          ]
+        },
+        "filtered": {
+          "text": "This is at Alpine Valley Care Center. A male called 911 saying he locked his hip up. He was not making sense and also saying he was in prison. He was verified multiple times at the male if he needed any assistance or an ambulance and he denied any medical RPD. advised his name was Jeff and he didn't know the last.",
+          "prompt": null,
+          "duration_seconds": 22.784,
+          "token_limit": 207,
+          "token_count": 77,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.640000000000001,
+              "text": " This is at Alpine Valley Care Center. A male called 911 saying he locked his hip up. He",
+              "avg_logprob": -0.3164950185455382,
+              "no_speech_prob": 0.02069024182856083,
+              "compression_ratio": 1.4772727272727273
+            },
+            {
+              "start": 6.640000000000001,
+              "end": 12.76,
+              "text": " was not making sense and also saying he was in prison. He was verified multiple times",
+              "avg_logprob": -0.3164950185455382,
+              "no_speech_prob": 0.02069024182856083,
+              "compression_ratio": 1.4772727272727273
+            },
+            {
+              "start": 12.76,
+              "end": 17.52,
+              "text": " at the male if he needed any assistance or an ambulance and he denied any medical RPD.",
+              "avg_logprob": -0.3164950185455382,
+              "no_speech_prob": 0.02069024182856083,
+              "compression_ratio": 1.4772727272727273
+            },
+            {
+              "start": 17.52,
+              "end": 20.04,
+              "text": " advised his name was Jeff and he didn't know the last.",
+              "avg_logprob": -0.4817287065088749,
+              "no_speech_prob": 0.01548584271222353,
+              "compression_ratio": 0.9152542372881356
+            }
+          ]
+        },
+        "context": {
+          "text": "This is at Alpine Valley Care Center. A male called 9-1-1 saying he locked his hip up. He was not making sense, and also saying he was in prison. He was verified multiple times at the male if he needed any assistance or an ambulance, and he denied any Medicare PD. This advised his name was Jeff, and he didn't know the last.",
+          "prompt": "7J13, copy 9-1-1 cell. Good.",
+          "duration_seconds": 22.784,
+          "token_limit": 207,
+          "token_count": 84,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " This is at Alpine Valley Care Center. A male called 9-1-1 saying he locked his hip up.",
+              "avg_logprob": -0.2104274679632748,
+              "no_speech_prob": 0.006856649182736874,
+              "compression_ratio": 1.5258215962441315
+            },
+            {
+              "start": 6.0,
+              "end": 11.0,
+              "text": " He was not making sense, and also saying he was in prison.",
+              "avg_logprob": -0.2104274679632748,
+              "no_speech_prob": 0.006856649182736874,
+              "compression_ratio": 1.5258215962441315
+            },
+            {
+              "start": 11.0,
+              "end": 15.0,
+              "text": " He was verified multiple times at the male if he needed any assistance or an ambulance,",
+              "avg_logprob": -0.2104274679632748,
+              "no_speech_prob": 0.006856649182736874,
+              "compression_ratio": 1.5258215962441315
+            },
+            {
+              "start": 15.0,
+              "end": 21.0,
+              "text": " and he denied any Medicare PD. This advised his name was Jeff, and he didn't know the last.",
+              "avg_logprob": -0.2104274679632748,
+              "no_speech_prob": 0.006856649182736874,
+              "compression_ratio": 1.5258215962441315
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786200289.m4a": {
+      "index": 253,
+      "epoch": 1786200289,
+      "sha256": "24fbc14faed1cc33db79da7c45b37176c71cde834b31b3b6efa26cca2041d87c",
+      "passes": {
+        "original": {
+          "text": "I can't play no emergency and wanted to get off the phone.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.56,
+              "text": " I can't play no emergency and wanted to get off the phone.",
+              "avg_logprob": -0.38648350098553824,
+              "no_speech_prob": 0.11989504098892212,
+              "compression_ratio": 0.9354838709677419
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I can't play no emergency and wanted to get off the phone.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.56,
+              "text": " I can't play no emergency and wanted to get off the phone.",
+              "avg_logprob": -0.40299264122458067,
+              "no_speech_prob": 0.10303906351327896,
+              "compression_ratio": 0.9354838709677419
+            }
+          ]
+        },
+        "context": {
+          "text": "I can't play no emergency and wanted to get off the phone.",
+          "prompt": "7J13, copy 9-1-1 cell. Good. This is at Alpine Valley Care Center. A male called 911 saying he locked his hip up. He was not making sense, and also saying he was in prison. He was verified multiple times at the male if he needed any assistance or an ambulance, and he denied any Medicare PD. This advised his name was Jeff, and he didn't know the last.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.56,
+              "text": " I can't play no emergency and wanted to get off the phone.",
+              "avg_logprob": -0.35051878760842714,
+              "no_speech_prob": 0.0825575515627861,
+              "compression_ratio": 0.9354838709677419
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786200294.m4a": {
+      "index": 254,
+      "epoch": 1786200294,
+      "sha256": "cfbff976837e47e78f0b78790c626adade25f6f9f6609c424a7463cb74ea2b54",
+      "passes": {
+        "original": {
+          "text": "7J13, you can clear it out.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " 7J13, you can clear it out.",
+              "avg_logprob": -0.3897424110999474,
+              "no_speech_prob": 0.008713300339877605,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J13, you clear it out.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J13, you clear it out.",
+              "avg_logprob": -0.6446964740753174,
+              "no_speech_prob": 0.01636996492743492,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "7J13, you can clear it out.",
+          "prompt": "Good. This is at Alpine Valley Care Center. A male called 911 saying he locked his hip up. He was not making sense, and also saying he was in prison. He was verified multiple times at the male if he needed any assistance or an ambulance, and he denied any Medicare PD. This advised his name was Jeff, and he didn't know the last. I can't play no emergency and wanted to get off the phone.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " 7J13, you can clear it out.",
+              "avg_logprob": -0.34844714861649734,
+              "no_speech_prob": 0.005208332557231188,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786200297.m4a": {
+      "index": 255,
+      "epoch": 1786200297,
+      "sha256": "df51f06a85ebbdaed16222ce539e42f22dfa1a7e1850cfc50fea72295601c797",
+      "passes": {
+        "original": {
+          "text": "Check.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Check.",
+              "avg_logprob": -1.050259780883789,
+              "no_speech_prob": 0.15791627764701843,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yes.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yes.",
+              "avg_logprob": -0.797741174697876,
+              "no_speech_prob": 0.1340712159872055,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Jeff.",
+          "prompt": "This is at Alpine Valley Care Center. A male called 911 saying he locked his hip up. He was not making sense, and also saying he was in prison. He was verified multiple times at the male if he needed any assistance or an ambulance, and he denied any Medicare PD. This advised his name was Jeff, and he didn't know the last. I can't play no emergency and wanted to get off the phone. 7J13, you can clear it out.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Jeff.",
+              "avg_logprob": -0.6427612781524659,
+              "no_speech_prob": 0.13793785870075226,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786200861.m4a": {
+      "index": 256,
+      "epoch": 1786200861,
+      "sha256": "319dc46c29c1d0c84e1bf2b47d74ecc9273f3ba4e20ba4e78b6d8dc0318ce219",
+      "passes": {
+        "original": {
+          "text": "Oh, you don't have to check mobile for any teal?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Oh, you don't have to check mobile for any teal?",
+              "avg_logprob": -0.539656358606675,
+              "no_speech_prob": 0.01180082093924284,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Oh, you know, check mobile for any teal.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Oh, you know, check mobile for any teal.",
+              "avg_logprob": -0.5597835620244344,
+              "no_speech_prob": 0.010380607098340988,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "Oh, you don't have to check mobile for any teal?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Oh, you don't have to check mobile for any teal?",
+              "avg_logprob": -0.539656358606675,
+              "no_speech_prob": 0.01180082093924284,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786201227.m4a": {
+      "index": 257,
+      "epoch": 1786201227,
+      "sha256": "a93f3280ef717e0683e946b2152ebd10d0dbc48637f1c046a69b21e3ebf42c4f",
+      "passes": {
+        "original": {
+          "text": "18J16, copy. Follow-up by 1021, Africa.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 18J16, copy. Follow-up by 1021, Africa.",
+              "avg_logprob": -0.4872729049788581,
+              "no_speech_prob": 0.05234701931476593,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J16, copy. Follow up by 1021, off the cap.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 18J16, copy. Follow up by 1021, off the cap.",
+              "avg_logprob": -0.5421340151836997,
+              "no_speech_prob": 0.06271541118621826,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        },
+        "context": {
+          "text": "18J16, copy. Follow-up by 1021, Africa.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 18J16, copy. Follow-up by 1021, Africa.",
+              "avg_logprob": -0.4872729049788581,
+              "no_speech_prob": 0.05234701931476593,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786201235.m4a": {
+      "index": 258,
+      "epoch": 1786201235,
+      "sha256": "a323087bcd1bb651b96de9aae585c039411edbe6c23e206dae273798e01eef06",
+      "passes": {
+        "original": {
+          "text": "I copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.7157414654890696,
+              "no_speech_prob": 0.02398374304175377,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy",
+              "avg_logprob": -0.7547109127044678,
+              "no_speech_prob": 0.044407933950424194,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy.",
+          "prompt": "18J16, copy. Follow-up by 1021, Africa.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.5473140875498453,
+              "no_speech_prob": 0.017912885174155235,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786201598.m4a": {
+      "index": 259,
+      "epoch": 1786201598,
+      "sha256": "cc0a0cf36070e86f19cdd8447d53df5d3fc0be85dd5c612706ff4695e0f0bc51",
+      "passes": {
+        "original": {
+          "text": "18.16 you can close it.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18.16 you can close it.",
+              "avg_logprob": -0.5143669518557462,
+              "no_speech_prob": 0.044978126883506775,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18.16 you can close it.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 18.16 you can close it.",
+              "avg_logprob": -0.6072556972503662,
+              "no_speech_prob": 0.05013861879706383,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "18.16 you can close it.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18.16 you can close it.",
+              "avg_logprob": -0.5143669518557462,
+              "no_speech_prob": 0.044978126883506775,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786201602.m4a": {
+      "index": 260,
+      "epoch": 1786201602,
+      "sha256": "4157badd5f5606d05399d10c7425c98013abd085210f582b980f3c0dc0cf1b75",
+      "passes": {
+        "original": {
+          "text": "Ten.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Ten.",
+              "avg_logprob": -0.7896661758422852,
+              "no_speech_prob": 0.1315392106771469,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So...",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " So...",
+              "avg_logprob": -0.9974510192871093,
+              "no_speech_prob": 0.18615953624248505,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "10.",
+          "prompt": "18.16 you can close it.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10.",
+              "avg_logprob": -0.6582333087921143,
+              "no_speech_prob": 0.04607565328478813,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      }
+    }
+  }
+}
