@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-01",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1782924114.m4a": {
+      "index": 601,
+      "epoch": 1782924114,
+      "sha256": "622d75d191094ec278269d507bceb422ae699912280aabfcab903622ff118197",
+      "passes": {
+        "original": {
+          "text": "Try it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Try it.",
+              "avg_logprob": -1.0446942845980327,
+              "no_speech_prob": 0.03449685499072075,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Go ahead.",
+              "avg_logprob": -0.8823277552922567,
+              "no_speech_prob": 0.043550074100494385,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Drive.",
+          "prompt": "7G26, I copy you're out with him. Seventy, thirteen, I'm out with it. AJ-47 traffic.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Drive.",
+              "avg_logprob": -0.870981502532959,
+              "no_speech_prob": 0.0520080104470253,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782924116.m4a": {
+      "index": 602,
+      "epoch": 1782924116,
+      "sha256": "7e410151a3d4beb561af62237fa590d99bf99964a24b14bd634738d73e6d20d9",
+      "passes": {
+        "original": {
+          "text": "3,000 West, 2,100 North in the eastbound lanes, 8 Yankee 2 whiskey Gulf.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.4,
+              "text": " 3,000 West, 2,100 North in the eastbound lanes, 8 Yankee 2 whiskey Gulf.",
+              "avg_logprob": -0.5291000058253607,
+              "no_speech_prob": 0.16140969097614288,
+              "compression_ratio": 0.9230769230769231
+            }
+          ]
+        },
+        "filtered": {
+          "text": "3,000 west, 2,100 north in the eastbound lane. 8 Yankee 2, whiskey gulf.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 3,000 west, 2,100 north in the eastbound lane.",
+              "avg_logprob": -0.5081524054209391,
+              "no_speech_prob": 0.07159269601106644,
+              "compression_ratio": 0.9473684210526315
+            },
+            {
+              "start": 4.0,
+              "end": 8.0,
+              "text": " 8 Yankee 2, whiskey gulf.",
+              "avg_logprob": -0.5081524054209391,
+              "no_speech_prob": 0.07159269601106644,
+              "compression_ratio": 0.9473684210526315
+            }
+          ]
+        },
+        "context": {
+          "text": "Three thousand west, 2,100 north in the eastbound lanes. Eight Yankee, two whiskey golf.",
+          "prompt": "Seventy, thirteen, I'm out with it. AJ-47 traffic. Try it.",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.16,
+              "text": " Three thousand west, 2,100 north in the eastbound lanes. Eight Yankee, two whiskey",
+              "avg_logprob": -0.34700947312208325,
+              "no_speech_prob": 0.010262946598231792,
+              "compression_ratio": 1.0232558139534884
+            },
+            {
+              "start": 6.16,
+              "end": 8.36,
+              "text": " golf.",
+              "avg_logprob": -0.34700947312208325,
+              "no_speech_prob": 0.010262946598231792,
+              "compression_ratio": 1.0232558139534884
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782924124.m4a": {
+      "index": 603,
+      "epoch": 1782924124,
+      "sha256": "31e221f1ff80d56cbebb6b01b5198181bdb14d968093f552c90e7c13b86a8c80",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.8787242889404296,
+              "no_speech_prob": 0.03774676471948624,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Crappy.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Crappy.",
+              "avg_logprob": -1.1267741521199544,
+              "no_speech_prob": 0.03197455406188965,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "AJ-47 traffic. Try it. 3,000 West, 2,100 North in the eastbound lanes, 8 Yankee 2 whiskey Gulf.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6936172008514404,
+              "no_speech_prob": 0.06852412968873978,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782924197.m4a": {
+      "index": 604,
+      "epoch": 1782924197,
+      "sha256": "675a8022b5b73dd168cb2b7660a371c91e849864134cbfaf43926ad9a869c4a4",
+      "passes": {
+        "original": {
+          "text": "5J46, copy of medical assist.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J46, copy of medical assist.",
+              "avg_logprob": -0.4272766982515653,
+              "no_speech_prob": 0.03930486738681793,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I gave 46 copy of medical assist.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I gave 46 copy of medical assist.",
+              "avg_logprob": -0.4280828887766058,
+              "no_speech_prob": 0.017768720164895058,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "5J46, copy of medical assist.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J46, copy of medical assist.",
+              "avg_logprob": -0.4272766982515653,
+              "no_speech_prob": 0.03930486738681793,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782924202.m4a": {
+      "index": 605,
+      "epoch": 1782924202,
+      "sha256": "c57deeae79bbea2d2939edbc292e6ede76e909234a518a3136d29f25a071447a",
+      "passes": {
+        "original": {
+          "text": "920 South Autumn Mall Drive, 51 year old female, she is now conscious and breathing, seated female cut her finger and became unconscious.",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.68,
+              "text": " 920 South Autumn Mall Drive, 51 year old female, she is now conscious and breathing, seated",
+              "avg_logprob": -0.35285896342247725,
+              "no_speech_prob": 0.023439807817339897,
+              "compression_ratio": 1.2123893805309736
+            },
+            {
+              "start": 7.68,
+              "end": 10.16,
+              "text": " female cut her finger and became unconscious.",
+              "avg_logprob": -0.35285896342247725,
+              "no_speech_prob": 0.023439807817339897,
+              "compression_ratio": 1.2123893805309736
+            }
+          ]
+        },
+        "filtered": {
+          "text": "920 South, Autumn Mall Drive, 51-year-old female. She is now conscious and breathing, seated female, cut her finger, and became unconscious.",
+          "prompt": null,
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.18,
+              "text": " 920 South, Autumn Mall Drive, 51-year-old female.",
+              "avg_logprob": -0.35476009910171097,
+              "no_speech_prob": 0.011200054548680782,
+              "compression_ratio": 1.1864406779661016
+            },
+            {
+              "start": 5.18,
+              "end": 10.16,
+              "text": " She is now conscious and breathing, seated female, cut her finger, and became unconscious.",
+              "avg_logprob": -0.35476009910171097,
+              "no_speech_prob": 0.011200054548680782,
+              "compression_ratio": 1.1864406779661016
+            }
+          ]
+        },
+        "context": {
+          "text": "920 South Autumn Mall Drive, 51-year-old female. She is now conscious and breathing, seated female, cut her finger and became unconscious.",
+          "prompt": "5J46, copy of medical assist.",
+          "duration_seconds": 10.88,
+          "token_limit": 112,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 920 South Autumn Mall Drive, 51-year-old female.",
+              "avg_logprob": -0.3260339992386954,
+              "no_speech_prob": 0.05490446090698242,
+              "compression_ratio": 1.1794871794871795
+            },
+            {
+              "start": 5.0,
+              "end": 10.0,
+              "text": " She is now conscious and breathing, seated female, cut her finger and became unconscious.",
+              "avg_logprob": -0.3260339992386954,
+              "no_speech_prob": 0.05490446090698242,
+              "compression_ratio": 1.1794871794871795
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782924215.m4a": {
+      "index": 606,
+      "epoch": 1782924215,
+      "sha256": "dd62d2f1b2044eaed5a6405f580f89236ffda3cfdde2d9ba06ddd9dbfaa6ebaa",
+      "passes": {
+        "original": {
+          "text": "I'll drop the L.D. clear in this question.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll drop the L.D. clear in this question.",
+              "avg_logprob": -0.8224340714514256,
+              "no_speech_prob": 0.09221390634775162,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Jaffee, I'll be pretty much close to you.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Jaffee, I'll be pretty much close to you.",
+              "avg_logprob": -0.8233850263059139,
+              "no_speech_prob": 0.11022480577230453,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, I'll be clear on this question.",
+          "prompt": "5J46, copy of medical assist. 920 South Autumn Mall Drive, 51 year old female, she is now conscious and breathing, seated female cut her finger and became unconscious.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, I'll be clear on this question.",
+              "avg_logprob": -0.603989839553833,
+              "no_speech_prob": 0.11899055540561676,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782924221.m4a": {
+      "index": 607,
+      "epoch": 1782924221,
+      "sha256": "3ed7e50e30d3d7e764d6f57f9c552a5ca1b08ae271e701f314cabbe867e59ee4",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.3799899101257324,
+              "no_speech_prob": 0.06432528793811798,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4264803409576416,
+              "no_speech_prob": 0.05340360105037689,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5J46, copy of medical assist. 920 South Autumn Mall Drive, 51 year old female, she is now conscious and breathing, seated female cut her finger and became unconscious. I'll drop the L.D. clear in this question.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5058958053588867,
+              "no_speech_prob": 0.08851955085992813,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782924230.m4a": {
+      "index": 608,
+      "epoch": 1782924230,
+      "sha256": "78323384f093612cdb2a80d48d85b0032103f1eaf8bb14f2db4bd9ac16d2ce90",
+      "passes": {
+        "original": {
+          "text": "5G50 rev at the fall",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G50 rev at the fall",
+              "avg_logprob": -0.7335096001625061,
+              "no_speech_prob": 0.019246913492679596,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G50 rev after fall.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G50 rev after fall.",
+              "avg_logprob": -0.7600532233715057,
+              "no_speech_prob": 0.024646766483783722,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "5G50 rev at the fall.",
+          "prompt": "920 South Autumn Mall Drive, 51 year old female, she is now conscious and breathing, seated female cut her finger and became unconscious. I'll drop the L.D. clear in this question. Copy.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.44,
+              "text": " 5G50 rev at the fall.",
+              "avg_logprob": -0.6713094494559548,
+              "no_speech_prob": 0.04768511280417442,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782924234.m4a": {
+      "index": 609,
+      "epoch": 1782924234,
+      "sha256": "fc5d7a82ca63ffc8895e4220bd7d1b3377b88d3a68420332923d7d5655195f23",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5382246494293212,
+              "no_speech_prob": 0.0516950748860836,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6991360187530518,
+              "no_speech_prob": 0.031358059495687485,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "I'll drop the L.D. clear in this question. Copy. 5G50 rev at the fall",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4171588897705078,
+              "no_speech_prob": 0.09726709872484207,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782924288.m4a": {
+      "index": 610,
+      "epoch": 1782924288,
+      "sha256": "a4e9a17ee218101563587da07c8a8b37c4aac65a35db1fed4ae3d3809bd1f4b5",
+      "passes": {
+        "original": {
+          "text": "7G66, you can attach me to 26th Scott.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.44,
+              "text": " 7G66, you can attach me to 26th Scott.",
+              "avg_logprob": -0.7163035869598389,
+              "no_speech_prob": 0.02395220287144184,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G6, you're going to attach me to 26. Let's call.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.48,
+              "text": " 7G6, you're going to attach me to 26. Let's call.",
+              "avg_logprob": -0.6168033838272095,
+              "no_speech_prob": 0.0205835048109293,
+              "compression_ratio": 0.9074074074074074
+            }
+          ]
+        },
+        "context": {
+          "text": "7G60, you're going to attach me to 26's call.",
+          "prompt": "5G50 rev at the fall Copy.",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.44,
+              "text": " 7G60, you're going to attach me to 26's call.",
+              "avg_logprob": -0.677239629957411,
+              "no_speech_prob": 0.04775666072964668,
+              "compression_ratio": 0.9
+            }
+          ]
+        }
+      }
+    }
+  }
+}
