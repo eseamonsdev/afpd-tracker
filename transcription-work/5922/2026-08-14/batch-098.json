@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-14",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1786745791.m4a": {
+      "index": 971,
+      "epoch": 1786745791,
+      "sha256": "e33250237578dac26f6b8bb32f0fa2e0e069e864c74c470bab4ac1aee903e009",
+      "passes": {
+        "original": {
+          "text": "I got me.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I got me.",
+              "avg_logprob": -0.4247495872633798,
+              "no_speech_prob": 0.044518936425447464,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I got me.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I got me.",
+              "avg_logprob": -0.5060984066554478,
+              "no_speech_prob": 0.04080690070986748,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "I got me.",
+          "prompt": "18J17, copy traffic events. Go ahead. In the area of Healy Boulevard, in the pasture, possibly owned by the church, it's a truck doing donuts.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I got me.",
+              "avg_logprob": -0.41111563784735544,
+              "no_speech_prob": 0.1341211050748825,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786745793.m4a": {
+      "index": 972,
+      "epoch": 1786745793,
+      "sha256": "1d986704514f6b05ad30d535d9ab6f34e1f94cff499908c42ef8c0a61aea6659",
+      "passes": {
+        "original": {
+          "text": "Looks like it's a 10, Tacoma with an American flag on the driver's side tailgate, 779460, Charlie.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.16,
+              "text": " Looks like it's a 10, Tacoma with an American flag",
+              "avg_logprob": -0.30755688105860063,
+              "no_speech_prob": 0.01701844111084938,
+              "compression_ratio": 1.0103092783505154
+            },
+            {
+              "start": 3.16,
+              "end": 7.5600000000000005,
+              "text": " on the driver's side tailgate, 779460, Charlie.",
+              "avg_logprob": -0.30755688105860063,
+              "no_speech_prob": 0.01701844111084938,
+              "compression_ratio": 1.0103092783505154
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Looks like it's a 10 Tacoma with an American flag on the driver's side tailgate 779460 Charlie",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.44,
+              "text": " Looks like it's a 10 Tacoma with an American flag on the driver's side tailgate 779460 Charlie",
+              "avg_logprob": -0.3359538745880127,
+              "no_speech_prob": 0.011527622118592262,
+              "compression_ratio": 1.032967032967033
+            }
+          ]
+        },
+        "context": {
+          "text": "Looks like it's a tan Tacoma with an American flag on the driver's side tailgate, 779460, Charlie.",
+          "prompt": "Go ahead. In the area of Healy Boulevard, in the pasture, possibly owned by the church, it's a truck doing donuts. I got me.",
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " Looks like it's a tan Tacoma with an American flag on the driver's side tailgate, 779460, Charlie.",
+              "avg_logprob": -0.3355884317840849,
+              "no_speech_prob": 0.0028050628025084734,
+              "compression_ratio": 1.0315789473684212
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786745915.m4a": {
+      "index": 973,
+      "epoch": 1786745915,
+      "sha256": "6bbe1ec9ca6bf6f621aa1570d5bab51e9d9822b3d998a8d1586eda5e34440070",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Copy.",
+              "avg_logprob": -0.773098373413086,
+              "no_speech_prob": 0.03736402839422226,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6607933521270752,
+              "no_speech_prob": 0.056889526546001434,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Copy.",
+              "avg_logprob": -0.773098373413086,
+              "no_speech_prob": 0.03736402839422226,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786745977.m4a": {
+      "index": 974,
+      "epoch": 1786745977,
+      "sha256": "e308c33a4c058c175bae16a17b31019a00a8439012961ce4875b74dcb5d1a08a",
+      "passes": {
+        "original": {
+          "text": "5j48 code for",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5j48 code for",
+              "avg_logprob": -0.5726431235671043,
+              "no_speech_prob": 0.017906105145812035,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Find J48 code for",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Find J48 code for",
+              "avg_logprob": -0.7413590177893639,
+              "no_speech_prob": 0.023349804803729057,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "5j48 code for",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5j48 code for",
+              "avg_logprob": -0.5726431235671043,
+              "no_speech_prob": 0.017906105145812035,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786745980.m4a": {
+      "index": 975,
+      "epoch": 1786745980,
+      "sha256": "df0ea70e128522d5b83da169c5b6c00b4a05ed45a122a58a0da4da993f288782",
+      "passes": {
+        "original": {
+          "text": "Push left.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Push left.",
+              "avg_logprob": -0.8830976486206055,
+              "no_speech_prob": 0.24065741896629333,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We'll be right back.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " We'll be right back.",
+              "avg_logprob": -0.9307777616712782,
+              "no_speech_prob": 0.29680123925209045,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "4k.",
+          "prompt": "5j48 code for",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 4k.",
+              "avg_logprob": -1.2589075167973836,
+              "no_speech_prob": 0.11428637057542801,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786746095.m4a": {
+      "index": 976,
+      "epoch": 1786746095,
+      "sha256": "516de1ac5f5a61168214bfb0dd89722712f7a42b5361a838bf17ad5186d141d1",
+      "passes": {
+        "original": {
+          "text": "5J27, you can clear the PI as well as call 831. I'll be in route on 874.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " 5J27, you can clear the PI as well as call 831.",
+              "avg_logprob": -0.2475661555926005,
+              "no_speech_prob": 0.015607268549501896,
+              "compression_ratio": 0.96
+            },
+            {
+              "start": 4.64,
+              "end": 6.24,
+              "text": " I'll be in route on 874.",
+              "avg_logprob": -0.2475661555926005,
+              "no_speech_prob": 0.015607268549501896,
+              "compression_ratio": 0.96
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J27 you can clear the PI as well as call 831. I'll be in route on 874.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.16,
+              "text": " 5J27 you can clear the PI as well as call 831. I'll be in route on 874.",
+              "avg_logprob": -0.3284697444350631,
+              "no_speech_prob": 0.015686456114053726,
+              "compression_ratio": 0.9594594594594594
+            }
+          ]
+        },
+        "context": {
+          "text": "5J27, you can clear the PI as well as call 831. I'll be in route on 874.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " 5J27, you can clear the PI as well as call 831.",
+              "avg_logprob": -0.2475661555926005,
+              "no_speech_prob": 0.015607268549501896,
+              "compression_ratio": 0.96
+            },
+            {
+              "start": 4.64,
+              "end": 6.24,
+              "text": " I'll be in route on 874.",
+              "avg_logprob": -0.2475661555926005,
+              "no_speech_prob": 0.015607268549501896,
+              "compression_ratio": 0.96
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786746106.m4a": {
+      "index": 977,
+      "epoch": 1786746106,
+      "sha256": "546b12e2d8993c82c16b43f269331cbde72eae37ad673386c483f185778375c1",
+      "passes": {
+        "original": {
+          "text": "Kavi.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Kavi.",
+              "avg_logprob": -0.9286648035049438,
+              "no_speech_prob": 0.016443228349089622,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Copy.",
+              "avg_logprob": -0.863007926940918,
+              "no_speech_prob": 0.01859430782496929,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5J27, you can clear the PI as well as call 831. I'll be in route on 874.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6716411113739014,
+              "no_speech_prob": 0.025424707680940628,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786746360.m4a": {
+      "index": 978,
+      "epoch": 1786746360,
+      "sha256": "c5be15fac1a0e77d6b63cc9947f067838b3b6b38d6382432c5c6c45b167ce9e0",
+      "passes": {
+        "original": {
+          "text": "18.7",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18.7",
+              "avg_logprob": -0.9580059846242269,
+              "no_speech_prob": 0.12363781034946442,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18.27",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18.27",
+              "avg_logprob": -0.8311239878336588,
+              "no_speech_prob": 0.2060529738664627,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "18.7",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18.7",
+              "avg_logprob": -0.9580059846242269,
+              "no_speech_prob": 0.12363781034946442,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786746366.m4a": {
+      "index": 979,
+      "epoch": 1786746366,
+      "sha256": "db9f95673e01a03ce5bceed170a3475bc851cddc9799b7ab3c04d2a4cc6a8b2a",
+      "passes": {
+        "original": {
+          "text": "18th, 2017.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.24,
+              "text": " 18th, 2017.",
+              "avg_logprob": -1.0582493543624878,
+              "no_speech_prob": 0.11840000748634338,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18th June, 17th.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.28,
+              "text": " 18th June, 17th.",
+              "avg_logprob": -0.9125558495521545,
+              "no_speech_prob": 0.07442664355039597,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "18.7",
+          "prompt": "18.7",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 18.7",
+              "avg_logprob": -0.8563748002052307,
+              "no_speech_prob": 0.22487378120422363,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786746369.m4a": {
+      "index": 980,
+      "epoch": 1786746369,
+      "sha256": "b2dc7482bcfbabada153c01b7d1f6672285a58e5c5043020f63194b862ab66d2",
+      "passes": {
+        "original": {
+          "text": "I'll be out with that suspect vehicle at 846 Jackson.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'll be out with that suspect vehicle at 846 Jackson.",
+              "avg_logprob": -0.5044704861938953,
+              "no_speech_prob": 0.016978252679109573,
+              "compression_ratio": 0.8833333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be out with that suspect vehicle at 846 Jackson.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'll be out with that suspect vehicle at 846 Jackson.",
+              "avg_logprob": -0.3738364577293396,
+              "no_speech_prob": 0.007951122708618641,
+              "compression_ratio": 0.8833333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll be out with that suspect vehicle at 846 Jackson.",
+          "prompt": "18.7 18th, 2017.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'll be out with that suspect vehicle at 846 Jackson.",
+              "avg_logprob": -0.5823687091469765,
+              "no_speech_prob": 0.04165412113070488,
+              "compression_ratio": 0.8833333333333333
+            }
+          ]
+        }
+      }
+    }
+  }
+}
