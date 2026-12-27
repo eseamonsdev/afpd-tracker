@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-02",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1782995030.m4a": {
+      "index": 391,
+      "epoch": 1782995030,
+      "sha256": "747c6895c6c28d4fec8401e24ad178abb6d4d6b3b083a4aa13bf49bfc4d2b503",
+      "passes": {
+        "original": {
+          "text": "Go for it, this is Ben for now.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Go for it, this is Ben for now.",
+              "avg_logprob": -0.4357107144135695,
+              "no_speech_prob": 0.09996309131383896,
+              "compression_ratio": 0.9117647058823529
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go for it. This is Ben for now. Copy.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.49116577600177963,
+              "no_speech_prob": 0.06483648717403412,
+              "compression_ratio": 0.925
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " This is Ben for now.",
+              "avg_logprob": -0.49116577600177963,
+              "no_speech_prob": 0.06483648717403412,
+              "compression_ratio": 0.925
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Copy.",
+              "avg_logprob": -0.49116577600177963,
+              "no_speech_prob": 0.06483648717403412,
+              "compression_ratio": 0.925
+            }
+          ]
+        },
+        "context": {
+          "text": "Code 4, this is man for now. Copy.",
+          "prompt": "Copy. A.J. 47 Code 4. Copy.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Code 4, this is man for now. Copy.",
+              "avg_logprob": -0.4616263934544155,
+              "no_speech_prob": 0.016353139653801918,
+              "compression_ratio": 0.85
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782995071.m4a": {
+      "index": 392,
+      "epoch": 1782995071,
+      "sha256": "b21e4d89208904db0a86fcb991831b252d13747b4e656d2c9f1319ade98fd9c1",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8677054444948832,
+              "no_speech_prob": 0.11445238441228867,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I did great.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I did great.",
+              "avg_logprob": -0.8096453292029244,
+              "no_speech_prob": 0.21153226494789124,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "A.J. 47 Code 4. Copy. Go for it, this is Ben for now.",
+          "prompt": "A.J. 47 Code 4. Copy. Go for it, this is Ben for now.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " A.J. 47 Code 4. Copy. Go for it, this is Ben for now.",
+              "avg_logprob": -0.4138550939767257,
+              "no_speech_prob": 0.07042112201452255,
+              "compression_ratio": 0.9636363636363636
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782995078.m4a": {
+      "index": 393,
+      "epoch": 1782995078,
+      "sha256": "c0a79c9afe55d20807bee84b0ddc3196e7f433e8dbb191fb89a03e31d50b70be",
+      "passes": {
+        "original": {
+          "text": "Bye, Jay, 20 and copy.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bye, Jay, 20 and copy.",
+              "avg_logprob": -0.7434999400919134,
+              "no_speech_prob": 0.01310343574732542,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye, J-20, I'm happy.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bye, J-20, I'm happy.",
+              "avg_logprob": -0.7254219972170316,
+              "no_speech_prob": 0.025097880512475967,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye, J-20 and copy.",
+          "prompt": "Copy. Go for it, this is Ben for now. Thank you.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bye, J-20 and copy.",
+              "avg_logprob": -0.7057445699518378,
+              "no_speech_prob": 0.023305336013436317,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782995102.m4a": {
+      "index": 394,
+      "epoch": 1782995102,
+      "sha256": "a37bb59bf93d3fb3ac13ff9aed6748da534dc3fe4e0432b2f4925180f9d33f51",
+      "passes": {
+        "original": {
+          "text": "good",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " good",
+              "avg_logprob": -0.6822247356176376,
+              "no_speech_prob": 0.09605266153812408,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bye.",
+              "avg_logprob": -0.7102756500244141,
+              "no_speech_prob": 0.04787248373031616,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye.",
+          "prompt": "Thank you. Bye, Jay, 20 and copy.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye.",
+              "avg_logprob": -0.542819881439209,
+              "no_speech_prob": 0.075466588139534,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782995104.m4a": {
+      "index": 395,
+      "epoch": 1782995104,
+      "sha256": "bac14b11b094c5044db1aedb0592126ea324e6b05930df60cab343b699c53501",
+      "passes": {
+        "original": {
+          "text": "Will you attach me to 5J82's call? I'll be transferring his 82 to Utah County.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Will you attach me to 5J82's call? I'll be transferring his 82 to Utah County.",
+              "avg_logprob": -0.2475801184773445,
+              "no_speech_prob": 0.012729452922940254,
+              "compression_ratio": 0.9512195121951219
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Will you attach me to 5J82's call? I'll be transferring his 82 to Utah County.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Will you attach me to 5J82's call? I'll be transferring his 82 to Utah County.",
+              "avg_logprob": -0.26888512447476387,
+              "no_speech_prob": 0.023175720125436783,
+              "compression_ratio": 0.9512195121951219
+            }
+          ]
+        },
+        "context": {
+          "text": "Will you attach me to 5j82's call? I'll be transferring his 82 to Utah County.",
+          "prompt": "Thank you. Bye, Jay, 20 and copy. good",
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.24,
+              "text": " Will you attach me to 5j82's call? I'll be transferring his 82 to Utah County.",
+              "avg_logprob": -0.21983653431137404,
+              "no_speech_prob": 0.029323987662792206,
+              "compression_ratio": 0.9512195121951219
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782995112.m4a": {
+      "index": 396,
+      "epoch": 1782995112,
+      "sha256": "7cb48212549bf83a443cfd535c8a44376096aa16ac15331cc8fa53b6f9f5cb9b",
+      "passes": {
+        "original": {
+          "text": "Happy to-",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy to-",
+              "avg_logprob": -1.0361537337303162,
+              "no_speech_prob": 0.03732821345329285,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.9292995452880859,
+              "no_speech_prob": 0.02232573926448822,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Bye, Jay, 20 and copy. good Will you attach me to 5J82's call? I'll be transferring his 82 to Utah County.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.5372713565826416,
+              "no_speech_prob": 0.0551796481013298,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782995144.m4a": {
+      "index": 397,
+      "epoch": 1782995144,
+      "sha256": "07a40505e931a0ec0a9c01be55e7adef573966cb318a0a1bed85da28b6baf916",
+      "passes": {
+        "original": {
+          "text": "5j82 me and 24 will be 1042. Have a good morning",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.7,
+              "text": " 5j82 me and 24 will be 1042. Have a good morning",
+              "avg_logprob": -0.3598507394393285,
+              "no_speech_prob": 0.011843807995319366,
+              "compression_ratio": 0.8727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5j82 me and 24 will be 1042. Have a good morning",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.74,
+              "text": " 5j82 me and 24 will be 1042. Have a good morning",
+              "avg_logprob": -0.43146439890066784,
+              "no_speech_prob": 0.015327121131122112,
+              "compression_ratio": 0.8727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "5J82, me and 24 will be 1042. Have a good morning",
+          "prompt": "good Will you attach me to 5J82's call? I'll be transferring his 82 to Utah County. Happy to-",
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.7,
+              "text": " 5J82, me and 24 will be 1042. Have a good morning",
+              "avg_logprob": -0.20526524907664248,
+              "no_speech_prob": 0.001917172223329544,
+              "compression_ratio": 0.875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782995149.m4a": {
+      "index": 398,
+      "epoch": 1782995149,
+      "sha256": "984138d996707adb87de0f442e5ebbe891bbbf07cc6fd334ed29a161b46b266d",
+      "passes": {
+        "original": {
+          "text": "Thanks, YouTube.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thanks, YouTube.",
+              "avg_logprob": -0.5743850980486188,
+              "no_speech_prob": 0.01029328815639019,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thanks, YouTube.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thanks, YouTube.",
+              "avg_logprob": -0.3695096969604492,
+              "no_speech_prob": 0.010245801880955696,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "Thanks, YouTube!",
+          "prompt": "Will you attach me to 5J82's call? I'll be transferring his 82 to Utah County. Happy to- 5j82 me and 24 will be 1042. Have a good morning",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.12,
+              "text": " Thanks, YouTube!",
+              "avg_logprob": -0.7221740484237671,
+              "no_speech_prob": 0.04860326647758484,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782995337.m4a": {
+      "index": 399,
+      "epoch": 1782995337,
+      "sha256": "efad7be5f28153f077c1ac64f5b4b3f23c99d5c2185c947414b74a80d337e75c",
+      "passes": {
+        "original": {
+          "text": "Thank you, 47, good-bye.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you, 47, good-bye.",
+              "avg_logprob": -0.832884947458903,
+              "no_speech_prob": 0.023623527958989143,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you, 47 Christopher.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.72,
+              "text": " Thank you, 47 Christopher.",
+              "avg_logprob": -0.8104976548088921,
+              "no_speech_prob": 0.01414044015109539,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you, 47, good-bye.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you, 47, good-bye.",
+              "avg_logprob": -0.832884947458903,
+              "no_speech_prob": 0.023623527958989143,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782995340.m4a": {
+      "index": 400,
+      "epoch": 1782995340,
+      "sha256": "b7f724a4eaab30a164389fe2630150f738f5f19d0854a51ca305246241cdd5a7",
+      "passes": {
+        "original": {
+          "text": "Don't worry, it's just bad.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't worry, it's just bad.",
+              "avg_logprob": -0.5408252229293188,
+              "no_speech_prob": 0.045226987451314926,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Don't worry, she's fine.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't worry, she's fine.",
+              "avg_logprob": -0.7686378197236494,
+              "no_speech_prob": 0.12674890458583832,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "Don't worry, it's just bad.",
+          "prompt": "Thank you, 47, good-bye.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't worry, it's just bad.",
+              "avg_logprob": -0.5285518715778986,
+              "no_speech_prob": 0.038605108857154846,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        }
+      }
+    }
+  }
+}
