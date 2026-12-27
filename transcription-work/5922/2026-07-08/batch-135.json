@@ -1,0 +1,769 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-08",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783536341.m4a": {
+      "index": 1341,
+      "epoch": 1783536341,
+      "sha256": "c901589d5f09dd63a44a88ff6dd84c31bafbc9bf2d65d7eda4744d6530b4e5c9",
+      "passes": {
+        "original": {
+          "text": "Copy. You can have a medical budget, please. Hi, copy. It's 12-4-5.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. You can have a medical budget, please.",
+              "avg_logprob": -0.6325884589127132,
+              "no_speech_prob": 0.033017098903656006,
+              "compression_ratio": 0.9305555555555556
+            },
+            {
+              "start": 2.0,
+              "end": 4.0,
+              "text": " Hi, copy. It's 12-4-5.",
+              "avg_logprob": -0.6325884589127132,
+              "no_speech_prob": 0.033017098903656006,
+              "compression_ratio": 0.9305555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hi, Kathy, it's 12.45.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hi, Kathy, it's 12.45.",
+              "avg_logprob": -0.8944332966437707,
+              "no_speech_prob": 0.05379398539662361,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, you can have medical budget. Hi, copy at 1245.",
+          "prompt": "Copy at 1244. 7J28, central copy of medical assist. Okay, good.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy, you can have medical budget. Hi, copy at 1245.",
+              "avg_logprob": -0.5762695338990953,
+              "no_speech_prob": 0.02432999387383461,
+              "compression_ratio": 0.8813559322033898
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783536395.m4a": {
+      "index": 1342,
+      "epoch": 1783536395,
+      "sha256": "4c6a12ecfe6630028d802942008a60fb24b3839fc5b82f037249e8830a959aa4",
+      "passes": {
+        "original": {
+          "text": "5J32, central copy of welfare checks.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.12,
+              "text": " 5J32, central copy of welfare checks.",
+              "avg_logprob": -0.47017704523526704,
+              "no_speech_prob": 0.06473064422607422,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J32, central copy of welfare checks.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J32, central copy of welfare checks.",
+              "avg_logprob": -0.6036660487835224,
+              "no_speech_prob": 0.08043605834245682,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "context": {
+          "text": "5J32, central copy of welfare checks.",
+          "prompt": "Copy. You can have a medical budget, please. Hi, copy. It's 12-4-5.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.04,
+              "text": " 5J32, central copy of welfare checks.",
+              "avg_logprob": -0.4068183440428514,
+              "no_speech_prob": 0.054069966077804565,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783536399.m4a": {
+      "index": 1343,
+      "epoch": 1783536399,
+      "sha256": "e139de72b77b64eb2a4457fd94e2fbcee826cae9669a2a8c2a5ab53e52827745",
+      "passes": {
+        "original": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.6053350120782852,
+              "no_speech_prob": 0.1567598432302475,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.3390381932258606,
+              "no_speech_prob": 0.17852798104286194,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Goodbye. Bye.",
+          "prompt": "Copy. You can have a medical budget, please. Hi, copy. It's 12-4-5. 5J32, central copy of welfare checks.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Goodbye. Bye.",
+              "avg_logprob": -0.8049126863479614,
+              "no_speech_prob": 0.1003071665763855,
+              "compression_ratio": 0.6842105263157895
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783536404.m4a": {
+      "index": 1344,
+      "epoch": 1783536404,
+      "sha256": "b2fc756cc28943f788e73b2d597d377b40d789ebc9bf1de9b5df40bbe9986d49",
+      "passes": {
+        "original": {
+          "text": "It's like it's going to be at Target 608 West Main Street. R.P. was a passerby. There was a gray CR-5 with little kids inside of it. Three kids, one opening a door. Looked to be under 10 years old. Vehicle is running. No one looks to be in distress. They're directly out from the bullseye from the main doors. or we can stay until officer comes.",
+          "prompt": null,
+          "duration_seconds": 22.656,
+          "token_limit": 206,
+          "token_count": 107,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.98,
+              "text": " It's like it's going to be at Target 608 West Main Street.",
+              "avg_logprob": -0.22055035972824463,
+              "no_speech_prob": 0.048540692776441574,
+              "compression_ratio": 1.4722222222222223
+            },
+            {
+              "start": 2.98,
+              "end": 4.82,
+              "text": " R.P. was a passerby.",
+              "avg_logprob": -0.22055035972824463,
+              "no_speech_prob": 0.048540692776441574,
+              "compression_ratio": 1.4722222222222223
+            },
+            {
+              "start": 4.82,
+              "end": 8.540000000000001,
+              "text": " There was a gray CR-5 with little kids inside of it.",
+              "avg_logprob": -0.22055035972824463,
+              "no_speech_prob": 0.048540692776441574,
+              "compression_ratio": 1.4722222222222223
+            },
+            {
+              "start": 8.540000000000001,
+              "end": 10.86,
+              "text": " Three kids, one opening a door.",
+              "avg_logprob": -0.22055035972824463,
+              "no_speech_prob": 0.048540692776441574,
+              "compression_ratio": 1.4722222222222223
+            },
+            {
+              "start": 10.86,
+              "end": 12.38,
+              "text": " Looked to be under 10 years old.",
+              "avg_logprob": -0.22055035972824463,
+              "no_speech_prob": 0.048540692776441574,
+              "compression_ratio": 1.4722222222222223
+            },
+            {
+              "start": 12.38,
+              "end": 13.66,
+              "text": " Vehicle is running.",
+              "avg_logprob": -0.22055035972824463,
+              "no_speech_prob": 0.048540692776441574,
+              "compression_ratio": 1.4722222222222223
+            },
+            {
+              "start": 13.66,
+              "end": 16.38,
+              "text": " No one looks to be in distress.",
+              "avg_logprob": -0.22055035972824463,
+              "no_speech_prob": 0.048540692776441574,
+              "compression_ratio": 1.4722222222222223
+            },
+            {
+              "start": 16.38,
+              "end": 20.3,
+              "text": " They're directly out from the bullseye from the main doors.",
+              "avg_logprob": -0.22055035972824463,
+              "no_speech_prob": 0.048540692776441574,
+              "compression_ratio": 1.4722222222222223
+            },
+            {
+              "start": 20.3,
+              "end": 22.380000000000003,
+              "text": " or we can stay until officer comes.",
+              "avg_logprob": -0.4284686121073636,
+              "no_speech_prob": 0.0053731887601315975,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's like it's going to be at Target 608 West and Main Street or if he was a passerby, and there was a gray CR-5 with little kids inside of it. Three kids, one opening a door. He looked to be under 10 years old. Vehicle is running. No one looks to be in distress. They're directly out from the bullseye from the main doors or if he can stay until officer comes.",
+          "prompt": null,
+          "duration_seconds": 22.656,
+          "token_limit": 206,
+          "token_count": 97,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " It's like it's going to be at Target 608 West and Main Street or if he was a passerby,",
+              "avg_logprob": -0.2904171149949638,
+              "no_speech_prob": 0.04403230547904968,
+              "compression_ratio": 1.5104602510460252
+            },
+            {
+              "start": 4.64,
+              "end": 9.92,
+              "text": " and there was a gray CR-5 with little kids inside of it. Three kids, one opening a door.",
+              "avg_logprob": -0.2904171149949638,
+              "no_speech_prob": 0.04403230547904968,
+              "compression_ratio": 1.5104602510460252
+            },
+            {
+              "start": 10.72,
+              "end": 15.200000000000001,
+              "text": " He looked to be under 10 years old. Vehicle is running. No one looks to be in distress.",
+              "avg_logprob": -0.2904171149949638,
+              "no_speech_prob": 0.04403230547904968,
+              "compression_ratio": 1.5104602510460252
+            },
+            {
+              "start": 16.16,
+              "end": 21.92,
+              "text": " They're directly out from the bullseye from the main doors or if he can stay until officer comes.",
+              "avg_logprob": -0.2904171149949638,
+              "no_speech_prob": 0.04403230547904968,
+              "compression_ratio": 1.5104602510460252
+            }
+          ]
+        },
+        "context": {
+          "text": "it's like it's going to be at Target 608 West Main Street. Arpey was a passerby, advised there was a gray CR-5 with little kids inside of it. Three kids, one opening a door, looked to be under 10 years old. Vehicle is running, no one looks to be in distress. They're directly out from the bullseye from the main doors. Arpey can stay until officer comes.",
+          "prompt": "5J32, central copy of welfare checks. But",
+          "duration_seconds": 22.656,
+          "token_limit": 206,
+          "token_count": 97,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5600000000000005,
+              "text": " it's like it's going to be at Target 608 West Main Street. Arpey was a passerby,",
+              "avg_logprob": -0.22474903963050064,
+              "no_speech_prob": 0.08677636831998825,
+              "compression_ratio": 1.5
+            },
+            {
+              "start": 4.5600000000000005,
+              "end": 9.92,
+              "text": " advised there was a gray CR-5 with little kids inside of it. Three kids, one opening a door,",
+              "avg_logprob": -0.22474903963050064,
+              "no_speech_prob": 0.08677636831998825,
+              "compression_ratio": 1.5
+            },
+            {
+              "start": 10.72,
+              "end": 15.200000000000001,
+              "text": " looked to be under 10 years old. Vehicle is running, no one looks to be in distress.",
+              "avg_logprob": -0.22474903963050064,
+              "no_speech_prob": 0.08677636831998825,
+              "compression_ratio": 1.5
+            },
+            {
+              "start": 16.16,
+              "end": 21.92,
+              "text": " They're directly out from the bullseye from the main doors. Arpey can stay until officer comes.",
+              "avg_logprob": -0.22474903963050064,
+              "no_speech_prob": 0.08677636831998825,
+              "compression_ratio": 1.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783536429.m4a": {
+      "index": 1345,
+      "epoch": 1783536429,
+      "sha256": "34cfc2ef4963b9f174a9c4911c622f065d1f40e2ad833245d982acbcf1be4f66",
+      "passes": {
+        "original": {
+          "text": "10-4",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 10-4",
+              "avg_logprob": -0.552507092555364,
+              "no_speech_prob": 0.09036847949028015,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thanks a lot.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thanks a lot.",
+              "avg_logprob": -0.9554875578199115,
+              "no_speech_prob": 0.18237559497356415,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4.",
+          "prompt": "5J32, central copy of welfare checks. But It's like it's going to be at Target 608 West Main Street. R.P. was a passerby. There was a gray CR-5 with little kids inside of it. Three kids, one opening a door. Looked to be under 10 years old. Vehicle is running. No one looks to be in distress. They're directly out from the bullseye from the main doors. or we can stay until officer comes.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.4156020028250558,
+              "no_speech_prob": 0.12274842709302902,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783536431.m4a": {
+      "index": 1346,
+      "epoch": 1783536431,
+      "sha256": "454291e954db077a1d262b52fb1abb86884398b37d21a41edc70887a60b9e35a",
+      "passes": {
+        "original": {
+          "text": "Hi, Kathy at 1247.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hi, Kathy at 1247.",
+              "avg_logprob": -0.6518912136554718,
+              "no_speech_prob": 0.004029795061796904,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hi and Kathy at 1247.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hi and Kathy at 1247.",
+              "avg_logprob": -0.7372201144695282,
+              "no_speech_prob": 0.010269167833030224,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "Hi, Kathy at 1247.",
+          "prompt": "But It's like it's going to be at Target 608 West Main Street. R.P. was a passerby. There was a gray CR-5 with little kids inside of it. Three kids, one opening a door. Looked to be under 10 years old. Vehicle is running. No one looks to be in distress. They're directly out from the bullseye from the main doors. or we can stay until officer comes. 10-4",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hi, Kathy at 1247.",
+              "avg_logprob": -0.7517774820327758,
+              "no_speech_prob": 0.04599662125110626,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783536458.m4a": {
+      "index": 1347,
+      "epoch": 1783536458,
+      "sha256": "68b17d391ceb121ecfd9e538e3b5ea9cf3d5571f2c2d3321ad08147d94fe0bb6",
+      "passes": {
+        "original": {
+          "text": "5J32, that 28 is a four echo Zulu correction, four echo Victor Zulu zero is returning on a Grey Honda CRV",
+          "prompt": null,
+          "duration_seconds": 12.416,
+          "token_limit": 124,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.92,
+              "text": " 5J32, that 28 is a four echo Zulu correction, four echo Victor Zulu zero is returning on a Grey Honda CRV",
+              "avg_logprob": -0.44679412918706096,
+              "no_speech_prob": 0.02339576743543148,
+              "compression_ratio": 1.1170212765957446
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5k32 that 28 is a four echos your correction for echo Victor Zulu zero It's returning on a gray Honda CRV",
+          "prompt": null,
+          "duration_seconds": 12.416,
+          "token_limit": 124,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.8,
+              "text": " 5k32 that 28 is a four echos your correction for echo Victor Zulu zero",
+              "avg_logprob": -0.4747852845625444,
+              "no_speech_prob": 0.03399680182337761,
+              "compression_ratio": 1.0824742268041236
+            },
+            {
+              "start": 7.84,
+              "end": 11.0,
+              "text": " It's returning on a gray Honda CRV",
+              "avg_logprob": -0.4747852845625444,
+              "no_speech_prob": 0.03399680182337761,
+              "compression_ratio": 1.0824742268041236
+            }
+          ]
+        },
+        "context": {
+          "text": "5J32, that 28 is a four echo Zulu correction. Four echo Victor Zulu zero. It's returning on a gray Honda CR-V.",
+          "prompt": "It's like it's going to be at Target 608 West Main Street. R.P. was a passerby. There was a gray CR-5 with little kids inside of it. Three kids, one opening a door. Looked to be under 10 years old. Vehicle is running. No one looks to be in distress. They're directly out from the bullseye from the main doors. or we can stay until officer comes. 10-4 Hi, Kathy at 1247.",
+          "duration_seconds": 12.416,
+          "token_limit": 124,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 12.0,
+              "text": " 5J32, that 28 is a four echo Zulu correction. Four echo Victor Zulu zero. It's returning on a gray Honda CR-V.",
+              "avg_logprob": -0.3731628486088344,
+              "no_speech_prob": 0.018616877496242523,
+              "compression_ratio": 1.0784313725490196
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783536477.m4a": {
+      "index": 1348,
+      "epoch": 1783536477,
+      "sha256": "36c9ff1cb2ea38ebbc4d7aaec68e8fe36fa91196ef9acfb6926cdc8a51d02659",
+      "passes": {
+        "original": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.7935539782047272,
+              "no_speech_prob": 0.8655978441238403,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.7353254109621048,
+              "no_speech_prob": 0.8932129740715027,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Zulu zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero",
+          "prompt": "10-4 Hi, Kathy at 1247. 5J32, that 28 is a four echo Zulu correction, four echo Victor Zulu zero is returning on a Grey Honda CRV",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 33,
+          "token_cap_reached": true,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.64,
+              "text": " Zulu zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero zero",
+              "avg_logprob": -0.30117786105941324,
+              "no_speech_prob": 0.7132532596588135,
+              "compression_ratio": 8.105263157894736
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783536502.m4a": {
+      "index": 1349,
+      "epoch": 1783536502,
+      "sha256": "4894a1a5cf4f107e64c99b07ff99306ea578c27f4f4850ef4dec0b3a200dbd98",
+      "passes": {
+        "original": {
+          "text": "18-28, arriving.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18-28, arriving.",
+              "avg_logprob": -0.9393392139010959,
+              "no_speech_prob": 0.0326940193772316,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18-28-11",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18-28-11",
+              "avg_logprob": -0.9068498611450195,
+              "no_speech_prob": 0.032689839601516724,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "18J11",
+          "prompt": "5J32, that 28 is a four echo Zulu correction, four echo Victor Zulu zero is returning on a Grey Honda CRV You",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.72,
+              "text": " 18J11",
+              "avg_logprob": -0.5515914162000021,
+              "no_speech_prob": 0.005487813148647547,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783536506.m4a": {
+      "index": 1350,
+      "epoch": 1783536506,
+      "sha256": "612b387aec68387145d7de52d56d446df7db1113ad59126beb72d72827bf3d3f",
+      "passes": {
+        "original": {
+          "text": "Copy, 18J8 at 1248.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, 18J8 at 1248.",
+              "avg_logprob": -0.4180021310846011,
+              "no_speech_prob": 0.005316277965903282,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy, 18K8 at 1248.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, 18K8 at 1248.",
+              "avg_logprob": -0.3979394808411598,
+              "no_speech_prob": 0.006925319787114859,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy 18J8 at 1248.",
+          "prompt": "5J32, that 28 is a four echo Zulu correction, four echo Victor Zulu zero is returning on a Grey Honda CRV You 18-28, arriving.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy 18J8 at 1248.",
+              "avg_logprob": -0.3137927163730968,
+              "no_speech_prob": 0.0026153079234063625,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    }
+  }
+}
