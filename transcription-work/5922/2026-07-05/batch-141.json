@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-05",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783298604.m4a": {
+      "index": 1401,
+      "epoch": 1783298604,
+      "sha256": "afe3275c85c33d05445fbfe72a0f3481fc32e31eafe10d85e60277bab59b7a3f",
+      "passes": {
+        "original": {
+          "text": "I'll be at Holiday Oil, Ashton Boulevard, 2155 North for two male juveniles.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " I'll be at Holiday Oil, Ashton Boulevard, 2155 North for two male juveniles.",
+              "avg_logprob": -0.45251000495184035,
+              "no_speech_prob": 0.06530393660068512,
+              "compression_ratio": 0.926829268292683
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be at Holiday Oil, Ashen Boulevard, 2155 North for two male juveniles.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " I'll be at Holiday Oil, Ashen Boulevard, 2155 North for two male juveniles.",
+              "avg_logprob": -0.40788390690630133,
+              "no_speech_prob": 0.05142949894070625,
+              "compression_ratio": 0.9146341463414634
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll be at Holiday Oil, Ashton Boulevard, 2155 North for two male juveniles.",
+          "prompt": "J42, I copy the theft.",
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " I'll be at Holiday Oil, Ashton Boulevard, 2155 North for two male juveniles.",
+              "avg_logprob": -0.41662131037030903,
+              "no_speech_prob": 0.09187378734350204,
+              "compression_ratio": 0.926829268292683
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783298610.m4a": {
+      "index": 1402,
+      "epoch": 1783298610,
+      "sha256": "19fbe9bd29ac15b2d4bd9da601727ef7c501b234bbcfdd9f97993b9064cf5226",
+      "passes": {
+        "original": {
+          "text": "Who stole jerky and some candy they left on scooters laughing heading towards the skate park",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.84,
+              "text": " Who stole jerky and some candy they left on scooters laughing heading towards the skate park",
+              "avg_logprob": -0.2129978651092166,
+              "no_speech_prob": 0.024154504761099815,
+              "compression_ratio": 1.15
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Who stole jerky and some candy they left on scooters laughing heading towards the skate park",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.84,
+              "text": " Who stole jerky and some candy they left on scooters laughing heading towards the skate park",
+              "avg_logprob": -0.27492477780296687,
+              "no_speech_prob": 0.024111276492476463,
+              "compression_ratio": 1.15
+            }
+          ]
+        },
+        "context": {
+          "text": "Who stole jerky and some candy. They left on scooters, laughing heading towards the skate park.",
+          "prompt": "J42, I copy the theft. I'll be at Holiday Oil, Ashton Boulevard, 2155 North for two male juveniles.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.84,
+              "text": " Who stole jerky and some candy. They left on scooters, laughing heading towards the skate park.",
+              "avg_logprob": -0.30565930033723515,
+              "no_speech_prob": 0.2676748037338257,
+              "compression_ratio": 1.1176470588235294
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783298617.m4a": {
+      "index": 1403,
+      "epoch": 1783298617,
+      "sha256": "f0ab7e3e8ad0edfea24eb4bc6d87c8fb790c7457a90c56a681662c9f3f732934",
+      "passes": {
+        "original": {
+          "text": "One has blonde hair, white shirt, blue jeans, other brown hair, black shirt",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " One has blonde hair, white shirt, blue jeans, other brown hair, black shirt",
+              "avg_logprob": -0.2089863523840904,
+              "no_speech_prob": 0.006508057005703449,
+              "compression_ratio": 1.0714285714285714
+            }
+          ]
+        },
+        "filtered": {
+          "text": "One has blonde hair, white shirt, blue jeans, other brown hair, black shirt",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " One has blonde hair, white shirt, blue jeans, other brown hair, black shirt",
+              "avg_logprob": -0.20171545222401618,
+              "no_speech_prob": 0.002217261353507638,
+              "compression_ratio": 1.0714285714285714
+            }
+          ]
+        },
+        "context": {
+          "text": "One has blonde hair, white shirt, blue jeans, other brown hair, black shirt",
+          "prompt": "J42, I copy the theft. I'll be at Holiday Oil, Ashton Boulevard, 2155 North for two male juveniles. Who stole jerky and some candy they left on scooters laughing heading towards the skate park",
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " One has blonde hair, white shirt, blue jeans, other brown hair, black shirt",
+              "avg_logprob": -0.12467611283063888,
+              "no_speech_prob": 0.001563495141454041,
+              "compression_ratio": 1.0714285714285714
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783298624.m4a": {
+      "index": 1404,
+      "epoch": 1783298624,
+      "sha256": "cdd873ae33a65e83441b15995a03f5ef0a39c266de249900ca02030d4227959c",
+      "passes": {
+        "original": {
+          "text": "with a white decal on the front and long dark pants.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " with a white decal on the front and long dark pants.",
+              "avg_logprob": -0.2926027402281761,
+              "no_speech_prob": 0.007163231261074543,
+              "compression_ratio": 0.9285714285714286
+            }
+          ]
+        },
+        "filtered": {
+          "text": "with a white decal on the front and long dark pants.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " with a white decal on the front and long dark pants.",
+              "avg_logprob": -0.2630817051976919,
+              "no_speech_prob": 0.006228210870176554,
+              "compression_ratio": 0.9285714285714286
+            }
+          ]
+        },
+        "context": {
+          "text": "with a white decal on the front and long dark pants.",
+          "prompt": "I'll be at Holiday Oil, Ashton Boulevard, 2155 North for two male juveniles. Who stole jerky and some candy they left on scooters laughing heading towards the skate park One has blonde hair, white shirt, blue jeans, other brown hair, black shirt",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " with a white decal on the front and long dark pants.",
+              "avg_logprob": -0.31627616845071316,
+              "no_speech_prob": 0.004169692285358906,
+              "compression_ratio": 0.9285714285714286
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783298628.m4a": {
+      "index": 1405,
+      "epoch": 1783298628,
+      "sha256": "d0f0d9b42272f2b27e02fd38a0328922a9c71f9199efa8087030c7d5afabbd5a",
+      "passes": {
+        "original": {
+          "text": "Timelapse is 1836, since this happened.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Timelapse is 1836, since this happened.",
+              "avg_logprob": -0.42137350354875835,
+              "no_speech_prob": 0.01391004491597414,
+              "compression_ratio": 0.8478260869565217
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The silence is 1836, since this happened.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " The silence is 1836, since this happened.",
+              "avg_logprob": -0.4283420947881845,
+              "no_speech_prob": 0.009039502590894699,
+              "compression_ratio": 0.9318181818181818
+            }
+          ]
+        },
+        "context": {
+          "text": "Timelapse is 1836 since this happened.",
+          "prompt": "Who stole jerky and some candy they left on scooters laughing heading towards the skate park One has blonde hair, white shirt, blue jeans, other brown hair, black shirt with a white decal on the front and long dark pants.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Timelapse is 1836 since this happened.",
+              "avg_logprob": -0.47429290184607875,
+              "no_speech_prob": 0.0022357150446623564,
+              "compression_ratio": 0.8636363636363636
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783298632.m4a": {
+      "index": 1406,
+      "epoch": 1783298632,
+      "sha256": "f9be33cfae0e5ed432aefb73764c6f0cbbe4be9c0f03bc0d4e308628fbad7594",
+      "passes": {
+        "original": {
+          "text": "Right up.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Right up.",
+              "avg_logprob": -0.6641400853792826,
+              "no_speech_prob": 0.06623806804418564,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Right up.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Right up.",
+              "avg_logprob": -0.8443426092465719,
+              "no_speech_prob": 0.05559692904353142,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Right up.",
+          "prompt": "One has blonde hair, white shirt, blue jeans, other brown hair, black shirt with a white decal on the front and long dark pants. Timelapse is 1836, since this happened.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Right up.",
+              "avg_logprob": -0.5850414931774139,
+              "no_speech_prob": 0.1447092443704605,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783298776.m4a": {
+      "index": 1407,
+      "epoch": 1783298776,
+      "sha256": "5e4cf5d627c122ff0491a768ab7c8eab98b64a06ed33880efa6135b586de2394",
+      "passes": {
+        "original": {
+          "text": "A.J. 31, copy, keep at peace.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " A.J. 31, copy, keep at peace.",
+              "avg_logprob": -0.5093989531199138,
+              "no_speech_prob": 0.008546150289475918,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "filtered": {
+          "text": "A.J. 31, copy, keep at peace.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " A.J. 31, copy, keep at peace.",
+              "avg_logprob": -0.4988778511683146,
+              "no_speech_prob": 0.00989227369427681,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "context": {
+          "text": "A.J. 31, copy, keep at peace.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " A.J. 31, copy, keep at peace.",
+              "avg_logprob": -0.5093989531199138,
+              "no_speech_prob": 0.008546150289475918,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783298780.m4a": {
+      "index": 1408,
+      "epoch": 1783298780,
+      "sha256": "65efb218b88fbecf6bc1143f059c3b41ac81cbc9ced6bea89b6869d812b2f654",
+      "passes": {
+        "original": {
+          "text": "but",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " but",
+              "avg_logprob": -0.4380462169647217,
+              "no_speech_prob": 0.11598605662584305,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.5355318635702133,
+              "no_speech_prob": 0.12304257601499557,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "But...",
+          "prompt": "A.J. 31, copy, keep at peace.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But...",
+              "avg_logprob": -0.908506202697754,
+              "no_speech_prob": 0.08289018273353577,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783298782.m4a": {
+      "index": 1409,
+      "epoch": 1783298782,
+      "sha256": "a980289bc08875cdc28dec657fcaea0cccda26e26ada4fc4d1c5dc2f7a7b2e04",
+      "passes": {
+        "original": {
+          "text": "1107 North, 1800 West, R.P. on scene in a silver ford explorer for property pickup, negative P.O.s.",
+          "prompt": null,
+          "duration_seconds": 7.936,
+          "token_limit": 88,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 1107 North, 1800 West, R.P. on scene in a silver ford explorer for property pickup, negative P.O.s.",
+              "avg_logprob": -0.4605763175270774,
+              "no_speech_prob": 0.02694215252995491,
+              "compression_ratio": 1.064516129032258
+            }
+          ]
+        },
+        "filtered": {
+          "text": "1107 North, 1800 West, R.P. on scene in a silver ford explorer for property pickup negative P.O.s.",
+          "prompt": null,
+          "duration_seconds": 7.936,
+          "token_limit": 88,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.82,
+              "text": " 1107 North, 1800 West, R.P. on scene in a silver ford explorer for property pickup negative",
+              "avg_logprob": -0.46025726111496196,
+              "no_speech_prob": 0.030298007652163506,
+              "compression_ratio": 1.053763440860215
+            },
+            {
+              "start": 6.82,
+              "end": 7.32,
+              "text": " P.O.s.",
+              "avg_logprob": -0.46025726111496196,
+              "no_speech_prob": 0.030298007652163506,
+              "compression_ratio": 1.053763440860215
+            }
+          ]
+        },
+        "context": {
+          "text": "1107 North, 1800 West, R.P. on scene in a silver Ford Explorer for property pickup, negative P.O.S.",
+          "prompt": "A.J. 31, copy, keep at peace. but",
+          "duration_seconds": 7.936,
+          "token_limit": 88,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.84,
+              "text": " 1107 North, 1800 West, R.P. on scene in a silver Ford Explorer for property pickup, negative",
+              "avg_logprob": -0.4699039493288313,
+              "no_speech_prob": 0.04571991413831711,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 6.84,
+              "end": 7.84,
+              "text": " P.O.S.",
+              "avg_logprob": -0.4699039493288313,
+              "no_speech_prob": 0.04571991413831711,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783298792.m4a": {
+      "index": 1410,
+      "epoch": 1783298792,
+      "sha256": "5d4f18027f4c16edf1d3388710bb74c6dba0aa730275f250c42371583229daf8",
+      "passes": {
+        "original": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.6399139404296875,
+              "no_speech_prob": 0.0733884647488594,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy.",
+              "avg_logprob": -0.6872655391693115,
+              "no_speech_prob": 0.10228564590215683,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy.",
+          "prompt": "A.J. 31, copy, keep at peace. but 1107 North, 1800 West, R.P. on scene in a silver ford explorer for property pickup, negative P.O.s.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy.",
+              "avg_logprob": -0.6696759223937988,
+              "no_speech_prob": 0.1450457125902176,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    }
+  }
+}
