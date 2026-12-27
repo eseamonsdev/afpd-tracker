@@ -1,0 +1,79 @@
+name: Generate targeted Law 2 transcription passes
+'on':
+  push:
+    branches: [staging]
+    paths:
+      - records-pending-review/openmhz-targeted-transcription-request.json
+permissions:
+  contents: write
+jobs:
+  transcribe:
+    name: Targeted Law 2 radio identification
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: radio-transcription-staging-5922-2026-09-17
+      cancel-in-progress: false
+      queue: max
+    env:
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME }}
+      R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+      OPENMHZ_TARGET_BRANCH: staging
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate targeted request
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = json.loads(Path('records-pending-review/openmhz-targeted-transcription-request.json').read_text())
+          expected = {'day': '2026-09-17', 'talkgroup': 5922, 'radio_ids': ['14590084', '14590123', '14590247', '14590044']}
+          for key, value in expected.items():
+              if p.get(key) != value:
+                  raise ValueError('This focused workflow is restricted to the September 17 fraud identification leads')
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              f.write('DAY=' + p['day'] + '\n')
+              f.write('RADIO_IDS=' + ','.join(p['radio_ids']) + '\n')
+          PY
+      - name: Install pinned transcription engine and R2 client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r scripts/requirements-radio.txt 'boto3>=1.40,<2'
+      - name: Verify transcription identity and targeting safeguards
+        run: >-
+          PYTHONPATH=scripts:tests python3 -m unittest
+          test_radio_transcription test_radio_batch_checkpoints
+          test_radio_available_audio test_radio_workflows
+          test_law2_radio_transcription test_receiver_transcription
+          test_radio_targeted_transcription
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/radio-models
+          key: radio-whisper-${{ runner.os }}-${{ hashFiles('scripts/radio-transcription-settings.json') }}
+      - name: Generate three passes for selected radio clips
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -u scripts/transcribe_radio_batches.py \
+            --date "$DAY" --talkgroup 5922 --target-branch staging \
+            --selection all --radio-ids "$RADIO_IDS" --batch-size 10 \
+            --audio-dir "$RUNNER_TEMP/radio-audio-targeted-law2" \
+            --model-dir "$RUNNER_TEMP/radio-models"
+      - name: Delete temporary audio
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os, shutil
+          from pathlib import Path
+          shutil.rmtree(Path(os.environ['RUNNER_TEMP']) / 'radio-audio-targeted-law2', ignore_errors=True)
+          PY
