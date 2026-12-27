@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-30",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1788070624.m4a": {
+      "index": 11,
+      "epoch": 1788070624,
+      "sha256": "9164514e31d42b78df1903c058614e0891bf68e8517e746dc1913eabab9bf987",
+      "passes": {
+        "original": {
+          "text": "572 South 630 East, 572 South 600 East, Unit Charlie 305, loud music at this location.",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 572 South 630 East, 572 South 600 East, Unit Charlie 305,",
+              "avg_logprob": -0.4889953313050447,
+              "no_speech_prob": 0.023039275780320168,
+              "compression_ratio": 1.1025641025641026
+            },
+            {
+              "start": 7.0,
+              "end": 9.0,
+              "text": " loud music at this location.",
+              "avg_logprob": -0.4889953313050447,
+              "no_speech_prob": 0.023039275780320168,
+              "compression_ratio": 1.1025641025641026
+            }
+          ]
+        },
+        "filtered": {
+          "text": "572 south 630 east, 572 south 600 east, unit Charlie 305, loud music in this location.",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.42,
+              "text": " 572 south 630 east, 572 south 600 east, unit Charlie 305, loud music in this location.",
+              "avg_logprob": -0.4942230307138883,
+              "no_speech_prob": 0.011979364790022373,
+              "compression_ratio": 1.1168831168831168
+            }
+          ]
+        },
+        "context": {
+          "text": "572 South 630 East, 572 South 600 East, Unit Charlie 305, loud music at this location.",
+          "prompt": "5G45, copy last night. Good.",
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " 572 South 630 East, 572 South 600 East, Unit Charlie 305, loud music at this location.",
+              "avg_logprob": -0.37835715293884276,
+              "no_speech_prob": 0.024777989834547043,
+              "compression_ratio": 1.1025641025641026
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788070636.m4a": {
+      "index": 12,
+      "epoch": 1788070636,
+      "sha256": "e7766dd38fd102734f5731061846d9cd557e255afd55a57eabf3497ad3ea5f0d",
+      "passes": {
+        "original": {
+          "text": "Chubby.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Chubby.",
+              "avg_logprob": -1.0152461131413777,
+              "no_speech_prob": 0.0637318566441536,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Chubby.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Chubby.",
+              "avg_logprob": -0.8496514956156412,
+              "no_speech_prob": 0.043868664652109146,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5G45, copy last night. Good. 572 South 630 East, 572 South 600 East, Unit Charlie 305, loud music at this location.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5415285587310791,
+              "no_speech_prob": 0.06570016592741013,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788071107.m4a": {
+      "index": 13,
+      "epoch": 1788071107,
+      "sha256": "80890ea35e210c9fd3a1e6863f015d7ce45d3fd28bc5e0613ed9e43d43baa363",
+      "passes": {
+        "original": {
+          "text": "Five three forty-five arrived",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Five three forty-five arrived",
+              "avg_logprob": -0.5398515065511068,
+              "no_speech_prob": 0.011192219331860542,
+              "compression_ratio": 0.8787878787878788
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5,345 arrived.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5,345 arrived.",
+              "avg_logprob": -1.0237426608800888,
+              "no_speech_prob": 0.016225019469857216,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "Five three forty-five arrived",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Five three forty-five arrived",
+              "avg_logprob": -0.5398515065511068,
+              "no_speech_prob": 0.011192219331860542,
+              "compression_ratio": 0.8787878787878788
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788071110.m4a": {
+      "index": 14,
+      "epoch": 1788071110,
+      "sha256": "f66f650cf8f011b0884bc3173077bed15c628a34e2d6060c8a33e514673dc2fa",
+      "passes": {
+        "original": {
+          "text": "Five, two, forty-five, eight, double zero, three, five.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Five, two, forty-five, eight, double zero, three, five.",
+              "avg_logprob": -0.5324409365653991,
+              "no_speech_prob": 0.020838696509599686,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5-3-45-8-00-3-5-",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.1,
+              "text": " 5-3-45-8-00-3-5-",
+              "avg_logprob": -0.7617133084465476,
+              "no_speech_prob": 0.06730329245328903,
+              "compression_ratio": 0.7272727272727273
+            }
+          ]
+        },
+        "context": {
+          "text": "Five three forty-five at double zero three five",
+          "prompt": "Five three forty-five arrived",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Five three forty-five at double zero three five",
+              "avg_logprob": -0.29678301627819353,
+              "no_speech_prob": 0.005614438559859991,
+              "compression_ratio": 1.0444444444444445
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788072362.m4a": {
+      "index": 15,
+      "epoch": 1788072362,
+      "sha256": "6333a0feff3b12b0bd84fd5352e754d2f0a911208841dc2fcafa224b1faa6c39",
+      "passes": {
+        "original": {
+          "text": "7 just started driving.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7 just started driving.",
+              "avg_logprob": -0.765741303563118,
+              "no_speech_prob": 0.03918108344078064,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7, just 30 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7, just 30 traffic.",
+              "avg_logprob": -0.6278498967488607,
+              "no_speech_prob": 0.028714315965771675,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "7 just started driving.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7 just started driving.",
+              "avg_logprob": -0.765741303563118,
+              "no_speech_prob": 0.03918108344078064,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788072364.m4a": {
+      "index": 16,
+      "epoch": 1788072364,
+      "sha256": "e8a6275324319b70f9fccb8d003542d1fb04992444ec0af027ca94c777735d71",
+      "passes": {
+        "original": {
+          "text": "7G30.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G30.",
+              "avg_logprob": -0.7503347907747541,
+              "no_speech_prob": 0.16849233210086823,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G 30.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G 30.",
+              "avg_logprob": -0.7586086136954171,
+              "no_speech_prob": 0.15355345606803894,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "7G30.",
+          "prompt": "7 just started driving.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7G30.",
+              "avg_logprob": -0.611077972820827,
+              "no_speech_prob": 0.1446421891450882,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788072367.m4a": {
+      "index": 17,
+      "epoch": 1788072367,
+      "sha256": "181257f0e477e9009dc63fc1ad6180d7c54808d91832bb1a83741f6d81257810",
+      "passes": {
+        "original": {
+          "text": "200 south, 100 east on a 2 kilo Romeo Bravo 7",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 200 south, 100 east on a 2 kilo Romeo Bravo 7",
+              "avg_logprob": -0.4025472979992628,
+              "no_speech_prob": 0.0388401560485363,
+              "compression_ratio": 0.8823529411764706
+            }
+          ]
+        },
+        "filtered": {
+          "text": "200 south, 100 east, on a 2 kilo Romeo and Bravo 7",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 200 south, 100 east, on a 2 kilo Romeo and Bravo 7",
+              "avg_logprob": -0.48490791188346016,
+              "no_speech_prob": 0.03456273674964905,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        },
+        "context": {
+          "text": "200 south, 100 east on a 2 kilo Romeo Bravo 7.",
+          "prompt": "7 just started driving. 7G30.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.2,
+              "text": " 200 south, 100 east on a 2 kilo Romeo Bravo 7.",
+              "avg_logprob": -0.41361278646132527,
+              "no_speech_prob": 0.015816418454051018,
+              "compression_ratio": 0.8846153846153846
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788072373.m4a": {
+      "index": 18,
+      "epoch": 1788072373,
+      "sha256": "323a600e1aefcd500a74f3539ca557346cf20d58cc6c7164cdb96ffbc027d312",
+      "passes": {
+        "original": {
+          "text": "Copy 0036.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy 0036.",
+              "avg_logprob": -0.6279829399926322,
+              "no_speech_prob": 0.021135404706001282,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. That was row 36.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. That was row 36.",
+              "avg_logprob": -0.6798399925231934,
+              "no_speech_prob": 0.008263112977147102,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, 0036.",
+          "prompt": "7 just started driving. 7G30. 200 south, 100 east on a 2 kilo Romeo Bravo 7",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, 0036.",
+              "avg_logprob": -0.6324787512421608,
+              "no_speech_prob": 0.012943124398589134,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788072445.m4a": {
+      "index": 19,
+      "epoch": 1788072445,
+      "sha256": "7006395efa8ca92fba0c0054aa9642a0583400fae7382e7d915d89ce290f26fb",
+      "passes": {
+        "original": {
+          "text": "7J31, copy fire alert.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J31, copy fire alert.",
+              "avg_logprob": -0.33881734717975964,
+              "no_speech_prob": 0.0800679475069046,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J31, copy fire alert.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J31, copy fire alert.",
+              "avg_logprob": -0.517598336393183,
+              "no_speech_prob": 0.02978411130607128,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "7J31, copy fire alert.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J31, copy fire alert.",
+              "avg_logprob": -0.33881734717975964,
+              "no_speech_prob": 0.0800679475069046,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788072449.m4a": {
+      "index": 20,
+      "epoch": 1788072449,
+      "sha256": "cf7b12273e7e3c2fe45211a3e4244364ab26f160d2a27bedd047240172775bfa",
+      "passes": {
+        "original": {
+          "text": "Check out me, go ahead with the details.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Check out me, go ahead with the details.",
+              "avg_logprob": -0.5686100996457614,
+              "no_speech_prob": 0.16800549626350403,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I got me going with details.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " I got me going with details.",
+              "avg_logprob": -0.6849059343338013,
+              "no_speech_prob": 0.12975521385669708,
+              "compression_ratio": 0.8235294117647058
+            }
+          ]
+        },
+        "context": {
+          "text": "Check out me, go ahead with details.",
+          "prompt": "7J31, copy fire alert.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Check out me, go ahead with details.",
+              "avg_logprob": -0.6326269755760828,
+              "no_speech_prob": 0.15380030870437622,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        }
+      }
+    }
+  }
+}
