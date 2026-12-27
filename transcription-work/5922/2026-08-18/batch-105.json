@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-18",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1787086659.m4a": {
+      "index": 1041,
+      "epoch": 1787086659,
+      "sha256": "edb5aca08cd7c2b219d40b5c1bc674ee5e2a7909915cd4e452990b7c77e3fc38",
+      "passes": {
+        "original": {
+          "text": "250 south, 570 west.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 250 south, 570 west.",
+              "avg_logprob": -0.5594011942545573,
+              "no_speech_prob": 0.05059245973825455,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "250,570 West.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 250,570 West.",
+              "avg_logprob": -0.6634567007422447,
+              "no_speech_prob": 0.10374414920806885,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "250 south, 570 west.",
+          "prompt": "43, go for it. 5J24, copy mental subject. Bye.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 250 south, 570 west.",
+              "avg_logprob": -0.4189746644761827,
+              "no_speech_prob": 0.03063061460852623,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787086662.m4a": {
+      "index": 1042,
+      "epoch": 1787086662,
+      "sha256": "9b540be5e2e4a349d90c103c92291caa440d6570d637f9de9354c9c937a837c0",
+      "passes": {
+        "original": {
+          "text": "The male walking eastbound on 200 South, talking to himself and laying down on the street. He's throwing his hands to the air, arguing.",
+          "prompt": null,
+          "duration_seconds": 7.936,
+          "token_limit": 88,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " The male walking eastbound on 200 South, talking to himself and laying down on the street.",
+              "avg_logprob": -0.27657498461859564,
+              "no_speech_prob": 0.0270234402269125,
+              "compression_ratio": 1.2272727272727273
+            },
+            {
+              "start": 5.0,
+              "end": 8.0,
+              "text": " He's throwing his hands to the air, arguing.",
+              "avg_logprob": -0.27657498461859564,
+              "no_speech_prob": 0.0270234402269125,
+              "compression_ratio": 1.2272727272727273
+            }
+          ]
+        },
+        "filtered": {
+          "text": "There's a male walking eastbound on 200 South, talking to himself and laying down in the street. He's throwing his hands to the air, arguing.",
+          "prompt": null,
+          "duration_seconds": 7.936,
+          "token_limit": 88,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " There's a male walking eastbound on 200 South, talking to himself and laying down in the street.",
+              "avg_logprob": -0.2951973418931703,
+              "no_speech_prob": 0.04063408076763153,
+              "compression_ratio": 1.247787610619469
+            },
+            {
+              "start": 5.0,
+              "end": 7.0,
+              "text": " He's throwing his hands to the air, arguing.",
+              "avg_logprob": -0.2951973418931703,
+              "no_speech_prob": 0.04063408076763153,
+              "compression_ratio": 1.247787610619469
+            }
+          ]
+        },
+        "context": {
+          "text": "The male walking eastbound on 200 south, talking to himself and laying down on the street. He's throwing his hands to the air, arguing.",
+          "prompt": "5J24, copy mental subject. Bye. 250 south, 570 west.",
+          "duration_seconds": 7.936,
+          "token_limit": 88,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " The male walking eastbound on 200 south, talking to himself and laying down on the street. He's throwing his hands to the air, arguing.",
+              "avg_logprob": -0.20433732235070431,
+              "no_speech_prob": 0.12333881109952927,
+              "compression_ratio": 1.2272727272727273
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787086670.m4a": {
+      "index": 1043,
+      "epoch": 1787086670,
+      "sha256": "4b36218b917808d5512fb92a26957b603b898b7577fbec6ad968d60fa7b95b97",
+      "passes": {
+        "original": {
+          "text": "Has that bag in his hands, it's ditched in a bush. It's going to be a white male tan with a red long sleeve shirt, jeans, and a drink in his hand.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 44,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " Has that bag in his hands, it's ditched in a bush.",
+              "avg_logprob": -0.28632347711494993,
+              "no_speech_prob": 0.023274444043636322,
+              "compression_ratio": 1.2476190476190476
+            },
+            {
+              "start": 2.6,
+              "end": 6.800000000000001,
+              "text": " It's going to be a white male tan with a red long sleeve shirt, jeans, and a drink in his hand.",
+              "avg_logprob": -0.2804003528186253,
+              "no_speech_prob": 0.0011008348083123565,
+              "compression_ratio": 1.144578313253012
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Has a bag in his hands, is ditched in in a bush. It's going to be a white male tan with a red long-sleeved shirt, jeans, and a drink in his hand.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 47,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " Has a bag in his hands, is ditched in in a bush.",
+              "avg_logprob": -0.29586284217380343,
+              "no_speech_prob": 0.04424748197197914,
+              "compression_ratio": 1.3333333333333333
+            },
+            {
+              "start": 2.6,
+              "end": 6.84,
+              "text": " It's going to be a white male tan with a red long-sleeved shirt, jeans, and a drink in his hand.",
+              "avg_logprob": -0.27423937474527665,
+              "no_speech_prob": 0.00796545296907425,
+              "compression_ratio": 1.1294117647058823
+            }
+          ]
+        },
+        "context": {
+          "text": "He has that bag in his hands that's ditched in a bush. It's going to be a white male tan with a red long-sleeved shirt, jeans, and a drink in his hand.",
+          "prompt": "Bye. 250 south, 570 west. The male walking eastbound on 200 South, talking to himself and laying down on the street. He's throwing his hands to the air, arguing.",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 45,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " He has that bag in his hands that's ditched in a bush. It's going to be a white male tan with a red long-sleeved shirt, jeans, and a drink in his hand.",
+              "avg_logprob": -0.2594179206568262,
+              "no_speech_prob": 0.018442446365952492,
+              "compression_ratio": 1.336283185840708
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787086680.m4a": {
+      "index": 1044,
+      "epoch": 1787086680,
+      "sha256": "633512bf9aea9eeeb2c0b72855cef0db3779e619f4f9c11ab29c3889802d2662",
+      "passes": {
+        "original": {
+          "text": "Sorry.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry.",
+              "avg_logprob": -0.916801643371582,
+              "no_speech_prob": 0.06694886088371277,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -1.1175060272216797,
+              "no_speech_prob": 0.14963312447071075,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry.",
+          "prompt": "250 south, 570 west. The male walking eastbound on 200 South, talking to himself and laying down on the street. He's throwing his hands to the air, arguing. Has that bag in his hands, it's ditched in a bush. It's going to be a white male tan with a red long sleeve shirt, jeans, and a drink in his hand.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Sorry.",
+              "avg_logprob": -0.712183666229248,
+              "no_speech_prob": 0.13608825206756592,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787086729.m4a": {
+      "index": 1045,
+      "epoch": 1787086729,
+      "sha256": "11ddfd3aa4eb38e6fb9442472f0102d223fb59e89dd4162843298a4021dd04d0",
+      "passes": {
+        "original": {
+          "text": "18, June 19, 10, 23.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18, June 19, 10, 23.",
+              "avg_logprob": -0.6116252690553665,
+              "no_speech_prob": 0.0319509394466877,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18, June 19, 10, 23.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18, June 19, 10, 23.",
+              "avg_logprob": -0.4965648949146271,
+              "no_speech_prob": 0.030963651835918427,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "18, June 19, 10, 23.",
+          "prompt": "Has that bag in his hands, it's ditched in a bush. It's going to be a white male tan with a red long sleeve shirt, jeans, and a drink in his hand. Sorry.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18, June 19, 10, 23.",
+              "avg_logprob": -0.524528960386912,
+              "no_speech_prob": 0.008649459108710289,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787086732.m4a": {
+      "index": 1046,
+      "epoch": 1787086732,
+      "sha256": "3bbf723ddacff249aab22fe616dbac026d0a8283f8f6d4a646c2e2d7ed9886bb",
+      "passes": {
+        "original": {
+          "text": "Night take-up.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Night take-up.",
+              "avg_logprob": -0.9765148609876633,
+              "no_speech_prob": 0.06528085470199585,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Night take-up.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Night take-up.",
+              "avg_logprob": -0.8971554636955261,
+              "no_speech_prob": 0.04905160516500473,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "19, cup, cup.",
+          "prompt": "Sorry. 18, June 19, 10, 23.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 19, cup, cup.",
+              "avg_logprob": -0.6380598280164931,
+              "no_speech_prob": 0.048236895352602005,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787086790.m4a": {
+      "index": 1047,
+      "epoch": 1787086790,
+      "sha256": "3952607c9cbe7234ee18d6c283243a3ea4213d52312587028d7a6d3d3499bbe0",
+      "passes": {
+        "original": {
+          "text": "7G-6, I copy the system contact.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7G-6, I copy the system contact.",
+              "avg_logprob": -0.7849203390734536,
+              "no_speech_prob": 0.14783026278018951,
+              "compression_ratio": 0.8421052631578947
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G6, I copied citizen contact.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7G6, I copied citizen contact.",
+              "avg_logprob": -0.5937903573115667,
+              "no_speech_prob": 0.16175469756126404,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "7G6, I copy the system contact.",
+          "prompt": "Night take-up.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7G6, I copy the system contact.",
+              "avg_logprob": -0.6801804762620193,
+              "no_speech_prob": 0.017058435827493668,
+              "compression_ratio": 0.8378378378378378
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787086794.m4a": {
+      "index": 1048,
+      "epoch": 1787086794,
+      "sha256": "42bedd0975ff09d0d0b99bd3b215eaf8f63b82c6d6c1b79ff1ff6096d166bc68",
+      "passes": {
+        "original": {
+          "text": "Seventy six.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.28,
+              "text": " Seventy six.",
+              "avg_logprob": -0.9117626462663923,
+              "no_speech_prob": 0.03444356471300125,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "76",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 76",
+              "avg_logprob": -0.7461968064308167,
+              "no_speech_prob": 0.11685027927160263,
+              "compression_ratio": 0.2
+            }
+          ]
+        },
+        "context": {
+          "text": "7G-6.",
+          "prompt": "7G-6, I copy the system contact.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7G-6.",
+              "avg_logprob": -0.4228481762111187,
+              "no_speech_prob": 0.046748656779527664,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787086811.m4a": {
+      "index": 1049,
+      "epoch": 1787086811,
+      "sha256": "1388c0f37607b4dbb0a3c3b21e3fedf7135abb25f55989810dfdceb234f4358d",
+      "passes": {
+        "original": {
+          "text": "5J24, your subject was last seen about to cross over the train tracks, but the underpass is still eastbound.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.76,
+              "text": " 5J24, your subject was last seen about to cross over the train tracks, but the underpass",
+              "avg_logprob": -0.24010628942520387,
+              "no_speech_prob": 0.026924943551421165,
+              "compression_ratio": 1.1134020618556701
+            },
+            {
+              "start": 5.76,
+              "end": 6.88,
+              "text": " is still eastbound.",
+              "avg_logprob": -0.24010628942520387,
+              "no_speech_prob": 0.026924943551421165,
+              "compression_ratio": 1.1134020618556701
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J24, your subject was last seen about to cross over the train tracks by the underpass is still eastbound.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 5J24, your subject was last seen about to cross over the train tracks by the underpass is still eastbound.",
+              "avg_logprob": -0.17321458192808287,
+              "no_speech_prob": 0.04980561509728432,
+              "compression_ratio": 1.1041666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Five J-24, your subject was last seen about to cross over the train tracks by the underpass is still eastbound.",
+          "prompt": "7G-6, I copy the system contact. Seventy six.",
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Five J-24, your subject was last seen about to cross over the train tracks by the underpass is still eastbound.",
+              "avg_logprob": -0.1928626792184238,
+              "no_speech_prob": 0.026372209191322327,
+              "compression_ratio": 1.11
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787086821.m4a": {
+      "index": 1050,
+      "epoch": 1787086821,
+      "sha256": "ee25d29268c0cbeda0be6d2f3505859db04e5072bbf73bcfc13612b1bb1ec2bb",
+      "passes": {
+        "original": {
+          "text": "Kevin.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Kevin.",
+              "avg_logprob": -1.1543700218200683,
+              "no_speech_prob": 0.27188974618911743,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.64,
+              "text": " Thank you.",
+              "avg_logprob": -1.1270509163538616,
+              "no_speech_prob": 0.24508525431156158,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "7G-6, your subject was last seen about to cross over the train tracks.",
+          "prompt": "7G-6, I copy the system contact. Seventy six. 5J24, your subject was last seen about to cross over the train tracks, but the underpass is still eastbound.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.76,
+              "text": " 7G-6, your subject was last seen about to cross over the train tracks.",
+              "avg_logprob": -0.6158310294151306,
+              "no_speech_prob": 0.35422483086586,
+              "compression_ratio": 0.9722222222222222
+            }
+          ]
+        }
+      }
+    }
+  }
+}
