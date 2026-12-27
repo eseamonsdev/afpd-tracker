@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-19",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1784516883.m4a": {
+      "index": 1041,
+      "epoch": 1784516883,
+      "sha256": "1e3728bfc14fd9ba9f190fc1d30af239d1d3d48856d5f4141d1ba9addbc99093",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.6389523893594742,
+              "no_speech_prob": 0.017032600939273834,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6521562576293946,
+              "no_speech_prob": 0.017670996487140656,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5J42, I'm in the area of that medical unit, can you tell me right?",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6009962081909179,
+              "no_speech_prob": 0.013559638522565365,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784516895.m4a": {
+      "index": 1042,
+      "epoch": 1784516895,
+      "sha256": "614e91fbf3148c9206ef5d1f2bc711c14a63250b4df8f8d803ca8d883845468d",
+      "passes": {
+        "original": {
+          "text": "5J42 is 445E, 700 North, RPE advised across the street there's someone laying on the back of the stairs, correction, laying on his back on the stairs.",
+          "prompt": null,
+          "duration_seconds": 11.264,
+          "token_limit": 115,
+          "token_count": 41,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.22,
+              "text": " 5J42 is 445E, 700 North, RPE advised across the street there's someone laying on the",
+              "avg_logprob": -0.3699128343945458,
+              "no_speech_prob": 0.044087961316108704,
+              "compression_ratio": 1.2820512820512822
+            },
+            {
+              "start": 6.22,
+              "end": 10.540000000000001,
+              "text": " back of the stairs, correction, laying on his back on the stairs.",
+              "avg_logprob": -0.3699128343945458,
+              "no_speech_prob": 0.044087961316108704,
+              "compression_ratio": 1.2820512820512822
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J42 is 445E, 700 North, RPE advised across the street, there's someone laying on the back of the stairs, correction, laying on his back on the stairs.",
+          "prompt": null,
+          "duration_seconds": 11.264,
+          "token_limit": 115,
+          "token_count": 40,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 11.0,
+              "text": " 5J42 is 445E, 700 North, RPE advised across the street, there's someone laying on the back of the stairs, correction, laying on his back on the stairs.",
+              "avg_logprob": -0.4405552875704882,
+              "no_speech_prob": 0.04965876415371895,
+              "compression_ratio": 1.2796610169491525
+            }
+          ]
+        },
+        "context": {
+          "text": "5J42, it's 445E, 700N, copy advised across the street, there's someone laying on the back of the stairs, correction, laying on his back on the stairs",
+          "prompt": "5J42, I'm in the area of that medical unit, can you tell me right? copy",
+          "duration_seconds": 11.264,
+          "token_limit": 115,
+          "token_count": 40,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 11.0,
+              "text": " 5J42, it's 445E, 700N, copy advised across the street, there's someone laying on the back of the stairs, correction, laying on his back on the stairs",
+              "avg_logprob": -0.32025389555023936,
+              "no_speech_prob": 0.02672024816274643,
+              "compression_ratio": 1.3070175438596492
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784516907.m4a": {
+      "index": 1043,
+      "epoch": 1784516907,
+      "sha256": "e10b9bf2b626fe8fdf2b3711731fe310e8c727162bbb857457d2b8269330523e",
+      "passes": {
+        "original": {
+          "text": "Got it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Got it.",
+              "avg_logprob": -0.9103711446126302,
+              "no_speech_prob": 0.4549710154533386,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye.",
+              "avg_logprob": -0.5794578552246094,
+              "no_speech_prob": 0.3063395023345947,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "copy",
+          "prompt": "5J42, I'm in the area of that medical unit, can you tell me right? copy 5J42 is 445E, 700 North, RPE advised across the street there's someone laying on the back of the stairs, correction, laying on his back on the stairs.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " copy",
+              "avg_logprob": -0.6317258477210999,
+              "no_speech_prob": 0.26385706663131714,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784517008.m4a": {
+      "index": 1044,
+      "epoch": 1784517008,
+      "sha256": "42296af6d894dd17c0e301c862d4b0d3e0caa21812f783077cdd8534639030fa",
+      "passes": {
+        "original": {
+          "text": "5J42, medical contention.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J42, medical contention.",
+              "avg_logprob": -0.839222913980484,
+              "no_speech_prob": 0.035239554941654205,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J42 medical contingency.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2800000000000002,
+              "text": " 5J42 medical contingency.",
+              "avg_logprob": -0.8709200753106011,
+              "no_speech_prob": 0.056436967104673386,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "context": {
+          "text": "5J42, medical contention.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J42, medical contention.",
+              "avg_logprob": -0.839222913980484,
+              "no_speech_prob": 0.035239554941654205,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784517011.m4a": {
+      "index": 1045,
+      "epoch": 1784517011,
+      "sha256": "99503c5b09d444093aa39c50fa88a4262628c7a8c26adbb1bbdb3df252fecb55",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5213001251220704,
+              "no_speech_prob": 0.018188754096627235,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6192116737365723,
+              "no_speech_prob": 0.018472818657755852,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5J42, medical contention.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5117092132568359,
+              "no_speech_prob": 0.0066353022120893,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784517032.m4a": {
+      "index": 1046,
+      "epoch": 1784517032,
+      "sha256": "a20caea80ac9a7112c162928c922a33cf21257133a2ed6dd89c8eaab609e1562",
+      "passes": {
+        "original": {
+          "text": "5J49, prosper.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J49, prosper.",
+              "avg_logprob": -0.7794321378072103,
+              "no_speech_prob": 0.008889738470315933,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I have J49, go for it.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have J49, go for it.",
+              "avg_logprob": -0.7153754979372025,
+              "no_speech_prob": 0.005710946395993233,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "5J49, prosper.",
+          "prompt": "5J42, medical contention. Copy.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J49, prosper.",
+              "avg_logprob": -0.5722372796800401,
+              "no_speech_prob": 0.0006721976678818464,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784517036.m4a": {
+      "index": 1047,
+      "epoch": 1784517036,
+      "sha256": "b864ec239eeb15297b077c09aa959f55ec4722c9a9bc858c66391f070d0635c3",
+      "passes": {
+        "original": {
+          "text": "Go for it",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go for it",
+              "avg_logprob": -0.436072697242101,
+              "no_speech_prob": 0.03571673110127449,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.49595000062670025,
+              "no_speech_prob": 0.1461290568113327,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Go for it.",
+          "prompt": "5J42, medical contention. Copy. 5J49, prosper.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.4127146175929478,
+              "no_speech_prob": 0.013408125378191471,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784517038.m4a": {
+      "index": 1048,
+      "epoch": 1784517038,
+      "sha256": "4f8f7b1e6ea5df306ec67cbb0a44fa8f4839222c633169f5de379588ab31411d",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.45614397525787354,
+              "no_speech_prob": 0.01596183329820633,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.6479760646820069,
+              "no_speech_prob": 0.008616425096988678,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Copy. 5J49, prosper. Go for it",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5827028274536132,
+              "no_speech_prob": 0.002386050997301936,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784517052.m4a": {
+      "index": 1049,
+      "epoch": 1784517052,
+      "sha256": "631937d4c48ea8d63065a24da4bc783a9b154e8be225a6fbe3e02cbb23f9215e",
+      "passes": {
+        "original": {
+          "text": "7, J30.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.04,
+              "text": " 7, J30.",
+              "avg_logprob": -0.8332483246922493,
+              "no_speech_prob": 0.05508380010724068,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7, 8, 30, 2, 10, 8.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7, 8, 30, 2, 10, 8.",
+              "avg_logprob": -0.7984022855758667,
+              "no_speech_prob": 0.07127822935581207,
+              "compression_ratio": 0.76
+            }
+          ]
+        },
+        "context": {
+          "text": "7J30, 2 to 8.",
+          "prompt": "5J49, prosper. Go for it copy",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J30, 2 to 8.",
+              "avg_logprob": -0.7057491757652976,
+              "no_speech_prob": 0.008095469325780869,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784517054.m4a": {
+      "index": 1050,
+      "epoch": 1784517054,
+      "sha256": "34824b127a825089337a7c64e2e5e3123cf2137d61b106ce54271225b8fd7f6e",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7252378463745117,
+              "no_speech_prob": 0.05484575405716896,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Copy.",
+              "avg_logprob": -0.6395737648010253,
+              "no_speech_prob": 0.037725478410720825,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Go for it copy 7, J30.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5564572811126709,
+              "no_speech_prob": 0.023237865418195724,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  }
+}
