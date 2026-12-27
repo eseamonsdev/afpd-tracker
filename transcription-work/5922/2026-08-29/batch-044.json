@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-29",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1788017433.m4a": {
+      "index": 431,
+      "epoch": 1788017433,
+      "sha256": "afa7c77e772659f786f9c9441fac1e08bf166ab4db922bb3941e626bd81ba6c3",
+      "passes": {
+        "original": {
+          "text": "7G25 central copy medical assist.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7G25 central copy medical assist.",
+              "avg_logprob": -0.6607159159400247,
+              "no_speech_prob": 0.09458968043327332,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G, 25, control copy, medical office.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7G, 25, control copy, medical office.",
+              "avg_logprob": -0.8093066896711077,
+              "no_speech_prob": 0.07075316458940506,
+              "compression_ratio": 0.8604651162790697
+            }
+          ]
+        },
+        "context": {
+          "text": "7G25 central copy medical assist.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7G25 central copy medical assist.",
+              "avg_logprob": -0.6607159159400247,
+              "no_speech_prob": 0.09458968043327332,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788017438.m4a": {
+      "index": 432,
+      "epoch": 1788017438,
+      "sha256": "40fe0eb3f1818ea31292350fce037db6d229c87a2ef36b9c9342eeba917b02b0",
+      "passes": {
+        "original": {
+          "text": "677E 900 style, 677E 90 pair of styles, wife is having abdominal pain.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 677E 900 style, 677E 90 pair of styles,",
+              "avg_logprob": -0.6487770652770997,
+              "no_speech_prob": 0.025467781350016594,
+              "compression_ratio": 1.044776119402985
+            },
+            {
+              "start": 5.0,
+              "end": 7.0,
+              "text": " wife is having abdominal pain.",
+              "avg_logprob": -0.6487770652770997,
+              "no_speech_prob": 0.025467781350016594,
+              "compression_ratio": 1.044776119402985
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Six seventy seventy eight nine hundred thousand six seven seventy eight nine zero zero five is having abdominal pain",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.86,
+              "text": " Six seventy seventy eight nine hundred thousand six seven seventy eight nine zero zero five is having abdominal pain",
+              "avg_logprob": -0.7259624979712747,
+              "no_speech_prob": 0.054432447999715805,
+              "compression_ratio": 1.4320987654320987
+            }
+          ]
+        },
+        "context": {
+          "text": "677E900 style, 677E90 pair of styles, wife is having abdominal pain.",
+          "prompt": "7G25 central copy medical assist.",
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 677E900 style, 677E90 pair of styles, wife is having abdominal pain.",
+              "avg_logprob": -0.5703291063723357,
+              "no_speech_prob": 0.027380183339118958,
+              "compression_ratio": 1.0303030303030303
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788017448.m4a": {
+      "index": 433,
+      "epoch": 1788017448,
+      "sha256": "e9fa1b1d6b1ce26a57e78a46a0ea416350f09ba296dc58a76b0856103ebe6cb1",
+      "passes": {
+        "original": {
+          "text": "I copy. You can have medical advice. Thank you.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.5526286238118222,
+              "no_speech_prob": 0.044525645673274994,
+              "compression_ratio": 0.8545454545454545
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " You can have medical advice.",
+              "avg_logprob": -0.5526286238118222,
+              "no_speech_prob": 0.044525645673274994,
+              "compression_ratio": 0.8545454545454545
+            },
+            {
+              "start": 2.0,
+              "end": 2.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.5526286238118222,
+              "no_speech_prob": 0.044525645673274994,
+              "compression_ratio": 0.8545454545454545
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy. I'm in. Go ahead. Thank you.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.686777878891338,
+              "no_speech_prob": 0.020696787163615227,
+              "compression_ratio": 0.8181818181818182
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " I'm in.",
+              "avg_logprob": -0.686777878891338,
+              "no_speech_prob": 0.020696787163615227,
+              "compression_ratio": 0.8181818181818182
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.686777878891338,
+              "no_speech_prob": 0.020696787163615227,
+              "compression_ratio": 0.8181818181818182
+            },
+            {
+              "start": 3.0,
+              "end": 3.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.686777878891338,
+              "no_speech_prob": 0.020696787163615227,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy medical advice.",
+          "prompt": "7G25 central copy medical assist. 677E 900 style, 677E 90 pair of styles, wife is having abdominal pain.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.76,
+              "text": " I copy medical advice.",
+              "avg_logprob": -0.66927719861269,
+              "no_speech_prob": 0.1000203862786293,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788017451.m4a": {
+      "index": 434,
+      "epoch": 1788017451,
+      "sha256": "969f7ba8c0b8433a084f2978e004ebfff32d4bbc476dcdf89d3b04604392b2ab",
+      "passes": {
+        "original": {
+          "text": "For patients with 79-year-old female, she has got to be ready.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2800000000000002,
+              "text": " For patients with 79-year-old female,",
+              "avg_logprob": -0.667354093356566,
+              "no_speech_prob": 0.0029276639688760042,
+              "compression_ratio": 0.9117647058823529
+            },
+            {
+              "start": 2.2800000000000002,
+              "end": 3.2800000000000002,
+              "text": " she has got to be ready.",
+              "avg_logprob": -0.667354093356566,
+              "no_speech_prob": 0.0029276639688760042,
+              "compression_ratio": 0.9117647058823529
+            }
+          ]
+        },
+        "filtered": {
+          "text": "For our patients, a 79-year-old female, she has got to be ready.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " For our patients, a 79-year-old female, she has got to be ready.",
+              "avg_logprob": -0.6607944586060264,
+              "no_speech_prob": 0.001957549247890711,
+              "compression_ratio": 0.927536231884058
+            }
+          ]
+        },
+        "context": {
+          "text": "For patients with 79-year-old female, she has got to be ready.",
+          "prompt": "7G25 central copy medical assist. 677E 900 style, 677E 90 pair of styles, wife is having abdominal pain. I copy. You can have medical advice. Thank you.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " For patients with 79-year-old female, she has got to be ready.",
+              "avg_logprob": -0.6292104721069336,
+              "no_speech_prob": 0.030030962079763412,
+              "compression_ratio": 0.9117647058823529
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788017455.m4a": {
+      "index": 435,
+      "epoch": 1788017455,
+      "sha256": "547e471d474033f199caf9e3f2803d350cac47e50fd7b8c7262f883214ec8d23",
+      "passes": {
+        "original": {
+          "text": "you",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " you",
+              "avg_logprob": -0.8509713113307953,
+              "no_speech_prob": 0.13358457386493683,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8519926938143644,
+              "no_speech_prob": 0.1851603090763092,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 1.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.8519926938143644,
+              "no_speech_prob": 0.1851603090763092,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you.",
+          "prompt": "677E 900 style, 677E 90 pair of styles, wife is having abdominal pain. I copy. You can have medical advice. Thank you. For patients with 79-year-old female, she has got to be ready.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.72,
+              "text": " Thank you.",
+              "avg_logprob": -0.7042427857716879,
+              "no_speech_prob": 0.3656197786331177,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788017538.m4a": {
+      "index": 436,
+      "epoch": 1788017538,
+      "sha256": "9ec00f37edef89ff18735385897261e7ad3c2c995ace09dafc5715fdd4152173",
+      "passes": {
+        "original": {
+          "text": "5J52 traffic",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J52 traffic",
+              "avg_logprob": -0.5302099330084664,
+              "no_speech_prob": 0.08015796542167664,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J52 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J52 traffic.",
+              "avg_logprob": -0.4965975433588028,
+              "no_speech_prob": 0.050311245024204254,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "5J52 traffic",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J52 traffic",
+              "avg_logprob": -0.5302099330084664,
+              "no_speech_prob": 0.08015796542167664,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788017543.m4a": {
+      "index": 437,
+      "epoch": 1788017543,
+      "sha256": "864703b7649f2209e84289c19b04c5a1488feec000651a0f885956fd382774a6",
+      "passes": {
+        "original": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye.",
+              "avg_logprob": -0.7146205902099609,
+              "no_speech_prob": 0.008355801925063133,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Bye.",
+              "avg_logprob": -0.640803050994873,
+              "no_speech_prob": 0.008906480856239796,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "5J52 traffic",
+          "prompt": "5J52 traffic",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5J52 traffic",
+              "avg_logprob": -0.9747022901262555,
+              "no_speech_prob": 0.03824957460165024,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788017546.m4a": {
+      "index": 438,
+      "epoch": 1788017546,
+      "sha256": "fdc674e9d6f5e31679c473caeaf7752d90aa058fe6dbc271d0302260b74ba864",
+      "passes": {
+        "original": {
+          "text": "I will be outside of the Mr. Mac off of State Street.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " I will be outside of the Mr. Mac off of State Street.",
+              "avg_logprob": -0.35222799637738395,
+              "no_speech_prob": 0.02719402313232422,
+              "compression_ratio": 0.9636363636363636
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I will be outside of the Mr. Mack off of State Street.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.28,
+              "text": " I will be outside of the Mr. Mack off of State Street.",
+              "avg_logprob": -0.36023953381706686,
+              "no_speech_prob": 0.011630972847342491,
+              "compression_ratio": 0.9642857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "I will be outside of the Mr. Mac off of State Street.",
+          "prompt": "5J52 traffic Bye.",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " I will be outside of the Mr. Mac off of State Street.",
+              "avg_logprob": -0.30837367562686696,
+              "no_speech_prob": 0.016353731974959373,
+              "compression_ratio": 0.9636363636363636
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788017556.m4a": {
+      "index": 439,
+      "epoch": 1788017556,
+      "sha256": "ab152e62317c7fdb0ead27699eafd5a3c73da5266fcf583a6fa6c51a314b7aa5",
+      "passes": {
+        "original": {
+          "text": "Semper, do you have a 20?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Semper, do you have a 20?",
+              "avg_logprob": -0.7919387718041738,
+              "no_speech_prob": 0.08276249468326569,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I can't find it yet, please.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I can't find it yet, please.",
+              "avg_logprob": -0.7683992584546407,
+              "no_speech_prob": 0.07000995427370071,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "Semper, do you have a 20?",
+          "prompt": "5J52 traffic Bye. I will be outside of the Mr. Mac off of State Street.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Semper, do you have a 20?",
+              "avg_logprob": -0.8158889412879944,
+              "no_speech_prob": 0.030812758952379227,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788017560.m4a": {
+      "index": 440,
+      "epoch": 1788017560,
+      "sha256": "80992faf9a3bf14af5ab9a605488776924772a844e66466b7841db98d634a6fd",
+      "passes": {
+        "original": {
+          "text": "negative 28 it is a dark gray Tesla",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.5600000000000005,
+              "text": " negative 28 it is a dark gray Tesla",
+              "avg_logprob": -0.35887528549541126,
+              "no_speech_prob": 0.016777440905570984,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "filtered": {
+          "text": "negative 28 it is a dark gray Tesla",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.6000000000000005,
+              "text": " negative 28 it is a dark gray Tesla",
+              "avg_logprob": -0.42718743736093695,
+              "no_speech_prob": 0.006729835644364357,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "context": {
+          "text": "Uh, negative 28. It is a dark gray Tesla.",
+          "prompt": "Bye. I will be outside of the Mr. Mac off of State Street. Semper, do you have a 20?",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Uh, negative 28. It is a dark gray Tesla.",
+              "avg_logprob": -0.34241891304651895,
+              "no_speech_prob": 0.023672880604863167,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        }
+      }
+    }
+  }
+}
