@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-07",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1786144380.m4a": {
+      "index": 751,
+      "epoch": 1786144380,
+      "sha256": "97c2279a2a30a8dffa8347c9c518a5eb88d8ebc6c74c1f1c3eb63639d6abba20",
+      "passes": {
+        "original": {
+          "text": "It's actually going to be 6-4, it's 13-J.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " It's actually going to be 6-4, it's 13-J.",
+              "avg_logprob": -0.5639054775238037,
+              "no_speech_prob": 0.005680722650140524,
+              "compression_ratio": 0.8723404255319149
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's actually going to be 6.4, it's 13J.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.84,
+              "text": " It's actually going to be 6.4, it's 13J.",
+              "avg_logprob": -0.6047386758857303,
+              "no_speech_prob": 0.0033747670240700245,
+              "compression_ratio": 0.8695652173913043
+            }
+          ]
+        },
+        "context": {
+          "text": "It's actually going to be 6.4, it's 13J.",
+          "prompt": "7J32 Central.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " It's actually going to be 6.4, it's 13J.",
+              "avg_logprob": -0.4915494488345252,
+              "no_speech_prob": 0.004399673547595739,
+              "compression_ratio": 0.8695652173913043
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786144384.m4a": {
+      "index": 752,
+      "epoch": 1786144384,
+      "sha256": "7b2e10c3a7a3c4c7ae8c31cda51f619ee9888f1b93f0fdac8f623d297d19e3a0",
+      "passes": {
+        "original": {
+          "text": "HUH",
+          "prompt": null,
+          "duration_seconds": 0.512,
+          "token_limit": 29,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " HUH",
+              "avg_logprob": -0.9163960814476013,
+              "no_speech_prob": 0.7406174540519714,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you very much. Thank you.",
+          "prompt": null,
+          "duration_seconds": 0.512,
+          "token_limit": 29,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you very much.",
+              "avg_logprob": -0.9598550429710975,
+              "no_speech_prob": 0.743294358253479,
+              "compression_ratio": 0.9393939393939394
+            },
+            {
+              "start": 1.0,
+              "end": 1.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.9598550429710975,
+              "no_speech_prob": 0.743294358253479,
+              "compression_ratio": 0.9393939393939394
+            }
+          ]
+        },
+        "context": {
+          "text": "7J32 Central. It's 13-J. It's 13-J. It's 13-J. It's",
+          "prompt": "7J32 Central. It's actually going to be 6-4, it's 13-J.",
+          "duration_seconds": 0.512,
+          "token_limit": 29,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.25,
+              "text": " 7J32 Central. It's 13-J. It's 13-J. It's 13-J. It's",
+              "avg_logprob": -0.26166641932946666,
+              "no_speech_prob": 0.5766729116439819,
+              "compression_ratio": 1.5454545454545454
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786144389.m4a": {
+      "index": 753,
+      "epoch": 1786144389,
+      "sha256": "614efce81c3464d257b5419682a62e55e183f348e1ead4d1997b249753805d3b",
+      "passes": {
+        "original": {
+          "text": "Sorry, they're call 942.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, they're call 942.",
+              "avg_logprob": -0.3904906186190518,
+              "no_speech_prob": 0.00906513910740614,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry, their call 942",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, their call 942",
+              "avg_logprob": -0.28142950269911027,
+              "no_speech_prob": 0.01608271524310112,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, they're call 942.",
+          "prompt": "7J32 Central. It's actually going to be 6-4, it's 13-J. HUH",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry, they're call 942.",
+              "avg_logprob": -0.3942561691457575,
+              "no_speech_prob": 0.02448299154639244,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786144396.m4a": {
+      "index": 754,
+      "epoch": 1786144396,
+      "sha256": "805c905f96eb8807c889bdd9794c007023652d95c1586e2eef0f85d22afed23c",
+      "passes": {
+        "original": {
+          "text": "Semper.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Semper.",
+              "avg_logprob": -0.9864996870358785,
+              "no_speech_prob": 0.03143085911870003,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye-bye.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.7856640304837909,
+              "no_speech_prob": 0.03150750696659088,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4",
+          "prompt": "It's actually going to be 6-4, it's 13-J. HUH Sorry, they're call 942.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.76,
+              "text": " 10-4",
+              "avg_logprob": -0.544825267791748,
+              "no_speech_prob": 0.01829497516155243,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786144398.m4a": {
+      "index": 755,
+      "epoch": 1786144398,
+      "sha256": "f318f33bde53625e02d1e5837ff5322b7b735547b789d58b57493d27248d8cd2",
+      "passes": {
+        "original": {
+          "text": "I need to check mobile for a time to locate a dirt bike path out of T.J.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I need to check mobile for a time to locate a dirt bike path out of T.J.",
+              "avg_logprob": -0.3715885748033938,
+              "no_speech_prob": 0.006720452569425106,
+              "compression_ratio": 1.0140845070422535
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I want you to check mobile for a time to locate a dirt bike path out of TJ.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I want you to check mobile for a time to locate a dirt bike path out of TJ.",
+              "avg_logprob": -0.41493341055783356,
+              "no_speech_prob": 0.0031841001473367214,
+              "compression_ratio": 1.0135135135135136
+            }
+          ]
+        },
+        "context": {
+          "text": "I need to check mobile for a time to locate a dirt bike path out of TJ.",
+          "prompt": "HUH Sorry, they're call 942. Semper.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.7600000000000002,
+              "text": " I need to check mobile for a time to locate a dirt bike path out of TJ.",
+              "avg_logprob": -0.4214604127974737,
+              "no_speech_prob": 0.004121226258575916,
+              "compression_ratio": 1.0142857142857142
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786144431.m4a": {
+      "index": 756,
+      "epoch": 1786144431,
+      "sha256": "eb04f59f7b40fa9e2ba3abb851513dfc18be0bff383b778aa0092a69036c70ea",
+      "passes": {
+        "original": {
+          "text": "IJ43 Central.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " IJ43 Central.",
+              "avg_logprob": -0.5523815304040909,
+              "no_speech_prob": 0.005493029952049255,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "IJ43 Central.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " IJ43 Central.",
+              "avg_logprob": -0.7051637843251228,
+              "no_speech_prob": 0.004946376197040081,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "I.J. 43 Central.",
+          "prompt": "Sorry, they're call 942. Semper. I need to check mobile for a time to locate a dirt bike path out of T.J.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I.J. 43 Central.",
+              "avg_logprob": -0.49798230528831483,
+              "no_speech_prob": 0.009764346294105053,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786144435.m4a": {
+      "index": 757,
+      "epoch": 1786144435,
+      "sha256": "9d373a169a235e37b6fbba9e735acf5fc117d6953c21263def78c467b0490104",
+      "passes": {
+        "original": {
+          "text": "43",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 43",
+              "avg_logprob": -0.8946948945522308,
+              "no_speech_prob": 0.02707228623330593,
+              "compression_ratio": 0.2
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Forty-three.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Forty-three.",
+              "avg_logprob": -0.8117376055036273,
+              "no_speech_prob": 0.018352553248405457,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "43.",
+          "prompt": "Semper. I need to check mobile for a time to locate a dirt bike path out of T.J. IJ43 Central.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 43.",
+              "avg_logprob": -0.6060247898101807,
+              "no_speech_prob": 0.007749925367534161,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786144438.m4a": {
+      "index": 758,
+      "epoch": 1786144438,
+      "sha256": "e0c300772f4ba1d667238db44759efc039e425ebd2abd7352367e1091d2f7a02",
+      "passes": {
+        "original": {
+          "text": "The Italians are requesting you give them a call.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " The Italians are requesting you give them a call.",
+              "avg_logprob": -0.4582006656206571,
+              "no_speech_prob": 0.017641624435782433,
+              "compression_ratio": 0.8596491228070176
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The battalion is requesting you give them a call.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " The battalion is requesting you give them a call.",
+              "avg_logprob": -0.46730908980736363,
+              "no_speech_prob": 0.012246418744325638,
+              "compression_ratio": 0.875
+            }
+          ]
+        },
+        "context": {
+          "text": "I have Italians requesting you give them a call.",
+          "prompt": "I need to check mobile for a time to locate a dirt bike path out of T.J. IJ43 Central. 43",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have Italians requesting you give them a call.",
+              "avg_logprob": -0.5634043583503137,
+              "no_speech_prob": 0.039789699018001556,
+              "compression_ratio": 0.8727272727272727
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786144448.m4a": {
+      "index": 759,
+      "epoch": 1786144448,
+      "sha256": "1d895c646cefd8628b3b814adf4cc106bbcf7c9dbc732714a00fd54d3c806edd",
+      "passes": {
+        "original": {
+          "text": "Affirm.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Affirm.",
+              "avg_logprob": -0.6488759815692902,
+              "no_speech_prob": 0.047921668738126755,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "offer.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " offer.",
+              "avg_logprob": -1.001169776916504,
+              "no_speech_prob": 0.09561816602945328,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Affirm.",
+          "prompt": "IJ43 Central. 43 The Italians are requesting you give them a call.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Affirm.",
+              "avg_logprob": -0.52414670586586,
+              "no_speech_prob": 0.16362550854682922,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786144451.m4a": {
+      "index": 760,
+      "epoch": 1786144451,
+      "sha256": "6a788051186017e863e13512a2e46d894ec69a32fba481f52b93b8b58df31375",
+      "passes": {
+        "original": {
+          "text": "7J32, I'm in the area. Is there anywhere specific or just a whole campus?",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 7J32, I'm in the area. Is there anywhere specific or just a whole campus?",
+              "avg_logprob": -0.43370324891546497,
+              "no_speech_prob": 0.038352321833372116,
+              "compression_ratio": 0.9864864864864865
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Is there any more specific or just a whole campus?",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.36,
+              "text": " Is there any more specific or just a whole campus?",
+              "avg_logprob": -0.4883614012173244,
+              "no_speech_prob": 0.023355254903435707,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        },
+        "context": {
+          "text": "7J32, I'm in the area. Is there anywhere specific or just a whole campus?",
+          "prompt": "43 The Italians are requesting you give them a call. Affirm.",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 7J32, I'm in the area. Is there anywhere specific or just a whole campus?",
+              "avg_logprob": -0.40214422474736755,
+              "no_speech_prob": 0.01595797948539257,
+              "compression_ratio": 0.9864864864864865
+            }
+          ]
+        }
+      }
+    }
+  }
+}
