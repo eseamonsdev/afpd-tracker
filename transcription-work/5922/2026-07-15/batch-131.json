@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-15",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1784150301.m4a": {
+      "index": 1301,
+      "epoch": 1784150301,
+      "sha256": "cd83c0e4ee790dc225af9eaadd03c00bb21f0fbff88276c06045767cb8a4a15b",
+      "passes": {
+        "original": {
+          "text": "750 West, 500 North. Several vehicles that have been abandoned here for months. There's a black passenger car.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 750 West, 500 North. Several vehicles that have been abandoned here for months. There's a black passenger car.",
+              "avg_logprob": -0.28909298662955946,
+              "no_speech_prob": 0.037568073719739914,
+              "compression_ratio": 1.1111111111111112
+            }
+          ]
+        },
+        "filtered": {
+          "text": "750 West 500 North several vehicles that have been abandoned here for months. There's a black passenger car",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.16,
+              "text": " 750 West 500 North several vehicles that have been abandoned here for months. There's a black passenger car",
+              "avg_logprob": -0.2776385053344395,
+              "no_speech_prob": 0.09143367409706116,
+              "compression_ratio": 1.1145833333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "750 West, 500 North. Several vehicles that have been abandoned here for months. There's a black passenger car.",
+          "prompt": "Stand for. 7J26, copy abandoned vehicle. Go ahead.",
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " 750 West, 500 North. Several vehicles that have been abandoned here for months. There's a black passenger car.",
+              "avg_logprob": -0.25216802381552184,
+              "no_speech_prob": 0.006451742257922888,
+              "compression_ratio": 1.1111111111111112
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784150309.m4a": {
+      "index": 1302,
+      "epoch": 1784150309,
+      "sha256": "ceb0c8e07fb3d0abd728ed6aee50dc74d464eca3a9d04e6566b77f66b32f0b83",
+      "passes": {
+        "original": {
+          "text": "a green Chevy Trail Lighter and an Orange Nub trailer.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.36,
+              "text": " a green Chevy Trail Lighter and an Orange Nub trailer.",
+              "avg_logprob": -0.5948320962488651,
+              "no_speech_prob": 0.024223625659942627,
+              "compression_ratio": 0.9310344827586207
+            }
+          ]
+        },
+        "filtered": {
+          "text": "a green Chevy Trail laser and an orange dump trailer.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.36,
+              "text": " a green Chevy Trail laser and an orange dump trailer.",
+              "avg_logprob": -0.5956469093050275,
+              "no_speech_prob": 0.010280770249664783,
+              "compression_ratio": 0.9298245614035088
+            }
+          ]
+        },
+        "context": {
+          "text": "A green Chevy Trail, lighter and an orange dump trailer.",
+          "prompt": "7J26, copy abandoned vehicle. Go ahead. 750 West, 500 North. Several vehicles that have been abandoned here for months. There's a black passenger car.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.36,
+              "text": " A green Chevy Trail, lighter and an orange dump trailer.",
+              "avg_logprob": -0.5608571290969848,
+              "no_speech_prob": 0.05722936987876892,
+              "compression_ratio": 0.9333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784150316.m4a": {
+      "index": 1303,
+      "epoch": 1784150316,
+      "sha256": "4533335f4eafdd892273eca11e9b98205e681a1825d643ab1729d77f0396344b",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6663575649261475,
+              "no_speech_prob": 0.012855427339673042,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.7494015097618103,
+              "no_speech_prob": 0.014562905766069889,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Go ahead. 750 West, 500 North. Several vehicles that have been abandoned here for months. There's a black passenger car. a green Chevy Trail Lighter and an Orange Nub trailer.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5613502025604248,
+              "no_speech_prob": 0.020259512588381767,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784150372.m4a": {
+      "index": 1304,
+      "epoch": 1784150372,
+      "sha256": "b1c4ca0afc6ce1a5c4d6a87f77294f4ce19571cc10efe05b8ed7124b8aad7544",
+      "passes": {
+        "original": {
+          "text": "76 arrive.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 76 arrive.",
+              "avg_logprob": -0.6677524248758951,
+              "no_speech_prob": 0.051509931683540344,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G6 arrive.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G6 arrive.",
+              "avg_logprob": -0.6691933870315552,
+              "no_speech_prob": 0.03517138957977295,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "Seventy-six arrived.",
+          "prompt": "Copy.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Seventy-six arrived.",
+              "avg_logprob": -0.724284913804796,
+              "no_speech_prob": 0.047860100865364075,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784150377.m4a": {
+      "index": 1305,
+      "epoch": 1784150377,
+      "sha256": "45214e9b4ca0a27467cd56d4cf083799a59aa36cb95c102aca0529fc3c35d4c7",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.7188272327184677,
+              "no_speech_prob": 0.18393082916736603,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.8864486694335938,
+              "no_speech_prob": 0.17238563299179077,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "76 arrive.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7747599124908447,
+              "no_speech_prob": 0.12048877030611038,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784150571.m4a": {
+      "index": 1306,
+      "epoch": 1784150571,
+      "sha256": "433859fb5a0dbe2be5f8ac626c7c9cc26154e5ce8513e0fcb6e2322b0595d3e6",
+      "passes": {
+        "original": {
+          "text": "76th inning.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 76th inning.",
+              "avg_logprob": -0.839478748185294,
+              "no_speech_prob": 0.21425697207450867,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "50 seconds, then I...",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 50 seconds, then I...",
+              "avg_logprob": -1.2620711856418185,
+              "no_speech_prob": 0.277189701795578,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "76th inning.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 76th inning.",
+              "avg_logprob": -0.839478748185294,
+              "no_speech_prob": 0.21425697207450867,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784150594.m4a": {
+      "index": 1307,
+      "epoch": 1784150594,
+      "sha256": "f9c0a2343aa02f87bf4874432ae0ff7497e0367f5c923a70c55fafa32cc02133",
+      "passes": {
+        "original": {
+          "text": "Fire J46, copy. Fire assist.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Fire J46, copy. Fire assist.",
+              "avg_logprob": -0.5514567146698633,
+              "no_speech_prob": 0.031904906034469604,
+              "compression_ratio": 0.8484848484848485
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Fire J-46, copy fire system.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Fire J-46, copy fire system.",
+              "avg_logprob": -0.6217209299405416,
+              "no_speech_prob": 0.01644718460738659,
+              "compression_ratio": 0.8484848484848485
+            }
+          ]
+        },
+        "context": {
+          "text": "Fire J-46, copy. Fire assist.",
+          "prompt": "76th inning.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Fire J-46, copy. Fire assist.",
+              "avg_logprob": -0.5404360110943134,
+              "no_speech_prob": 0.02526824176311493,
+              "compression_ratio": 0.8285714285714286
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784150598.m4a": {
+      "index": 1308,
+      "epoch": 1784150598,
+      "sha256": "c9a18b409f8a68328ca5aebc0f001f41fa606b4544b422baee846ae761de6c99",
+      "passes": {
+        "original": {
+          "text": "Good.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Good.",
+              "avg_logprob": -0.7732184410095215,
+              "no_speech_prob": 0.18734264373779297,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Good.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Good.",
+              "avg_logprob": -0.5978433609008789,
+              "no_speech_prob": 0.06614922732114792,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Good.",
+          "prompt": "76th inning. Fire J46, copy. Fire assist.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Good.",
+              "avg_logprob": -0.6654518127441407,
+              "no_speech_prob": 0.1452687829732895,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784150600.m4a": {
+      "index": 1309,
+      "epoch": 1784150600,
+      "sha256": "1dfd7133ab93f0e872716dbe1860775141be3deb7428037ef7f2fccef469332b",
+      "passes": {
+        "original": {
+          "text": "381 South 300 East 381 South 300 East",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.58,
+              "text": " 381 South 300 East 381 South 300 East",
+              "avg_logprob": -0.45399298117710996,
+              "no_speech_prob": 0.053939349949359894,
+              "compression_ratio": 1.2333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "381,300 East 381,300 East.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 381,300 East 381,300 East.",
+              "avg_logprob": -0.43589029141834806,
+              "no_speech_prob": 0.03992291912436485,
+              "compression_ratio": 1.04
+            }
+          ]
+        },
+        "context": {
+          "text": "381 South 300 East 381 South 300 East.",
+          "prompt": "76th inning. Fire J46, copy. Fire assist. Good.",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 381 South 300 East 381 South 300 East.",
+              "avg_logprob": -0.37776837391512735,
+              "no_speech_prob": 0.05061563476920128,
+              "compression_ratio": 1.2258064516129032
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784150608.m4a": {
+      "index": 1310,
+      "epoch": 1784150608,
+      "sha256": "abf6b5ebb89eed3bbbd6e55c92a9c68f10fb5be90e07fd65ff6dc1dc9ae7020d",
+      "passes": {
+        "original": {
+          "text": "There will be a church meeting house showing a fire smoke detector. No one's onsite or a responsible party is pending.",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " There will be a church meeting house showing a fire smoke detector.",
+              "avg_logprob": -0.36399140854676565,
+              "no_speech_prob": 0.0047327992506325245,
+              "compression_ratio": 1.18
+            },
+            {
+              "start": 5.0,
+              "end": 8.0,
+              "text": " No one's onsite or a responsible party is pending.",
+              "avg_logprob": -0.36399140854676565,
+              "no_speech_prob": 0.0047327992506325245,
+              "compression_ratio": 1.18
+            }
+          ]
+        },
+        "filtered": {
+          "text": "They'll be at a church meeting house showing a fire smoke detector. No one's onsite or a responsible party is pending.",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " They'll be at a church meeting house showing a fire smoke detector.",
+              "avg_logprob": -0.3309593277592813,
+              "no_speech_prob": 0.015588788315653801,
+              "compression_ratio": 1.18
+            },
+            {
+              "start": 5.0,
+              "end": 8.0,
+              "text": " No one's onsite or a responsible party is pending.",
+              "avg_logprob": -0.3309593277592813,
+              "no_speech_prob": 0.015588788315653801,
+              "compression_ratio": 1.18
+            }
+          ]
+        },
+        "context": {
+          "text": "We'll be at a church meeting house showing a fire smoke detector. No one's onsite or a responsible party is pending.",
+          "prompt": "Fire J46, copy. Fire assist. Good. 381 South 300 East 381 South 300 East",
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " We'll be at a church meeting house showing a fire smoke detector. No one's onsite or a responsible party is pending.",
+              "avg_logprob": -0.3443925791773303,
+              "no_speech_prob": 0.022020474076271057,
+              "compression_ratio": 1.183673469387755
+            }
+          ]
+        }
+      }
+    }
+  }
+}
