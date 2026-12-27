@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-17",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789684960.m4a": {
+      "index": 821,
+      "epoch": 1789684960,
+      "sha256": "7ec54c94289113fd75244ab39afa38daf7af136629832d78b04724d500a5b406",
+      "passes": {
+        "original": {
+          "text": "Welcome Home Assistant Living, 1889 West, 930 North. For a resident that needs to go to the ER for kidney pain.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Welcome Home Assistant Living, 1889 West, 930 North.",
+              "avg_logprob": -0.42326420545578003,
+              "no_speech_prob": 0.016474280506372452,
+              "compression_ratio": 1.0471698113207548
+            },
+            {
+              "start": 4.0,
+              "end": 7.0,
+              "text": " For a resident that needs to go to the ER for kidney pain.",
+              "avg_logprob": -0.42326420545578003,
+              "no_speech_prob": 0.016474280506372452,
+              "compression_ratio": 1.0471698113207548
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Welcome Home Assistant Living, 1889 West, 930 North, for a resident that needs to go to the ER for kidney pain.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Welcome Home Assistant Living, 1889 West, 930 North, for a resident that needs to go to the ER for kidney pain.",
+              "avg_logprob": -0.41572049157372837,
+              "no_speech_prob": 0.010805838741362095,
+              "compression_ratio": 1.0571428571428572
+            }
+          ]
+        },
+        "context": {
+          "text": "Welcome Home Assistant Living, 1889 West, 930 North. Her resident dog needs to go to the ER for kidney pain.",
+          "prompt": "Go ahead.",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Welcome Home Assistant Living, 1889 West, 930 North. Her resident dog needs to go to the ER for kidney pain.",
+              "avg_logprob": -0.43623822927474976,
+              "no_speech_prob": 0.013578271493315697,
+              "compression_ratio": 1.0384615384615385
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789684969.m4a": {
+      "index": 822,
+      "epoch": 1789684969,
+      "sha256": "9328964d713c0f71e23db6edaf6d3a2da4c8dcdfe0a1c895b928f4651b1ffaed",
+      "passes": {
+        "original": {
+          "text": "Can we copy through?",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can we copy through?",
+              "avg_logprob": -0.8310271352529526,
+              "no_speech_prob": 0.1502172201871872,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "tell me",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " tell me",
+              "avg_logprob": -0.6853381633758545,
+              "no_speech_prob": 0.2150590717792511,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Can we copy through?",
+          "prompt": "Go ahead. Welcome Home Assistant Living, 1889 West, 930 North. For a resident that needs to go to the ER for kidney pain.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.12,
+              "text": " Can we copy through?",
+              "avg_logprob": -0.7347461432218552,
+              "no_speech_prob": 0.1239394024014473,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789684988.m4a": {
+      "index": 823,
+      "epoch": 1789684988,
+      "sha256": "735663970a7bc0f130e577b7d6eced4939c464b922b518b34ca7ca030c132833",
+      "passes": {
+        "original": {
+          "text": "If you're still in J23, you can have medical advice.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " If you're still in J23, you can have medical advice.",
+              "avg_logprob": -0.6582159154555377,
+              "no_speech_prob": 0.040051694959402084,
+              "compression_ratio": 0.896551724137931
+            }
+          ]
+        },
+        "filtered": {
+          "text": "If you're still in J23, you have medical advice?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " If you're still in J23, you have medical advice?",
+              "avg_logprob": -0.8759024553000927,
+              "no_speech_prob": 0.0667620301246643,
+              "compression_ratio": 0.8888888888888888
+            }
+          ]
+        },
+        "context": {
+          "text": "If you're in J23, you can have medical advice.",
+          "prompt": "Go ahead. Welcome Home Assistant Living, 1889 West, 930 North. For a resident that needs to go to the ER for kidney pain. Can we copy through?",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " If you're in J23, you can have medical advice.",
+              "avg_logprob": -0.6023741327226162,
+              "no_speech_prob": 0.06559228152036667,
+              "compression_ratio": 0.9019607843137255
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789684992.m4a": {
+      "index": 824,
+      "epoch": 1789684992,
+      "sha256": "ac20dc99b814167747c4be6400534748661549104d81f9bee9bcf4904e62e447",
+      "passes": {
+        "original": {
+          "text": "Happy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy",
+              "avg_logprob": -0.6340913325548172,
+              "no_speech_prob": 0.025210825726389885,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Copy.",
+              "avg_logprob": -0.5283738136291504,
+              "no_speech_prob": 0.03897695243358612,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Welcome Home Assistant Living, 1889 West, 930 North. For a resident that needs to go to the ER for kidney pain. Can we copy through? If you're still in J23, you can have medical advice.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.486621618270874,
+              "no_speech_prob": 0.009016335010528564,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789685044.m4a": {
+      "index": 825,
+      "epoch": 1789685044,
+      "sha256": "5233dbceeebd7410e85daf5886ba0579a2c99a5e091b976ccb62f2cf81575059",
+      "passes": {
+        "original": {
+          "text": "AT&T 19, clear.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " AT&T 19, clear.",
+              "avg_logprob": -0.8196005702018738,
+              "no_speech_prob": 0.08028582483530045,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18-9-2-4",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18-9-2-4",
+              "avg_logprob": -0.8813973248004914,
+              "no_speech_prob": 0.06006009504199028,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "18, 9, 10, clear.",
+          "prompt": "If you're still in J23, you can have medical advice. Happy",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18, 9, 10, clear.",
+              "avg_logprob": -0.8726014332337813,
+              "no_speech_prob": 0.029539743438363075,
+              "compression_ratio": 0.68
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789685047.m4a": {
+      "index": 826,
+      "epoch": 1789685047,
+      "sha256": "4b2baf5a6baf9f4105b33485497d367fd35633636b18c0f34d4c5f1982e875ca",
+      "passes": {
+        "original": {
+          "text": "Yes.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Yes.",
+              "avg_logprob": -0.6234678268432617,
+              "no_speech_prob": 0.10984313488006592,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yep.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Yep.",
+              "avg_logprob": -0.6838948726654053,
+              "no_speech_prob": 0.0969787985086441,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Yes.",
+          "prompt": "If you're still in J23, you can have medical advice. Happy AT&T 19, clear.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Yes.",
+              "avg_logprob": -0.5308538436889648,
+              "no_speech_prob": 0.1407824009656906,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789685313.m4a": {
+      "index": 827,
+      "epoch": 1789685313,
+      "sha256": "639e1972e1d5112cc9c2f138556710b73d055373b76dbf31ffb4a58e9ad80d8c",
+      "passes": {
+        "original": {
+          "text": "18J-10, you can clear out both my calls.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 18J-10, you can clear out both my calls.",
+              "avg_logprob": -0.5955621041357517,
+              "no_speech_prob": 0.011998827569186687,
+              "compression_ratio": 0.851063829787234
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, Team J-10, you can clear out both my calls.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hey, Team J-10, you can clear out both my calls.",
+              "avg_logprob": -0.5317326022519006,
+              "no_speech_prob": 0.007425145246088505,
+              "compression_ratio": 0.8727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "18J-10, you can clear out both my calls.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 18J-10, you can clear out both my calls.",
+              "avg_logprob": -0.5955621041357517,
+              "no_speech_prob": 0.011998827569186687,
+              "compression_ratio": 0.851063829787234
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789685318.m4a": {
+      "index": 828,
+      "epoch": 1789685318,
+      "sha256": "99860c594147f9c28c74c58d8e5c69f5623827a43d92c2c6dbc355ae81806252",
+      "passes": {
+        "original": {
+          "text": "Sorry.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry.",
+              "avg_logprob": -1.0526957511901855,
+              "no_speech_prob": 0.11092812567949295,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Copy.",
+              "avg_logprob": -1.014742946624756,
+              "no_speech_prob": 0.05637555941939354,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry.",
+          "prompt": "18J-10, you can clear out both my calls.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Sorry.",
+              "avg_logprob": -0.8960465431213379,
+              "no_speech_prob": 0.10686085373163223,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789685353.m4a": {
+      "index": 829,
+      "epoch": 1789685353,
+      "sha256": "a81e279cca0cfcd62239eb6d378a7a18e2377012b1cc246163d0eb66863f9d8c",
+      "passes": {
+        "original": {
+          "text": "7 to 23 copy order violation by 21.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7 to 23 copy order violation by 21.",
+              "avg_logprob": -0.4161486327648163,
+              "no_speech_prob": 0.024162674322724342,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7-23, copy order violation by 21.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7-23, copy order violation by 21.",
+              "avg_logprob": -0.3958896490243765,
+              "no_speech_prob": 0.0122089684009552,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "17J-23, copy, order violation by 21.",
+          "prompt": "18J-10, you can clear out both my calls. Sorry.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 17J-23, copy, order violation by 21.",
+              "avg_logprob": -0.3973232905069987,
+              "no_speech_prob": 0.00807766243815422,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789685357.m4a": {
+      "index": 830,
+      "epoch": 1789685357,
+      "sha256": "b53922e1f92dc9105d86e13315272160d0bf24f43d7ad2af0a5dd3740d2cce5b",
+      "passes": {
+        "original": {
+          "text": "23rd copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 23rd copy.",
+              "avg_logprob": -0.7541262081691197,
+              "no_speech_prob": 0.05535905063152313,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "23, I copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 23, I copy.",
+              "avg_logprob": -0.7619492337107658,
+              "no_speech_prob": 0.08597291260957718,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "23 copy.",
+          "prompt": "18J-10, you can clear out both my calls. Sorry. 7 to 23 copy order violation by 21.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 23 copy.",
+              "avg_logprob": -0.4598950346310933,
+              "no_speech_prob": 0.015406330116093159,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    }
+  }
+}
