@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-01",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1788310100.m4a": {
+      "index": 1101,
+      "epoch": 1788310100,
+      "sha256": "8bf230842a9d15b07acf7c636f959b59b2ddae0014fb461f251e7d461f357e41",
+      "passes": {
+        "original": {
+          "text": "7 to 8. Do you know if the RFP kept following?",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7 to 8. Do you know if the RFP kept following?",
+              "avg_logprob": -0.36423781338860006,
+              "no_speech_prob": 0.01482111494988203,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7 to 8, do you know if the RFP kept following?",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " 7 to 8, do you know if the RFP kept following?",
+              "avg_logprob": -0.411503090577967,
+              "no_speech_prob": 0.009041844867169857,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        },
+        "context": {
+          "text": "7 to 8, do you know if the RFP kept following?",
+          "prompt": "I copy. 18.04, you can take 7 off the cap.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7 to 8, do you know if the RFP kept following?",
+              "avg_logprob": -0.3829498291015625,
+              "no_speech_prob": 0.009081786498427391,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788310105.m4a": {
+      "index": 1102,
+      "epoch": 1788310105,
+      "sha256": "1d5e553fa6229ded40bd931ea58c0676685b948372bcdc05a139019a96c17a4b",
+      "passes": {
+        "original": {
+          "text": "That's negative. They were last seen east on 200 south in this location.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " That's negative. They were last seen east on 200 south in this location.",
+              "avg_logprob": -0.43956611658397476,
+              "no_speech_prob": 0.04139213636517525,
+              "compression_ratio": 0.9863013698630136
+            }
+          ]
+        },
+        "filtered": {
+          "text": "That's negative. They were last seen east around 200,000 from this location.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " That's negative.",
+              "avg_logprob": -0.4766134809363972,
+              "no_speech_prob": 0.03346787393093109,
+              "compression_ratio": 0.9743589743589743
+            },
+            {
+              "start": 1.0,
+              "end": 4.5200000000000005,
+              "text": " They were last seen east around 200,000 from this location.",
+              "avg_logprob": -0.4766134809363972,
+              "no_speech_prob": 0.03346787393093109,
+              "compression_ratio": 0.9743589743589743
+            }
+          ]
+        },
+        "context": {
+          "text": "That's negative. They were last seen east on 200 south in this location.",
+          "prompt": "I copy. 18.04, you can take 7 off the cap. 7 to 8. Do you know if the RFP kept following?",
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " That's negative. They were last seen east on 200 south in this location.",
+              "avg_logprob": -0.4249892987703022,
+              "no_speech_prob": 0.11065467447042465,
+              "compression_ratio": 0.9863013698630136
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788310111.m4a": {
+      "index": 1103,
+      "epoch": 1788310111,
+      "sha256": "515ac7f6e26f77647813dd5904d0b2ffef1da37df7a4980739e05dfe7f727037",
+      "passes": {
+        "original": {
+          "text": "10-4",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4",
+              "avg_logprob": -0.6468266248703003,
+              "no_speech_prob": 0.047576744109392166,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "10-4.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " 10-4.",
+              "avg_logprob": -0.6720086676733834,
+              "no_speech_prob": 0.045451875776052475,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4.",
+          "prompt": "18.04, you can take 7 off the cap. 7 to 8. Do you know if the RFP kept following? That's negative. They were last seen east on 200 south in this location.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.43716425555092947,
+              "no_speech_prob": 0.0641007274389267,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788310196.m4a": {
+      "index": 1104,
+      "epoch": 1788310196,
+      "sha256": "1cbf6f3a3b1942e07dc042b6301fd99cd09b2bc91bdc14c44f4da65072e43f47",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.24,
+              "text": " Thank you.",
+              "avg_logprob": -0.8578590552012125,
+              "no_speech_prob": 0.6006302833557129,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.8934414088726044,
+              "no_speech_prob": 0.4850168526172638,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.24,
+              "text": " Thank you.",
+              "avg_logprob": -0.8578590552012125,
+              "no_speech_prob": 0.6006302833557129,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788310206.m4a": {
+      "index": 1105,
+      "epoch": 1788310206,
+      "sha256": "fbd4568eac46c7ef9858fd3560d7c188954e788dee948dd91320800bfa262edc",
+      "passes": {
+        "original": {
+          "text": "5J46.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J46.",
+              "avg_logprob": -0.5886175121579852,
+              "no_speech_prob": 0.07654799520969391,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J46.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J46.",
+              "avg_logprob": -0.4679098299571446,
+              "no_speech_prob": 0.04471471533179283,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "5J46.",
+          "prompt": "Thank you.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J46.",
+              "avg_logprob": -0.7840115853718349,
+              "no_speech_prob": 0.07522275298833847,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788310209.m4a": {
+      "index": 1106,
+      "epoch": 1788310209,
+      "sha256": "fc622b54967550124a8e276738cc1998150b6a807f674ccca777ac12b0e62bc0",
+      "passes": {
+        "original": {
+          "text": "434 North, 300 West.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 434 North, 300 West.",
+              "avg_logprob": -0.68784139752388,
+              "no_speech_prob": 0.06063734367489815,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "434 North, Toronto West.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 434 North, Toronto West.",
+              "avg_logprob": -0.8143403828144073,
+              "no_speech_prob": 0.09774626791477203,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "434 North, 300 West.",
+          "prompt": "Thank you. 5J46.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.28,
+              "text": " 434 North, 300 West.",
+              "avg_logprob": -0.6942519843578339,
+              "no_speech_prob": 0.07824888825416565,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788310215.m4a": {
+      "index": 1107,
+      "epoch": 1788310215,
+      "sha256": "73ebd0deebb2e3094890494048ecc3788d5fcff81787d7b5aad6390f8743cb57",
+      "passes": {
+        "original": {
+          "text": "I copy.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy.",
+              "avg_logprob": -0.5775609612464905,
+              "no_speech_prob": 0.01420756708830595,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy.",
+              "avg_logprob": -0.6044438481330872,
+              "no_speech_prob": 0.019898170605301857,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy.",
+          "prompt": "Thank you. 5J46. 434 North, 300 West.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy.",
+              "avg_logprob": -0.6976225972175598,
+              "no_speech_prob": 0.06952398270368576,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788310229.m4a": {
+      "index": 1108,
+      "epoch": 1788310229,
+      "sha256": "c9969a79b50db9449b7b7a716a842b26c3668454cb8ca7e8f87fee8589749c1e",
+      "passes": {
+        "original": {
+          "text": "7J96, you can sign the project, mate.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " 7J96, you can sign the project, mate.",
+              "avg_logprob": -0.47427993615468345,
+              "no_speech_prob": 0.02386564202606678,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J96, you can sign the product, mate.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " 7J96, you can sign the product, mate.",
+              "avg_logprob": -0.6171026865641276,
+              "no_speech_prob": 0.01934039406478405,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "context": {
+          "text": "7J96, you can sign the project, mate.",
+          "prompt": "5J46. 434 North, 300 West. I copy.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " 7J96, you can sign the project, mate.",
+              "avg_logprob": -0.37425283590952557,
+              "no_speech_prob": 0.009494472295045853,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788310233.m4a": {
+      "index": 1109,
+      "epoch": 1788310233,
+      "sha256": "2a0223f16379f9d74fae38d66fd330010fc1ea92e57b97fa13087380145f3718",
+      "passes": {
+        "original": {
+          "text": "Happy 7G96.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy 7G96.",
+              "avg_logprob": -0.8102501034736633,
+              "no_speech_prob": 0.01062034722417593,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy 1796. Hello. Hello. Happy 1796.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Happy 1796.",
+              "avg_logprob": -0.600181517275897,
+              "no_speech_prob": 0.006534934509545565,
+              "compression_ratio": 1.3214285714285714
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Hello.",
+              "avg_logprob": -0.600181517275897,
+              "no_speech_prob": 0.006534934509545565,
+              "compression_ratio": 1.3214285714285714
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Hello.",
+              "avg_logprob": -0.600181517275897,
+              "no_speech_prob": 0.006534934509545565,
+              "compression_ratio": 1.3214285714285714
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Happy 1796.",
+              "avg_logprob": -0.600181517275897,
+              "no_speech_prob": 0.006534934509545565,
+              "compression_ratio": 1.3214285714285714
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy 7J96.",
+          "prompt": "434 North, 300 West. I copy. 7J96, you can sign the project, mate.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Happy 7J96.",
+              "avg_logprob": -0.4460163414478302,
+              "no_speech_prob": 0.032795343548059464,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788310247.m4a": {
+      "index": 1110,
+      "epoch": 1788310247,
+      "sha256": "7ce1901cc92948425412fac92ade07544d8fcab2bf5743a5116b330ae9d8028f",
+      "passes": {
+        "original": {
+          "text": "7J8, I've been east on 200 south, negative contact. You can assign this to me and clear it out.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.9,
+              "text": " 7J8, I've been east on 200 south, negative contact.",
+              "avg_logprob": -0.34889817237854004,
+              "no_speech_prob": 0.031694136559963226,
+              "compression_ratio": 1.0555555555555556
+            },
+            {
+              "start": 3.9,
+              "end": 6.94,
+              "text": " You can assign this to me and clear it out.",
+              "avg_logprob": -0.34889817237854004,
+              "no_speech_prob": 0.031694136559963226,
+              "compression_ratio": 1.0555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J8, I've been east on 200 south, negative contact. You can assign this to me and clear it out.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.96,
+              "text": " 7J8, I've been east on 200 south, negative contact.",
+              "avg_logprob": -0.29748423445609307,
+              "no_speech_prob": 0.03542518615722656,
+              "compression_ratio": 1.0555555555555556
+            },
+            {
+              "start": 3.96,
+              "end": 5.72,
+              "text": " You can assign this to me and clear it out.",
+              "avg_logprob": -0.29748423445609307,
+              "no_speech_prob": 0.03542518615722656,
+              "compression_ratio": 1.0555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "7J8, I've been east on 200 south. Negative contact. You can assign this to me and clear it out.",
+          "prompt": "I copy. 7J96, you can sign the project, mate. Happy 7G96.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 7J8, I've been east on 200 south. Negative contact. You can assign this to me and clear it out.",
+              "avg_logprob": -0.22649639639361152,
+              "no_speech_prob": 0.015314877033233643,
+              "compression_ratio": 1.0555555555555556
+            }
+          ]
+        }
+      }
+    }
+  }
+}
