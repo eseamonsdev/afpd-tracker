@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-06-30",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1782865610.m4a": {
+      "index": 51,
+      "epoch": 1782865610,
+      "sha256": "adf6461b23c5229043f206e40c2049a4ba523cfa66d7de631ed858fefa84800d",
+      "passes": {
+        "original": {
+          "text": "88 West Main, 88 West Main is pawn shop to Henry Sonata sent a UTA bus. No injury is not blocking.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.62,
+              "text": " 88 West Main, 88 West Main is pawn shop to Henry Sonata sent a UTA bus.",
+              "avg_logprob": -0.46351897139703074,
+              "no_speech_prob": 0.020277053117752075,
+              "compression_ratio": 1.0769230769230769
+            },
+            {
+              "start": 6.62,
+              "end": 7.62,
+              "text": " No injury is not blocking.",
+              "avg_logprob": -0.46351897139703074,
+              "no_speech_prob": 0.020277053117752075,
+              "compression_ratio": 1.0769230769230769
+            }
+          ]
+        },
+        "filtered": {
+          "text": "88 West Main, 88 West Main, it's Ponshaw, it's a Henry Sonata, 10 UTA bus, no injuries, no blocking.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " 88 West Main, 88 West Main, it's Ponshaw, it's a Henry Sonata, 10 UTA bus, no injuries, no blocking.",
+              "avg_logprob": -0.4660967128617423,
+              "no_speech_prob": 0.02078317292034626,
+              "compression_ratio": 1.1494252873563218
+            }
+          ]
+        },
+        "context": {
+          "text": "88 West Main, 88 West Main, it's Ponshaw to Henry Sonata, send a UTA bus, no injuries, not blocking.",
+          "prompt": "5-8-42, copy, excellent. Good.",
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " 88 West Main, 88 West Main, it's Ponshaw to Henry Sonata, send a UTA bus, no injuries, not blocking.",
+              "avg_logprob": -0.4760417071255771,
+              "no_speech_prob": 0.07832247763872147,
+              "compression_ratio": 1.1235955056179776
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782865626.m4a": {
+      "index": 52,
+      "epoch": 1782865626,
+      "sha256": "dc3610f23874d347faa8b7b1a0f7c5908408033e09b36893d3952b9c3342a713",
+      "passes": {
+        "original": {
+          "text": "J42, I copy. Will you get a UTA unit in round one?",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " J42, I copy. Will you get a UTA unit in round one?",
+              "avg_logprob": -0.4866903930902481,
+              "no_speech_prob": 0.05903146043419838,
+              "compression_ratio": 0.8620689655172413
+            }
+          ]
+        },
+        "filtered": {
+          "text": "J42, I copy. Will you get a UK unit in a row?",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " J42, I copy. Will you get a UK unit in a row?",
+              "avg_logprob": -0.5500866237439608,
+              "no_speech_prob": 0.03955123946070671,
+              "compression_ratio": 0.8823529411764706
+            }
+          ]
+        },
+        "context": {
+          "text": "5-8-42, I copy. Will you get a UTA unit in round one?",
+          "prompt": "5-8-42, copy, excellent. Good. 88 West Main, 88 West Main is pawn shop to Henry Sonata sent a UTA bus. No injury is not blocking.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5-8-42, I copy. Will you get a UTA unit in round one?",
+              "avg_logprob": -0.43781326905540796,
+              "no_speech_prob": 0.030647266656160355,
+              "compression_ratio": 0.8688524590163934
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782865630.m4a": {
+      "index": 53,
+      "epoch": 1782865630,
+      "sha256": "a9a1b6b844f72b8ac859490db2a36483bb193b86548cd2773e09b853b0741438",
+      "passes": {
+        "original": {
+          "text": "Bye-bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.7528119768415179,
+              "no_speech_prob": 0.02012263983488083,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye-bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -1.0426474979945592,
+              "no_speech_prob": 0.02924567274749279,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Good. 88 West Main, 88 West Main is pawn shop to Henry Sonata sent a UTA bus. No injury is not blocking. J42, I copy. Will you get a UTA unit in round one?",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.705561351776123,
+              "no_speech_prob": 0.005424323957413435,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782865656.m4a": {
+      "index": 54,
+      "epoch": 1782865656,
+      "sha256": "999464c1486dee1dd7a219159e70c72f3c2dfd3187d1b674e025037a2ff87d7e",
+      "passes": {
+        "original": {
+          "text": "5g44 off-duty. Have a good night",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5g44 off-duty. Have a good night",
+              "avg_logprob": -0.32157707640102934,
+              "no_speech_prob": 0.0370638370513916,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J44 off-duty. Have a good night.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J44 off-duty. Have a good night.",
+              "avg_logprob": -0.3806379954020182,
+              "no_speech_prob": 0.026229050010442734,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye, J44, off-duty. Have a good night.",
+          "prompt": "88 West Main, 88 West Main is pawn shop to Henry Sonata sent a UTA bus. No injury is not blocking. J42, I copy. Will you get a UTA unit in round one? Bye-bye.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bye, J44, off-duty. Have a good night.",
+              "avg_logprob": -0.2816630531759823,
+              "no_speech_prob": 0.00921835470944643,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782865659.m4a": {
+      "index": 55,
+      "epoch": 1782865659,
+      "sha256": "7acc11cd809eb607b796047596ca0e77f6c756eb22bf6a8d3c3520a0da6f75f5",
+      "passes": {
+        "original": {
+          "text": "Copy. Thanks, you too.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Thanks, you too.",
+              "avg_logprob": -0.6295623064041138,
+              "no_speech_prob": 0.011856939643621445,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. Thanks, you too.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Thanks, you too.",
+              "avg_logprob": -0.6091526806354522,
+              "no_speech_prob": 0.01002232450991869,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy. Thanks you too.",
+          "prompt": "J42, I copy. Will you get a UTA unit in round one? Bye-bye. 5g44 off-duty. Have a good night",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Thanks you too.",
+              "avg_logprob": -0.5491036309136285,
+              "no_speech_prob": 0.017334679141640663,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782865671.m4a": {
+      "index": 56,
+      "epoch": 1782865671,
+      "sha256": "403a69b18ab3d61044e76e3b1df6c53506c41cd956a8922dd6d9e44d98307561",
+      "passes": {
+        "original": {
+          "text": "Hey, Chase. I see you copied mental subject by twenty-one else, Cass.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Hey, Chase.",
+              "avg_logprob": -0.7301385299019192,
+              "no_speech_prob": 0.04864621162414551,
+              "compression_ratio": 0.9583333333333334
+            },
+            {
+              "start": 1.0,
+              "end": 3.4,
+              "text": " I see you copied mental subject by twenty-one else, Cass.",
+              "avg_logprob": -0.7301385299019192,
+              "no_speech_prob": 0.04864621162414551,
+              "compression_ratio": 0.9583333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "H.A. 50, copy mental subject by 21 of CAS.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " H.A. 50, copy mental subject by 21 of CAS.",
+              "avg_logprob": -0.7662129121668199,
+              "no_speech_prob": 0.026021350175142288,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, Chase. I see you. Copy. Mental subject by 21 off-duty.",
+          "prompt": "Bye-bye. 5g44 off-duty. Have a good night Copy. Thanks, you too.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Hey, Chase. I see you. Copy. Mental subject by 21 off-duty.",
+              "avg_logprob": -0.6597894713992164,
+              "no_speech_prob": 0.027121370658278465,
+              "compression_ratio": 0.8805970149253731
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782865676.m4a": {
+      "index": 57,
+      "epoch": 1782865676,
+      "sha256": "d0dfa148f51055e85105fc4b21e69e4804a050437decef4c100ebf42b63b13aa",
+      "passes": {
+        "original": {
+          "text": "Got me.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Got me.",
+              "avg_logprob": -0.798580398162206,
+              "no_speech_prob": 0.0820196345448494,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Got me.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Got me.",
+              "avg_logprob": -0.691836029291153,
+              "no_speech_prob": 0.16965767741203308,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5g44 off-duty. Have a good night Copy. Thanks, you too. Hey, Chase. I see you copied mental subject by twenty-one else, Cass.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4097238540649414,
+              "no_speech_prob": 0.03605971112847328,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782865776.m4a": {
+      "index": 58,
+      "epoch": 1782865776,
+      "sha256": "1922ced733dc21cf1180c2459fe9b79a0e7b7273b91a7e5a08b1648b1034c680",
+      "passes": {
+        "original": {
+          "text": "5J42, UTA has a unit en route.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J42, UTA has a unit en route.",
+              "avg_logprob": -0.4321786443392436,
+              "no_speech_prob": 0.04947145655751228,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J42, UTA has a unit en route.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J42, UTA has a unit en route.",
+              "avg_logprob": -0.45507897933324176,
+              "no_speech_prob": 0.04471972584724426,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "context": {
+          "text": "5J42, UTA has a unit en route.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J42, UTA has a unit en route.",
+              "avg_logprob": -0.4321786443392436,
+              "no_speech_prob": 0.04947145655751228,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782865782.m4a": {
+      "index": 59,
+      "epoch": 1782865782,
+      "sha256": "d8638af3fe80471f76034f6763455c0d605d17a378fd3be1163dcb4b8e45b313",
+      "passes": {
+        "original": {
+          "text": "Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.895239223133434,
+              "no_speech_prob": 0.3322421908378601,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 1.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.895239223133434,
+              "no_speech_prob": 0.3322421908378601,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.64,
+              "text": " Thank you.",
+              "avg_logprob": -1.0338495175043743,
+              "no_speech_prob": 0.31813642382621765,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "5J42, UTA has a unit en route.",
+          "prompt": "5J42, UTA has a unit en route.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J42, UTA has a unit en route.",
+              "avg_logprob": -0.6644861698150635,
+              "no_speech_prob": 0.37394148111343384,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1782865797.m4a": {
+      "index": 60,
+      "epoch": 1782865797,
+      "sha256": "21300c1790cfdd899a7156b39386bf49e8f55c64f6aa32a9628dc5d22033805f",
+      "passes": {
+        "original": {
+          "text": "7G, 25, good.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G, 25, good.",
+              "avg_logprob": -0.7321461260318756,
+              "no_speech_prob": 0.048217110335826874,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G, 25, good.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G, 25, good.",
+              "avg_logprob": -0.797098445892334,
+              "no_speech_prob": 0.059662193059921265,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "7J25, good.",
+          "prompt": "5J42, UTA has a unit en route. Thank you. Thank you.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J25, good.",
+              "avg_logprob": -0.627724912431505,
+              "no_speech_prob": 0.04584076255559921,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    }
+  }
+}
