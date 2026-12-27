@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1790397413.m4a": {
+      "index": 1661,
+      "epoch": 1790397413,
+      "sha256": "10c47ea8cf4fe2b5a24d4d7c83e600d48745c736e4142f82bf7f41fe7aebfbab",
+      "passes": {
+        "original": {
+          "text": "Will you show me on our motorist assist at Peterson Elementary?",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.92,
+              "text": " Will you show me on our motorist assist at Peterson Elementary?",
+              "avg_logprob": -0.47717537730932236,
+              "no_speech_prob": 0.010613417252898216,
+              "compression_ratio": 0.9545454545454546
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Will you show me on our motor assist at Peterson Elementary?",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Will you show me on our motor assist at Peterson Elementary?",
+              "avg_logprob": -0.5257069031397502,
+              "no_speech_prob": 0.00729014677926898,
+              "compression_ratio": 0.9230769230769231
+            }
+          ]
+        },
+        "context": {
+          "text": "Please show me on our motorist assist at Peterson Elementary.",
+          "prompt": "Happy. 5J35 5G35.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.92,
+              "text": " Please show me on our motorist assist at Peterson Elementary.",
+              "avg_logprob": -0.4376531521479289,
+              "no_speech_prob": 0.020891236141324043,
+              "compression_ratio": 0.953125
+            }
+          ]
+        }
+      }
+    }
+  }
+}
