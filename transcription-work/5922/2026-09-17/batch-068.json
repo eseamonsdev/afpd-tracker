@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-17",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789677841.m4a": {
+      "index": 671,
+      "epoch": 1789677841,
+      "sha256": "cf91a7faa4d5aaba8fa18aca94a6091178ce1c28cd75ae18d15d36e54c916721",
+      "passes": {
+        "original": {
+          "text": "42, we're out with them.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 42, we're out with them.",
+              "avg_logprob": -0.7176497307690707,
+              "no_speech_prob": 0.04095513001084328,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "42. I'm getting out with him.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 42.",
+              "avg_logprob": -0.6808540991374424,
+              "no_speech_prob": 0.048950087279081345,
+              "compression_ratio": 0.7837837837837838
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " I'm getting out with him.",
+              "avg_logprob": -0.6808540991374424,
+              "no_speech_prob": 0.048950087279081345,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "context": {
+          "text": "42, we're out with them.",
+          "prompt": "5G48 just 10-14, RP is leaving, requesting at 21 instead of in-person contact.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 42, we're out with them.",
+              "avg_logprob": -0.6489294767379761,
+              "no_speech_prob": 0.058597344905138016,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    }
+  }
+}
