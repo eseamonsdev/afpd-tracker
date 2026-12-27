@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-11",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783754284.m4a": {
+      "index": 141,
+      "epoch": 1783754284,
+      "sha256": "4ebe0aeba344883df7eeac7a00519b9745619a873b228ff0b25b899ce6eaaba5",
+      "passes": {
+        "original": {
+          "text": "I have J28, copy, follow-up by phone from the CAF.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I have J28, copy, follow-up by phone from the CAF.",
+              "avg_logprob": -0.44108279794454575,
+              "no_speech_prob": 0.061103563755750656,
+              "compression_ratio": 0.8620689655172413
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I have J28, copy, follow-up by phone from the CAF.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I have J28, copy, follow-up by phone from the CAF.",
+              "avg_logprob": -0.5266319513320923,
+              "no_speech_prob": 0.031018007546663284,
+              "compression_ratio": 0.8620689655172413
+            }
+          ]
+        },
+        "context": {
+          "text": "I have J28. Copy. Follow up by phone from the CAF.",
+          "prompt": "Happy? I just have a new one clear. Happy?",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I have J28. Copy. Follow up by phone from the CAF.",
+              "avg_logprob": -0.4397605061531067,
+              "no_speech_prob": 0.05515511333942413,
+              "compression_ratio": 0.8620689655172413
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783754289.m4a": {
+      "index": 142,
+      "epoch": 1783754289,
+      "sha256": "08c1062eda986bab41e2d1e347f0bdda006cadc2bfe096976b70749a8903fff7",
+      "passes": {
+        "original": {
+          "text": "Okay, I copy.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, I copy.",
+              "avg_logprob": -0.9326245039701462,
+              "no_speech_prob": 0.0852724239230156,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay. Okay. I'm happy.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.912097422281901,
+              "no_speech_prob": 0.08244092017412186,
+              "compression_ratio": 0.8461538461538461
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Okay.",
+              "avg_logprob": -0.912097422281901,
+              "no_speech_prob": 0.08244092017412186,
+              "compression_ratio": 0.8461538461538461
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " I'm happy.",
+              "avg_logprob": -0.912097422281901,
+              "no_speech_prob": 0.08244092017412186,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay, copy.",
+          "prompt": "I just have a new one clear. Happy? I have J28, copy, follow-up by phone from the CAF.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, copy.",
+              "avg_logprob": -0.8291320630482265,
+              "no_speech_prob": 0.16092483699321747,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783754428.m4a": {
+      "index": 143,
+      "epoch": 1783754428,
+      "sha256": "e16882b517e9f4f9e8b3f709c7a57e894cdcec20b616af6fbd4b9f13f8d87d6c",
+      "passes": {
+        "original": {
+          "text": "5J83, could you re-assign the follow-up to me? 28's where?",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J83, could you re-assign the follow-up to me?",
+              "avg_logprob": -0.4563414420072849,
+              "no_speech_prob": 0.024912385269999504,
+              "compression_ratio": 0.8787878787878788
+            },
+            {
+              "start": 4.0200000000000005,
+              "end": 8.040000000000001,
+              "text": " 28's where?",
+              "avg_logprob": -0.4563414420072849,
+              "no_speech_prob": 0.024912385269999504,
+              "compression_ratio": 0.8787878787878788
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J83, could you re-assign the follow-up to me when he is aware?",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 5J83, could you re-assign the follow-up to me when he is aware?",
+              "avg_logprob": -0.48945949226617813,
+              "no_speech_prob": 0.029259884729981422,
+              "compression_ratio": 0.9
+            }
+          ]
+        },
+        "context": {
+          "text": "5J83, could you re-assign the follow-up to me? 28's where?",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J83, could you re-assign the follow-up to me?",
+              "avg_logprob": -0.4563414420072849,
+              "no_speech_prob": 0.024912385269999504,
+              "compression_ratio": 0.8787878787878788
+            },
+            {
+              "start": 4.0200000000000005,
+              "end": 8.040000000000001,
+              "text": " 28's where?",
+              "avg_logprob": -0.4563414420072849,
+              "no_speech_prob": 0.024912385269999504,
+              "compression_ratio": 0.8787878787878788
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783754435.m4a": {
+      "index": 144,
+      "epoch": 1783754435,
+      "sha256": "afb5b1553d730950497fb6d0d620b8df70e1ba61186b5b6655c7f5e3d11ca214",
+      "passes": {
+        "original": {
+          "text": "I have parts.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have parts.",
+              "avg_logprob": -0.7853795630591256,
+              "no_speech_prob": 0.06105245277285576,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "That works.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That works.",
+              "avg_logprob": -0.9752549727757772,
+              "no_speech_prob": 0.06758007407188416,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "I have parts.",
+          "prompt": "5J83, could you re-assign the follow-up to me? 28's where?",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have parts.",
+              "avg_logprob": -0.6587171724864415,
+              "no_speech_prob": 0.02374970354139805,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783754455.m4a": {
+      "index": 145,
+      "epoch": 1783754455,
+      "sha256": "81b92c2339d2f38c474cc3bead20591e9f3fafcfc7789380506f2188aed60ad8",
+      "passes": {
+        "original": {
+          "text": "7G21",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G21",
+              "avg_logprob": -0.5365784466266632,
+              "no_speech_prob": 0.22462692856788635,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G21",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G21",
+              "avg_logprob": -0.6499635179837545,
+              "no_speech_prob": 0.14437851309776306,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "7J21.",
+          "prompt": "5J83, could you re-assign the follow-up to me? 28's where? I have parts.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J21.",
+              "avg_logprob": -0.4854881593159267,
+              "no_speech_prob": 0.025879068300127983,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783754459.m4a": {
+      "index": 146,
+      "epoch": 1783754459,
+      "sha256": "fa6564e8ebd9cdf188da36dee257da7877b9d05005e1a12c92b7f5b5d3f676d8",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.4057090977827708,
+              "no_speech_prob": 0.02915005572140217,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.46242639422416687,
+              "no_speech_prob": 0.013017089106142521,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "5J83, could you re-assign the follow-up to me? 28's where? I have parts. 7G21",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.46256611744562787,
+              "no_speech_prob": 0.03137839585542679,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783754460.m4a": {
+      "index": 147,
+      "epoch": 1783754460,
+      "sha256": "521720fa03b556f9c33df3607bcb6be9f24434d8e1cf4e8cc5fcf98ff5b7d92b",
+      "passes": {
+        "original": {
+          "text": "Will you show me on a citizen contact at the park next to the PD? I'll be out with two.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Will you show me on a citizen contact at the park next to the PD?",
+              "avg_logprob": -0.3369423917361668,
+              "no_speech_prob": 0.03647991642355919,
+              "compression_ratio": 1.0235294117647058
+            },
+            {
+              "start": 4.0,
+              "end": 5.0,
+              "text": " I'll be out with two.",
+              "avg_logprob": -0.3369423917361668,
+              "no_speech_prob": 0.03647991642355919,
+              "compression_ratio": 1.0235294117647058
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Will you show me on a citizen contact at the park next to the PD? I'll be out with two...",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Will you show me on a citizen contact at the park next to the PD? I'll be out with two...",
+              "avg_logprob": -0.30327513813972473,
+              "no_speech_prob": 0.050972942262887955,
+              "compression_ratio": 1.0348837209302326
+            }
+          ]
+        },
+        "context": {
+          "text": "Will you show me on a citizen contact at the park next to the PD? I'll be out with 2.",
+          "prompt": "I have parts. 7G21 Go ahead.",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Will you show me on a citizen contact at the park next to the PD? I'll be out with 2.",
+              "avg_logprob": -0.22105458550728285,
+              "no_speech_prob": 0.03250927850604057,
+              "compression_ratio": 0.9883720930232558
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783754468.m4a": {
+      "index": 148,
+      "epoch": 1783754468,
+      "sha256": "1d388d85cc9f2d09cfb0a14cb0ecb4c592b39e11a477e972ea9f7fd4d6590c08",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.8540647506713868,
+              "no_speech_prob": 0.0187031589448452,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.7313655763864517,
+              "no_speech_prob": 0.01227527391165495,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7G21 Go ahead. Will you show me on a citizen contact at the park next to the PD? I'll be out with two.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5805529117584228,
+              "no_speech_prob": 0.02998270094394684,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783754588.m4a": {
+      "index": 149,
+      "epoch": 1783754588,
+      "sha256": "07471d497a555d59954c8400ff7ed581742b5224aa724a576a17bb639050f353",
+      "passes": {
+        "original": {
+          "text": "8J61, copy assault in progress.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 8J61, copy assault in progress.",
+              "avg_logprob": -0.3293912410736084,
+              "no_speech_prob": 0.013106639496982098,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "8J61, copy assault in progress.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 8J61, copy assault in progress.",
+              "avg_logprob": -0.4776509453852971,
+              "no_speech_prob": 0.013152883388102055,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "context": {
+          "text": "8J61, copy assault in progress.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 8J61, copy assault in progress.",
+              "avg_logprob": -0.3293912410736084,
+              "no_speech_prob": 0.013106639496982098,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783754593.m4a": {
+      "index": 150,
+      "epoch": 1783754593,
+      "sha256": "776d5172748aa6d5b8a55b44272bef09cc10893e3e2cacc635e1d2e72dd9eff6",
+      "passes": {
+        "original": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye.",
+              "avg_logprob": -0.8009517669677735,
+              "no_speech_prob": 0.03254704177379608,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Well.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Well.",
+              "avg_logprob": -0.9616832733154297,
+              "no_speech_prob": 0.09172186255455017,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye.",
+          "prompt": "8J61, copy assault in progress.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye.",
+              "avg_logprob": -0.6272971153259277,
+              "no_speech_prob": 0.06765823066234589,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    }
+  }
+}
