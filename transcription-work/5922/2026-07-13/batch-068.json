@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-13",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783954472.m4a": {
+      "index": 671,
+      "epoch": 1783954472,
+      "sha256": "5710dfa4f0d18de11bf81c8bb612f358aff809bd25236b0116239d34f57c6870",
+      "passes": {
+        "original": {
+          "text": "I got thee.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I got thee.",
+              "avg_logprob": -0.6636577504021781,
+              "no_speech_prob": 0.03708622232079506,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I got me.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I got me.",
+              "avg_logprob": -0.6302540813173566,
+              "no_speech_prob": 0.03602932393550873,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy.",
+          "prompt": "7J31 copy fire assist.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.4702407618363698,
+              "no_speech_prob": 0.04759936034679413,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783954475.m4a": {
+      "index": 672,
+      "epoch": 1783954475,
+      "sha256": "f1906104382db2a6165bcabdc14674c1dbadc9ea34337e6fb542582830009220",
+      "passes": {
+        "original": {
+          "text": "2093 West Pleasant Grove Boulevard, a Pleasant Grove retail for a fire pole station and fire water flow alarm responsible pending.",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.98,
+              "text": " 2093 West Pleasant Grove Boulevard, a Pleasant Grove retail for a fire pole station and fire",
+              "avg_logprob": -0.4183043981420583,
+              "no_speech_prob": 0.023805778473615646,
+              "compression_ratio": 1.25
+            },
+            {
+              "start": 5.98,
+              "end": 7.76,
+              "text": " water flow alarm responsible pending.",
+              "avg_logprob": -0.4183043981420583,
+              "no_speech_prob": 0.023805778473615646,
+              "compression_ratio": 1.25
+            }
+          ]
+        },
+        "filtered": {
+          "text": "2093 West Pleasant Grove Boulevard or Pleasant Grove Retail for a fire pull station and fire water flow alarm responsible pending.",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 2093 West Pleasant Grove Boulevard or Pleasant Grove Retail for a fire pull station and fire",
+              "avg_logprob": -0.4296501970716885,
+              "no_speech_prob": 0.026076341047883034,
+              "compression_ratio": 1.2380952380952381
+            },
+            {
+              "start": 6.0,
+              "end": 7.76,
+              "text": " water flow alarm responsible pending.",
+              "avg_logprob": -0.4296501970716885,
+              "no_speech_prob": 0.026076341047883034,
+              "compression_ratio": 1.2380952380952381
+            }
+          ]
+        },
+        "context": {
+          "text": "2-093 West Pleasant Grove Boulevard, a Pleasant Grove retail for a fire pull station, and firewater flow alarm responsible pending.",
+          "prompt": "7J31 copy fire assist. I got thee.",
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.24,
+              "text": " 2-093 West Pleasant Grove Boulevard, a Pleasant Grove retail for a fire pull station, and firewater",
+              "avg_logprob": -0.4417124390602112,
+              "no_speech_prob": 0.024762798100709915,
+              "compression_ratio": 1.2358490566037736
+            },
+            {
+              "start": 6.24,
+              "end": 7.76,
+              "text": " flow alarm responsible pending.",
+              "avg_logprob": -0.4417124390602112,
+              "no_speech_prob": 0.024762798100709915,
+              "compression_ratio": 1.2358490566037736
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783954487.m4a": {
+      "index": 673,
+      "epoch": 1783954487,
+      "sha256": "a67a65f18ba75aa31fa7b58df6f3fdf6ea44ec43b05fd5de367fd40d21a77d01",
+      "passes": {
+        "original": {
+          "text": "I copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.8382421731948853,
+              "no_speech_prob": 0.03757908567786217,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "All right, coffee.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " All right, coffee.",
+              "avg_logprob": -0.8841552287340164,
+              "no_speech_prob": 0.04059289023280144,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "I got thee.",
+          "prompt": "7J31 copy fire assist. I got thee. 2093 West Pleasant Grove Boulevard, a Pleasant Grove retail for a fire pole station and fire water flow alarm responsible pending.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I got thee.",
+              "avg_logprob": -0.5383371795926776,
+              "no_speech_prob": 0.056298427283763885,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783954538.m4a": {
+      "index": 674,
+      "epoch": 1783954538,
+      "sha256": "af892d0d124694d3dc81525b62177f290953aaab80329f6f2bb701a74054a3c5",
+      "passes": {
+        "original": {
+          "text": "7, Jerry, 28, quote 4.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7, Jerry, 28, quote 4.",
+              "avg_logprob": -0.875223234295845,
+              "no_speech_prob": 0.12003342807292938,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7-j-28, call 4.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7-j-28, call 4.",
+              "avg_logprob": -0.844794029990832,
+              "no_speech_prob": 0.06024857610464096,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy. I copy. I copy. I copy.",
+          "prompt": "I copy.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.3961168384552002,
+              "no_speech_prob": 0.14584659039974213,
+              "compression_ratio": 2.0526315789473686
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " I copy.",
+              "avg_logprob": -0.3961168384552002,
+              "no_speech_prob": 0.14584659039974213,
+              "compression_ratio": 2.0526315789473686
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " I copy.",
+              "avg_logprob": -0.3961168384552002,
+              "no_speech_prob": 0.14584659039974213,
+              "compression_ratio": 2.0526315789473686
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " I copy.",
+              "avg_logprob": -0.3961168384552002,
+              "no_speech_prob": 0.14584659039974213,
+              "compression_ratio": 2.0526315789473686
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783954545.m4a": {
+      "index": 675,
+      "epoch": 1783954545,
+      "sha256": "c99a028805fe9534b02446b8a43724e0c92ff7409a3d24644957b9434e954bfd",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.5701391100883484,
+              "no_speech_prob": 0.035632532089948654,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.4380873888731003,
+              "no_speech_prob": 0.014862027950584888,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "I copy. 7, Jerry, 28, quote 4.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6889596939086914,
+              "no_speech_prob": 0.039106033742427826,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783954589.m4a": {
+      "index": 676,
+      "epoch": 1783954589,
+      "sha256": "f072f55ab12ab8bdd1daf7ed2b3e5456d3e9d64830178622647cac4c56940453",
+      "passes": {
+        "original": {
+          "text": "5J170, quid for Stellanone.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " 5J170, quid for Stellanone.",
+              "avg_logprob": -0.738553786277771,
+              "no_speech_prob": 0.055038709193468094,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5-3-1-7-0-4-7-0-9-5-3-1-",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.81,
+              "text": " 5-3-1-7-0-4-7-0-9-5-3-1-",
+              "avg_logprob": -0.7331374172980969,
+              "no_speech_prob": 0.09224710613489151,
+              "compression_ratio": 0.96
+            }
+          ]
+        },
+        "context": {
+          "text": "5, Jerry, 170, quote 4, still unknown.",
+          "prompt": "7, Jerry, 28, quote 4. copy",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " 5, Jerry, 170, quote 4, still unknown.",
+              "avg_logprob": -0.799310294787089,
+              "no_speech_prob": 0.06071575731039047,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783954593.m4a": {
+      "index": 677,
+      "epoch": 1783954593,
+      "sha256": "f0fb57ee3b8af7ab40367d788923f8c5fb3f42504d395fb7de7a21f0eb9bdfc5",
+      "passes": {
+        "original": {
+          "text": "Once I get a ride by phone.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Once I get a ride by phone.",
+              "avg_logprob": -0.9353001551194624,
+              "no_speech_prob": 0.14924301207065582,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Once in a row by phone.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Once in a row by phone.",
+              "avg_logprob": -0.8866214632987977,
+              "no_speech_prob": 0.14535880088806152,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "170 right by phone.",
+          "prompt": "7, Jerry, 28, quote 4. copy 5J170, quid for Stellanone.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 170 right by phone.",
+              "avg_logprob": -0.7788940891623497,
+              "no_speech_prob": 0.04604177176952362,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783954596.m4a": {
+      "index": 678,
+      "epoch": 1783954596,
+      "sha256": "abd005d21fc385d2893756b7049a7cec7bb1d049c098623b42a612b9d259d136",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7493803024291992,
+              "no_speech_prob": 0.02828497625887394,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7249341011047363,
+              "no_speech_prob": 0.016620643436908722,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "copy 5J170, quid for Stellanone. Once I get a ride by phone.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.5644572257995606,
+              "no_speech_prob": 0.04254058375954628,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783954733.m4a": {
+      "index": 679,
+      "epoch": 1783954733,
+      "sha256": "75447b292b1b2c5d7c71b6e1f3d4dee04770bc7f503303312ba8aba31712a595",
+      "passes": {
+        "original": {
+          "text": "7J17, you arrived.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J17, you arrived.",
+              "avg_logprob": -0.6018343269824982,
+              "no_speech_prob": 0.007667153142392635,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J17, you arrived.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J17, you arrived.",
+              "avg_logprob": -0.542495709657669,
+              "no_speech_prob": 0.00960298627614975,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "7J17, you arrived.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J17, you arrived.",
+              "avg_logprob": -0.6018343269824982,
+              "no_speech_prob": 0.007667153142392635,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783954737.m4a": {
+      "index": 680,
+      "epoch": 1783954737,
+      "sha256": "882c563aa4a1e3ece3e596ec07e75ce676656a50d6850c723c98d61802ebecf2",
+      "passes": {
+        "original": {
+          "text": "Time for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Time for",
+              "avg_logprob": -0.4300985336303711,
+              "no_speech_prob": 0.010201158933341503,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Time for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Time for",
+              "avg_logprob": -0.7520459175109864,
+              "no_speech_prob": 0.02393818087875843,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Time for it.",
+          "prompt": "7J17, you arrived.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for it.",
+              "avg_logprob": -0.5319263424192157,
+              "no_speech_prob": 0.002660332713276148,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    }
+  }
+}
