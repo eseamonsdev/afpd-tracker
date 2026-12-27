@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-19",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1784504778.m4a": {
+      "index": 821,
+      "epoch": 1784504778,
+      "sha256": "5c9f24118d214de86c80c805c65883a4ce99723566c2046718c0661e1462137e",
+      "passes": {
+        "original": {
+          "text": "E.T.J. 17th Central. Ryder is now driving normally. In correction, there was a lot of passenger on his bike. There's another friend on a bike who is not driving recklessly. They're now in front of R.P. R.B.'s trying to get a plate, as well as across the street.",
+          "prompt": null,
+          "duration_seconds": 18.304,
+          "token_limit": 171,
+          "token_count": 83,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " E.T.J. 17th Central.",
+              "avg_logprob": -0.2592599367101987,
+              "no_speech_prob": 0.03129982948303223,
+              "compression_ratio": 1.4108108108108108
+            },
+            {
+              "start": 2.0,
+              "end": 6.0,
+              "text": " Ryder is now driving normally.",
+              "avg_logprob": -0.2592599367101987,
+              "no_speech_prob": 0.03129982948303223,
+              "compression_ratio": 1.4108108108108108
+            },
+            {
+              "start": 6.0,
+              "end": 9.0,
+              "text": " In correction, there was a lot of passenger on his bike.",
+              "avg_logprob": -0.2592599367101987,
+              "no_speech_prob": 0.03129982948303223,
+              "compression_ratio": 1.4108108108108108
+            },
+            {
+              "start": 9.0,
+              "end": 13.0,
+              "text": " There's another friend on a bike who is not driving recklessly.",
+              "avg_logprob": -0.2592599367101987,
+              "no_speech_prob": 0.03129982948303223,
+              "compression_ratio": 1.4108108108108108
+            },
+            {
+              "start": 13.0,
+              "end": 15.0,
+              "text": " They're now in front of R.P.",
+              "avg_logprob": -0.2592599367101987,
+              "no_speech_prob": 0.03129982948303223,
+              "compression_ratio": 1.4108108108108108
+            },
+            {
+              "start": 15.0,
+              "end": 18.0,
+              "text": " R.B.'s trying to get a plate, as well as across the street.",
+              "avg_logprob": -0.2592599367101987,
+              "no_speech_prob": 0.03129982948303223,
+              "compression_ratio": 1.4108108108108108
+            }
+          ]
+        },
+        "filtered": {
+          "text": "CTG 17th Central, Ryder is now driving normally, in correction, there was a lot of passenger on his bike, there's another friend on a bike who is not driving recklessly, they're now in front of RP, R.B.'s trying to get a plate as well as across the street.",
+          "prompt": null,
+          "duration_seconds": 18.304,
+          "token_limit": 171,
+          "token_count": 70,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.84,
+              "text": " CTG 17th Central, Ryder is now driving normally, in correction, there was a lot of passenger",
+              "avg_logprob": -0.4123772785697185,
+              "no_speech_prob": 0.050876352936029434,
+              "compression_ratio": 1.4463276836158192
+            },
+            {
+              "start": 8.84,
+              "end": 13.68,
+              "text": " on his bike, there's another friend on a bike who is not driving recklessly, they're",
+              "avg_logprob": -0.4123772785697185,
+              "no_speech_prob": 0.050876352936029434,
+              "compression_ratio": 1.4463276836158192
+            },
+            {
+              "start": 13.68,
+              "end": 17.8,
+              "text": " now in front of RP, R.B.'s trying to get a plate as well as across the street.",
+              "avg_logprob": -0.4123772785697185,
+              "no_speech_prob": 0.050876352936029434,
+              "compression_ratio": 1.4463276836158192
+            }
+          ]
+        },
+        "context": {
+          "text": "18J17 Central. Rider is now driving normally. Some corrections. There was a lot of passenger on his bike. There's another friend on a bike who is not driving recklessly. They're now in front of RP. RP's trying to get a plate as well as across the street.",
+          "prompt": "Tommy That's 31 cent traffic. Copy.",
+          "duration_seconds": 18.304,
+          "token_limit": 171,
+          "token_count": 66,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.8,
+              "text": " 18J17 Central. Rider is now driving normally. Some corrections. There was a lot of passenger",
+              "avg_logprob": -0.30695086806567745,
+              "no_speech_prob": 0.005820676684379578,
+              "compression_ratio": 1.4514285714285715
+            },
+            {
+              "start": 8.8,
+              "end": 13.72,
+              "text": " on his bike. There's another friend on a bike who is not driving recklessly. They're now",
+              "avg_logprob": -0.30695086806567745,
+              "no_speech_prob": 0.005820676684379578,
+              "compression_ratio": 1.4514285714285715
+            },
+            {
+              "start": 13.72,
+              "end": 17.72,
+              "text": " in front of RP. RP's trying to get a plate as well as across the street.",
+              "avg_logprob": -0.30695086806567745,
+              "no_speech_prob": 0.005820676684379578,
+              "compression_ratio": 1.4514285714285715
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784504799.m4a": {
+      "index": 822,
+      "epoch": 1784504799,
+      "sha256": "c82655926420d9912720afa60f05e652a5e1c4231c4c0845c426743a3c3def19",
+      "passes": {
+        "original": {
+          "text": "I got me.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I got me.",
+              "avg_logprob": -0.7195771081107003,
+              "no_speech_prob": 0.12585824728012085,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I hope you have a great day.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I hope you have a great day.",
+              "avg_logprob": -0.9608495235443115,
+              "no_speech_prob": 0.13996544480323792,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "That's 31 cent traffic. Copy. E.T.J. 17th Central. Ryder is now driving normally. In correction, there was a lot of passenger on his bike. There's another friend on a bike who is not driving recklessly. They're now in front of R.P. R.B.'s trying to get a plate, as well as across the street.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5812376022338868,
+              "no_speech_prob": 0.12464718520641327,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784504806.m4a": {
+      "index": 823,
+      "epoch": 1784504806,
+      "sha256": "e33f7dca2bf75e8e29ae2bbc07edd22099ea69f7df27e55e2d3c14ee5d27d91f",
+      "passes": {
+        "original": {
+          "text": "18J17, R.P. just keeps saying on the main road right out of the canyon.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.28,
+              "text": " 18J17, R.P. just keeps saying on the main road right out of the canyon.",
+              "avg_logprob": -0.38170770059029263,
+              "no_speech_prob": 0.008241088129580021,
+              "compression_ratio": 0.9594594594594594
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J17, are we just keeping staying on the main road right out of the canyon?",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 18J17, are we just keeping staying on the main road right out of the canyon?",
+              "avg_logprob": -0.4346110915595835,
+              "no_speech_prob": 0.004494606517255306,
+              "compression_ratio": 0.987012987012987
+            }
+          ]
+        },
+        "context": {
+          "text": "E.T.J. 17th, R.P. just keeps saying on the main road right out of the canyon.",
+          "prompt": "Copy. E.T.J. 17th Central. Ryder is now driving normally. In correction, there was a lot of passenger on his bike. There's another friend on a bike who is not driving recklessly. They're now in front of R.P. R.B.'s trying to get a plate, as well as across the street. I got me.",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.5,
+              "text": " E.T.J. 17th, R.P. just keeps saying on the main road right out of the canyon.",
+              "avg_logprob": -0.20009031172456412,
+              "no_speech_prob": 0.003952796570956707,
+              "compression_ratio": 0.9625
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784504829.m4a": {
+      "index": 824,
+      "epoch": 1784504829,
+      "sha256": "e00c951dcbb0908931a14079b62f4d8f779129d639354bca4406306738a57571",
+      "passes": {
+        "original": {
+          "text": "7J25 off duty.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J25 off duty.",
+              "avg_logprob": -0.5724180539449056,
+              "no_speech_prob": 0.017681093886494637,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J25 off duty.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J25 off duty.",
+              "avg_logprob": -0.6050115691290961,
+              "no_speech_prob": 0.017977548763155937,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "17J25, off duty.",
+          "prompt": "E.T.J. 17th Central. Ryder is now driving normally. In correction, there was a lot of passenger on his bike. There's another friend on a bike who is not driving recklessly. They're now in front of R.P. R.B.'s trying to get a plate, as well as across the street. I got me. 18J17, R.P. just keeps saying on the main road right out of the canyon.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 17J25, off duty.",
+              "avg_logprob": -0.37830849587917326,
+              "no_speech_prob": 0.0037087637465447187,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784504834.m4a": {
+      "index": 825,
+      "epoch": 1784504834,
+      "sha256": "21a0356daa0249252b1e5d99d4f6247c8f0c788aa41d3774b043e396970e3931",
+      "passes": {
+        "original": {
+          "text": "7, 8, 10, same traffic.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7, 8, 10, same traffic.",
+              "avg_logprob": -0.5098942816257477,
+              "no_speech_prob": 0.01559353992342949,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7, 8, 10, same traffic.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7, 8, 10, same traffic.",
+              "avg_logprob": -0.5820036083459854,
+              "no_speech_prob": 0.017505168914794922,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "7J10, same traffic.",
+          "prompt": "I got me. 18J17, R.P. just keeps saying on the main road right out of the canyon. 7J25 off duty.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " 7J10, same traffic.",
+              "avg_logprob": -0.4526545822620392,
+              "no_speech_prob": 0.010005509480834007,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784504838.m4a": {
+      "index": 826,
+      "epoch": 1784504838,
+      "sha256": "1d70f05514e66c469139da3e25e47b8b55cb8939bd9574652b6222bc44cfcfd6",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7960237503051758,
+              "no_speech_prob": 0.029747048392891884,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Coffee.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Coffee.",
+              "avg_logprob": -0.850155258178711,
+              "no_speech_prob": 0.02034897543489933,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "18J17, R.P. just keeps saying on the main road right out of the canyon. 7J25 off duty. 7, 8, 10, same traffic.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6760878562927246,
+              "no_speech_prob": 0.02003987319767475,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784504846.m4a": {
+      "index": 827,
+      "epoch": 1784504846,
+      "sha256": "fc57a429d21ef16b7af21bd0238189399fa34dd37c5c65e2f0281dcdd2e86fb8",
+      "passes": {
+        "original": {
+          "text": "18J17 from Central, they're just passing 5,300 quests. 28 is Delta, Papa, X-ray 5.",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 18J17 from Central, they're just passing 5,300 quests.",
+              "avg_logprob": -0.3958575956283077,
+              "no_speech_prob": 0.027027439326047897,
+              "compression_ratio": 0.9534883720930233
+            },
+            {
+              "start": 5.0,
+              "end": 8.0,
+              "text": " 28 is Delta, Papa, X-ray 5.",
+              "avg_logprob": -0.3958575956283077,
+              "no_speech_prob": 0.027027439326047897,
+              "compression_ratio": 0.9534883720930233
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J17 from Central. They're just passing 5300 quests. 28 is Delta, Papa, X-Ray, Phi.",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " 18J17 from Central. They're just passing 5300 quests. 28 is Delta, Papa, X-Ray, Phi.",
+              "avg_logprob": -0.37450882484172954,
+              "no_speech_prob": 0.016161106526851654,
+              "compression_ratio": 0.9438202247191011
+            }
+          ]
+        },
+        "context": {
+          "text": "18J17 from Central. They're just passing 5,300 West. 28 is Delta Papa X-ray 5.",
+          "prompt": "7J25 off duty. 7, 8, 10, same traffic. Copy.",
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " 18J17 from Central. They're just passing 5,300 West. 28 is Delta Papa X-ray 5.",
+              "avg_logprob": -0.35601649019453263,
+              "no_speech_prob": 0.0036427003797143698,
+              "compression_ratio": 0.9176470588235294
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784504859.m4a": {
+      "index": 828,
+      "epoch": 1784504859,
+      "sha256": "70076a1a97d95d6dd149149241478469eb9a681c9c02d815ed4ea7595a2a7e6f",
+      "passes": {
+        "original": {
+          "text": "Can I talk, or did it just go on screen?",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Can I talk, or did it just go on screen?",
+              "avg_logprob": -0.8254504680633545,
+              "no_speech_prob": 0.07597023248672485,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Can I call? Can I call? Can I just go? All right.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Can I call?",
+              "avg_logprob": -0.6041634541291457,
+              "no_speech_prob": 0.11331269890069962,
+              "compression_ratio": 1.1666666666666667
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Can I call?",
+              "avg_logprob": -0.6041634541291457,
+              "no_speech_prob": 0.11331269890069962,
+              "compression_ratio": 1.1666666666666667
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Can I just go?",
+              "avg_logprob": -0.6041634541291457,
+              "no_speech_prob": 0.11331269890069962,
+              "compression_ratio": 1.1666666666666667
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " All right.",
+              "avg_logprob": -0.6041634541291457,
+              "no_speech_prob": 0.11331269890069962,
+              "compression_ratio": 1.1666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "18J17, can I copy? They just passed, right?",
+          "prompt": "7, 8, 10, same traffic. Copy. 18J17 from Central, they're just passing 5,300 quests. 28 is Delta, Papa, X-ray 5.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 18J17, can I copy? They just passed, right?",
+              "avg_logprob": -0.4982009214513442,
+              "no_speech_prob": 0.04647231474518776,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784504865.m4a": {
+      "index": 829,
+      "epoch": 1784504865,
+      "sha256": "ababf18845718429ec6ca5694b6f61a978c11ff843ccb8bd9a74d217428a003e",
+      "passes": {
+        "original": {
+          "text": "I copied, they just passed me.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copied, they just passed me.",
+              "avg_logprob": -0.41316631165417755,
+              "no_speech_prob": 0.0498097725212574,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy, they should pass me.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy, they should pass me.",
+              "avg_logprob": -0.43344438076019287,
+              "no_speech_prob": 0.022099068388342857,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "I copied, they just passed me.",
+          "prompt": "Copy. 18J17 from Central, they're just passing 5,300 quests. 28 is Delta, Papa, X-ray 5. Can I talk, or did it just go on screen?",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copied, they just passed me.",
+              "avg_logprob": -0.3178805112838745,
+              "no_speech_prob": 0.0030974186956882477,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784504868.m4a": {
+      "index": 830,
+      "epoch": 1784504868,
+      "sha256": "ea0edb0b1de1d1ab978283d6ea594291e150be42728d9ce997719ea195f577f3",
+      "passes": {
+        "original": {
+          "text": "Time for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Time for it.",
+              "avg_logprob": -0.6156472308295113,
+              "no_speech_prob": 0.023993512615561485,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Come for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Come for it.",
+              "avg_logprob": -0.6608879225594657,
+              "no_speech_prob": 0.01700587384402752,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "Time for it.",
+          "prompt": "18J17 from Central, they're just passing 5,300 quests. 28 is Delta, Papa, X-ray 5. Can I talk, or did it just go on screen? I copied, they just passed me.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for it.",
+              "avg_logprob": -0.3987949235098703,
+              "no_speech_prob": 0.01232378650456667,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    }
+  }
+}
