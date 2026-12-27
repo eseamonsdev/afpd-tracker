@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-30",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1788122170.m4a": {
+      "index": 271,
+      "epoch": 1788122170,
+      "sha256": "b4fc6852884afde97559b9057edb728dca041bfdc12975207c0fb4c4c6f15bd4",
+      "passes": {
+        "original": {
+          "text": "Good",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Good",
+              "avg_logprob": -0.5528277307748795,
+              "no_speech_prob": 0.03757952153682709,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm going.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'm going.",
+              "avg_logprob": -0.793486475944519,
+              "no_speech_prob": 0.08822614699602127,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Enjoyed.",
+          "prompt": "7-8-23 Central Copy Medical Assist.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Enjoyed.",
+              "avg_logprob": -0.5730340381463369,
+              "no_speech_prob": 0.09224992245435715,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788122172.m4a": {
+      "index": 272,
+      "epoch": 1788122172,
+      "sha256": "cf0da665357d38c578e55be705b5ba6066a76c9cecb7d59a404cbf7a933d5820",
+      "passes": {
+        "original": {
+          "text": "1597 West, 80 South, 1597 West, 80 South, this is going to be for a medical alarm from ADT, unknown gender consciousness and breathing status for unknown at this time.",
+          "prompt": null,
+          "duration_seconds": 14.848,
+          "token_limit": 143,
+          "token_count": 43,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.64,
+              "text": " 1597 West, 80 South, 1597 West, 80 South, this is going to be for a medical alarm from ADT,",
+              "avg_logprob": -0.33836235986514523,
+              "no_speech_prob": 0.008131501264870167,
+              "compression_ratio": 1.3253968253968254
+            },
+            {
+              "start": 9.64,
+              "end": 14.32,
+              "text": " unknown gender consciousness and breathing status for unknown at this time.",
+              "avg_logprob": -0.33836235986514523,
+              "no_speech_prob": 0.008131501264870167,
+              "compression_ratio": 1.3253968253968254
+            }
+          ]
+        },
+        "filtered": {
+          "text": "This is going to be for a medical alarm from ADT, Unknown Gender Consciousness and Breathing Status for Unknown at this time.",
+          "prompt": null,
+          "duration_seconds": 14.848,
+          "token_limit": 143,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 13.200000000000001,
+              "text": " This is going to be for a medical alarm from ADT, Unknown Gender Consciousness and Breathing",
+              "avg_logprob": -0.46435099840164185,
+              "no_speech_prob": 0.011167999356985092,
+              "compression_ratio": 1.1904761904761905
+            },
+            {
+              "start": 13.200000000000001,
+              "end": 14.36,
+              "text": " Status for Unknown at this time.",
+              "avg_logprob": -0.46435099840164185,
+              "no_speech_prob": 0.011167999356985092,
+              "compression_ratio": 1.1904761904761905
+            }
+          ]
+        },
+        "context": {
+          "text": "1597 West 80 South 1597 West 80 South this is gonna be for a medical alarm from ADT unknown gender consciousness and breathing status for unknown at this time",
+          "prompt": "7-8-23 Central Copy Medical Assist. Good",
+          "duration_seconds": 14.848,
+          "token_limit": 143,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.68,
+              "text": " 1597 West 80 South 1597 West 80 South this is gonna be for a medical alarm from",
+              "avg_logprob": -0.29605660567412506,
+              "no_speech_prob": 0.05248295143246651,
+              "compression_ratio": 1.3277310924369747
+            },
+            {
+              "start": 7.68,
+              "end": 16.240000000000002,
+              "text": " ADT unknown gender consciousness and breathing status for unknown at this time",
+              "avg_logprob": -0.29605660567412506,
+              "no_speech_prob": 0.05248295143246651,
+              "compression_ratio": 1.3277310924369747
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788122188.m4a": {
+      "index": 273,
+      "epoch": 1788122188,
+      "sha256": "69a425866373b8b0ca67637b6ae0ab710b01f795fc0f4590cb20361be23393bf",
+      "passes": {
+        "original": {
+          "text": "job",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " job",
+              "avg_logprob": -0.6648908704519272,
+              "no_speech_prob": 0.08918479830026627,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "job",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " job",
+              "avg_logprob": -0.7312034368515015,
+              "no_speech_prob": 0.10456891357898712,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Good job.",
+          "prompt": "7-8-23 Central Copy Medical Assist. Good 1597 West, 80 South, 1597 West, 80 South, this is going to be for a medical alarm from ADT, unknown gender consciousness and breathing status for unknown at this time.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Good job.",
+              "avg_logprob": -0.8907877405484518,
+              "no_speech_prob": 0.07064712047576904,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788122319.m4a": {
+      "index": 274,
+      "epoch": 1788122319,
+      "sha256": "d10347e75c16ee9f2a39e2f245b89f425dd7b827eae5412ecb7dcaa43df387ac",
+      "passes": {
+        "original": {
+          "text": "5J42 Central, copy of medical assist.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J42 Central, copy of medical assist.",
+              "avg_logprob": -0.3712086219054002,
+              "no_speech_prob": 0.06352882832288742,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J42 Central, copy of medical assist.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " 5J42 Central, copy of medical assist.",
+              "avg_logprob": -0.4451081294279832,
+              "no_speech_prob": 0.02757400833070278,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "context": {
+          "text": "5J42 Central, copy of medical assist.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J42 Central, copy of medical assist.",
+              "avg_logprob": -0.3712086219054002,
+              "no_speech_prob": 0.06352882832288742,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788122322.m4a": {
+      "index": 275,
+      "epoch": 1788122322,
+      "sha256": "c2a1ba7fa20797811bb82cde32a55511e02c455083b1258ab1c3e1ca2d69a18b",
+      "passes": {
+        "original": {
+          "text": "Everyone good",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Everyone good",
+              "avg_logprob": -0.5903835296630859,
+              "no_speech_prob": 0.0584789477288723,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "There you go, I'm good",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " There you go, I'm good",
+              "avg_logprob": -0.6221283495426178,
+              "no_speech_prob": 0.048628341406583786,
+              "compression_ratio": 0.7857142857142857
+            }
+          ]
+        },
+        "context": {
+          "text": "There you go, go ahead.",
+          "prompt": "5J42 Central, copy of medical assist.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " There you go, go ahead.",
+              "avg_logprob": -0.5370430469512939,
+              "no_speech_prob": 0.030522868037223816,
+              "compression_ratio": 0.7931034482758621
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788122325.m4a": {
+      "index": 276,
+      "epoch": 1788122325,
+      "sha256": "b8b047c2dffc2c1ab3978a8df2930243c452cee0ea8d086769c709937ead33eb",
+      "passes": {
+        "original": {
+          "text": "It's going to be at the subway, 551 East State Street. Employee inside has a severe laceration on her finger from cutting 18-year-old male consciousness breathing.",
+          "prompt": null,
+          "duration_seconds": 10.752,
+          "token_limit": 111,
+          "token_count": 43,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.48,
+              "text": " It's going to be at the subway, 551 East State Street.",
+              "avg_logprob": -0.2507385543801568,
+              "no_speech_prob": 0.0044974773190915585,
+              "compression_ratio": 1.2255639097744362
+            },
+            {
+              "start": 4.48,
+              "end": 8.0,
+              "text": " Employee inside has a severe laceration on her finger",
+              "avg_logprob": -0.2507385543801568,
+              "no_speech_prob": 0.0044974773190915585,
+              "compression_ratio": 1.2255639097744362
+            },
+            {
+              "start": 8.0,
+              "end": 10.36,
+              "text": " from cutting 18-year-old male consciousness breathing.",
+              "avg_logprob": -0.2507385543801568,
+              "no_speech_prob": 0.0044974773190915585,
+              "compression_ratio": 1.2255639097744362
+            }
+          ]
+        },
+        "filtered": {
+          "text": "31, it's going to be at the subway, 551 East State Street. The employee inside has a severe laceration on his finger from cutting 18-year-old male consciousness breathing.",
+          "prompt": null,
+          "duration_seconds": 10.752,
+          "token_limit": 111,
+          "token_count": 46,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " 31, it's going to be at the subway, 551 East State Street.",
+              "avg_logprob": -0.388690617490322,
+              "no_speech_prob": 0.031082630157470703,
+              "compression_ratio": 1.2481751824817517
+            },
+            {
+              "start": 4.4,
+              "end": 9.4,
+              "text": " The employee inside has a severe laceration on his finger from cutting 18-year-old male",
+              "avg_logprob": -0.388690617490322,
+              "no_speech_prob": 0.031082630157470703,
+              "compression_ratio": 1.2481751824817517
+            },
+            {
+              "start": 9.4,
+              "end": 10.4,
+              "text": " consciousness breathing.",
+              "avg_logprob": -0.388690617490322,
+              "no_speech_prob": 0.031082630157470703,
+              "compression_ratio": 1.2481751824817517
+            }
+          ]
+        },
+        "context": {
+          "text": "31, it's going to be at the subway, 551 East State Street. Employee inside has a severe laceration on her finger from cutting 18-year-old male consciousness breathing.",
+          "prompt": "5J42 Central, copy of medical assist. Everyone good",
+          "duration_seconds": 10.752,
+          "token_limit": 111,
+          "token_count": 43,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.88,
+              "text": " 31, it's going to be at the subway, 551 East State Street. Employee inside has a severe",
+              "avg_logprob": -0.2746818356893279,
+              "no_speech_prob": 0.0313916839659214,
+              "compression_ratio": 1.237037037037037
+            },
+            {
+              "start": 6.88,
+              "end": 10.36,
+              "text": " laceration on her finger from cutting 18-year-old male consciousness breathing.",
+              "avg_logprob": -0.2746818356893279,
+              "no_speech_prob": 0.0313916839659214,
+              "compression_ratio": 1.237037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788122338.m4a": {
+      "index": 277,
+      "epoch": 1788122338,
+      "sha256": "da0b73e8841084c83dab000b132a2700880557e8c743e1d5f665f0d563eac999",
+      "passes": {
+        "original": {
+          "text": "We have medical advice.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.36,
+              "text": " We have medical advice.",
+              "avg_logprob": -0.4448474124073982,
+              "no_speech_prob": 0.008203159086406231,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We have medical advice.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.4,
+              "text": " We have medical advice.",
+              "avg_logprob": -0.592334046959877,
+              "no_speech_prob": 0.00760134682059288,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, have medical advice.",
+          "prompt": "5J42 Central, copy of medical assist. Everyone good It's going to be at the subway, 551 East State Street. Employee inside has a severe laceration on her finger from cutting 18-year-old male consciousness breathing.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.36,
+              "text": " Copy, have medical advice.",
+              "avg_logprob": -0.3429351912604438,
+              "no_speech_prob": 0.03501457720994949,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788122341.m4a": {
+      "index": 278,
+      "epoch": 1788122341,
+      "sha256": "82aebd43daf768d21a1019af24fb2a11c6b92a9fdb50fc2a2282da3492abea85",
+      "passes": {
+        "original": {
+          "text": "Copy it, 1439.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.36,
+              "text": " Copy it, 1439.",
+              "avg_logprob": -0.5666519271002876,
+              "no_speech_prob": 0.005148915573954582,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy at 1439.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy at 1439.",
+              "avg_logprob": -0.4894052892923355,
+              "no_speech_prob": 0.003756605787202716,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy at 1439.",
+          "prompt": "Everyone good It's going to be at the subway, 551 East State Street. Employee inside has a severe laceration on her finger from cutting 18-year-old male consciousness breathing. We have medical advice.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.36,
+              "text": " Copy at 1439.",
+              "avg_logprob": -0.420761413872242,
+              "no_speech_prob": 0.021441278979182243,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788122454.m4a": {
+      "index": 279,
+      "epoch": 1788122454,
+      "sha256": "d8e602865464a9c244ef52d62d8971634aa211346f5965a96d033ad486e075da",
+      "passes": {
+        "original": {
+          "text": "7G 23 all right",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G 23 all right",
+              "avg_logprob": -0.9047520160675049,
+              "no_speech_prob": 0.031616345047950745,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7,000,000, 23, all right.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7,000,000, 23, all right.",
+              "avg_logprob": -0.9228490846497672,
+              "no_speech_prob": 0.03636741265654564,
+              "compression_ratio": 0.8620689655172413
+            }
+          ]
+        },
+        "context": {
+          "text": "7G 23 all right",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G 23 all right",
+              "avg_logprob": -0.9047520160675049,
+              "no_speech_prob": 0.031616345047950745,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788122457.m4a": {
+      "index": 280,
+      "epoch": 1788122457,
+      "sha256": "46df57cfde92d5d765c4c0a90c5ee4e4b8313eba46710639bf03447cb5ff1b56",
+      "passes": {
+        "original": {
+          "text": "Happy?",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy?",
+              "avg_logprob": -0.6964573860168457,
+              "no_speech_prob": 0.028841258957982063,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy?",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy?",
+              "avg_logprob": -0.47081298828125,
+              "no_speech_prob": 0.0219420175999403,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "happy",
+          "prompt": "7G 23 all right",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " happy",
+              "avg_logprob": -0.18864715844392776,
+              "no_speech_prob": 0.024659501388669014,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  }
+}
