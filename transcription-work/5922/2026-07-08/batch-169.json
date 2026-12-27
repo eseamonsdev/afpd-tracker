@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-08",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783545281.m4a": {
+      "index": 1681,
+      "epoch": 1783545281,
+      "sha256": "ac09d51b2313bd59554c37b05d78a7d5f9059d5a3af01b3f3ed25be7412113a6",
+      "passes": {
+        "original": {
+          "text": "Hey, 10-J-13, just 10-14, I found the owner at 311 International Way and returned the dog to them.",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " Hey, 10-J-13, just 10-14, I found the owner at 311 International Way and returned the dog to them.",
+              "avg_logprob": -0.36079985480154714,
+              "no_speech_prob": 0.10189469158649445,
+              "compression_ratio": 1.0769230769230769
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, T&J 13, just 10-14, I found the owner at 311 International Way and returned the dog to them.",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.68,
+              "text": " Hey, T&J 13, just 10-14, I found the owner at 311 International Way and returned the",
+              "avg_logprob": -0.4675552463158965,
+              "no_speech_prob": 0.09959952533245087,
+              "compression_ratio": 1.065934065934066
+            },
+            {
+              "start": 6.68,
+              "end": 8.56,
+              "text": " dog to them.",
+              "avg_logprob": -0.4675552463158965,
+              "no_speech_prob": 0.09959952533245087,
+              "compression_ratio": 1.065934065934066
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, 18J13, just 1014, I found the owner at 311 International Way and returned the dog to them.",
+          "prompt": "18J4, did you copy? I copy, I was 21, I think. and forth.",
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Hey, 18J13, just 1014, I found the owner at 311 International Way and returned the dog to them.",
+              "avg_logprob": -0.27619596144982744,
+              "no_speech_prob": 0.023107293993234634,
+              "compression_ratio": 1.0555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783545290.m4a": {
+      "index": 1682,
+      "epoch": 1783545290,
+      "sha256": "620e0b50f81596236871f60a6f6316966870c3bf8ec6490be22f53ef1f7cfff8",
+      "passes": {
+        "original": {
+          "text": "Have for her.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Have for her.",
+              "avg_logprob": -0.8753297669546944,
+              "no_speech_prob": 0.05752986669540405,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "That's worth it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " That's worth it.",
+              "avg_logprob": -0.6763335913419724,
+              "no_speech_prob": 0.12497550994157791,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4.",
+          "prompt": "I copy, I was 21, I think. and forth. Hey, 10-J-13, just 10-14, I found the owner at 311 International Way and returned the dog to them.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.5250488519668579,
+              "no_speech_prob": 0.06134684756398201,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783545307.m4a": {
+      "index": 1683,
+      "epoch": 1783545307,
+      "sha256": "f5575b9958b74a605ae65b75e147a7e3b55d41c5fbb207f5715e66024b4553d2",
+      "passes": {
+        "original": {
+          "text": "AJ, P-6.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " AJ, P-6.",
+              "avg_logprob": -1.0171131557888455,
+              "no_speech_prob": 0.05059058964252472,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay. Okay. Okay. Okay. Okay.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.438350552604312,
+              "no_speech_prob": 0.04111183434724808,
+              "compression_ratio": 1.7058823529411764
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Okay.",
+              "avg_logprob": -0.438350552604312,
+              "no_speech_prob": 0.04111183434724808,
+              "compression_ratio": 1.7058823529411764
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Okay.",
+              "avg_logprob": -0.438350552604312,
+              "no_speech_prob": 0.04111183434724808,
+              "compression_ratio": 1.7058823529411764
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Okay.",
+              "avg_logprob": -0.438350552604312,
+              "no_speech_prob": 0.04111183434724808,
+              "compression_ratio": 1.7058823529411764
+            },
+            {
+              "start": 4.0,
+              "end": 5.0,
+              "text": " Okay.",
+              "avg_logprob": -0.438350552604312,
+              "no_speech_prob": 0.04111183434724808,
+              "compression_ratio": 1.7058823529411764
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, J-26.",
+          "prompt": "and forth. Hey, 10-J-13, just 10-14, I found the owner at 311 International Way and returned the dog to them. Have for her.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.56,
+              "text": " Hey, J-26.",
+              "avg_logprob": -0.8485654724968804,
+              "no_speech_prob": 0.027791984379291534,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783545311.m4a": {
+      "index": 1684,
+      "epoch": 1783545311,
+      "sha256": "66e7f8fe913cc69130628e965a26343c411b74d806e8506bb2b60514d6f6a476",
+      "passes": {
+        "original": {
+          "text": "Thirty-six.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thirty-six.",
+              "avg_logprob": -0.6114766768046788,
+              "no_speech_prob": 0.1924016773700714,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thirty-six.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thirty-six.",
+              "avg_logprob": -0.673966680254255,
+              "no_speech_prob": 0.10064055770635605,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "P-6.",
+          "prompt": "Hey, 10-J-13, just 10-14, I found the owner at 311 International Way and returned the dog to them. Have for her. AJ, P-6.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " P-6.",
+              "avg_logprob": -0.47853173528398785,
+              "no_speech_prob": 0.037339434027671814,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783545314.m4a": {
+      "index": 1685,
+      "epoch": 1783545314,
+      "sha256": "33b41844a8a3eb7711748aea22ffb0c586d837cf71e5dbce2fa846b376b6d2d4",
+      "passes": {
+        "original": {
+          "text": "Just be advised, the alarm company called back, requested cancel, advised it was a false alarm.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5200000000000005,
+              "text": " Just be advised, the alarm company called back, requested cancel, advised it was a false alarm.",
+              "avg_logprob": -0.37801543785178143,
+              "no_speech_prob": 0.002436902839690447,
+              "compression_ratio": 1.144578313253012
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Just to advise the alarm company, call back request to cancel, advise, it was a false alarm.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5200000000000005,
+              "text": " Just to advise the alarm company, call back request to cancel, advise, it was a false alarm.",
+              "avg_logprob": -0.5226270978649458,
+              "no_speech_prob": 0.0029101220425218344,
+              "compression_ratio": 1.1645569620253164
+            }
+          ]
+        },
+        "context": {
+          "text": "Just be advised, the alarm company called back, requested cancel, advised it was a false alarm.",
+          "prompt": "Have for her. AJ, P-6. Thirty-six.",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5,
+              "text": " Just be advised, the alarm company called back, requested cancel, advised it was a false alarm.",
+              "avg_logprob": -0.35196180188137555,
+              "no_speech_prob": 0.0028299777768552303,
+              "compression_ratio": 1.144578313253012
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783545320.m4a": {
+      "index": 1686,
+      "epoch": 1783545320,
+      "sha256": "c739f4e05932074f43f222a0a34add53202782d550fa51756b3fb014bc06dde2",
+      "passes": {
+        "original": {
+          "text": "56, copy, shall we clear?",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 56, copy, shall we clear?",
+              "avg_logprob": -0.8185207843780518,
+              "no_speech_prob": 0.059613924473524094,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm going to have to fix the operation with that.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " I'm going to have to fix the operation with that.",
+              "avg_logprob": -0.8847927808761596,
+              "no_speech_prob": 0.053148671984672546,
+              "compression_ratio": 0.9245283018867925
+            }
+          ]
+        },
+        "context": {
+          "text": "Fifty-six, copy, shall we clear?",
+          "prompt": "AJ, P-6. Thirty-six. Just be advised, the alarm company called back, requested cancel, advised it was a false alarm.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Fifty-six, copy, shall we clear?",
+              "avg_logprob": -0.5904321120335505,
+              "no_speech_prob": 0.026169344782829285,
+              "compression_ratio": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783545324.m4a": {
+      "index": 1687,
+      "epoch": 1783545324,
+      "sha256": "c5429cbf1cb96bd288c92a51e57dfea1b7aabbbcfe13ec6867b1c613b7bd8583",
+      "passes": {
+        "original": {
+          "text": "Turn for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Turn for it.",
+              "avg_logprob": -0.688360333442688,
+              "no_speech_prob": 0.025642327964305878,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Turn for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Turn for it.",
+              "avg_logprob": -0.8015689168657575,
+              "no_speech_prob": 0.02709503285586834,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "Turn for it.",
+          "prompt": "Thirty-six. Just be advised, the alarm company called back, requested cancel, advised it was a false alarm. 56, copy, shall we clear?",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Turn for it.",
+              "avg_logprob": -0.6439222097396851,
+              "no_speech_prob": 0.007582701276987791,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783545336.m4a": {
+      "index": 1688,
+      "epoch": 1783545336,
+      "sha256": "7e51fd100520a8ef0c0f37c8546ee465f8250777e079516f3cb7d1c3e4af1954",
+      "passes": {
+        "original": {
+          "text": "H.A. 54 squared.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " H.A. 54 squared.",
+              "avg_logprob": -0.8696569204330444,
+              "no_speech_prob": 0.013357290998101234,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "At each other 54 squared",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " At each other 54 squared",
+              "avg_logprob": -0.9032254666090012,
+              "no_speech_prob": 0.015531781129539013,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "H.A. 54 squared.",
+          "prompt": "Just be advised, the alarm company called back, requested cancel, advised it was a false alarm. 56, copy, shall we clear? Turn for it.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " H.A. 54 squared.",
+              "avg_logprob": -0.7527018785476685,
+              "no_speech_prob": 0.0075896126218140125,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783545339.m4a": {
+      "index": 1689,
+      "epoch": 1783545339,
+      "sha256": "f560594a4cd675c17b58f52f5ac22c4015ce468950bba921dd5c8b49bc241903",
+      "passes": {
+        "original": {
+          "text": "Agent 54.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Agent 54.",
+              "avg_logprob": -0.6787710388501486,
+              "no_speech_prob": 0.018751924857497215,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Agent 54.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Agent 54.",
+              "avg_logprob": -0.4668031632900238,
+              "no_speech_prob": 0.00932126585394144,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "H.A. 54.",
+          "prompt": "56, copy, shall we clear? Turn for it. H.A. 54 squared.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " H.A. 54.",
+              "avg_logprob": -0.22150293986002603,
+              "no_speech_prob": 0.0022934949956834316,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783545380.m4a": {
+      "index": 1690,
+      "epoch": 1783545380,
+      "sha256": "508956c75892eb85f0ab36ebecb89e291e1c6a3dc58475c0701a5520a3797389",
+      "passes": {
+        "original": {
+          "text": "A.J. 46, copy fraud by 21 off the cat.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " A.J. 46, copy fraud by 21 off the cat.",
+              "avg_logprob": -0.487941629746381,
+              "no_speech_prob": 0.0396692119538784,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "filtered": {
+          "text": "A.J. 46, copy fraud by 21 off the cat.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " A.J. 46, copy fraud by 21 off the cat.",
+              "avg_logprob": -0.5324756397920496,
+              "no_speech_prob": 0.041039858013391495,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "context": {
+          "text": "H.A. 46, copy fraud by 21 off the cat.",
+          "prompt": "Turn for it. H.A. 54 squared. Agent 54.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " H.A. 46, copy fraud by 21 off the cat.",
+              "avg_logprob": -0.4036723024704877,
+              "no_speech_prob": 0.0031804211903363466,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        }
+      }
+    }
+  }
+}
