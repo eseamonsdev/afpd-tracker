@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-10",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1786404461.m4a": {
+      "index": 981,
+      "epoch": 1786404461,
+      "sha256": "38c4989aaa6611f955711202a7e31c6fda94cd135ee6397aa63303f7fb052f9a",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.47954629361629486,
+              "no_speech_prob": 0.020355790853500366,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Copy.",
+              "avg_logprob": -0.4976069450378418,
+              "no_speech_prob": 0.02999270334839821,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "I have J27 arriving.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4588630676269531,
+              "no_speech_prob": 0.022601528093218803,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786404462.m4a": {
+      "index": 982,
+      "epoch": 1786404462,
+      "sha256": "c715cd64fa1c310c054d66f3ad037dfd6602975dc32c9f6f9d048b8c044e3634",
+      "passes": {
+        "original": {
+          "text": "Our rent tesla is in the parking lot of Hobby Lobby. Copy, rent tesla is in the parking lot of Hobby Lobby.",
+          "prompt": null,
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Our rent tesla is in the parking lot of Hobby Lobby.",
+              "avg_logprob": -0.3361096785349004,
+              "no_speech_prob": 0.06661760807037354,
+              "compression_ratio": 1.621212121212121
+            },
+            {
+              "start": 7.0,
+              "end": 9.0,
+              "text": " Copy, rent tesla is in the parking lot of Hobby Lobby.",
+              "avg_logprob": -0.3361096785349004,
+              "no_speech_prob": 0.06661760807037354,
+              "compression_ratio": 1.621212121212121
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Our red tesla is in the parking lot of Hobby Lobby. Hobby red tesla is in the parking lot of Hobby Lobby.",
+          "prompt": null,
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Our red tesla is in the parking lot of Hobby Lobby.",
+              "avg_logprob": -0.33657267599394824,
+              "no_speech_prob": 0.21696116030216217,
+              "compression_ratio": 1.75
+            },
+            {
+              "start": 7.0,
+              "end": 9.0,
+              "text": " Hobby red tesla is in the parking lot of Hobby Lobby.",
+              "avg_logprob": -0.33657267599394824,
+              "no_speech_prob": 0.21696116030216217,
+              "compression_ratio": 1.75
+            }
+          ]
+        },
+        "context": {
+          "text": "our red tesla is in the parking lot of Hobby Lobby. copy red tesla is in the parking lot of Hobby Lobby.",
+          "prompt": "I have J27 arriving. copy",
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.72,
+              "text": " our red tesla is in the parking lot of Hobby Lobby. copy red tesla is in the parking lot of Hobby Lobby.",
+              "avg_logprob": -0.39268382133976104,
+              "no_speech_prob": 0.04778531938791275,
+              "compression_ratio": 1.625
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786404499.m4a": {
+      "index": 983,
+      "epoch": 1786404499,
+      "sha256": "3a04c2c2fb02d5001a57c96961ac591889ce9efe044d0b27b52b7d774747bb87",
+      "passes": {
+        "original": {
+          "text": "5J27, there's no vehicles blocking the intersection either.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J27, there's no vehicles blocking the intersection either.",
+              "avg_logprob": -0.3499181941151619,
+              "no_speech_prob": 0.015142228454351425,
+              "compression_ratio": 0.9365079365079365
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J27, there's no vehicles blocking the intersection either.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J27, there's no vehicles blocking the intersection either.",
+              "avg_logprob": -0.36881396546959877,
+              "no_speech_prob": 0.034262515604496,
+              "compression_ratio": 0.9365079365079365
+            }
+          ]
+        },
+        "context": {
+          "text": "5J27, there's no vehicles blocking the intersection either.",
+          "prompt": "I have J27 arriving. copy Our rent tesla is in the parking lot of Hobby Lobby. Copy, rent tesla is in the parking lot of Hobby Lobby.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J27, there's no vehicles blocking the intersection either.",
+              "avg_logprob": -0.4122267756611109,
+              "no_speech_prob": 0.011940650641918182,
+              "compression_ratio": 0.9365079365079365
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786404504.m4a": {
+      "index": 984,
+      "epoch": 1786404504,
+      "sha256": "80b8345995cff2d4c76116acf6df2c17622613e2bcbb7b9e64d13b81f56d9dd2",
+      "passes": {
+        "original": {
+          "text": "Ciao.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Ciao.",
+              "avg_logprob": -1.1299347877502441,
+              "no_speech_prob": 0.0665164515376091,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Come in.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Come in.",
+              "avg_logprob": -1.0350998242696126,
+              "no_speech_prob": 0.1167060062289238,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "copy Our rent tesla is in the parking lot of Hobby Lobby. Copy, rent tesla is in the parking lot of Hobby Lobby. 5J27, there's no vehicles blocking the intersection either.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.42276749610900877,
+              "no_speech_prob": 0.11277197301387787,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786404565.m4a": {
+      "index": 985,
+      "epoch": 1786404565,
+      "sha256": "203839c29294930a58c50ebff6ef86bfcf975f656b07e78072ac14430ea69701",
+      "passes": {
+        "original": {
+          "text": "I'm glad Jane's 27.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm glad Jane's 27.",
+              "avg_logprob": -0.794045877456665,
+              "no_speech_prob": 0.05758598446846008,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm glad you're 27.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm glad you're 27.",
+              "avg_logprob": -0.7869749307632447,
+              "no_speech_prob": 0.04234183579683304,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm glad Jane's 27.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm glad Jane's 27.",
+              "avg_logprob": -0.794045877456665,
+              "no_speech_prob": 0.05758598446846008,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786404568.m4a": {
+      "index": 986,
+      "epoch": 1786404568,
+      "sha256": "3b07b17bba72474265b474e62c313abc39ef29daf3824eb1f1fa74b24b242a0a",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5429278314113617,
+              "no_speech_prob": 0.0207913126796484,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5879212419191996,
+              "no_speech_prob": 0.031296443194150925,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "I'm glad Jane's 27.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.34872102240721387,
+              "no_speech_prob": 0.011964571662247181,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786404570.m4a": {
+      "index": 987,
+      "epoch": 1786404570,
+      "sha256": "b71ee111144a0e2c33a9e0bae2896074f70ec9d547ec3f7ac2ce2b5bcc5457a7",
+      "passes": {
+        "original": {
+          "text": "You're a",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You're a",
+              "avg_logprob": -1.1300923426946003,
+              "no_speech_prob": 0.3266429603099823,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You're out.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You're out.",
+              "avg_logprob": -1.108353751046317,
+              "no_speech_prob": 0.30687835812568665,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "You're up.",
+          "prompt": "I'm glad Jane's 27. Go ahead.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " You're up.",
+              "avg_logprob": -0.940279381615775,
+              "no_speech_prob": 0.1217087134718895,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786404574.m4a": {
+      "index": 988,
+      "epoch": 1786404574,
+      "sha256": "7bd744cc6941072d01bfd1e43870cdfcfba7671dd7d1f81852f5f1340b4781c1",
+      "passes": {
+        "original": {
+          "text": "IJ 27, sorry about that. The vehicle that's blocking is going to be in front of us for all year on State Street.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " IJ 27, sorry about that. The vehicle that's blocking is going to be in front of us for all year on State Street.",
+              "avg_logprob": -0.38006705622519216,
+              "no_speech_prob": 0.06344284117221832,
+              "compression_ratio": 1.108910891089109
+            }
+          ]
+        },
+        "filtered": {
+          "text": "IJ 27, sorry about that. The vehicle that's blocking is going to be in front of us for all of you across State Street.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " IJ 27, sorry about that. The vehicle that's blocking is going to be in front of us for all of you across State Street.",
+              "avg_logprob": -0.4262542128562927,
+              "no_speech_prob": 0.058445826172828674,
+              "compression_ratio": 1.145631067961165
+            }
+          ]
+        },
+        "context": {
+          "text": "j-27 sorry about that the vehicle that's blocking is gonna be in front of us for all you're on State Street",
+          "prompt": "I'm glad Jane's 27. Go ahead. You're a",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0200000000000005,
+              "text": " j-27 sorry about that the vehicle that's blocking is gonna be in front of us for all you're on State Street",
+              "avg_logprob": -0.47548151441982817,
+              "no_speech_prob": 0.015526031143963337,
+              "compression_ratio": 1.1505376344086022
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786404615.m4a": {
+      "index": 989,
+      "epoch": 1786404615,
+      "sha256": "11d24e2c54ae0c962ce8f73b9de0af30bc233fce7c2c1165abe06cf807792086",
+      "passes": {
+        "original": {
+          "text": "5J48, go for it.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J48, go for it.",
+              "avg_logprob": -0.2516255324537104,
+              "no_speech_prob": 0.022620914503932,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J48, go for it.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.04,
+              "text": " 5J48, go for it.",
+              "avg_logprob": -0.263441340489821,
+              "no_speech_prob": 0.030383767560124397,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "5J48, go for it.",
+          "prompt": "Go ahead. You're a IJ 27, sorry about that. The vehicle that's blocking is going to be in front of us for all year on State Street.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J48, go for it.",
+              "avg_logprob": -0.3033288500525735,
+              "no_speech_prob": 0.0365949310362339,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786404622.m4a": {
+      "index": 990,
+      "epoch": 1786404622,
+      "sha256": "9e6711f873417c07f1ca222173443213e3f42487f585fb9a8df1dd993e10809d",
+      "passes": {
+        "original": {
+          "text": "Code for.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Code for.",
+              "avg_logprob": -0.7044310371081034,
+              "no_speech_prob": 0.011849973350763321,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Code 4.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Code 4.",
+              "avg_logprob": -0.7786491513252258,
+              "no_speech_prob": 0.01236739195883274,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Go for it.",
+          "prompt": "You're a IJ 27, sorry about that. The vehicle that's blocking is going to be in front of us for all year on State Street. 5J48, go for it.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.5372807468686785,
+              "no_speech_prob": 0.016251230612397194,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,729 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-10",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1786403681.m4a": {
+      "index": 961,
+      "epoch": 1786403681,
+      "sha256": "16d933d2db0e2224f2de893cf7f1477b117af884013381f7e18efe583d8f59de",
+      "passes": {
+        "original": {
+          "text": "It'll be 9147 Silver Lake Drive, 9147 Silver Lake Drive in Cedar Hills. The patients in the basement feel like she's going to faint. It was being treated for a 50-year-old female. She's conscious and breathing. She is not alone.",
+          "prompt": null,
+          "duration_seconds": 15.616,
+          "token_limit": 149,
+          "token_count": 65,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " It'll be 9147 Silver Lake Drive, 9147 Silver Lake Drive in Cedar Hills.",
+              "avg_logprob": -0.20103005635918994,
+              "no_speech_prob": 0.010767492465674877,
+              "compression_ratio": 1.4339622641509433
+            },
+            {
+              "start": 7.0,
+              "end": 10.0,
+              "text": " The patients in the basement feel like she's going to faint.",
+              "avg_logprob": -0.20103005635918994,
+              "no_speech_prob": 0.010767492465674877,
+              "compression_ratio": 1.4339622641509433
+            },
+            {
+              "start": 10.0,
+              "end": 13.0,
+              "text": " It was being treated for a 50-year-old female.",
+              "avg_logprob": -0.20103005635918994,
+              "no_speech_prob": 0.010767492465674877,
+              "compression_ratio": 1.4339622641509433
+            },
+            {
+              "start": 13.0,
+              "end": 14.0,
+              "text": " She's conscious and breathing.",
+              "avg_logprob": -0.20103005635918994,
+              "no_speech_prob": 0.010767492465674877,
+              "compression_ratio": 1.4339622641509433
+            },
+            {
+              "start": 14.0,
+              "end": 15.0,
+              "text": " She is not alone.",
+              "avg_logprob": -0.20103005635918994,
+              "no_speech_prob": 0.010767492465674877,
+              "compression_ratio": 1.4339622641509433
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It'll be 9147 Silver Lake Drive, 9147 Silver Lake Drive in Cedar Hills. The patient's in the basement feels like she's going to faint. It was being treated for a 50-year-old female. She's conscious and breathing. She is not alone.",
+          "prompt": null,
+          "duration_seconds": 15.616,
+          "token_limit": 149,
+          "token_count": 66,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.36,
+              "text": " It'll be 9147 Silver Lake Drive, 9147 Silver Lake Drive in Cedar Hills.",
+              "avg_logprob": -0.31983276801322824,
+              "no_speech_prob": 0.008065146394073963,
+              "compression_ratio": 1.4375
+            },
+            {
+              "start": 7.36,
+              "end": 10.52,
+              "text": " The patient's in the basement feels like she's going to faint.",
+              "avg_logprob": -0.31983276801322824,
+              "no_speech_prob": 0.008065146394073963,
+              "compression_ratio": 1.4375
+            },
+            {
+              "start": 10.52,
+              "end": 13.120000000000001,
+              "text": " It was being treated for a 50-year-old female.",
+              "avg_logprob": -0.31983276801322824,
+              "no_speech_prob": 0.008065146394073963,
+              "compression_ratio": 1.4375
+            },
+            {
+              "start": 13.120000000000001,
+              "end": 14.32,
+              "text": " She's conscious and breathing.",
+              "avg_logprob": -0.31983276801322824,
+              "no_speech_prob": 0.008065146394073963,
+              "compression_ratio": 1.4375
+            },
+            {
+              "start": 14.32,
+              "end": 15.08,
+              "text": " She is not alone.",
+              "avg_logprob": -0.31983276801322824,
+              "no_speech_prob": 0.008065146394073963,
+              "compression_ratio": 1.4375
+            }
+          ]
+        },
+        "context": {
+          "text": "It'll be 9147 Silver Lake Drive, 9147 Silver Lake Drive in Cedar Hills. The patient's in the basement feels like she's going to faint. It was being treated for a 50-year-old female. She's conscious and breathing. She is not alone.",
+          "prompt": "5J49, copy medical assist. Go ahead.",
+          "duration_seconds": 15.616,
+          "token_limit": 149,
+          "token_count": 60,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " It'll be 9147 Silver Lake Drive, 9147 Silver Lake Drive in Cedar Hills. The patient's in the basement feels like she's going to faint.",
+              "avg_logprob": -0.18731266748709757,
+              "no_speech_prob": 0.015725765377283096,
+              "compression_ratio": 1.4375
+            },
+            {
+              "start": 10.0,
+              "end": 15.0,
+              "text": " It was being treated for a 50-year-old female. She's conscious and breathing. She is not alone.",
+              "avg_logprob": -0.18731266748709757,
+              "no_speech_prob": 0.015725765377283096,
+              "compression_ratio": 1.4375
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786403700.m4a": {
+      "index": 962,
+      "epoch": 1786403700,
+      "sha256": "09e0f8e1431e3e78b1739bdf837c5e291f046868b605be8899edc693f22dbe6a",
+      "passes": {
+        "original": {
+          "text": "I copy. Have medical advice. So far.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy. Have medical advice.",
+              "avg_logprob": -0.542810877164205,
+              "no_speech_prob": 0.008488818071782589,
+              "compression_ratio": 0.8181818181818182
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " So far.",
+              "avg_logprob": -0.542810877164205,
+              "no_speech_prob": 0.008488818071782589,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy. Have medical advice. So far.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy. Have medical advice.",
+              "avg_logprob": -0.5630349715550741,
+              "no_speech_prob": 0.008627569302916527,
+              "compression_ratio": 0.8181818181818182
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " So far.",
+              "avg_logprob": -0.5630349715550741,
+              "no_speech_prob": 0.008627569302916527,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy. Have medical advice. Go for it.",
+          "prompt": "5J49, copy medical assist. Go ahead. It'll be 9147 Silver Lake Drive, 9147 Silver Lake Drive in Cedar Hills. The patients in the basement feel like she's going to faint. It was being treated for a 50-year-old female. She's conscious and breathing. She is not alone.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I copy. Have medical advice. Go for it.",
+              "avg_logprob": -0.337451308965683,
+              "no_speech_prob": 0.014205984771251678,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786403841.m4a": {
+      "index": 963,
+      "epoch": 1786403841,
+      "sha256": "5200416c5ea68da49efd8198030f78ee38bac39290bcacbd468a9d95e1f7f60d",
+      "passes": {
+        "original": {
+          "text": "7J28, go for it.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J28, go for it.",
+              "avg_logprob": -0.31878056851300324,
+              "no_speech_prob": 0.04016280919313431,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J28, go for it.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J28, go for it.",
+              "avg_logprob": -0.35659963434392755,
+              "no_speech_prob": 0.04915288835763931,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "7J28, go for it.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J28, go for it.",
+              "avg_logprob": -0.31878056851300324,
+              "no_speech_prob": 0.04016280919313431,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786403844.m4a": {
+      "index": 964,
+      "epoch": 1786403844,
+      "sha256": "8907cd5fb04c1401b7acf21209e86e5461098a3c8e18195defe15dec2e76d903",
+      "passes": {
+        "original": {
+          "text": "football",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " football",
+              "avg_logprob": -0.9161832332611084,
+              "no_speech_prob": 0.12819549441337585,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.6406028611319405,
+              "no_speech_prob": 0.0693628117442131,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Go for it.",
+          "prompt": "7J28, go for it.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.4610682044710432,
+              "no_speech_prob": 0.06235486641526222,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786403846.m4a": {
+      "index": 965,
+      "epoch": 1786403846,
+      "sha256": "bb35d2a1ede529ad6b10e82836c9be568a2a708697704a93a1b58dad3e007473",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.5849602699279786,
+              "no_speech_prob": 0.005192938726395369,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6807597160339356,
+              "no_speech_prob": 0.016782494261860847,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "copy",
+          "prompt": "7J28, go for it. football",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.7488758414983749,
+              "no_speech_prob": 0.045476034283638,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786403850.m4a": {
+      "index": 966,
+      "epoch": 1786403850,
+      "sha256": "ee2b3976baf6312791933e1167f76f73afc1d519c2e5a258731eb6281ef6975e",
+      "passes": {
+        "original": {
+          "text": "5J6, I'm having a good day.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J6, I'm having a good day.",
+              "avg_logprob": -0.8374148053782327,
+              "no_speech_prob": 0.07216763496398926,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm I'm going to keep it",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm I'm going to keep it",
+              "avg_logprob": -0.8308318528262052,
+              "no_speech_prob": 0.03938708081841469,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "5J6, I'm having a good day.",
+          "prompt": "7J28, go for it. football Copy.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J6, I'm having a good day.",
+              "avg_logprob": -0.7364943878991264,
+              "no_speech_prob": 0.07338574528694153,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786403853.m4a": {
+      "index": 967,
+      "epoch": 1786403853,
+      "sha256": "d27360f90211eacdcc19e6a719fa1b80907265de72317b1af105c8d8f360e8c0",
+      "passes": {
+        "original": {
+          "text": "5G, 6N, copy.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G, 6N, copy.",
+              "avg_logprob": -0.8690618926828558,
+              "no_speech_prob": 0.056163955479860306,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G6, I got beat.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G6, I got beat.",
+              "avg_logprob": -0.6394935737956654,
+              "no_speech_prob": 0.05379032343626022,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "5J6, I copy.",
+          "prompt": "football Copy. 5J6, I'm having a good day.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J6, I copy.",
+              "avg_logprob": -0.37809922993183137,
+              "no_speech_prob": 0.024900630116462708,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786403856.m4a": {
+      "index": 968,
+      "epoch": 1786403856,
+      "sha256": "d22327c531fd076772ab37de430b3f257b5acf2cf177be0f43177f95ca058c82",
+      "passes": {
+        "original": {
+          "text": "5G48 vaporized as well.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.44,
+              "text": " 5G48 vaporized as well.",
+              "avg_logprob": -0.7244041833010587,
+              "no_speech_prob": 0.05113646015524864,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J48 have arrived as well.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " 5J48 have arrived as well.",
+              "avg_logprob": -0.6261608817360618,
+              "no_speech_prob": 0.028535133227705956,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "5G, 48V, arrived as well.",
+          "prompt": "Copy. 5J6, I'm having a good day. 5G, 6N, copy.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.24,
+              "text": " 5G, 48V, arrived as well.",
+              "avg_logprob": -0.6354456864870511,
+              "no_speech_prob": 0.004342295695096254,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786403859.m4a": {
+      "index": 969,
+      "epoch": 1786403859,
+      "sha256": "3e571d842af26bc52d8547decd472764a1eebe812417e441f1c3443c701a8dbb",
+      "passes": {
+        "original": {
+          "text": "Don't worry.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Don't worry.",
+              "avg_logprob": -0.41224150146756855,
+              "no_speech_prob": 0.028470616787672043,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Don't worry.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't worry.",
+              "avg_logprob": -0.4408965621675764,
+              "no_speech_prob": 0.02317407913506031,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "Don't worry.",
+          "prompt": "5J6, I'm having a good day. 5G, 6N, copy. 5G48 vaporized as well.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Don't worry.",
+              "avg_logprob": -0.31561510051999775,
+              "no_speech_prob": 0.043587759137153625,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786404177.m4a": {
+      "index": 970,
+      "epoch": 1786404177,
+      "sha256": "fb4b44b017b714f731c61384d4b0a8601d8da189a912a2b46f5fa58204e35ad1",
+      "passes": {
+        "original": {
+          "text": "7G28, code 4.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " 7G28, code 4.",
+              "avg_logprob": -0.3999121069908142,
+              "no_speech_prob": 0.09600841999053955,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G28, go for it.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " 7G28, go for it.",
+              "avg_logprob": -0.43455570936203003,
+              "no_speech_prob": 0.08586814254522324,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "7G28, code 4.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " 7G28, code 4.",
+              "avg_logprob": -0.3999121069908142,
+              "no_speech_prob": 0.09600841999053955,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    }
+  }
+}
