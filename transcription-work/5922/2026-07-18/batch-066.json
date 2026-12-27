@@ -1,0 +1,753 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-18",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1784409886.m4a": {
+      "index": 651,
+      "epoch": 1784409886,
+      "sha256": "9f3683a11d47955c5e81285e9e95d18bf042f2a40c2b91d1a736c5727bbf5f59",
+      "passes": {
+        "original": {
+          "text": "It's going to be 50 north on Church Street. Negative checks needed.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " It's going to be 50 north on Church Street. Negative checks",
+              "avg_logprob": -0.4065959542989731,
+              "no_speech_prob": 0.02006569691002369,
+              "compression_ratio": 0.9178082191780822
+            },
+            {
+              "start": 4.0200000000000005,
+              "end": 8.040000000000001,
+              "text": " needed.",
+              "avg_logprob": -0.4065959542989731,
+              "no_speech_prob": 0.02006569691002369,
+              "compression_ratio": 0.9178082191780822
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's going to be 50 North and Church Street. Negative checks needed.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " It's going to be 50 North and Church Street.",
+              "avg_logprob": -0.5868467479944229,
+              "no_speech_prob": 0.008992675691843033,
+              "compression_ratio": 0.918918918918919
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Negative checks needed.",
+              "avg_logprob": -0.5868467479944229,
+              "no_speech_prob": 0.008992675691843033,
+              "compression_ratio": 0.918918918918919
+            }
+          ]
+        },
+        "context": {
+          "text": "It's going to be 50 North on Church Street. Negative checks needed.",
+          "prompt": "5J27, copy you on your vehicle. Bye.",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " It's going to be 50 North on Church Street. Negative checks needed.",
+              "avg_logprob": -0.38836170732975006,
+              "no_speech_prob": 0.01800423301756382,
+              "compression_ratio": 0.9178082191780822
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784409892.m4a": {
+      "index": 652,
+      "epoch": 1784409892,
+      "sha256": "4a7448318901e765c57bcccfd9fda38111bc81f844739990b6ac6fc38903aa5d",
+      "passes": {
+        "original": {
+          "text": "5-0, North Church Street.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5-0, North Church Street.",
+              "avg_logprob": -0.6925190578807484,
+              "no_speech_prob": 0.07592178881168365,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5-0, north of Church Street.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5-0, north of Church Street.",
+              "avg_logprob": -0.5140076180299123,
+              "no_speech_prob": 0.03918428346514702,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "5-0 north, Church Street.",
+          "prompt": "5J27, copy you on your vehicle. Bye. It's going to be 50 north on Church Street. Negative checks needed.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5-0 north, Church Street.",
+              "avg_logprob": -0.52095581184734,
+              "no_speech_prob": 0.039508234709501266,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784409895.m4a": {
+      "index": 653,
+      "epoch": 1784409895,
+      "sha256": "9875e9c45d94fa316f743b2bc75c88fdcbd2a69e007c00c3e7a27a87517eba21",
+      "passes": {
+        "original": {
+          "text": "Bye-Bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bye-Bye.",
+              "avg_logprob": -0.7957976385951042,
+              "no_speech_prob": 0.02514529414474964,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Up room",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Up room",
+              "avg_logprob": -0.7372015953063965,
+              "no_speech_prob": 0.029209110885858536,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye. Bye. Bye. Bye. Bye. Bye. Bye. Bye.",
+          "prompt": "Bye. It's going to be 50 north on Church Street. Negative checks needed. 5-0, North Church Street.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.1500000000000001,
+              "text": " Bye. Bye. Bye. Bye. Bye. Bye. Bye. Bye.",
+              "avg_logprob": -0.508137669828203,
+              "no_speech_prob": 0.009876918978989124,
+              "compression_ratio": 2.4375
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784409897.m4a": {
+      "index": 654,
+      "epoch": 1784409897,
+      "sha256": "19123c59f1dfdfb378252ee6f34773093ecaf3b0a1b0d64c2b2439442842f06d",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.726588773727417,
+              "no_speech_prob": 0.01293016504496336,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.5296120047569275,
+              "no_speech_prob": 0.009109309874475002,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "It's going to be 50 north on Church Street. Negative checks needed. 5-0, North Church Street. Bye-Bye.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.5204992771148682,
+              "no_speech_prob": 0.009363227523863316,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784410580.m4a": {
+      "index": 655,
+      "epoch": 1784410580,
+      "sha256": "43f80776f30e30dde34d3affc4c9f6ab284008ce2d1937d329ee268f22eb752b",
+      "passes": {
+        "original": {
+          "text": "Hi, I'm Jay, 32, copy lost property.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hi, I'm Jay, 32, copy lost property.",
+              "avg_logprob": -0.478436017036438,
+              "no_speech_prob": 0.007323660422116518,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hi, I'm Jay, 32, copy lost property.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hi, I'm Jay, 32, copy lost property.",
+              "avg_logprob": -0.6035377343495687,
+              "no_speech_prob": 0.007004753686487675,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "Hi, I'm Jay, 32, copy lost property.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hi, I'm Jay, 32, copy lost property.",
+              "avg_logprob": -0.478436017036438,
+              "no_speech_prob": 0.007323660422116518,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784410587.m4a": {
+      "index": 656,
+      "epoch": 1784410587,
+      "sha256": "5c38050059ec92957d329e0f4a9642e7662c203a50cf53572b425ee97a98bcca",
+      "passes": {
+        "original": {
+          "text": "10-4.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.9588994298662458,
+              "no_speech_prob": 0.04540976136922836,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "10-4.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.8798144204275948,
+              "no_speech_prob": 0.0536959245800972,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "24.",
+          "prompt": "Hi, I'm Jay, 32, copy lost property.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " 24.",
+              "avg_logprob": -0.9245264053344726,
+              "no_speech_prob": 0.04086596146225929,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784410591.m4a": {
+      "index": 657,
+      "epoch": 1784410591,
+      "sha256": "4cfb0d58bf8a031752d9d482aef6eecb06e900768ce2d77c76c93a5f1c171a1a",
+      "passes": {
+        "original": {
+          "text": "143 South, 300 West, 143 South, 300 West. Our piece of fiance's bag was stolen at the Hogle Zoo. Our piece at this location now in a gray Honda Odyssey have not attempted contacts, but the location for the keys are showing at this location.",
+          "prompt": null,
+          "duration_seconds": 18.688,
+          "token_limit": 174,
+          "token_count": 64,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.44,
+              "text": " 143 South, 300 West, 143 South, 300 West.",
+              "avg_logprob": -0.2536500197190505,
+              "no_speech_prob": 0.012591603212058544,
+              "compression_ratio": 1.5384615384615385
+            },
+            {
+              "start": 5.44,
+              "end": 9.68,
+              "text": " Our piece of fiance's bag was stolen at the Hogle Zoo.",
+              "avg_logprob": -0.2536500197190505,
+              "no_speech_prob": 0.012591603212058544,
+              "compression_ratio": 1.5384615384615385
+            },
+            {
+              "start": 9.68,
+              "end": 13.16,
+              "text": " Our piece at this location now in a gray Honda Odyssey",
+              "avg_logprob": -0.2536500197190505,
+              "no_speech_prob": 0.012591603212058544,
+              "compression_ratio": 1.5384615384615385
+            },
+            {
+              "start": 13.16,
+              "end": 16.64,
+              "text": " have not attempted contacts, but the location for the keys",
+              "avg_logprob": -0.2536500197190505,
+              "no_speech_prob": 0.012591603212058544,
+              "compression_ratio": 1.5384615384615385
+            },
+            {
+              "start": 16.64,
+              "end": 18.96,
+              "text": " are showing at this location.",
+              "avg_logprob": -0.2536500197190505,
+              "no_speech_prob": 0.012591603212058544,
+              "compression_ratio": 1.5384615384615385
+            }
+          ]
+        },
+        "filtered": {
+          "text": "143 South, 300 West, 143 South, 300 West. Our piece of fiance's bag was stolen at the Hogle Zoo. Our piece at this location now in a gray Honda Odyssey have not attempted contacts, but the location for the keys is showing at this location.",
+          "prompt": null,
+          "duration_seconds": 18.688,
+          "token_limit": 174,
+          "token_count": 64,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 143 South, 300 West, 143 South, 300 West.",
+              "avg_logprob": -0.2782617715688852,
+              "no_speech_prob": 0.020933888852596283,
+              "compression_ratio": 1.5419354838709678
+            },
+            {
+              "start": 5.0,
+              "end": 9.0,
+              "text": " Our piece of fiance's bag was stolen at the Hogle Zoo.",
+              "avg_logprob": -0.2782617715688852,
+              "no_speech_prob": 0.020933888852596283,
+              "compression_ratio": 1.5419354838709678
+            },
+            {
+              "start": 9.0,
+              "end": 13.0,
+              "text": " Our piece at this location now in a gray Honda Odyssey",
+              "avg_logprob": -0.2782617715688852,
+              "no_speech_prob": 0.020933888852596283,
+              "compression_ratio": 1.5419354838709678
+            },
+            {
+              "start": 13.0,
+              "end": 15.0,
+              "text": " have not attempted contacts,",
+              "avg_logprob": -0.2782617715688852,
+              "no_speech_prob": 0.020933888852596283,
+              "compression_ratio": 1.5419354838709678
+            },
+            {
+              "start": 15.0,
+              "end": 18.0,
+              "text": " but the location for the keys is showing at this location.",
+              "avg_logprob": -0.2782617715688852,
+              "no_speech_prob": 0.020933888852596283,
+              "compression_ratio": 1.5419354838709678
+            }
+          ]
+        },
+        "context": {
+          "text": "143 South, 300 West, 143 South, 300 West. Our piece of fiance's bag was stolen at the Hogle Zoo. Our piece at this location now in a gray Honda Odyssey have not attempted contacts, but the location for the keys are showing at this location.",
+          "prompt": "Hi, I'm Jay, 32, copy lost property. 10-4.",
+          "duration_seconds": 18.688,
+          "token_limit": 174,
+          "token_count": 64,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.44,
+              "text": " 143 South, 300 West, 143 South, 300 West.",
+              "avg_logprob": -0.2660702045147236,
+              "no_speech_prob": 0.01829363964498043,
+              "compression_ratio": 1.5384615384615385
+            },
+            {
+              "start": 5.44,
+              "end": 9.68,
+              "text": " Our piece of fiance's bag was stolen at the Hogle Zoo.",
+              "avg_logprob": -0.2660702045147236,
+              "no_speech_prob": 0.01829363964498043,
+              "compression_ratio": 1.5384615384615385
+            },
+            {
+              "start": 9.68,
+              "end": 13.16,
+              "text": " Our piece at this location now in a gray Honda Odyssey",
+              "avg_logprob": -0.2660702045147236,
+              "no_speech_prob": 0.01829363964498043,
+              "compression_ratio": 1.5384615384615385
+            },
+            {
+              "start": 13.16,
+              "end": 16.64,
+              "text": " have not attempted contacts, but the location for the keys",
+              "avg_logprob": -0.2660702045147236,
+              "no_speech_prob": 0.01829363964498043,
+              "compression_ratio": 1.5384615384615385
+            },
+            {
+              "start": 16.64,
+              "end": 17.96,
+              "text": " are showing at this location.",
+              "avg_logprob": -0.2660702045147236,
+              "no_speech_prob": 0.01829363964498043,
+              "compression_ratio": 1.5384615384615385
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784411507.m4a": {
+      "index": 658,
+      "epoch": 1784411507,
+      "sha256": "b8214535abdcbdd3723ec14589bf1672576906361c04930a0d29d0ebe0516e88",
+      "passes": {
+        "original": {
+          "text": "Unfortunately, rabbit, I won't.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Unfortunately, rabbit, I won't.",
+              "avg_logprob": -0.9436797011982311,
+              "no_speech_prob": 0.0435289591550827,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Unfortunately, we're out of time.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Unfortunately, we're out of time.",
+              "avg_logprob": -0.7812865755774758,
+              "no_speech_prob": 0.10543598979711533,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "Unfortunately, rabbit, I won't.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Unfortunately, rabbit, I won't.",
+              "avg_logprob": -0.9436797011982311,
+              "no_speech_prob": 0.0435289591550827,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784411510.m4a": {
+      "index": 659,
+      "epoch": 1784411510,
+      "sha256": "adbf37d7e741860ea42969d9bfccd4337ae2105e2d5b753be01cdf3d6d691af9",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.5172281116247177,
+              "no_speech_prob": 0.005140927620232105,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.3300139009952545,
+              "no_speech_prob": 0.012694443576037884,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Unfortunately, rabbit, I won't.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5485268115997315,
+              "no_speech_prob": 0.0006233453750610352,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784411697.m4a": {
+      "index": 660,
+      "epoch": 1784411697,
+      "sha256": "39735f2d77e767bd3e598a4636fc677b9d27336e8b382d550347cd487bf30ab1",
+      "passes": {
+        "original": {
+          "text": "8J17, 1041",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 8J17, 1041",
+              "avg_logprob": -0.6899522145589193,
+              "no_speech_prob": 0.051876746118068695,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J17, 1041.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 18J17, 1041.",
+              "avg_logprob": -0.774838900566101,
+              "no_speech_prob": 0.026037026196718216,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "8J17, 1041",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 8J17, 1041",
+              "avg_logprob": -0.6899522145589193,
+              "no_speech_prob": 0.051876746118068695,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    }
+  }
+}
