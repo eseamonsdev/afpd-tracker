@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-16",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789620797.m4a": {
+      "index": 1941,
+      "epoch": 1789620797,
+      "sha256": "313878a3a198ed2c678cb58b62f3ce11ffd4f20a4b3d38d6a253cdf964bba3ec",
+      "passes": {
+        "original": {
+          "text": "150 West, Maine. Stand by on 28th.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 150 West, Maine.",
+              "avg_logprob": -0.7072005607187748,
+              "no_speech_prob": 0.2534128725528717,
+              "compression_ratio": 0.8095238095238095
+            },
+            {
+              "start": 4.0,
+              "end": 6.0,
+              "text": " Stand by on 28th.",
+              "avg_logprob": -0.7072005607187748,
+              "no_speech_prob": 0.2534128725528717,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "filtered": {
+          "text": "150 West, Maine, stand by and train.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 150 West, Maine, stand by and train.",
+              "avg_logprob": -0.677963348535391,
+              "no_speech_prob": 0.13150787353515625,
+              "compression_ratio": 0.9
+            }
+          ]
+        },
+        "context": {
+          "text": "150 West, Maine. Stand by on 28th.",
+          "prompt": "5D10 traffic Bye-bye. Bye-bye. Bye-bye.",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 150 West, Maine. Stand by on 28th.",
+              "avg_logprob": -0.5724443793296814,
+              "no_speech_prob": 0.03623053431510925,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789620814.m4a": {
+      "index": 1942,
+      "epoch": 1789620814,
+      "sha256": "e079628bb0fa9b8b7f4d12cef71efa4d6d6d6263d53b16cb7dd612af11d787b0",
+      "passes": {
+        "original": {
+          "text": "Twenty-eight is Delta six three eight November with me",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.7600000000000002,
+              "text": " Twenty-eight is Delta six three eight November with me",
+              "avg_logprob": -0.5890381804534367,
+              "no_speech_prob": 0.06728941947221756,
+              "compression_ratio": 0.9310344827586207
+            }
+          ]
+        },
+        "filtered": {
+          "text": "28 is Delta 638 November with me.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.8,
+              "text": " 28 is Delta 638 November with me.",
+              "avg_logprob": -0.4973366508881251,
+              "no_speech_prob": 0.06434869766235352,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "28th is Delta 638, November, West, Maine.",
+          "prompt": "5D10 traffic Bye-bye. Bye-bye. Bye-bye. 150 West, Maine. Stand by on 28th.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 28th is Delta 638, November, West, Maine.",
+              "avg_logprob": -0.4740280285477638,
+              "no_speech_prob": 0.005553130060434341,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789620819.m4a": {
+      "index": 1943,
+      "epoch": 1789620819,
+      "sha256": "6fd76cc0730d4e9b226f4f9b057bb6597ad58db027b297c1efcbde92a36c58e8",
+      "passes": {
+        "original": {
+          "text": "Copy it. 150 West Main.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy it. 150 West Main.",
+              "avg_logprob": -0.5944831430912018,
+              "no_speech_prob": 0.06599827855825424,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy at 150 West Main.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Happy at 150 West Main.",
+              "avg_logprob": -0.5814501444498698,
+              "no_speech_prob": 0.057515840977430344,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy it. 150 West, Maine.",
+          "prompt": "Bye-bye. Bye-bye. Bye-bye. 150 West, Maine. Stand by on 28th. Twenty-eight is Delta six three eight November with me",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy it. 150 West, Maine.",
+              "avg_logprob": -0.38545976985584607,
+              "no_speech_prob": 0.01038285344839096,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789620828.m4a": {
+      "index": 1944,
+      "epoch": 1789620828,
+      "sha256": "b401c4a56841f3dfcc5b49354ea6e1174dd19407712ba76f909292b8c9bc514c",
+      "passes": {
+        "original": {
+          "text": "7J25, you can clear it out for now.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " 7J25, you can clear it out for now.",
+              "avg_logprob": -0.3572888016700745,
+              "no_speech_prob": 0.0285686906427145,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J25, you can clear it out for now.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.56,
+              "text": " 7J25, you can clear it out for now.",
+              "avg_logprob": -0.3446739435195923,
+              "no_speech_prob": 0.024434726685285568,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "context": {
+          "text": "7J25 you can clear it out for now.",
+          "prompt": "150 West, Maine. Stand by on 28th. Twenty-eight is Delta six three eight November with me Copy it. 150 West Main.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " 7J25 you can clear it out for now.",
+              "avg_logprob": -0.3958661790405001,
+              "no_speech_prob": 0.0038453007582575083,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789620832.m4a": {
+      "index": 1945,
+      "epoch": 1789620832,
+      "sha256": "87bc9d58abf9bbd62a0b1b7d70c79720df5baac53e489c40a386139178f83563",
+      "passes": {
+        "original": {
+          "text": "number",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " number",
+              "avg_logprob": -0.5888265520334244,
+              "no_speech_prob": 0.042731981724500656,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Don't worry.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't worry.",
+              "avg_logprob": -0.5792535884039742,
+              "no_speech_prob": 0.0496387705206871,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "Number.",
+          "prompt": "Twenty-eight is Delta six three eight November with me Copy it. 150 West Main. 7J25, you can clear it out for now.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Number.",
+              "avg_logprob": -0.8298388481140136,
+              "no_speech_prob": 0.012537865899503231,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789620842.m4a": {
+      "index": 1946,
+      "epoch": 1789620842,
+      "sha256": "765a735105d6a3dffd39d7c08201c4d12daa33f3b232bcb45063448ad813f841",
+      "passes": {
+        "original": {
+          "text": "But if it won't have a welfare check",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.24,
+              "text": " But if it won't have a welfare check",
+              "avg_logprob": -0.5591552058855692,
+              "no_speech_prob": 0.010441169142723083,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "But if anyone copy welfare",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But if anyone copy welfare",
+              "avg_logprob": -0.4761902317404747,
+              "no_speech_prob": 0.015347919426858425,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "5J51, copy. welfare check.",
+          "prompt": "Copy it. 150 West Main. 7J25, you can clear it out for now. number",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2600000000000002,
+              "text": " 5J51, copy. welfare check.",
+              "avg_logprob": -0.8235359092553457,
+              "no_speech_prob": 0.05038408190011978,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789620845.m4a": {
+      "index": 1947,
+      "epoch": 1789620845,
+      "sha256": "d7b26061ddde832d16e63f2753e5f6536e6f8175fd71267520cdd7cf86e090dd",
+      "passes": {
+        "original": {
+          "text": "75J51, 374 North Center Street, reported a middle-aged man flying in the road. Said he was OK, lasting walking around in the road on Center Street, 374 North.",
+          "prompt": null,
+          "duration_seconds": 12.416,
+          "token_limit": 124,
+          "token_count": 42,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 75J51, 374 North Center Street, reported a middle-aged man flying in the road.",
+              "avg_logprob": -0.40337324281071507,
+              "no_speech_prob": 0.013998236507177353,
+              "compression_ratio": 1.3057851239669422
+            },
+            {
+              "start": 6.0,
+              "end": 12.0,
+              "text": " Said he was OK, lasting walking around in the road on Center Street, 374 North.",
+              "avg_logprob": -0.40337324281071507,
+              "no_speech_prob": 0.013998236507177353,
+              "compression_ratio": 1.3057851239669422
+            }
+          ]
+        },
+        "filtered": {
+          "text": "75J31, 374 North Center Street, reported by a middle-aged man flying in the road. Said he was OK, he was walking around in the road on Center Street, 374 North Center Street.",
+          "prompt": null,
+          "duration_seconds": 12.416,
+          "token_limit": 124,
+          "token_count": 46,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.62,
+              "text": " 75J31, 374 North Center Street, reported by a middle-aged man flying in the road.",
+              "avg_logprob": -0.496087779390051,
+              "no_speech_prob": 0.039716869592666626,
+              "compression_ratio": 1.4262295081967213
+            },
+            {
+              "start": 6.62,
+              "end": 11.620000000000001,
+              "text": " Said he was OK, he was walking around in the road on Center Street, 374 North Center Street.",
+              "avg_logprob": -0.496087779390051,
+              "no_speech_prob": 0.039716869592666626,
+              "compression_ratio": 1.4262295081967213
+            }
+          ]
+        },
+        "context": {
+          "text": "7J55J51, 374 North Center Street, report of a middle-aged man flying in the road said he was okay last seen walking around in the road on Center Street, 374 North",
+          "prompt": "7J25, you can clear it out for now. number But if it won't have a welfare check",
+          "duration_seconds": 12.416,
+          "token_limit": 124,
+          "token_count": 43,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 7J55J51, 374 North Center Street, report of a middle-aged man flying in the road",
+              "avg_logprob": -0.3744929378682917,
+              "no_speech_prob": 0.029853973537683487,
+              "compression_ratio": 1.3278688524590163
+            },
+            {
+              "start": 6.0,
+              "end": 12.0,
+              "text": " said he was okay last seen walking around in the road on Center Street, 374 North",
+              "avg_logprob": -0.3744929378682917,
+              "no_speech_prob": 0.029853973537683487,
+              "compression_ratio": 1.3278688524590163
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789620860.m4a": {
+      "index": 1948,
+      "epoch": 1789620860,
+      "sha256": "b2846a4452e0a1d2cc9a5b7bcecb2b668a596b6fadb39f69d429c007cf56319c",
+      "passes": {
+        "original": {
+          "text": "OK.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " OK.",
+              "avg_logprob": -0.7089554309844971,
+              "no_speech_prob": 0.46870431303977966,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "OK.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " OK.",
+              "avg_logprob": -0.5758111953735352,
+              "no_speech_prob": 0.29732781648635864,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "OK.",
+          "prompt": "number But if it won't have a welfare check 75J51, 374 North Center Street, reported a middle-aged man flying in the road. Said he was OK, lasting walking around in the road on Center Street, 374 North.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " OK.",
+              "avg_logprob": -0.3216250419616699,
+              "no_speech_prob": 0.5972716212272644,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789621187.m4a": {
+      "index": 1949,
+      "epoch": 1789621187,
+      "sha256": "e43a5b925bca4f6cf1552d868b3a75d7367afa2109973c38997cd44abfc6b1c4",
+      "passes": {
+        "original": {
+          "text": "5J10, cook for check.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J10, cook for check.",
+              "avg_logprob": -0.6784065203233198,
+              "no_speech_prob": 0.016210481524467468,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I have J-10 cookware check.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have J-10 cookware check.",
+              "avg_logprob": -0.7053892761468887,
+              "no_speech_prob": 0.010375765152275562,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "5J10, cook for check.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J10, cook for check.",
+              "avg_logprob": -0.6784065203233198,
+              "no_speech_prob": 0.016210481524467468,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789621190.m4a": {
+      "index": 1950,
+      "epoch": 1789621190,
+      "sha256": "ead8871af4b988106ae1d4aedc8552c5f0542e765bc1e0feea786866ef3fa417",
+      "passes": {
+        "original": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.6040761811392648,
+              "no_speech_prob": 0.14558592438697815,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.5278832060950143,
+              "no_speech_prob": 0.06697261333465576,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Go for it.",
+          "prompt": "5J10, cook for check.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.5428933075496128,
+              "no_speech_prob": 0.09783894568681717,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    }
+  }
+}
