@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-22",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1790125229.m4a": {
+      "index": 1101,
+      "epoch": 1790125229,
+      "sha256": "0fcdb0bbce7b45e78fd42d79952e8aaf3020af0a2aa8bb631d813a1959c49c08",
+      "passes": {
+        "original": {
+          "text": "I'm gonna be on 100 East in Maine actually heading east down standby there's no license plate",
+          "prompt": null,
+          "duration_seconds": 10.24,
+          "token_limit": 106,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.16,
+              "text": " I'm gonna be on 100 East in Maine actually heading east down standby there's no license plate",
+              "avg_logprob": -0.447232413021001,
+              "no_speech_prob": 0.04822320118546486,
+              "compression_ratio": 1.0813953488372092
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm going to be on 100 East in Maine, actually heading East down, stand by, there's no license plate.",
+          "prompt": null,
+          "duration_seconds": 10.24,
+          "token_limit": 106,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " I'm going to be on 100 East in Maine, actually heading East down, stand by, there's no license plate.",
+              "avg_logprob": -0.4715704226068088,
+              "no_speech_prob": 0.025429539382457733,
+              "compression_ratio": 1.0978260869565217
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm gonna be on 100 East in Maine actually heading east down standby there's no license plate",
+          "prompt": "I'll give 51 traffic. Thank you.",
+          "duration_seconds": 10.24,
+          "token_limit": 106,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.88,
+              "text": " I'm gonna be on 100 East in Maine actually heading east down standby there's no",
+              "avg_logprob": -0.3341708493729432,
+              "no_speech_prob": 0.027955273166298866,
+              "compression_ratio": 1.0813953488372092
+            },
+            {
+              "start": 7.88,
+              "end": 11.16,
+              "text": " license plate",
+              "avg_logprob": -0.3341708493729432,
+              "no_speech_prob": 0.027955273166298866,
+              "compression_ratio": 1.0813953488372092
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790125242.m4a": {
+      "index": 1102,
+      "epoch": 1790125242,
+      "sha256": "05e4c10add9c2c07178d932875c46ae59785f3d89f8fcd2d311f85cfdc2df987",
+      "passes": {
+        "original": {
+          "text": "You have a description.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You have a description.",
+              "avg_logprob": -0.5797597542405128,
+              "no_speech_prob": 0.038379739969968796,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah, the description.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Yeah, the description.",
+              "avg_logprob": -0.5703028663992882,
+              "no_speech_prob": 0.025786949321627617,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "You have a description",
+          "prompt": "I'll give 51 traffic. Thank you. I'm gonna be on 100 East in Maine actually heading east down standby there's no license plate",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You have a description",
+              "avg_logprob": -0.6560323578970773,
+              "no_speech_prob": 0.029562339186668396,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790125244.m4a": {
+      "index": 1103,
+      "epoch": 1790125244,
+      "sha256": "8e5147175dfb5fc6516c310bc5a74f8a96c7965383f68eb71cd60281aba4d884",
+      "passes": {
+        "original": {
+          "text": "10-4, it'll be an Alexis, AWD, 250, black.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.32,
+              "text": " 10-4, it'll be an Alexis, AWD, 250, black.",
+              "avg_logprob": -0.5300797551870347,
+              "no_speech_prob": 0.03354501724243164,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "filtered": {
+          "text": "10-4, it'll be an Alexis, AWD, 250, black.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 10-4, it'll be an Alexis, AWD, 250, black.",
+              "avg_logprob": -0.47914694547653197,
+              "no_speech_prob": 0.024404237046837807,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4. It'll be an Alexis AWD 250. Relax.",
+          "prompt": "Thank you. I'm gonna be on 100 East in Maine actually heading east down standby there's no license plate You have a description.",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.32,
+              "text": " 10-4. It'll be an Alexis AWD 250. Relax.",
+              "avg_logprob": -0.4154943625132243,
+              "no_speech_prob": 0.014571438543498516,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790125252.m4a": {
+      "index": 1104,
+      "epoch": 1790125252,
+      "sha256": "0feb3eebae41bc739e0019e915b785039f3e62ea237a8bc287ac929e72497d3d",
+      "passes": {
+        "original": {
+          "text": "10-4.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.7658322879246303,
+              "no_speech_prob": 0.05153142660856247,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.8627509730202811,
+              "no_speech_prob": 0.06094975396990776,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4.",
+          "prompt": "I'm gonna be on 100 East in Maine actually heading east down standby there's no license plate You have a description. 10-4, it'll be an Alexis, AWD, 250, black.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.37170532771519255,
+              "no_speech_prob": 0.015985826030373573,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790125262.m4a": {
+      "index": 1105,
+      "epoch": 1790125262,
+      "sha256": "7c2ab590c4f560513beeb47e01d0c71dec1600a8d0c609f4f2b6290e55c853b1",
+      "passes": {
+        "original": {
+          "text": "7 to 25, I didn't show myself clear.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7 to 25, I didn't show myself clear.",
+              "avg_logprob": -0.5353613325527736,
+              "no_speech_prob": 0.017367064952850342,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7-25, you can show myself clear.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7-25, you can show myself clear.",
+              "avg_logprob": -0.615562787422767,
+              "no_speech_prob": 0.02067892625927925,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "7-25, you can show myself clear.",
+          "prompt": "You have a description. 10-4, it'll be an Alexis, AWD, 250, black. 10-4.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " 7-25, you can show myself clear.",
+              "avg_logprob": -0.397074085015517,
+              "no_speech_prob": 0.006073803640902042,
+              "compression_ratio": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790125265.m4a": {
+      "index": 1106,
+      "epoch": 1790125265,
+      "sha256": "9fea08c3d1dfefac0e524987644ce4b43ae55e471a879fdec336ebb294782f1b",
+      "passes": {
+        "original": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.5951949528285435,
+              "no_speech_prob": 0.06700274348258972,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Time for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for it.",
+              "avg_logprob": -0.8844577584947858,
+              "no_speech_prob": 0.04006117954850197,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4.",
+          "prompt": "10-4, it'll be an Alexis, AWD, 250, black. 10-4. 7 to 25, I didn't show myself clear.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.3530129109110151,
+              "no_speech_prob": 0.010334547609090805,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790125500.m4a": {
+      "index": 1107,
+      "epoch": 1790125500,
+      "sha256": "d64467c9067ce9993278cfc831d38132edecfd7bc1d61a6575d621fb4ebae2cd",
+      "passes": {
+        "original": {
+          "text": "5J51 will be actually at the O'Reilly's parking lot right off of Main Street.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.68,
+              "text": " 5J51 will be actually at the O'Reilly's parking lot right off of Main Street.",
+              "avg_logprob": -0.22712094498717267,
+              "no_speech_prob": 0.020684175193309784,
+              "compression_ratio": 0.9506172839506173
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J51 will be actually at the O'Reilly's parking lot right off of Main Street.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.72,
+              "text": " 5J51 will be actually at the O'Reilly's parking lot right off of Main Street.",
+              "avg_logprob": -0.2971702373546103,
+              "no_speech_prob": 0.033056724816560745,
+              "compression_ratio": 0.9506172839506173
+            }
+          ]
+        },
+        "context": {
+          "text": "5J51 will be actually at the O'Reilly's parking lot right off of Main Street.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.68,
+              "text": " 5J51 will be actually at the O'Reilly's parking lot right off of Main Street.",
+              "avg_logprob": -0.22712094498717267,
+              "no_speech_prob": 0.020684175193309784,
+              "compression_ratio": 0.9506172839506173
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790125509.m4a": {
+      "index": 1108,
+      "epoch": 1790125509,
+      "sha256": "42ac7dda09176987026f5e3cd43b7d01a1d36a9b2e5ab3354f507dfff4acb689",
+      "passes": {
+        "original": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.7643975360052926,
+              "no_speech_prob": 0.1607845574617386,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.5966896840504238,
+              "no_speech_prob": 0.06732407212257385,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Yes, go for it.",
+          "prompt": "5J51 will be actually at the O'Reilly's parking lot right off of Main Street.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yes, go for it.",
+              "avg_logprob": -0.7716296513875326,
+              "no_speech_prob": 0.2480657547712326,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790125564.m4a": {
+      "index": 1109,
+      "epoch": 1790125564,
+      "sha256": "622a1ec35ccc6853b399342110bf90aaa33469a8597632bf6c19c70c1e05ae01",
+      "passes": {
+        "original": {
+          "text": "Sarah, 7G, you're in the area of center and state, possible 10-5-5.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Sarah, 7G, you're in the area of center and state, possible 10-5-5.",
+              "avg_logprob": -0.42798202514648437,
+              "no_speech_prob": 0.03821214661002159,
+              "compression_ratio": 0.8933333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G unit in the area of center and state possible 1055.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.88,
+              "text": " 7G unit in the area of center and state possible 1055.",
+              "avg_logprob": -0.4940214157104492,
+              "no_speech_prob": 0.029713574796915054,
+              "compression_ratio": 0.8709677419354839
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry, 7G, you're in the area of center and state possible, 1055.",
+          "prompt": "Go for it.",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Sorry, 7G, you're in the area of center and state possible, 1055.",
+              "avg_logprob": -0.4699016511440277,
+              "no_speech_prob": 0.02980600669980049,
+              "compression_ratio": 0.8904109589041096
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790125571.m4a": {
+      "index": 1110,
+      "epoch": 1790125571,
+      "sha256": "8503e806e9a64b05e265163c2747652efa9c0c3321998b1fa5f8809d81303a70",
+      "passes": {
+        "original": {
+          "text": "1047 to 25 will be in the area.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " 1047 to 25 will be in the area.",
+              "avg_logprob": -0.5271971225738525,
+              "no_speech_prob": 0.05834384635090828,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "1047 to 25 will be in the area.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " 1047 to 25 will be in the area.",
+              "avg_logprob": -0.4802510371574989,
+              "no_speech_prob": 0.058204904198646545,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4-7, day 25 will be in the area.",
+          "prompt": "Sarah, 7G, you're in the area of center and state, possible 10-5-5.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " 10-4-7, day 25 will be in the area.",
+              "avg_logprob": -0.3814269234152401,
+              "no_speech_prob": 0.017946703359484673,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        }
+      }
+    }
+  }
+}
