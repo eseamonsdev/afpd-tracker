@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-12",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789234536.m4a": {
+      "index": 401,
+      "epoch": 1789234536,
+      "sha256": "085541cd87b8f7f648668bfdb21d5d1a1acf28089a92b6b59ba25cfc3a40dad0",
+      "passes": {
+        "original": {
+          "text": "It's going to be 1896 West and State Street, White Mazda 3 vs. the Black Toyota Venza we're still collecting.",
+          "prompt": null,
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " It's going to be 1896 West and State Street, White Mazda 3 vs. the Black Toyota Venza we're still collecting.",
+              "avg_logprob": -0.4584061112897149,
+              "no_speech_prob": 0.029509732499718666,
+              "compression_ratio": 1.028301886792453
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It would be 1896 West and State Street. White Mazda 3 versus the Black Toyota Venza, we're still collecting.",
+          "prompt": null,
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " It would be 1896 West and State Street.",
+              "avg_logprob": -0.5183534457765776,
+              "no_speech_prob": 0.02996790036559105,
+              "compression_ratio": 1.0285714285714285
+            },
+            {
+              "start": 4.0,
+              "end": 9.0,
+              "text": " White Mazda 3 versus the Black Toyota Venza, we're still collecting.",
+              "avg_logprob": -0.5183534457765776,
+              "no_speech_prob": 0.02996790036559105,
+              "compression_ratio": 1.0285714285714285
+            }
+          ]
+        },
+        "context": {
+          "text": "It's going to be at 1896 West and State Street, White Mazda 3 vs. the Black Toyota Venza, we're still collecting.",
+          "prompt": "7J23, copy accident, PD.",
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " It's going to be at 1896 West and State Street, White Mazda 3 vs. the Black Toyota Venza, we're still collecting.",
+              "avg_logprob": -0.43743538279687205,
+              "no_speech_prob": 0.04173373803496361,
+              "compression_ratio": 1.0462962962962963
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789234551.m4a": {
+      "index": 402,
+      "epoch": 1789234551,
+      "sha256": "42aaebf7f554a6a73f68d281d6cf8ad3743853b764dbaf8abaf8a8759f4102da",
+      "passes": {
+        "original": {
+          "text": "7-8-23, RP advised, no injuries, not blocking.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7-8-23, RP advised, no injuries, not blocking.",
+              "avg_logprob": -0.46867146756913924,
+              "no_speech_prob": 0.00506360549479723,
+              "compression_ratio": 0.9019607843137255
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7-8-23, RP device, no injuries, not blocking.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7-8-23, RP device, no injuries, not blocking.",
+              "avg_logprob": -0.5591209133466085,
+              "no_speech_prob": 0.010149152018129826,
+              "compression_ratio": 0.9
+            }
+          ]
+        },
+        "context": {
+          "text": "7J23, RP advised, no injuries, not blocking.",
+          "prompt": "7J23, copy accident, PD. It's going to be 1896 West and State Street, White Mazda 3 vs. the Black Toyota Venza we're still collecting.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J23, RP advised, no injuries, not blocking.",
+              "avg_logprob": -0.34685966558754444,
+              "no_speech_prob": 0.020948728546500206,
+              "compression_ratio": 0.8979591836734694
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789234556.m4a": {
+      "index": 403,
+      "epoch": 1789234556,
+      "sha256": "d05f27e80dfc90dd7c8161a9521fe3bdf1299926ac9fc54068d8d1405b8eeaac",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.7017044574022293,
+              "no_speech_prob": 0.1857248991727829,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Love you.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.84,
+              "text": " Love you.",
+              "avg_logprob": -0.9781614939371744,
+              "no_speech_prob": 0.21304169297218323,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7J23, copy accident, PD. It's going to be 1896 West and State Street, White Mazda 3 vs. the Black Toyota Venza we're still collecting. 7-8-23, RP advised, no injuries, not blocking.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5744171142578125,
+              "no_speech_prob": 0.1860671043395996,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789234615.m4a": {
+      "index": 404,
+      "epoch": 1789234615,
+      "sha256": "9b99b1f941afe69be848b91a6f1a432ffe2226440d21f995bd7678218b836906",
+      "passes": {
+        "original": {
+          "text": "7823 my cat, what was that address again?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " 7823 my cat, what was that address again?",
+              "avg_logprob": -0.6303346412522453,
+              "no_speech_prob": 0.040085311979055405,
+              "compression_ratio": 0.8913043478260869
+            }
+          ]
+        },
+        "filtered": {
+          "text": "78.23, my cat, and I oppose the address again.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " 78.23, my cat, and I oppose the address again.",
+              "avg_logprob": -0.8587216769947725,
+              "no_speech_prob": 0.021907230839133263,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        },
+        "context": {
+          "text": "7823 my cat, what was that address again?",
+          "prompt": "copy",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " 7823 my cat, what was that address again?",
+              "avg_logprob": -0.63431864125388,
+              "no_speech_prob": 0.013011615723371506,
+              "compression_ratio": 0.8913043478260869
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789234619.m4a": {
+      "index": 405,
+      "epoch": 1789234619,
+      "sha256": "ccecb1e6cb600ada51dc0728e9ffc3bb17e9c180fb02e27f60dabf0af0a44cb4",
+      "passes": {
+        "original": {
+          "text": "1896 West and State Street.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 1896 West and State Street.",
+              "avg_logprob": -0.5102428860134549,
+              "no_speech_prob": 0.011383975856006145,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "1896 West and State Street.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 1896 West and State Street.",
+              "avg_logprob": -0.5153951644897461,
+              "no_speech_prob": 0.02270953357219696,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "1896 West and State Street.",
+          "prompt": "7823 my cat, what was that address again?",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " 1896 West and State Street.",
+              "avg_logprob": -0.517518679300944,
+              "no_speech_prob": 0.010855813510715961,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789234624.m4a": {
+      "index": 406,
+      "epoch": 1789234624,
+      "sha256": "7d34a415293cb83bd2bf53e5d1e2b80c33765948e95abdf02ec09328b468d82d",
+      "passes": {
+        "original": {
+          "text": "Javi, thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Javi, thank you.",
+              "avg_logprob": -0.7309732437133789,
+              "no_speech_prob": 0.02616271935403347,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Javi, thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Javi, thank you.",
+              "avg_logprob": -0.6212677955627441,
+              "no_speech_prob": 0.013867025263607502,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, thank you.",
+          "prompt": "7823 my cat, what was that address again? 1896 West and State Street.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy, thank you.",
+              "avg_logprob": -0.5512959957122803,
+              "no_speech_prob": 0.008215632289648056,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789234809.m4a": {
+      "index": 407,
+      "epoch": 1789234809,
+      "sha256": "2cc408710fba9dde4d9c54fc3f4d0f80489b7e677a282c9705bce8a5b1bc5c1b",
+      "passes": {
+        "original": {
+          "text": "7J23 arrive",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J23 arrive",
+              "avg_logprob": -0.7028338398252215,
+              "no_speech_prob": 0.1015966460108757,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J23, right?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J23, right?",
+              "avg_logprob": -0.7177912394205729,
+              "no_speech_prob": 0.06359642744064331,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "7J23 arrive",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J23 arrive",
+              "avg_logprob": -0.7028338398252215,
+              "no_speech_prob": 0.1015966460108757,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789234812.m4a": {
+      "index": 408,
+      "epoch": 1789234812,
+      "sha256": "2c537f7ca754096603ee0ce3c4cd201918a7a6703103ab50c84a411c76924b15",
+      "passes": {
+        "original": {
+          "text": "7, day 23.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7, day 23.",
+              "avg_logprob": -0.9172642976045609,
+              "no_speech_prob": 0.018235832452774048,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7-8-23. 7-8-23.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7-8-23.",
+              "avg_logprob": -0.7598186941707835,
+              "no_speech_prob": 0.03543633595108986,
+              "compression_ratio": 0.8333333333333334
+            },
+            {
+              "start": 1.0,
+              "end": 1.5,
+              "text": " 7-8-23.",
+              "avg_logprob": -0.7598186941707835,
+              "no_speech_prob": 0.03543633595108986,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "7J23",
+          "prompt": "7J23 arrive",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7J23",
+              "avg_logprob": -0.3944113353888194,
+              "no_speech_prob": 0.04352324455976486,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789235037.m4a": {
+      "index": 409,
+      "epoch": 1789235037,
+      "sha256": "1b545623fcc86d71a121179a6e9441facfe6d66670730fac9a274c7da5519c8e",
+      "passes": {
+        "original": {
+          "text": "7J96, would you show me 1041 at 10-6, please? 7J96.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.36,
+              "text": " 7J96, would you show me 1041 at 10-6, please?",
+              "avg_logprob": -0.44951728330208707,
+              "no_speech_prob": 0.05757027119398117,
+              "compression_ratio": 0.9272727272727272
+            },
+            {
+              "start": 4.36,
+              "end": 6.0,
+              "text": " 7J96.",
+              "avg_logprob": -0.44951728330208707,
+              "no_speech_prob": 0.05757027119398117,
+              "compression_ratio": 0.9272727272727272
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J96, would you show me 1041 at 10-6, please? 7J96.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " 7J96, would you show me 1041 at 10-6, please?",
+              "avg_logprob": -0.4500611756856625,
+              "no_speech_prob": 0.062311917543411255,
+              "compression_ratio": 0.9272727272727272
+            },
+            {
+              "start": 4.4,
+              "end": 6.0,
+              "text": " 7J96.",
+              "avg_logprob": -0.4500611756856625,
+              "no_speech_prob": 0.062311917543411255,
+              "compression_ratio": 0.9272727272727272
+            }
+          ]
+        },
+        "context": {
+          "text": "7J96, would you show me 1041 at 10-6, please? 7J96.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.36,
+              "text": " 7J96, would you show me 1041 at 10-6, please?",
+              "avg_logprob": -0.44951728330208707,
+              "no_speech_prob": 0.05757027119398117,
+              "compression_ratio": 0.9272727272727272
+            },
+            {
+              "start": 4.36,
+              "end": 6.0,
+              "text": " 7J96.",
+              "avg_logprob": -0.44951728330208707,
+              "no_speech_prob": 0.05757027119398117,
+              "compression_ratio": 0.9272727272727272
+            }
+          ]
+        }
+      }
+    }
+  }
+}
