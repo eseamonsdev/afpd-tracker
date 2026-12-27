@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-16",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1784236222.m4a": {
+      "index": 741,
+      "epoch": 1784236222,
+      "sha256": "943a83bad7fa52b6dfa445f9485eb427b58a89efe87355322ac275a2c91f247c",
+      "passes": {
+        "original": {
+          "text": "Hey, change your A-thing.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, change your A-thing.",
+              "avg_logprob": -0.6433874910528009,
+              "no_speech_prob": 0.0788295790553093,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey",
+              "avg_logprob": -0.2262299358844757,
+              "no_speech_prob": 0.09668330103158951,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, Team J8, thanks.",
+          "prompt": "Hey, T&J, copy, keep the piece. Hey, Team J16, copy. Keep the piece. I think James, go ahead.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.5,
+              "text": " Hey, Team J8, thanks.",
+              "avg_logprob": -0.4228118062019348,
+              "no_speech_prob": 0.025939106941223145,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784236225.m4a": {
+      "index": 742,
+      "epoch": 1784236225,
+      "sha256": "c379afbf8edca41149bd068ed1a65005c4fb14c94f4a8720028a3af54285be43",
+      "passes": {
+        "original": {
+          "text": "It's 5575 West, 10-600 North. They're requesting 10-25 at the PD at Gracie Brew. RPs are out from 7J. Thank you.",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 42,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " It's 5575 West, 10-600 North.",
+              "avg_logprob": -0.48204432084010196,
+              "no_speech_prob": 0.039668623358011246,
+              "compression_ratio": 1.02020202020202
+            },
+            {
+              "start": 4.0200000000000005,
+              "end": 8.02,
+              "text": " They're requesting 10-25 at the PD at Gracie Brew. RPs are out from 7J.",
+              "avg_logprob": -0.48204432084010196,
+              "no_speech_prob": 0.039668623358011246,
+              "compression_ratio": 1.02020202020202
+            },
+            {
+              "start": 8.02,
+              "end": 9.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.9781044721603394,
+              "no_speech_prob": 0.4514559209346771,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's fifty five seventy five west ten six hundred north They're requesting ten twenty five at the PD a great Subaru RP sent out from 7j",
+          "prompt": null,
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.88,
+              "text": " It's fifty five seventy five west ten six hundred north",
+              "avg_logprob": -0.5303058764513802,
+              "no_speech_prob": 0.05045095831155777,
+              "compression_ratio": 1.2162162162162162
+            },
+            {
+              "start": 3.44,
+              "end": 7.7,
+              "text": " They're requesting ten twenty five at the PD a great Subaru RP sent out from 7j",
+              "avg_logprob": -0.5303058764513802,
+              "no_speech_prob": 0.05045095831155777,
+              "compression_ratio": 1.2162162162162162
+            }
+          ]
+        },
+        "context": {
+          "text": "It's 5575 West, 10-600 North. They're requesting 10-25 at the PD at Gracie Brew. R-P's en route from 7J.",
+          "prompt": "Hey, Team J16, copy. Keep the piece. I think James, go ahead. Hey, change your A-thing.",
+          "duration_seconds": 8.96,
+          "token_limit": 96,
+          "token_count": 37,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " It's 5575 West, 10-600 North. They're requesting 10-25 at the PD at Gracie Brew. R-P's en route from 7J.",
+              "avg_logprob": -0.44439200507967097,
+              "no_speech_prob": 0.018341386690735817,
+              "compression_ratio": 1.0097087378640777
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784236235.m4a": {
+      "index": 743,
+      "epoch": 1784236235,
+      "sha256": "0e7e6b51f0575c7cb7e8f28dcdbb9fe0198ba8bd2ca0f062017c6a5f119a9cf8",
+      "passes": {
+        "original": {
+          "text": "They're going to evict someone at this location, have that paperwork.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " They're going to evict someone at this location,",
+              "avg_logprob": -0.57019641524867,
+              "no_speech_prob": 0.0096374386921525,
+              "compression_ratio": 0.971830985915493
+            },
+            {
+              "start": 4.0,
+              "end": 5.0,
+              "text": " have that paperwork.",
+              "avg_logprob": -0.57019641524867,
+              "no_speech_prob": 0.0096374386921525,
+              "compression_ratio": 0.971830985915493
+            }
+          ]
+        },
+        "filtered": {
+          "text": "They're going to ask or they're going to evict someone at this location if that paperwork.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.44,
+              "text": " They're going to ask or they're going to evict someone at this location if that paperwork.",
+              "avg_logprob": -0.5568090595982291,
+              "no_speech_prob": 0.012764746323227882,
+              "compression_ratio": 1.2
+            }
+          ]
+        },
+        "context": {
+          "text": "They're going to evict someone at this location at the paperwork.",
+          "prompt": "I think James, go ahead. Hey, change your A-thing. It's 5575 West, 10-600 North. They're requesting 10-25 at the PD at Gracie Brew. RPs are out from 7J. Thank you.",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.5600000000000005,
+              "text": " They're going to evict someone at this location at the paperwork.",
+              "avg_logprob": -0.3862201329320669,
+              "no_speech_prob": 0.008541759103536606,
+              "compression_ratio": 0.9558823529411765
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784236242.m4a": {
+      "index": 744,
+      "epoch": 1784236242,
+      "sha256": "c1fc36bba47d839192de07c6db7bf4c663859b7f90e96f7eeefa78e7d0c42204",
+      "passes": {
+        "original": {
+          "text": "You have an E.T. on the rail.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " You have an E.T. on the rail.",
+              "avg_logprob": -0.6870534249714443,
+              "no_speech_prob": 0.11364584416151047,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You're an E.T. on the rail.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " You're an E.T. on the rail.",
+              "avg_logprob": -0.8354908270495278,
+              "no_speech_prob": 0.17612172663211823,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "You have an E.T. on the rail.",
+          "prompt": "Hey, change your A-thing. It's 5575 West, 10-600 North. They're requesting 10-25 at the PD at Gracie Brew. RPs are out from 7J. Thank you. They're going to evict someone at this location, have that paperwork.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " You have an E.T. on the rail.",
+              "avg_logprob": -0.547061060156141,
+              "no_speech_prob": 0.03690001368522644,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784236246.m4a": {
+      "index": 745,
+      "epoch": 1784236246,
+      "sha256": "b4a638768b81b9ff6300938839aacbb44b40a65dc65b5aac12d1c0c28498e9ff",
+      "passes": {
+        "original": {
+          "text": "Bye-bye.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.7626829147338867,
+              "no_speech_prob": 0.0905069038271904,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "That way.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That way.",
+              "avg_logprob": -0.9145795305569967,
+              "no_speech_prob": 0.10652445256710052,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye-bye.",
+          "prompt": "It's 5575 West, 10-600 North. They're requesting 10-25 at the PD at Gracie Brew. RPs are out from 7J. Thank you. They're going to evict someone at this location, have that paperwork. You have an E.T. on the rail.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.73218834400177,
+              "no_speech_prob": 0.12042488902807236,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784236774.m4a": {
+      "index": 746,
+      "epoch": 1784236774,
+      "sha256": "8f30a260430cff8be368c3cb5fd39d83d6cf01d2c3bfb8f6319d10545f22e95e",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.9810183445612589,
+              "no_speech_prob": 0.48854580521583557,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.9744585644115101,
+              "no_speech_prob": 0.4704844653606415,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 1.5,
+              "text": " Thank you.",
+              "avg_logprob": -0.9744585644115101,
+              "no_speech_prob": 0.4704844653606415,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.9810183445612589,
+              "no_speech_prob": 0.48854580521583557,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784236780.m4a": {
+      "index": 747,
+      "epoch": 1784236780,
+      "sha256": "dd1fa5dd879579975f518bbbb98c55447885d879b92441da73529dc8358f30ec",
+      "passes": {
+        "original": {
+          "text": "K.E.J.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " K.E.J.",
+              "avg_logprob": -0.8585096465216743,
+              "no_speech_prob": 0.14135824143886566,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "K.T.J.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " K.T.J.",
+              "avg_logprob": -0.9389980104234483,
+              "no_speech_prob": 0.06589467078447342,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "A.J.",
+          "prompt": "Thank you.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " A.J.",
+              "avg_logprob": -0.9604095390864781,
+              "no_speech_prob": 0.1190900132060051,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784236783.m4a": {
+      "index": 748,
+      "epoch": 1784236783,
+      "sha256": "45789a83b68178ebe818126d491a72ab423f85ab8cb0798b59440ceb37f7e6c8",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5478668709595998,
+              "no_speech_prob": 0.039697542786598206,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5743502080440521,
+              "no_speech_prob": 0.04074114188551903,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "Thank you. K.E.J.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.46946391463279724,
+              "no_speech_prob": 0.07390232384204865,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784236785.m4a": {
+      "index": 749,
+      "epoch": 1784236785,
+      "sha256": "cf81021b94c2058b4ba14c7164b6b6cb320d842af42e73be58266e09cd6069d7",
+      "passes": {
+        "original": {
+          "text": "can you reassign that keep the peace to 13 he's aware on repent six",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.36,
+              "text": " can you reassign that keep the peace to 13 he's aware on repent six",
+              "avg_logprob": -0.6574225664138794,
+              "no_speech_prob": 0.002669266890734434,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Can you reassign that keep the peace to 13 he's aware on 3-10-6?",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Can you reassign that keep the peace to 13 he's aware on 3-10-6?",
+              "avg_logprob": -0.5918356024700663,
+              "no_speech_prob": 0.0021935184486210346,
+              "compression_ratio": 0.9142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Can you reassign that? Keep the piece to 13. He's aware. 3-10-6.",
+          "prompt": "Thank you. K.E.J. Go ahead.",
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Can you reassign that? Keep the piece to 13. He's aware. 3-10-6.",
+              "avg_logprob": -0.4969441795349121,
+              "no_speech_prob": 0.006875238846987486,
+              "compression_ratio": 0.9142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784236791.m4a": {
+      "index": 750,
+      "epoch": 1784236791,
+      "sha256": "048e51486d48ed12adb6000636536d3fb877f837fb620b7584564ca48e545a40",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.38779981434345245,
+              "no_speech_prob": 0.047559209167957306,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.609842374920845,
+              "no_speech_prob": 0.051495783030986786,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "copy",
+          "prompt": "K.E.J. Go ahead. can you reassign that keep the peace to 13 he's aware on repent six",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.3290618062019348,
+              "no_speech_prob": 0.05575624853372574,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    }
+  }
+}
