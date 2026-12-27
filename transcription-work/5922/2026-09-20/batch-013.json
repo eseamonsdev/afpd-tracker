@@ -1,0 +1,535 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-20",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789888932.m4a": {
+      "index": 121,
+      "epoch": 1789888932,
+      "sha256": "8a5a0a4a2f8affedc028db1aa4481b2f19c4bf30c60f3f2867a5398445ebbb48",
+      "passes": {
+        "original": {
+          "text": "Copy. 1-2-4-7-5. 1-22-4-7-5.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Copy. 1-2-4-7-5. 1-22-4-7-5.",
+              "avg_logprob": -0.4071871089935303,
+              "no_speech_prob": 0.009394786320626736,
+              "compression_ratio": 1.0769230769230769
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy, 12475.122.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.84,
+              "text": " Copy, 12475.122.",
+              "avg_logprob": -0.5275642812252045,
+              "no_speech_prob": 0.00840227771550417,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, 1, 2, 4, 7, 5, 0, 122.",
+          "prompt": "7J22, I'll be en route to 1J with 182 mail, starting mileage 12, 4, 7, 5.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.84,
+              "text": " Copy, 1, 2, 4, 7, 5, 0, 122.",
+              "avg_logprob": -0.3372728197198165,
+              "no_speech_prob": 0.019114071503281593,
+              "compression_ratio": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789888944.m4a": {
+      "index": 123,
+      "epoch": 1789888944,
+      "sha256": "ac0e501a2535150fa3ad4807d171a5a8eb845236a7f74961741ac5ce6a1a2abb",
+      "passes": {
+        "original": {
+          "text": "The polling to Donal Keynes, 0673, Bravo, Echo.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " The polling to Donal Keynes, 0673, Bravo, Echo.",
+              "avg_logprob": -0.8603093203376321,
+              "no_speech_prob": 0.02243245579302311,
+              "compression_ratio": 0.8545454545454545
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The pulling into Dunwall-Keynes 0673 Bravo Echo.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " The pulling into Dunwall-Keynes 0673 Bravo Echo.",
+              "avg_logprob": -0.8357111178338528,
+              "no_speech_prob": 0.03476182743906975,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "context": {
+          "text": "The polling to Donal Keynes, 0673, Bravo, Echo.",
+          "prompt": "7J22, I'll be en route to 1J with 182 mail, starting mileage 12, 4, 7, 5. Copy. 1-2-4-7-5. 1-22-4-7-5.",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.68,
+              "text": " The polling to Donal Keynes, 0673, Bravo, Echo.",
+              "avg_logprob": -0.8091620837940889,
+              "no_speech_prob": 0.017391230911016464,
+              "compression_ratio": 0.8545454545454545
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789888953.m4a": {
+      "index": 124,
+      "epoch": 1789888953,
+      "sha256": "f1d08ace67c6c6c2e01ae40666ac982221cd4e53123561cd3a2e1736dc4f1017",
+      "passes": {
+        "original": {
+          "text": "Confirm the location.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Confirm the location.",
+              "avg_logprob": -0.5351343899965286,
+              "no_speech_prob": 0.026509249582886696,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Confirm the location.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Confirm the location.",
+              "avg_logprob": -0.4784933552145958,
+              "no_speech_prob": 0.027795802801847458,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "Confirm the location.",
+          "prompt": "Copy. 1-2-4-7-5. 1-22-4-7-5. The polling to Donal Keynes, 0673, Bravo, Echo.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.48,
+              "text": " Confirm the location.",
+              "avg_logprob": -0.41244982928037643,
+              "no_speech_prob": 0.0678727850317955,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789888956.m4a": {
+      "index": 125,
+      "epoch": 1789888956,
+      "sha256": "329be1486c562d98f97f1aea33c5c2d71181eb1a854021818fe711635ad11770",
+      "passes": {
+        "original": {
+          "text": "Don't walk in.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't walk in.",
+              "avg_logprob": -0.43856190890073776,
+              "no_speech_prob": 0.054324012249708176,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Don't walk in.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't walk in.",
+              "avg_logprob": -0.4938517361879349,
+              "no_speech_prob": 0.02737707644701004,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "Don't walk in.",
+          "prompt": "The polling to Donal Keynes, 0673, Bravo, Echo. Confirm the location.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Don't walk in.",
+              "avg_logprob": -0.41152769327163696,
+              "no_speech_prob": 0.03005223721265793,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789888959.m4a": {
+      "index": 126,
+      "epoch": 1789888959,
+      "sha256": "18af44c1424cc50420ef5d188714e4c21bfe567e7d2cf8a2490663681e3fc914",
+      "passes": {
+        "original": {
+          "text": "have",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " have",
+              "avg_logprob": -0.9061466753482819,
+              "no_speech_prob": 0.5280303955078125,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Have a great week.",
+          "prompt": null,
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Have a great week.",
+              "avg_logprob": -0.9619461447000504,
+              "no_speech_prob": 0.4812413156032562,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "Cut.",
+          "prompt": "The polling to Donal Keynes, 0673, Bravo, Echo. Confirm the location. Don't walk in.",
+          "duration_seconds": 0.64,
+          "token_limit": 30,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Cut.",
+              "avg_logprob": -0.8907928466796875,
+              "no_speech_prob": 0.511262059211731,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789888993.m4a": {
+      "index": 127,
+      "epoch": 1789888993,
+      "sha256": "cf8253f84d86f4bc4322b13f445c325f45290048ef14a03d2a0204c4b88a5d02",
+      "passes": {
+        "original": {
+          "text": "7J22, did you copy my traffic about transport? Affirmative. Interact to the jail.",
+          "prompt": null,
+          "duration_seconds": 7.68,
+          "token_limit": 86,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J22, did you copy my traffic about transport?",
+              "avg_logprob": -0.408201758508329,
+              "no_speech_prob": 0.046519145369529724,
+              "compression_ratio": 0.9642857142857143
+            },
+            {
+              "start": 4.0,
+              "end": 7.0,
+              "text": " Affirmative. Interact to the jail.",
+              "avg_logprob": -0.408201758508329,
+              "no_speech_prob": 0.046519145369529724,
+              "compression_ratio": 0.9642857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J22, did you copy my traffic about transport? Affirmative. Interact to the jail.",
+          "prompt": null,
+          "duration_seconds": 7.68,
+          "token_limit": 86,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J22, did you copy my traffic about transport?",
+              "avg_logprob": -0.4578378509592127,
+              "no_speech_prob": 0.0357123464345932,
+              "compression_ratio": 0.9642857142857143
+            },
+            {
+              "start": 4.0,
+              "end": 7.0,
+              "text": " Affirmative. Interact to the jail.",
+              "avg_logprob": -0.4578378509592127,
+              "no_speech_prob": 0.0357123464345932,
+              "compression_ratio": 0.9642857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "7J22, did you copy my traffic about transport?",
+          "prompt": "Confirm the location. Don't walk in. have",
+          "duration_seconds": 7.68,
+          "token_limit": 86,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.42,
+              "text": " 7J22, did you copy my traffic about transport?",
+              "avg_logprob": -0.48719202620642527,
+              "no_speech_prob": 0.03367272764444351,
+              "compression_ratio": 0.9019607843137255
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789889032.m4a": {
+      "index": 129,
+      "epoch": 1789889032,
+      "sha256": "84eea6f190203a99fdf3a83667cfd5c651f510f2cb6f3c96b73c73d046b13f98",
+      "passes": {
+        "original": {
+          "text": "Find J53, copy traffic events.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Find J53, copy traffic events.",
+              "avg_logprob": -0.5227416211908514,
+              "no_speech_prob": 0.037136465311050415,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Twenty-fifty-three. Healthy traffic events.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Twenty-fifty-three. Healthy traffic events.",
+              "avg_logprob": -0.6691987046173641,
+              "no_speech_prob": 0.07155876606702805,
+              "compression_ratio": 0.8958333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "5J53, copy traffic events.",
+          "prompt": "7J22, did you copy my traffic about transport? Affirmative. Interact to the jail.",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.5,
+              "text": " 5J53, copy traffic events.",
+              "avg_logprob": -0.5695521831512451,
+              "no_speech_prob": 0.025506766512989998,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789889039.m4a": {
+      "index": 130,
+      "epoch": 1789889039,
+      "sha256": "c900d5e616cfb3ead0b59637861d6eedf870ebe7b6ba52447105b13cd4a569d4",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.6655216217041016,
+              "no_speech_prob": 0.04108485206961632,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.6979935864607493,
+              "no_speech_prob": 0.088434599339962,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "7J22, did you copy my traffic about transport? Affirmative. Interact to the jail. Find J53, copy traffic events.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.47189945975939435,
+              "no_speech_prob": 0.05684465914964676,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    }
+  }
+}
