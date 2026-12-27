@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-10",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789064943.m4a": {
+      "index": 821,
+      "epoch": 1789064943,
+      "sha256": "1e3dfba9e19260351511c000ab1346fbd708ddc92bd9e6d2f54f05a2c2dab377",
+      "passes": {
+        "original": {
+          "text": "One of the mills is wearing a black shirt, black pants with a ball cap, brown hair.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " One of the mills is wearing a black shirt, black pants with a ball cap, brown hair.",
+              "avg_logprob": -0.2942853725474814,
+              "no_speech_prob": 0.03444523736834526,
+              "compression_ratio": 1.0921052631578947
+            }
+          ]
+        },
+        "filtered": {
+          "text": "One of the males is wearing a black shirt, black pants with a ball cap, brown hair.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " One of the males is wearing a black shirt, black pants with a ball cap, brown hair.",
+              "avg_logprob": -0.24367982667425406,
+              "no_speech_prob": 0.022039955481886864,
+              "compression_ratio": 1.0921052631578947
+            }
+          ]
+        },
+        "context": {
+          "text": "One of the males is wearing a black shirt, black pants with a ball cap, brown hair.",
+          "prompt": "Good. 931 West 8th Street 931 West 8th It's going to be for a male walking around looking in cars. Two males.",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " One of the males is wearing a black shirt, black pants with a ball cap, brown hair.",
+              "avg_logprob": -0.21966486650964487,
+              "no_speech_prob": 0.0373850092291832,
+              "compression_ratio": 1.0921052631578947
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789064950.m4a": {
+      "index": 822,
+      "epoch": 1789064950,
+      "sha256": "d0030e679cb563ed93d4179efabd17779347f99f1a8a4b52dc8c1d1528fc213c",
+      "passes": {
+        "original": {
+          "text": "Second mail is a beach blonde hair gray and white t-shirt still gathering",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.5600000000000005,
+              "text": " Second mail is a beach blonde hair gray and white t-shirt still gathering",
+              "avg_logprob": -0.3278466893566979,
+              "no_speech_prob": 0.011121571063995361,
+              "compression_ratio": 1.042857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "second male is a beach blonde hair gray and white t-shirt still gathering",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.6000000000000005,
+              "text": " second male is a beach blonde hair gray and white t-shirt still gathering",
+              "avg_logprob": -0.41024836401144665,
+              "no_speech_prob": 0.0048488532193005085,
+              "compression_ratio": 1.0735294117647058
+            }
+          ]
+        },
+        "context": {
+          "text": "Second male is a beach blonde hair gray and white t-shirt, still gathering.",
+          "prompt": "931 West 8th Street 931 West 8th It's going to be for a male walking around looking in cars. Two males. One of the mills is wearing a black shirt, black pants with a ball cap, brown hair.",
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.68,
+              "text": " Second male is a beach blonde hair gray and white t-shirt, still gathering.",
+              "avg_logprob": -0.3634422913193703,
+              "no_speech_prob": 0.00142097647767514,
+              "compression_ratio": 1.0273972602739727
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789064957.m4a": {
+      "index": 823,
+      "epoch": 1789064957,
+      "sha256": "d1a83bde28acd388914494c7fdfa232d3c9fe9550686ed28b2ab64ad30d71010",
+      "passes": {
+        "original": {
+          "text": "Never.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Never.",
+              "avg_logprob": -0.8836913108825684,
+              "no_speech_prob": 0.017657168209552765,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Double.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Double.",
+              "avg_logprob": -1.0634710311889648,
+              "no_speech_prob": 0.01811705343425274,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Never.",
+          "prompt": "It's going to be for a male walking around looking in cars. Two males. One of the mills is wearing a black shirt, black pants with a ball cap, brown hair. Second mail is a beach blonde hair gray and white t-shirt still gathering",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Never.",
+              "avg_logprob": -0.8197006225585938,
+              "no_speech_prob": 0.015271794982254505,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789064962.m4a": {
+      "index": 824,
+      "epoch": 1789064962,
+      "sha256": "bfa5b152238477a7cca413a981a63394ed50cc8b0603c521f2bfdeca274f802d",
+      "passes": {
+        "original": {
+          "text": "Twenty-one back.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Twenty-one back.",
+              "avg_logprob": -0.5652698948979378,
+              "no_speech_prob": 0.02098875120282173,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Twenty-one back.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Twenty-one back.",
+              "avg_logprob": -0.6509909406304359,
+              "no_speech_prob": 0.008582871407270432,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "Twenty-one back.",
+          "prompt": "One of the mills is wearing a black shirt, black pants with a ball cap, brown hair. Second mail is a beach blonde hair gray and white t-shirt still gathering Never.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Twenty-one back.",
+              "avg_logprob": -0.5674286559224129,
+              "no_speech_prob": 0.006196558475494385,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789064965.m4a": {
+      "index": 825,
+      "epoch": 1789064965,
+      "sha256": "4d4b9094168aa0b2a91b44f22d752a1aaa73fc523635a48386e0fbbc3457c7aa",
+      "passes": {
+        "original": {
+          "text": "Happy Thanksgiving.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy Thanksgiving.",
+              "avg_logprob": -0.5718188484509786,
+              "no_speech_prob": 0.038128647953271866,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy Thanksgiving.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Happy Thanksgiving.",
+              "avg_logprob": -0.6349523365497589,
+              "no_speech_prob": 0.017224866896867752,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy Thanksgiving.",
+          "prompt": "Second mail is a beach blonde hair gray and white t-shirt still gathering Never. Twenty-one back.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy Thanksgiving.",
+              "avg_logprob": -0.4185786346594493,
+              "no_speech_prob": 0.005850103683769703,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789064970.m4a": {
+      "index": 826,
+      "epoch": 1789064970,
+      "sha256": "9792a0527bf52d62c5e1ecb8c0efd437d8740a003270abbdb1819cc3ad677a85",
+      "passes": {
+        "original": {
+          "text": "5G1 is everyone",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G1 is everyone",
+              "avg_logprob": -0.5516214892268181,
+              "no_speech_prob": 0.031069759279489517,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I have J1's everyone",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have J1's everyone",
+              "avg_logprob": -0.8248710102505155,
+              "no_speech_prob": 0.016138402745127678,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "5G1's everyone.",
+          "prompt": "Never. Twenty-one back. Happy Thanksgiving.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G1's everyone.",
+              "avg_logprob": -0.5176743401421441,
+              "no_speech_prob": 0.005658538546413183,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789064973.m4a": {
+      "index": 827,
+      "epoch": 1789064973,
+      "sha256": "a7cbb071ceaa427c71d347ceee0e918796ff7474ff658b2fbfbe94bd948ac4ef",
+      "passes": {
+        "original": {
+          "text": "Scrub us.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Scrub us.",
+              "avg_logprob": -1.0432939870016915,
+              "no_speech_prob": 0.02006831206381321,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.8659310142199198,
+              "no_speech_prob": 0.024445198476314545,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Scrub us.",
+          "prompt": "Twenty-one back. Happy Thanksgiving. 5G1 is everyone",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Scrub us.",
+              "avg_logprob": -1.0824203150612968,
+              "no_speech_prob": 0.010398480109870434,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789064975.m4a": {
+      "index": 828,
+      "epoch": 1789064975,
+      "sha256": "5e8f81d3549888e345b281d424145d41d4ab3a275c0b25e9d2c82d62e62e3aee",
+      "passes": {
+        "original": {
+          "text": "I can take that hazard 5J40s more.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " I can take that hazard 5J40s more.",
+              "avg_logprob": -0.5991327847753253,
+              "no_speech_prob": 0.030627932399511337,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Let me take that hazard of J40's work.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " Let me take that hazard of J40's work.",
+              "avg_logprob": -0.61402770451137,
+              "no_speech_prob": 0.016086691990494728,
+              "compression_ratio": 0.8636363636363636
+            }
+          ]
+        },
+        "context": {
+          "text": "I can take that hazard. 5G4 doesn't work.",
+          "prompt": "Happy Thanksgiving. 5G1 is everyone Scrub us.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I can take that hazard. 5G4 doesn't work.",
+              "avg_logprob": -0.43870710767805576,
+              "no_speech_prob": 0.015152037143707275,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789064979.m4a": {
+      "index": 829,
+      "epoch": 1789064979,
+      "sha256": "11c792883e7f2e24b28c1a3b8c4dd4b7295fcc68672977a9095b9d3b7a9e599e",
+      "passes": {
+        "original": {
+          "text": "10-4.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.8765749250139508,
+              "no_speech_prob": 0.10144533216953278,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "10-4.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.8316270794187274,
+              "no_speech_prob": 0.06076683849096298,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4.",
+          "prompt": "5G1 is everyone Scrub us. I can take that hazard 5J40s more.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.619749733379909,
+              "no_speech_prob": 0.04533681273460388,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789065006.m4a": {
+      "index": 830,
+      "epoch": 1789065006,
+      "sha256": "043612a488226582ff5a13682458f311dbdcff21e90fcb59af1339dca64d4fd8",
+      "passes": {
+        "original": {
+          "text": "Seven day, twelve central.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Seven day, twelve central.",
+              "avg_logprob": -0.6559647454155816,
+              "no_speech_prob": 0.1162337213754654,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7 day, 12 central.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7 day, 12 central.",
+              "avg_logprob": -0.7654960420396593,
+              "no_speech_prob": 0.0451212003827095,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "7J12C.",
+          "prompt": "Scrub us. I can take that hazard 5J40s more. 10-4.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J12C.",
+              "avg_logprob": -0.45410971343517303,
+              "no_speech_prob": 0.03365520015358925,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    }
+  }
+}
