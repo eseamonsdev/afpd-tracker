@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-21",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1787323569.m4a": {
+      "index": 441,
+      "epoch": 1787323569,
+      "sha256": "5fcf03a17cadf9cb9a8420d6bfda992a0f971e623e06199a033c665dfd212955",
+      "passes": {
+        "original": {
+          "text": "5 day 34, go ahead.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5 day 34, go ahead.",
+              "avg_logprob": -0.517689299583435,
+              "no_speech_prob": 0.016824601218104362,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5 day 34. Go ahead.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5 day 34. Go ahead.",
+              "avg_logprob": -0.5256360411643982,
+              "no_speech_prob": 0.01937880925834179,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "5J34, go ahead.",
+          "prompt": "7j28 and clear I grab your clear all. 5J34, traffic.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J34, go ahead.",
+              "avg_logprob": -0.376610791683197,
+              "no_speech_prob": 0.017331333830952644,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323572.m4a": {
+      "index": 442,
+      "epoch": 1787323572,
+      "sha256": "e0e35fcdabdd85f18a9883ad83a70ae3f05e8542d54a12ba668916bb909e2637",
+      "passes": {
+        "original": {
+          "text": "Bingham Drive, Cedar Hills Drive, local 9th Echo Golf, Kilo 8.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5200000000000005,
+              "text": " Bingham Drive, Cedar Hills Drive, local 9th Echo Golf, Kilo 8.",
+              "avg_logprob": -0.6318336441403344,
+              "no_speech_prob": 0.008424917235970497,
+              "compression_ratio": 0.96875
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bingham Drive, New Hills Drive, Local 9th Echo Golf, Kila 8.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.96,
+              "text": " Bingham Drive,",
+              "avg_logprob": -0.7861987507861593,
+              "no_speech_prob": 0.00786381121724844,
+              "compression_ratio": 0.967741935483871
+            },
+            {
+              "start": 2.96,
+              "end": 6.36,
+              "text": " New Hills Drive, Local 9th Echo Golf, Kila 8.",
+              "avg_logprob": -0.7861987507861593,
+              "no_speech_prob": 0.00786381121724844,
+              "compression_ratio": 0.967741935483871
+            }
+          ]
+        },
+        "context": {
+          "text": "Bingham Drive, Cedar Hills Drive, local 9th Echo Golf, Kilo 8.",
+          "prompt": "I grab your clear all. 5J34, traffic. 5 day 34, go ahead.",
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5200000000000005,
+              "text": " Bingham Drive, Cedar Hills Drive, local 9th Echo Golf, Kilo 8.",
+              "avg_logprob": -0.636695112500872,
+              "no_speech_prob": 0.0150245176628232,
+              "compression_ratio": 0.96875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323580.m4a": {
+      "index": 443,
+      "epoch": 1787323580,
+      "sha256": "b34df58d88e94610c7487ecbb896a69d0dfe1d13651d9e0f6f46673909c41119",
+      "passes": {
+        "original": {
+          "text": "Copy. It was feeder and wet for the cross street.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy. It was feeder and wet for the cross street.",
+              "avg_logprob": -0.5674814991652966,
+              "no_speech_prob": 0.027446601539850235,
+              "compression_ratio": 0.8596491228070176
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm going to copy the feeder and what for the cross street.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I'm going to copy the feeder and what for the cross street.",
+              "avg_logprob": -0.6794095668527815,
+              "no_speech_prob": 0.011751455254852772,
+              "compression_ratio": 0.921875
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, it's Cedar and Wet for the cross street.",
+          "prompt": "5J34, traffic. 5 day 34, go ahead. Bingham Drive, Cedar Hills Drive, local 9th Echo Golf, Kilo 8.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " Copy, it's Cedar and Wet for the cross street.",
+              "avg_logprob": -0.49790909290313723,
+              "no_speech_prob": 0.03851813077926636,
+              "compression_ratio": 0.8518518518518519
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323585.m4a": {
+      "index": 444,
+      "epoch": 1787323585,
+      "sha256": "90c4835e9135df03eeba3baa12f3babf7e2c0dea28895064d1cb35073feaed73",
+      "passes": {
+        "original": {
+          "text": "Every thing you drive",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Every thing you drive",
+              "avg_logprob": -0.8036372320992606,
+              "no_speech_prob": 0.01650187186896801,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be paying you in drive",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll be paying you in drive",
+              "avg_logprob": -0.5183902680873871,
+              "no_speech_prob": 0.014902635477483273,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "Bingham Drive.",
+          "prompt": "5 day 34, go ahead. Bingham Drive, Cedar Hills Drive, local 9th Echo Golf, Kilo 8. Copy. It was feeder and wet for the cross street.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bingham Drive.",
+              "avg_logprob": -0.5797969273158482,
+              "no_speech_prob": 0.052311740815639496,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323588.m4a": {
+      "index": 445,
+      "epoch": 1787323588,
+      "sha256": "584c8cdcb4a80a714aff18fa2ac45dc1c1cc2455ab30bdebcd4b239af4917f34",
+      "passes": {
+        "original": {
+          "text": "Coffee, onion.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Coffee, onion.",
+              "avg_logprob": -0.8154373168945312,
+              "no_speech_prob": 0.023389946669340134,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. And then...",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.9003472924232483,
+              "no_speech_prob": 0.03144560754299164,
+              "compression_ratio": 0.68
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " And then...",
+              "avg_logprob": -0.9003472924232483,
+              "no_speech_prob": 0.03144560754299164,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "copies. Inions.",
+          "prompt": "Bingham Drive, Cedar Hills Drive, local 9th Echo Golf, Kilo 8. Copy. It was feeder and wet for the cross street. Every thing you drive",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copies. Inions.",
+              "avg_logprob": -0.9985836446285248,
+              "no_speech_prob": 0.058580923825502396,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323600.m4a": {
+      "index": 446,
+      "epoch": 1787323600,
+      "sha256": "fc4cf830880c324507a44ae571f71d04f0b596be7f887aea0ccf49a324bbc6f4",
+      "passes": {
+        "original": {
+          "text": "18J-20 encloses clear all units.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " 18J-20 encloses clear all units.",
+              "avg_logprob": -0.6128587906177227,
+              "no_speech_prob": 0.03742527961730957,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J20 closes clear all units.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " 18J20 closes clear all units.",
+              "avg_logprob": -0.5878240411931818,
+              "no_speech_prob": 0.08895193785429001,
+              "compression_ratio": 0.8285714285714286
+            }
+          ]
+        },
+        "context": {
+          "text": "18J20, closes, clear all units.",
+          "prompt": "Copy. It was feeder and wet for the cross street. Every thing you drive Coffee, onion.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " 18J20, closes, clear all units.",
+              "avg_logprob": -0.582120785346398,
+              "no_speech_prob": 0.05848378688097,
+              "compression_ratio": 0.8611111111111112
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323604.m4a": {
+      "index": 447,
+      "epoch": 1787323604,
+      "sha256": "4970f180df9ad9b9a2f46fa1903b80e8a8bccbcb72c1f32aa7059940744d30c2",
+      "passes": {
+        "original": {
+          "text": "Copy, clear all.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, clear all.",
+              "avg_logprob": -0.6406900435686111,
+              "no_speech_prob": 0.01349012739956379,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy Claro!",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Happy Claro!",
+              "avg_logprob": -0.8272133384432111,
+              "no_speech_prob": 0.007770903874188662,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy clear all.",
+          "prompt": "Every thing you drive Coffee, onion. 18J-20 encloses clear all units.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy clear all.",
+              "avg_logprob": -0.5432298864637103,
+              "no_speech_prob": 0.001195587683469057,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323639.m4a": {
+      "index": 448,
+      "epoch": 1787323639,
+      "sha256": "2fb93c6905dbda8a5c1ed81a1b4045739ec5ce65a0091e1a0e2e7ca219e5556e",
+      "passes": {
+        "original": {
+          "text": "Okay, 43.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, 43.",
+              "avg_logprob": -0.9174635410308838,
+              "no_speech_prob": 0.013545231893658638,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Five day 43.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Five day 43.",
+              "avg_logprob": -0.9143971375056675,
+              "no_speech_prob": 0.028915129601955414,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "5K 43.",
+          "prompt": "Coffee, onion. 18J-20 encloses clear all units. Copy, clear all.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5K 43.",
+              "avg_logprob": -0.663971083504813,
+              "no_speech_prob": 0.005935415159910917,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323641.m4a": {
+      "index": 449,
+      "epoch": 1787323641,
+      "sha256": "0c3bc69fcceca19642ff298e6a016d0dc8464c4cbc2206c7c362da0d8e147426",
+      "passes": {
+        "original": {
+          "text": "Okay, 43, go ahead.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, 43, go ahead.",
+              "avg_logprob": -0.6304127812385559,
+              "no_speech_prob": 0.015956081449985504,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay. Okay. Okay. Okay. Okay.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.5316060158339414,
+              "no_speech_prob": 0.0181063674390316,
+              "compression_ratio": 1.7058823529411764
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Okay.",
+              "avg_logprob": -0.5316060158339414,
+              "no_speech_prob": 0.0181063674390316,
+              "compression_ratio": 1.7058823529411764
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Okay.",
+              "avg_logprob": -0.5316060158339414,
+              "no_speech_prob": 0.0181063674390316,
+              "compression_ratio": 1.7058823529411764
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Okay.",
+              "avg_logprob": -0.5316060158339414,
+              "no_speech_prob": 0.0181063674390316,
+              "compression_ratio": 1.7058823529411764
+            },
+            {
+              "start": 4.0,
+              "end": 5.0,
+              "text": " Okay.",
+              "avg_logprob": -0.5316060158339414,
+              "no_speech_prob": 0.0181063674390316,
+              "compression_ratio": 1.7058823529411764
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "18J-20 encloses clear all units. Copy, clear all. Okay, 43.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.3111058473587036,
+              "no_speech_prob": 0.01169700175523758,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323645.m4a": {
+      "index": 450,
+      "epoch": 1787323645,
+      "sha256": "e7ce34faf66525c0570bade6020a898fc16db93f63dd798380305c914addeb1b",
+      "passes": {
+        "original": {
+          "text": "Will you attach APNJ's case number to my call and show me your training?",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Will you attach APNJ's case number to my call and show me your training?",
+              "avg_logprob": -0.4643799861272176,
+              "no_speech_prob": 0.006892744451761246,
+              "compression_ratio": 0.972972972972973
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Will you attach APNJ's case number to my call, then show me your training?",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.8,
+              "text": " Will you attach APNJ's case number to my call, then show me your training?",
+              "avg_logprob": -0.48547373576597735,
+              "no_speech_prob": 0.004537095315754414,
+              "compression_ratio": 0.961038961038961
+            }
+          ]
+        },
+        "context": {
+          "text": "Will you attach AP&J's case number to my call, then show me returning?",
+          "prompt": "Copy, clear all. Okay, 43. Okay, 43, go ahead.",
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Will you attach AP&J's case number to my call, then show me returning?",
+              "avg_logprob": -0.3726008392515637,
+              "no_speech_prob": 0.0023857885971665382,
+              "compression_ratio": 0.9210526315789473
+            }
+          ]
+        }
+      }
+    }
+  }
+}

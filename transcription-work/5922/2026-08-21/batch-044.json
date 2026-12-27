@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-21",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1787323294.m4a": {
+      "index": 431,
+      "epoch": 1787323294,
+      "sha256": "bf1b9123377eea5f770c6974c9e1a6f489c3d6577e16de5a059950d963213622",
+      "passes": {
+        "original": {
+          "text": "Just at the police department, custody exchange, white Honda Odyssey PO is in place, ETA 5 minutes.",
+          "prompt": null,
+          "duration_seconds": 7.552,
+          "token_limit": 85,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Just at the police department, custody exchange, white Honda Odyssey PO is in place, ETA 5 minutes.",
+              "avg_logprob": -0.48049077987670896,
+              "no_speech_prob": 0.011995675973594189,
+              "compression_ratio": 1.0206185567010309
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Just at the police department, custody exchange, White Honda Odyssey, P.O. is in place. ETA five minutes.",
+          "prompt": null,
+          "duration_seconds": 7.552,
+          "token_limit": 85,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Just at the police department, custody exchange, White Honda Odyssey, P.O. is in place.",
+              "avg_logprob": -0.6003827817978398,
+              "no_speech_prob": 0.018496982753276825,
+              "compression_ratio": 1.0396039603960396
+            },
+            {
+              "start": 6.0,
+              "end": 7.0,
+              "text": " ETA five minutes.",
+              "avg_logprob": -0.6003827817978398,
+              "no_speech_prob": 0.018496982753276825,
+              "compression_ratio": 1.0396039603960396
+            }
+          ]
+        },
+        "context": {
+          "text": "Just at the police department, custody exchange, white Honda Odyssey PO is in place, ETA five minutes.",
+          "prompt": "18J, copy, keep the peace. Thank you. You're welcome.",
+          "duration_seconds": 7.552,
+          "token_limit": 85,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Just at the police department, custody exchange, white Honda Odyssey PO is in place, ETA five minutes.",
+              "avg_logprob": -0.39419334411621093,
+              "no_speech_prob": 0.10697438567876816,
+              "compression_ratio": 1.0408163265306123
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323302.m4a": {
+      "index": 432,
+      "epoch": 1787323302,
+      "sha256": "6d735483f92583ca815af1680f91b218ec1f71bcf0fca02f01bbd9e9ebae3e75",
+      "passes": {
+        "original": {
+          "text": "I'll be right back.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.2,
+              "text": " I'll be right back.",
+              "avg_logprob": -1.0546875,
+              "no_speech_prob": 0.15975402295589447,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll see you around.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll see you around.",
+              "avg_logprob": -0.8776209089491103,
+              "no_speech_prob": 0.18702435493469238,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy or out.",
+          "prompt": "18J, copy, keep the peace. Thank you. You're welcome. Just at the police department, custody exchange, white Honda Odyssey PO is in place, ETA 5 minutes.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy or out.",
+              "avg_logprob": -0.7379477875573295,
+              "no_speech_prob": 0.175170436501503,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323304.m4a": {
+      "index": 433,
+      "epoch": 1787323304,
+      "sha256": "9bd9d9125db019eff4fdfa83ebbcfabb14418715241a6baf3fcb249dc6f65a58",
+      "passes": {
+        "original": {
+          "text": "temper",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " temper",
+              "avg_logprob": -0.9843545258045197,
+              "no_speech_prob": 0.008309531025588512,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Comforter.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Comforter.",
+              "avg_logprob": -0.8873950072697231,
+              "no_speech_prob": 0.010588529519736767,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Come for it.",
+          "prompt": "Thank you. You're welcome. Just at the police department, custody exchange, white Honda Odyssey PO is in place, ETA 5 minutes. I'll be right back.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Come for it.",
+              "avg_logprob": -0.8873797825404576,
+              "no_speech_prob": 0.016171030700206757,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323378.m4a": {
+      "index": 434,
+      "epoch": 1787323378,
+      "sha256": "5d8ae183a1fc69bd5381e8ea6b7c00315853abe4cc5d3c5651498a871368d724",
+      "passes": {
+        "original": {
+          "text": "70 to 28 already.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 70 to 28 already.",
+              "avg_logprob": -0.627594105899334,
+              "no_speech_prob": 0.07031094282865524,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "filtered": {
+          "text": "70 to 20 at a rating.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 70 to 20 at a rating.",
+              "avg_logprob": -0.8613337576389313,
+              "no_speech_prob": 0.13742800056934357,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "70 to 28 already.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 70 to 28 already.",
+              "avg_logprob": -0.627594105899334,
+              "no_speech_prob": 0.07031094282865524,
+              "compression_ratio": 0.68
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323476.m4a": {
+      "index": 435,
+      "epoch": 1787323476,
+      "sha256": "05c9d9e2d3623f70e39a2053677e9d6e65ee3324d0b0d7d0d1086aefd2560cd8",
+      "passes": {
+        "original": {
+          "text": "7-j-20, both of the children have been located.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " 7-j-20, both of the children have been located.",
+              "avg_logprob": -0.6793594921336454,
+              "no_speech_prob": 0.01646280474960804,
+              "compression_ratio": 0.8867924528301887
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J28, both of the children have been located.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.24,
+              "text": " 7J28, both of the children have been located.",
+              "avg_logprob": -0.6504565318425496,
+              "no_speech_prob": 0.008063812740147114,
+              "compression_ratio": 0.8823529411764706
+            }
+          ]
+        },
+        "context": {
+          "text": "7-j-20, both of the children have been located.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " 7-j-20, both of the children have been located.",
+              "avg_logprob": -0.6793594921336454,
+              "no_speech_prob": 0.01646280474960804,
+              "compression_ratio": 0.8867924528301887
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323481.m4a": {
+      "index": 436,
+      "epoch": 1787323481,
+      "sha256": "e6902f7e523481966b2cb4aa39906b0394eb533d20aa6be3d4b51386febaad18",
+      "passes": {
+        "original": {
+          "text": "Happy those children located at 844.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2800000000000002,
+              "text": " Happy those children located at 844.",
+              "avg_logprob": -0.5284694649956443,
+              "no_speech_prob": 0.0075011104345321655,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy those children located at 844.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy those children located at 844.",
+              "avg_logprob": -0.4594266956502741,
+              "no_speech_prob": 0.0063070389442145824,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy those children located at 844.",
+          "prompt": "7-j-20, both of the children have been located.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2800000000000002,
+              "text": " Happy those children located at 844.",
+              "avg_logprob": -0.4582272876392711,
+              "no_speech_prob": 0.031204499304294586,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323485.m4a": {
+      "index": 437,
+      "epoch": 1787323485,
+      "sha256": "d543a5f490a574da3f3d15c7e6d1ef98129f74eab47ca73612d3ab286371025b",
+      "passes": {
+        "original": {
+          "text": "15J to arrive in.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " 15J to arrive in.",
+              "avg_logprob": -0.9068440331353081,
+              "no_speech_prob": 0.07503480464220047,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "filtered": {
+          "text": "15J to arrive in.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.52,
+              "text": " 15J to arrive in.",
+              "avg_logprob": -1.112839698791504,
+              "no_speech_prob": 0.0599694550037384,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "18-j-8 arriving.",
+          "prompt": "7-j-20, both of the children have been located. Happy those children located at 844.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " 18-j-8 arriving.",
+              "avg_logprob": -0.5841697812080383,
+              "no_speech_prob": 0.08627045154571533,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323541.m4a": {
+      "index": 438,
+      "epoch": 1787323541,
+      "sha256": "8843dee0b7a7a09930659e17184c422a68e682f059ff4cf9e38e7e9ef3acace7",
+      "passes": {
+        "original": {
+          "text": "7j28 and clear",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7j28 and clear",
+              "avg_logprob": -0.58011544495821,
+              "no_speech_prob": 0.016818607226014137,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G28 in Clio",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G28 in Clio",
+              "avg_logprob": -0.6865303781297472,
+              "no_speech_prob": 0.014285258017480373,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "7J28 in Clio.",
+          "prompt": "Happy those children located at 844. 15J to arrive in.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J28 in Clio.",
+              "avg_logprob": -0.6923832893371582,
+              "no_speech_prob": 0.0033129623625427485,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323544.m4a": {
+      "index": 439,
+      "epoch": 1787323544,
+      "sha256": "a94905d5208f8f491b8a098223ebb06d7ffd630c1b1562055765fea4681b0a9b",
+      "passes": {
+        "original": {
+          "text": "I grab your clear all.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I grab your clear all.",
+              "avg_logprob": -0.6564706696404351,
+              "no_speech_prob": 0.010083517991006374,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I got to be clear off.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I got to be clear off.",
+              "avg_logprob": -0.6231836378574371,
+              "no_speech_prob": 0.005945813842117786,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "I grab you clear all.",
+          "prompt": "15J to arrive in. 7j28 and clear",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I grab you clear all.",
+              "avg_logprob": -0.7457341088189019,
+              "no_speech_prob": 0.06846503913402557,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787323566.m4a": {
+      "index": 440,
+      "epoch": 1787323566,
+      "sha256": "8e1c6f977039337712421668a9ce10e3193d9771269626032b99d968e3f1d24d",
+      "passes": {
+        "original": {
+          "text": "5J34, traffic.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J34, traffic.",
+              "avg_logprob": -0.73022551006741,
+              "no_speech_prob": 0.021518321707844734,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I did there before traffic",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I did there before traffic",
+              "avg_logprob": -0.7604504302144051,
+              "no_speech_prob": 0.019505377858877182,
+              "compression_ratio": 0.8125
+            }
+          ]
+        },
+        "context": {
+          "text": "5j34 traffic.",
+          "prompt": "7j28 and clear I grab your clear all.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5j34 traffic.",
+              "avg_logprob": -0.5277093201875687,
+              "no_speech_prob": 0.016528435051441193,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    }
+  }
+}
