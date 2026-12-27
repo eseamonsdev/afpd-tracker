@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-17",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1786991983.m4a": {
+      "index": 561,
+      "epoch": 1786991983,
+      "sha256": "56693091f2ef3a13f97e89daf9522dc477e5537364a1700740f52f5fd79af19b",
+      "passes": {
+        "original": {
+          "text": "5, 3, 2, 3, 4.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.2,
+              "text": " 5, 3, 2, 3, 4.",
+              "avg_logprob": -0.7848957318526047,
+              "no_speech_prob": 0.02193017676472664,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5, 8, 24.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5, 8, 24.",
+              "avg_logprob": -0.7529901928371854,
+              "no_speech_prob": 0.06417327374219894,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "5J24.",
+          "prompt": "5J24, I got the missing child. 5J24 5J24.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5J24.",
+              "avg_logprob": -0.3748460922922407,
+              "no_speech_prob": 0.03723014518618584,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786991987.m4a": {
+      "index": 562,
+      "epoch": 1786991987,
+      "sha256": "e9045d67feb5ca6aec0b2561062b3cadfd672e26166a948987f8eec081c0b8eb",
+      "passes": {
+        "original": {
+          "text": "They're now advising they found them in his room. Please go for it.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " They're now advising they found them in his room.",
+              "avg_logprob": -0.4279063145319621,
+              "no_speech_prob": 0.07286250591278076,
+              "compression_ratio": 0.9571428571428572
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Please go for it.",
+              "avg_logprob": -0.4279063145319621,
+              "no_speech_prob": 0.07286250591278076,
+              "compression_ratio": 0.9571428571428572
+            }
+          ]
+        },
+        "filtered": {
+          "text": "They're now advising they found them in this room. Please go for it.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " They're now advising they found them in this room. Please go for it.",
+              "avg_logprob": -0.42834623863822535,
+              "no_speech_prob": 0.12080749124288559,
+              "compression_ratio": 0.9714285714285714
+            }
+          ]
+        },
+        "context": {
+          "text": "They're now advising they found them in his room. Please go for it.",
+          "prompt": "5J24 5J24. 5, 3, 2, 3, 4.",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " They're now advising they found them in his room.",
+              "avg_logprob": -0.4649785870597476,
+              "no_speech_prob": 0.3455866873264313,
+              "compression_ratio": 0.9571428571428572
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Please go for it.",
+              "avg_logprob": -0.4649785870597476,
+              "no_speech_prob": 0.3455866873264313,
+              "compression_ratio": 0.9571428571428572
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786991992.m4a": {
+      "index": 563,
+      "epoch": 1786991992,
+      "sha256": "0331055ce9b5ef31d105dfc2c3eeb80854e395061420ec50069ea61867cce5f8",
+      "passes": {
+        "original": {
+          "text": "Copy, Claire.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy, Claire.",
+              "avg_logprob": -0.7304162979125977,
+              "no_speech_prob": 0.052737146615982056,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy, Claire.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy, Claire.",
+              "avg_logprob": -0.7219523702348981,
+              "no_speech_prob": 0.07644658535718918,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, Claire.",
+          "prompt": "5J24. 5, 3, 2, 3, 4. They're now advising they found them in his room. Please go for it.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy, Claire.",
+              "avg_logprob": -0.6052106278283256,
+              "no_speech_prob": 0.04147249460220337,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786991997.m4a": {
+      "index": 564,
+      "epoch": 1786991997,
+      "sha256": "b927e72f00b914a242428113c291e4d72f5ba4993c34a3c39abda8948b4ce4f3",
+      "passes": {
+        "original": {
+          "text": "5, 8, 30, cover.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5, 8, 30, cover.",
+              "avg_logprob": -0.6547477028586648,
+              "no_speech_prob": 0.030984289944171906,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5, 8, 30, go for it.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5, 8, 30, go for it.",
+              "avg_logprob": -0.5046390570127047,
+              "no_speech_prob": 0.04109849035739899,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "5, 3, 3, cover.",
+          "prompt": "5, 3, 2, 3, 4. They're now advising they found them in his room. Please go for it. Copy, Claire.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.5,
+              "text": " 5, 3, 3, cover.",
+              "avg_logprob": -0.4002995111725547,
+              "no_speech_prob": 0.009817090816795826,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786992001.m4a": {
+      "index": 565,
+      "epoch": 1786992001,
+      "sha256": "0f6e281b0cd9f1841ebc5893c30066b05f8b4b3f98b325e3631f1b9adec95b01",
+      "passes": {
+        "original": {
+          "text": "Cut for us this time.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Cut for us this time.",
+              "avg_logprob": -0.5746960110134549,
+              "no_speech_prob": 0.027043089270591736,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Good for us this one.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.52,
+              "text": " Good for us this one.",
+              "avg_logprob": -0.5474135610792372,
+              "no_speech_prob": 0.02128417044878006,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "Cut for us this time.",
+          "prompt": "They're now advising they found them in his room. Please go for it. Copy, Claire. 5, 8, 30, cover.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Cut for us this time.",
+              "avg_logprob": -0.3940487967597114,
+              "no_speech_prob": 0.003968636505305767,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786992004.m4a": {
+      "index": 566,
+      "epoch": 1786992004,
+      "sha256": "72e6933471668eb9f72b5290febfd6e2a2f76c3772d9a5252473c2c942d363cb",
+      "passes": {
+        "original": {
+          "text": "Copies this one.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copies this one.",
+              "avg_logprob": -0.7896304205060005,
+              "no_speech_prob": 0.09060656279325485,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copies this month.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.12,
+              "text": " Copies this month.",
+              "avg_logprob": -0.7552289739251137,
+              "no_speech_prob": 0.05319745093584061,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy this one.",
+          "prompt": "Copy, Claire. 5, 8, 30, cover. Cut for us this time.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy this one.",
+              "avg_logprob": -0.6086713416235787,
+              "no_speech_prob": 0.007670118473470211,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786992115.m4a": {
+      "index": 567,
+      "epoch": 1786992115,
+      "sha256": "4aecbcd480046e0262d30542d4e6ae4942d0ff067b72f480979f6e2af4dd4b66",
+      "passes": {
+        "original": {
+          "text": "7J96 82.1 female",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " 7J96 82.1 female",
+              "avg_logprob": -0.6262882947921753,
+              "no_speech_prob": 0.06389608234167099,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J96, 82.1 female.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " 7J96, 82.1 female.",
+              "avg_logprob": -0.7035859624544779,
+              "no_speech_prob": 0.01762746460735798,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "7J96 82.1 female",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " 7J96 82.1 female",
+              "avg_logprob": -0.6262882947921753,
+              "no_speech_prob": 0.06389608234167099,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786992119.m4a": {
+      "index": 568,
+      "epoch": 1786992119,
+      "sha256": "2635923d78f4b6d7874e0fa66274a77e351afdbb42c9415d2076580631dac476",
+      "passes": {
+        "original": {
+          "text": "Copy 82 at 1242.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Copy 82 at 1242.",
+              "avg_logprob": -0.5066153738233778,
+              "no_speech_prob": 0.01895700953900814,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy, 82, 1242.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " Copy, 82, 1242.",
+              "avg_logprob": -0.538202565908432,
+              "no_speech_prob": 0.099934421479702,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy 82 at 12.42",
+          "prompt": "7J96 82.1 female",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " Copy 82 at 12.42",
+              "avg_logprob": -0.6570941077338325,
+              "no_speech_prob": 0.0496341809630394,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786992153.m4a": {
+      "index": 569,
+      "epoch": 1786992153,
+      "sha256": "9412bfb5d3b76304a27e82b3f597a1799aa9574a07eedce2910c18b4c5aa147e",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7886156936486562,
+              "no_speech_prob": 0.22090017795562744,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7147432863712311,
+              "no_speech_prob": 0.3479001224040985,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you very much.",
+          "prompt": "7J96 82.1 female Copy 82 at 1242.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you very much.",
+              "avg_logprob": -1.044507697224617,
+              "no_speech_prob": 0.3478805124759674,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786992165.m4a": {
+      "index": 570,
+      "epoch": 1786992165,
+      "sha256": "40f507a49cca622eab96f7d212f0d959ac6a64ab78b1ed25cb527c0679f300a9",
+      "passes": {
+        "original": {
+          "text": "J96, shall we unmute you with anti-mail?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " J96, shall we unmute you with anti-mail?",
+              "avg_logprob": -0.8246392384171486,
+              "no_speech_prob": 0.032258614897727966,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "J96, shall we introduce you to a female?",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " J96, shall we introduce you to a female?",
+              "avg_logprob": -0.6558312560830798,
+              "no_speech_prob": 0.09485282748937607,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "7J96 will be 82 at 10.0 female.",
+          "prompt": "7J96 82.1 female Copy 82 at 1242. Thank you.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7,
+              "text": " 7J96 will be 82 at 10.0 female.",
+              "avg_logprob": -0.9427859306335449,
+              "no_speech_prob": 0.08588484674692154,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    }
+  }
+}
