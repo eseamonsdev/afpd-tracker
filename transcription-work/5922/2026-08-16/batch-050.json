@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-16",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1786897204.m4a": {
+      "index": 491,
+      "epoch": 1786897204,
+      "sha256": "58717d8e84b95ea9060f8fb629f6975efb9cca3374d3acb8d362b16030b0965f",
+      "passes": {
+        "original": {
+          "text": "488 West Center Street, 488 West Center Street at the Grove Crest Villas, Apartment 329.",
+          "prompt": null,
+          "duration_seconds": 7.68,
+          "token_limit": 86,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.2,
+              "text": " 488 West Center Street, 488 West Center Street at the Grove Crest Villas, Apartment 329.",
+              "avg_logprob": -0.2839498043060303,
+              "no_speech_prob": 0.05115615949034691,
+              "compression_ratio": 1.1891891891891893
+            }
+          ]
+        },
+        "filtered": {
+          "text": "488 West Center Street 488 West Center Street at the Grove Crest Villas apartment 329",
+          "prompt": null,
+          "duration_seconds": 7.68,
+          "token_limit": 86,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.4,
+              "text": " 488 West Center Street 488 West Center Street at the Grove Crest Villas",
+              "avg_logprob": -0.3030094089715377,
+              "no_speech_prob": 0.08103978633880615,
+              "compression_ratio": 1.2142857142857142
+            },
+            {
+              "start": 5.4,
+              "end": 9.0,
+              "text": " apartment 329",
+              "avg_logprob": -0.3030094089715377,
+              "no_speech_prob": 0.08103978633880615,
+              "compression_ratio": 1.2142857142857142
+            }
+          ]
+        },
+        "context": {
+          "text": "488 West Center Street, 488 West Center Street at the Grove Crest Villas, Apartment 329.",
+          "prompt": "7-28, copy medical assist. Go ahead.",
+          "duration_seconds": 7.68,
+          "token_limit": 86,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 488 West Center Street, 488 West Center Street at the Grove Crest Villas, Apartment 329.",
+              "avg_logprob": -0.2333996057510376,
+              "no_speech_prob": 0.02893182821571827,
+              "compression_ratio": 1.1891891891891893
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786897212.m4a": {
+      "index": 492,
+      "epoch": 1786897212,
+      "sha256": "5463be3fdb362f74b0fd5b248916118875f0b38e429c925a2da000923b44974b",
+      "passes": {
+        "original": {
+          "text": "The RP is with health insurance, patient Scott has extremely low blood pressure, it's a 90-year-old male conscious of breathing.",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " The RP is with health insurance, patient Scott has extremely low blood pressure, it's a 90-year-old male conscious of breathing.",
+              "avg_logprob": -0.3038252072949563,
+              "no_speech_prob": 0.007016350980848074,
+              "compression_ratio": 1.1428571428571428
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The RP is with health insurance, patient Scott has extremely low blood pressure, it's a 90-year-old male conscious of breathing.",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " The RP is with health insurance, patient Scott has extremely low blood pressure, it's a 90-year-old male conscious of breathing.",
+              "avg_logprob": -0.282404855374367,
+              "no_speech_prob": 0.026782607659697533,
+              "compression_ratio": 1.1428571428571428
+            }
+          ]
+        },
+        "context": {
+          "text": "The RP is with health insurance. Patient Scott has extremely low blood pressure. It's a 90-year-old male conscious of breathing.",
+          "prompt": "7-28, copy medical assist. Go ahead. 488 West Center Street, 488 West Center Street at the Grove Crest Villas, Apartment 329.",
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " The RP is with health insurance. Patient Scott has extremely low blood pressure. It's a 90-year-old male conscious of breathing.",
+              "avg_logprob": -0.19553775268216286,
+              "no_speech_prob": 0.059347156435251236,
+              "compression_ratio": 1.1327433628318584
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786897224.m4a": {
+      "index": 493,
+      "epoch": 1786897224,
+      "sha256": "59ea55f44b875c5086419043057e9d7c7ad6a78b85b8a176caced97de0e9d1d4",
+      "passes": {
+        "original": {
+          "text": "Sorry.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Sorry.",
+              "avg_logprob": -0.8791380882263183,
+              "no_speech_prob": 0.0708257183432579,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sorry",
+              "avg_logprob": -0.5439006239175797,
+              "no_speech_prob": 0.015773886814713478,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry.",
+          "prompt": "Go ahead. 488 West Center Street, 488 West Center Street at the Grove Crest Villas, Apartment 329. The RP is with health insurance, patient Scott has extremely low blood pressure, it's a 90-year-old male conscious of breathing.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Sorry.",
+              "avg_logprob": -0.7445881843566895,
+              "no_speech_prob": 0.20366217195987701,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786897258.m4a": {
+      "index": 494,
+      "epoch": 1786897258,
+      "sha256": "632aa1fa9a2d70608b8a63b10619c433d5e6b8e7cd43e7758bf0694b40d13e38",
+      "passes": {
+        "original": {
+          "text": "His blood pressure was 70 over 38. He is diabetic.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " His blood pressure was 70 over 38. He is diabetic.",
+              "avg_logprob": -0.40986607869466146,
+              "no_speech_prob": 0.03338142856955528,
+              "compression_ratio": 0.8771929824561403
+            }
+          ]
+        },
+        "filtered": {
+          "text": "his blood pressure was 70 over 38. He is diabetic.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " his blood pressure was 70 over 38. He is diabetic.",
+              "avg_logprob": -0.5269339005152385,
+              "no_speech_prob": 0.020369891077280045,
+              "compression_ratio": 0.8771929824561403
+            }
+          ]
+        },
+        "context": {
+          "text": "728, his blood pressure was 70 over 38, he is diabetic.",
+          "prompt": "488 West Center Street, 488 West Center Street at the Grove Crest Villas, Apartment 329. The RP is with health insurance, patient Scott has extremely low blood pressure, it's a 90-year-old male conscious of breathing. Sorry.",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 728, his blood pressure was 70 over 38, he is diabetic.",
+              "avg_logprob": -0.3093257513311174,
+              "no_speech_prob": 0.041263092309236526,
+              "compression_ratio": 0.9166666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786897267.m4a": {
+      "index": 495,
+      "epoch": 1786897267,
+      "sha256": "9dcaca024ae156aecb54737596ea6155baa82e22e45bda58db85d6fb08e96564",
+      "passes": {
+        "original": {
+          "text": "Sorry.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Sorry.",
+              "avg_logprob": -0.6406042575836182,
+              "no_speech_prob": 0.23961514234542847,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sorry.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Sorry.",
+              "avg_logprob": -0.7098296642303467,
+              "no_speech_prob": 0.20309042930603027,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Sorry.",
+          "prompt": "The RP is with health insurance, patient Scott has extremely low blood pressure, it's a 90-year-old male conscious of breathing. Sorry. His blood pressure was 70 over 38. He is diabetic.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Sorry.",
+              "avg_logprob": -0.3531834363937378,
+              "no_speech_prob": 0.11962336301803589,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786897306.m4a": {
+      "index": 496,
+      "epoch": 1786897306,
+      "sha256": "7aaeac314ea5a0eadd372a6eb4171a66b25dca41059a764d07791b560d6789b7",
+      "passes": {
+        "original": {
+          "text": "5J52 copy notes on CAD.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J52 copy notes on CAD.",
+              "avg_logprob": -0.4571072621779008,
+              "no_speech_prob": 0.022847430780529976,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J52, copy notes on CAD.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " 5J52, copy notes on CAD.",
+              "avg_logprob": -0.4734557618697484,
+              "no_speech_prob": 0.028497789055109024,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "5J52, copy notes on CAD.",
+          "prompt": "His blood pressure was 70 over 38. He is diabetic. Sorry.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J52, copy notes on CAD.",
+              "avg_logprob": -0.40263159324725467,
+              "no_speech_prob": 0.008676523342728615,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786897310.m4a": {
+      "index": 497,
+      "epoch": 1786897310,
+      "sha256": "65d7897ef422f8e8e3286be63d176460fd3201f4c8ed9332cdc19a21c39fff67",
+      "passes": {
+        "original": {
+          "text": "Coffee?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Coffee?",
+              "avg_logprob": -0.6833107948303223,
+              "no_speech_prob": 0.0714530423283577,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Coffee?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Coffee?",
+              "avg_logprob": -0.7632345676422119,
+              "no_speech_prob": 0.05999128520488739,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "His blood pressure was 70 over 38. He is diabetic. Sorry. 5J52 copy notes on CAD.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7486527442932129,
+              "no_speech_prob": 0.014021217823028564,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786897538.m4a": {
+      "index": 498,
+      "epoch": 1786897538,
+      "sha256": "5321d938f5ebe05d65758f6e0de754ed593e5cbe5332df0935877ea9119cccc0",
+      "passes": {
+        "original": {
+          "text": "70-20, I'm about to go ride in Tremecor.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " 70-20, I'm about to go ride in Tremecor.",
+              "avg_logprob": -1.1673515174123976,
+              "no_speech_prob": 0.04577004164457321,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm just waiting, I'm not going to advise you to be clear.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " I'm just waiting, I'm not going to advise you to be clear.",
+              "avg_logprob": -1.2070609142905788,
+              "no_speech_prob": 0.016697624698281288,
+              "compression_ratio": 0.9508196721311475
+            }
+          ]
+        },
+        "context": {
+          "text": "70-20, I'm about to go ride in Tremecor.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " 70-20, I'm about to go ride in Tremecor.",
+              "avg_logprob": -1.1673515174123976,
+              "no_speech_prob": 0.04577004164457321,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786897541.m4a": {
+      "index": 499,
+      "epoch": 1786897541,
+      "sha256": "529296b1c0d937898f4ae61edd823487b90f124942cdfecc084a51c5387c0919",
+      "passes": {
+        "original": {
+          "text": "copy 7j28",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy 7j28",
+              "avg_logprob": -0.554718017578125,
+              "no_speech_prob": 0.0374322347342968,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy 7j28",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy 7j28",
+              "avg_logprob": -0.7521649258477348,
+              "no_speech_prob": 0.02918393351137638,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, 70-20.",
+          "prompt": "70-20, I'm about to go ride in Tremecor.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, 70-20.",
+              "avg_logprob": -0.36110642221238876,
+              "no_speech_prob": 0.004709071479737759,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786897779.m4a": {
+      "index": 500,
+      "epoch": 1786897779,
+      "sha256": "5228fcf7f26a1fd706ad2f76191b6362cb0188eb4dbd83296d1e464cef4e9458",
+      "passes": {
+        "original": {
+          "text": "18J21 returning.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 18J21 returning.",
+              "avg_logprob": -0.6658875495195389,
+              "no_speech_prob": 0.032330986112356186,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "T2G21 returning.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " T2G21 returning.",
+              "avg_logprob": -0.844702508714464,
+              "no_speech_prob": 0.012952922843396664,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "18J21 returning.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 18J21 returning.",
+              "avg_logprob": -0.6658875495195389,
+              "no_speech_prob": 0.032330986112356186,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    }
+  }
+}
