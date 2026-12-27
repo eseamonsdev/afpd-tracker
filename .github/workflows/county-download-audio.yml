@@ -1,0 +1,46 @@
+name: Download saved county radio audio
+run-name: Download county audio only / saved metadata
+'on':
+  push:
+    branches: [staging]
+    paths: [data/collection-requests/utah-county-audio-download.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: utah-county-openmhz-archive
+  cancel-in-progress: false
+  queue: max
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PYTHONUNBUFFERED: '1'
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /tests/test_download_saved_county_audio.py
+            /tests/test_utah_county_openmhz.py
+            /tests/test_utah_county_transcribe.py
+            /data/collection-requests/utah-county-audio-download.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audio verifier and R2 client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install 'boto3>=1.40,<2'
+      - name: Verify saved-metadata scope and audio download safeguards
+        run: PYTHONPATH=scripts:tests python3 -m unittest test_download_saved_county_audio test_utah_county_openmhz test_utah_county_transcribe
+      - name: Create daily calls.json and download verified audio to R2
+        run: python3 -u scripts/download_saved_county_audio.py
