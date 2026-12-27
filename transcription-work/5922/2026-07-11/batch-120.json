@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-11",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783796974.m4a": {
+      "index": 1191,
+      "epoch": 1783796974,
+      "sha256": "1cf906c056e1314941665301b8ced6d7b8874605f7baebe64afbac1fa3873b08",
+      "passes": {
+        "original": {
+          "text": "5J36, copy medical.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J36, copy medical.",
+              "avg_logprob": -0.3587751477956772,
+              "no_speech_prob": 0.05579770728945732,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J36 copy medical.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.72,
+              "text": " 5J36 copy medical.",
+              "avg_logprob": -0.518848737080892,
+              "no_speech_prob": 0.08729679882526398,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "5J36, copy medical.",
+          "prompt": "18J13 just 10.14 and I'm around the corner from that so I'm just going to take the tide and lift things ethically. A-18-J-13-9, copy. I'm just going to stick you on it for now.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J36, copy medical.",
+              "avg_logprob": -0.5201486706733703,
+              "no_speech_prob": 0.09826391935348511,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783796978.m4a": {
+      "index": 1192,
+      "epoch": 1783796978,
+      "sha256": "799cf889fd89a83ab1732e1da223894beb93b74a66b678e3126983344eb9b2da",
+      "passes": {
+        "original": {
+          "text": "It's a 75 year old male, not conscious.",
+          "prompt": null,
+          "duration_seconds": 7.552,
+          "token_limit": 85,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " It's a",
+              "avg_logprob": -0.41841513477265835,
+              "no_speech_prob": 0.02358861081302166,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "start": 4.0200000000000005,
+              "end": 8.040000000000001,
+              "text": " 75 year old male, not conscious.",
+              "avg_logprob": -0.41841513477265835,
+              "no_speech_prob": 0.02358861081302166,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's a 75-year-old male, not conscious.",
+          "prompt": null,
+          "duration_seconds": 7.552,
+          "token_limit": 85,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " It's a 75-year-old male, not conscious.",
+              "avg_logprob": -0.35052264109253883,
+              "no_speech_prob": 0.02016446553170681,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        },
+        "context": {
+          "text": "It's a 75-year-old male, not conscious.",
+          "prompt": "A-18-J-13-9, copy. I'm just going to stick you on it for now. 5J36, copy medical.",
+          "duration_seconds": 7.552,
+          "token_limit": 85,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " It's a 75-year-old male, not conscious.",
+              "avg_logprob": -0.31592845916748047,
+              "no_speech_prob": 0.005146694835275412,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783796988.m4a": {
+      "index": 1193,
+      "epoch": 1783796988,
+      "sha256": "4fad3db86e9642cb6d2996b38958f7ef19bce76caddfedbcde97fc8dcd6d9f57",
+      "passes": {
+        "original": {
+          "text": "And on breathing, he uses a BIPAP.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " And on breathing, he uses a BIPAP.",
+              "avg_logprob": -0.5691221654415131,
+              "no_speech_prob": 0.0059123109094798565,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "filtered": {
+          "text": "And on breathing, he uses a BIPAP.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " And on breathing, he uses a BIPAP.",
+              "avg_logprob": -0.6301465162209102,
+              "no_speech_prob": 0.012434098869562149,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "context": {
+          "text": "And on breathing, he uses a BIPAP.",
+          "prompt": "I'm just going to stick you on it for now. 5J36, copy medical. It's a 75 year old male, not conscious.",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.96,
+              "text": " And on breathing, he uses a BIPAP.",
+              "avg_logprob": -0.48607783232416424,
+              "no_speech_prob": 0.005724695045500994,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783796993.m4a": {
+      "index": 1194,
+      "epoch": 1783796993,
+      "sha256": "f3adb12b6e5be9da7ed202ca98fc4dfe4bd4a0ddde8936db4cf7f624cf4d7846",
+      "passes": {
+        "original": {
+          "text": "Set at 502 Sal, 1040 East, 502 Sal, 1040 East, Unit Delta, 240.",
+          "prompt": null,
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Set at 502 Sal, 1040 East, 502 Sal, 1040 East, Unit Delta, 240.",
+              "avg_logprob": -0.43181288863221806,
+              "no_speech_prob": 0.020599808543920517,
+              "compression_ratio": 1.2115384615384615
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Set at 502 South, 1040 East, 502 South, 1040 East, unit built at 240.",
+          "prompt": null,
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Set at 502 South, 1040 East, 502 South, 1040 East, unit built at 240.",
+              "avg_logprob": -0.4931873306632042,
+              "no_speech_prob": 0.04413380101323128,
+              "compression_ratio": 1.3018867924528301
+            }
+          ]
+        },
+        "context": {
+          "text": "Set at 502 South, 1040 East, 502 South, 1040 East, unit built at 240.",
+          "prompt": "5J36, copy medical. It's a 75 year old male, not conscious. And on breathing, he uses a BIPAP.",
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " Set at 502 South, 1040 East, 502 South, 1040 East, unit built at 240.",
+              "avg_logprob": -0.441109807540973,
+              "no_speech_prob": 0.014345329254865646,
+              "compression_ratio": 1.3018867924528301
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783797001.m4a": {
+      "index": 1195,
+      "epoch": 1783797001,
+      "sha256": "b470a48e59e3ca133383fadb8d61efe93085884ab6031a0cd3ef2695d2ea9cc5",
+      "passes": {
+        "original": {
+          "text": "He's been unconscious for at least an hour.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He's been unconscious for at least an hour.",
+              "avg_logprob": -0.26795942049760085,
+              "no_speech_prob": 0.003799393540248275,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "filtered": {
+          "text": "He's been unconscious for at least an hour.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He's been unconscious for at least an hour.",
+              "avg_logprob": -0.27133432718423695,
+              "no_speech_prob": 0.011258040554821491,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "context": {
+          "text": "He's been unconscious for at least an hour.",
+          "prompt": "It's a 75 year old male, not conscious. And on breathing, he uses a BIPAP. Set at 502 Sal, 1040 East, 502 Sal, 1040 East, Unit Delta, 240.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " He's been unconscious for at least an hour.",
+              "avg_logprob": -0.24296384591322678,
+              "no_speech_prob": 0.00046450700028799474,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783797011.m4a": {
+      "index": 1196,
+      "epoch": 1783797011,
+      "sha256": "ff14d7f7771ed67c24cc50abc9e3d29289f9d6973238894710da0fa5ca4d5669",
+      "passes": {
+        "original": {
+          "text": "And? I no further, and is there a business name affiliated with that address?",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " And?",
+              "avg_logprob": -0.499364693959554,
+              "no_speech_prob": 0.012313492596149445,
+              "compression_ratio": 1.0547945205479452
+            },
+            {
+              "start": 1.0,
+              "end": 3.16,
+              "text": " I no further, and is there a business name affiliated",
+              "avg_logprob": -0.499364693959554,
+              "no_speech_prob": 0.012313492596149445,
+              "compression_ratio": 1.0547945205479452
+            },
+            {
+              "start": 3.16,
+              "end": 4.96,
+              "text": " with that address?",
+              "avg_logprob": -0.499364693959554,
+              "no_speech_prob": 0.012313492596149445,
+              "compression_ratio": 1.0547945205479452
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I know further, and is there a business name affiliated with that address?",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I know further, and is there a business name affiliated",
+              "avg_logprob": -0.5593104660511017,
+              "no_speech_prob": 0.005668006371706724,
+              "compression_ratio": 1.0422535211267605
+            },
+            {
+              "start": 3.2,
+              "end": 4.96,
+              "text": " with that address?",
+              "avg_logprob": -0.5593104660511017,
+              "no_speech_prob": 0.005668006371706724,
+              "compression_ratio": 1.0422535211267605
+            }
+          ]
+        },
+        "context": {
+          "text": "And? I no further, and is there a business name affiliated with that address?",
+          "prompt": "And on breathing, he uses a BIPAP. Set at 502 Sal, 1040 East, 502 Sal, 1040 East, Unit Delta, 240. He's been unconscious for at least an hour.",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " And?",
+              "avg_logprob": -0.44203754017750424,
+              "no_speech_prob": 0.0024344041012227535,
+              "compression_ratio": 1.0547945205479452
+            },
+            {
+              "start": 1.0,
+              "end": 3.16,
+              "text": " I no further, and is there a business name affiliated",
+              "avg_logprob": -0.44203754017750424,
+              "no_speech_prob": 0.0024344041012227535,
+              "compression_ratio": 1.0547945205479452
+            },
+            {
+              "start": 3.16,
+              "end": 4.96,
+              "text": " with that address?",
+              "avg_logprob": -0.44203754017750424,
+              "no_speech_prob": 0.0024344041012227535,
+              "compression_ratio": 1.0547945205479452
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783797016.m4a": {
+      "index": 1197,
+      "epoch": 1783797016,
+      "sha256": "2538cd81ae7b5f83975b56cd5428dda465843f07f8fed1fea3d2ceda8ab6188d",
+      "passes": {
+        "original": {
+          "text": "I believe it's a resident stand by all come from, they're trying to wake him up and he's not waking up.",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " I believe it's a resident stand by all come from, they're trying to wake him up and he's not waking up.",
+              "avg_logprob": -0.3517363893574682,
+              "no_speech_prob": 0.02805076725780964,
+              "compression_ratio": 1.1704545454545454
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I believe it's a resident stand by all confirmed. They're trying to wake him up, and he's not waking up.",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I believe it's a resident stand by all confirmed.",
+              "avg_logprob": -0.3775251584668313,
+              "no_speech_prob": 0.03129253908991814,
+              "compression_ratio": 1.1428571428571428
+            },
+            {
+              "start": 4.0,
+              "end": 8.0,
+              "text": " They're trying to wake him up, and he's not waking up.",
+              "avg_logprob": -0.3775251584668313,
+              "no_speech_prob": 0.03129253908991814,
+              "compression_ratio": 1.1428571428571428
+            }
+          ]
+        },
+        "context": {
+          "text": "I believe it's a resident standby all come firm. They're trying to wake him up, and he's not waking up.",
+          "prompt": "Set at 502 Sal, 1040 East, 502 Sal, 1040 East, Unit Delta, 240. He's been unconscious for at least an hour. And? I no further, and is there a business name affiliated with that address?",
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " I believe it's a resident standby all come firm. They're trying to wake him up, and he's not waking up.",
+              "avg_logprob": -0.3061984530810652,
+              "no_speech_prob": 0.008480191230773926,
+              "compression_ratio": 1.1318681318681318
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783797025.m4a": {
+      "index": 1198,
+      "epoch": 1783797025,
+      "sha256": "8143870fa5cc58c6b4e94497f648a7597148465935fba0d22f4b64794a92db06",
+      "passes": {
+        "original": {
+          "text": "His eyes are fluttering with his sternal rub, but he's not responsive to any verbal.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " His eyes are fluttering with his sternal rub, but he's not responsive to any verbal.",
+              "avg_logprob": -0.34833887349004333,
+              "no_speech_prob": 0.026824714615941048,
+              "compression_ratio": 1.0632911392405062
+            }
+          ]
+        },
+        "filtered": {
+          "text": "His eyes are fluttering with his sternal rub, but he's not responsive to any verbal.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " His eyes are fluttering with his sternal rub, but he's not responsive to any verbal.",
+              "avg_logprob": -0.3391624948252802,
+              "no_speech_prob": 0.022951234132051468,
+              "compression_ratio": 1.0632911392405062
+            }
+          ]
+        },
+        "context": {
+          "text": "His eyes are fluttering with his sternal rub, but he's not responsive to any verbal.",
+          "prompt": "He's been unconscious for at least an hour. And? I no further, and is there a business name affiliated with that address? I believe it's a resident stand by all come from, they're trying to wake him up and he's not waking up.",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " His eyes are fluttering with his sternal rub, but he's not responsive to any verbal.",
+              "avg_logprob": -0.32238595122876373,
+              "no_speech_prob": 0.007959716953337193,
+              "compression_ratio": 1.0632911392405062
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783797032.m4a": {
+      "index": 1199,
+      "epoch": 1783797032,
+      "sha256": "6e5061a41b22aceee669fd98599c78437317cf7806518c28c1f73c979e0b76c3",
+      "passes": {
+        "original": {
+          "text": "Bobby, can you give me the address one more time? 502 South, 1040 East.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bobby, can you give me the address one more time?",
+              "avg_logprob": -0.44115810344616574,
+              "no_speech_prob": 0.029870597645640373,
+              "compression_ratio": 0.9342105263157895
+            },
+            {
+              "start": 2.0,
+              "end": 6.0,
+              "text": " 502 South, 1040 East.",
+              "avg_logprob": -0.44115810344616574,
+              "no_speech_prob": 0.029870597645640373,
+              "compression_ratio": 0.9342105263157895
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. Can you give me that address one more time? I vote 2000, 1040 East.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy. Can you give me that address one more time?",
+              "avg_logprob": -0.5334736061096191,
+              "no_speech_prob": 0.06900648772716522,
+              "compression_ratio": 0.9358974358974359
+            },
+            {
+              "start": 2.0,
+              "end": 6.0,
+              "text": " I vote 2000, 1040 East.",
+              "avg_logprob": -0.5334736061096191,
+              "no_speech_prob": 0.06900648772716522,
+              "compression_ratio": 0.9358974358974359
+            }
+          ]
+        },
+        "context": {
+          "text": "Bobby, can you give me the address one more time? 502 South, 1040 East.",
+          "prompt": "And? I no further, and is there a business name affiliated with that address? I believe it's a resident stand by all come from, they're trying to wake him up and he's not waking up. His eyes are fluttering with his sternal rub, but he's not responsive to any verbal.",
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Bobby, can you give me the address one more time? 502 South, 1040 East.",
+              "avg_logprob": -0.3896517374298789,
+              "no_speech_prob": 0.009303255937993526,
+              "compression_ratio": 0.9342105263157895
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783797039.m4a": {
+      "index": 1200,
+      "epoch": 1783797039,
+      "sha256": "813ff255a553c4ae79cba5da979431c786c3557818e0b9a4f52eec20b76c9d01",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.8194475173950195,
+              "no_speech_prob": 0.027616148814558983,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.9208891868591309,
+              "no_speech_prob": 0.03680041804909706,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Bobby.",
+          "prompt": "I believe it's a resident stand by all come from, they're trying to wake him up and he's not waking up. His eyes are fluttering with his sternal rub, but he's not responsive to any verbal. Bobby, can you give me the address one more time? 502 South, 1040 East.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Bobby.",
+              "avg_logprob": -0.47692108154296875,
+              "no_speech_prob": 0.01988404616713524,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    }
+  }
+}
