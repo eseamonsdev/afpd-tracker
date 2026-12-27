@@ -1,0 +1,697 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-13",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783981122.m4a": {
+      "index": 1471,
+      "epoch": 1783981122,
+      "sha256": "464c9d559c213265592eece5e69ec804fb56b39d7b1b39c812a8d6872ea1a518",
+      "passes": {
+        "original": {
+          "text": "Hey, K&J 21, 10-42, have a good day.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " Hey, K&J 21, 10-42, have a good day.",
+              "avg_logprob": -0.5288774653484947,
+              "no_speech_prob": 0.014424462802708149,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, K&J 211042, have a good day.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hey, K&J 211042, have a good day.",
+              "avg_logprob": -0.5747015896965476,
+              "no_speech_prob": 0.012094633653759956,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, K&J 21, 10-42, have a good day.",
+          "prompt": "I'm speaking to you each and every where. 18.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " Hey, K&J 21, 10-42, have a good day.",
+              "avg_logprob": -0.5430422393899215,
+              "no_speech_prob": 0.04456939920783043,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783981126.m4a": {
+      "index": 1472,
+      "epoch": 1783981126,
+      "sha256": "422893ebe8928b917ad87fbe8a8c4d1f802c6fdaec1d7333475294500f958e1f",
+      "passes": {
+        "original": {
+          "text": "APJ-21, you as well.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " APJ-21, you as well.",
+              "avg_logprob": -0.6300718486309052,
+              "no_speech_prob": 0.016025513410568237,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7314023561775684,
+              "no_speech_prob": 0.06578946113586426,
+              "compression_ratio": 1.4545454545454546
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7314023561775684,
+              "no_speech_prob": 0.06578946113586426,
+              "compression_ratio": 1.4545454545454546
+            },
+            {
+              "start": 2.0,
+              "end": 2.5,
+              "text": " Thank you.",
+              "avg_logprob": -0.7314023561775684,
+              "no_speech_prob": 0.06578946113586426,
+              "compression_ratio": 1.4545454545454546
+            }
+          ]
+        },
+        "context": {
+          "text": "18. Hey, K&J 21, can you as well?",
+          "prompt": "I'm speaking to you each and every where. 18. Hey, K&J 21, 10-42, have a good day.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.68,
+              "text": " 18. Hey, K&J 21, can you as well?",
+              "avg_logprob": -0.37609206928926353,
+              "no_speech_prob": 0.05679244175553322,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783981133.m4a": {
+      "index": 1473,
+      "epoch": 1783981133,
+      "sha256": "8056020f0e7ecf0854818d1c1918928beeedb030375f3676e693dbe4239f4063",
+      "passes": {
+        "original": {
+          "text": "7G, 28 copy, animal complete.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7G, 28 copy, animal complete.",
+              "avg_logprob": -0.5029831727345785,
+              "no_speech_prob": 0.030569851398468018,
+              "compression_ratio": 0.8285714285714286
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G, 28 copy, animal complete.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7G, 28 copy, animal complete.",
+              "avg_logprob": -0.6240866829951605,
+              "no_speech_prob": 0.05693744122982025,
+              "compression_ratio": 0.8285714285714286
+            }
+          ]
+        },
+        "context": {
+          "text": "7G, 28 copy, animal complete.",
+          "prompt": "Hey, K&J 21, 10-42, have a good day. APJ-21, you as well.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7G, 28 copy, animal complete.",
+              "avg_logprob": -0.5424977342287699,
+              "no_speech_prob": 0.027608195319771767,
+              "compression_ratio": 0.8285714285714286
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783981139.m4a": {
+      "index": 1474,
+      "epoch": 1783981139,
+      "sha256": "6729da1f4306fa8a74caf01e869e21237e95fff5d63946d2d7580c44f1c376d7",
+      "passes": {
+        "original": {
+          "text": "Twenty-eight.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Twenty-eight.",
+              "avg_logprob": -1.0355897630964006,
+              "no_speech_prob": 0.07420530915260315,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "that's why",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " that's why",
+              "avg_logprob": -0.6929906209309896,
+              "no_speech_prob": 0.02974792942404747,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "28 copy.",
+          "prompt": "Hey, K&J 21, 10-42, have a good day. APJ-21, you as well. 7G, 28 copy, animal complete.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 28 copy.",
+              "avg_logprob": -0.5285067359606425,
+              "no_speech_prob": 0.04863119497895241,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783981140.m4a": {
+      "index": 1475,
+      "epoch": 1783981140,
+      "sha256": "e5ae8ed75e058df7a7e08e608b46e8af85f564fa4ff1c4a989f9e52a1fdaba63",
+      "passes": {
+        "original": {
+          "text": "245, east, 200, south, brown and tandau grinding at large.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 245, east, 200, south, brown and tandau grinding at large.",
+              "avg_logprob": -0.579900461435318,
+              "no_speech_prob": 0.11582768708467484,
+              "compression_ratio": 0.90625
+            }
+          ]
+        },
+        "filtered": {
+          "text": "245 east, 200 south, Brown and Tantau grinding at large.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 245 east, 200 south, Brown and Tantau grinding at large.",
+              "avg_logprob": -0.5985811485184563,
+              "no_speech_prob": 0.08092821389436722,
+              "compression_ratio": 0.875
+            }
+          ]
+        },
+        "context": {
+          "text": "Two-forty-five, east, two-hundred south, Brown and Tandau, grinding at large.",
+          "prompt": "APJ-21, you as well. 7G, 28 copy, animal complete. Twenty-eight.",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Two-forty-five, east, two-hundred south, Brown and Tandau, grinding at large.",
+              "avg_logprob": -0.4537192391497748,
+              "no_speech_prob": 0.02529553882777691,
+              "compression_ratio": 0.9871794871794872
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783981145.m4a": {
+      "index": 1476,
+      "epoch": 1783981145,
+      "sha256": "7120916ff3b0826940fb6928978e8c0be65f2c804e3ccd4f714e6b6bf11c2737",
+      "passes": {
+        "original": {
+          "text": "Not aggressive, not letting our peak get close to us.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Not aggressive, not letting our peak get close to us.",
+              "avg_logprob": -0.5576673030853272,
+              "no_speech_prob": 0.012500384822487831,
+              "compression_ratio": 0.8983050847457628
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Not aggressive, not letting our peak get close to us.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Not aggressive, not letting our peak get close to us.",
+              "avg_logprob": -0.4311729470888774,
+              "no_speech_prob": 0.017892980948090553,
+              "compression_ratio": 0.8983050847457628
+            }
+          ]
+        },
+        "context": {
+          "text": "Not aggressive, not letting our peak get close to us.",
+          "prompt": "7G, 28 copy, animal complete. Twenty-eight. 245, east, 200, south, brown and tandau grinding at large.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " Not aggressive, not letting our peak get close to us.",
+              "avg_logprob": -0.454724109172821,
+              "no_speech_prob": 0.01823004148900509,
+              "compression_ratio": 0.8983050847457628
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783981148.m4a": {
+      "index": 1477,
+      "epoch": 1783981148,
+      "sha256": "ba1d9d20271cf5941f6ee4e55fb682eb8abca10701710d37b62fc25e671a7544",
+      "passes": {
+        "original": {
+          "text": "It's coming.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It's coming.",
+              "avg_logprob": -0.8590585163661412,
+              "no_speech_prob": 0.1610039472579956,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's coming.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It's coming.",
+              "avg_logprob": -0.8209854023797172,
+              "no_speech_prob": 0.12435128539800644,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "It's coming.",
+          "prompt": "Twenty-eight. 245, east, 200, south, brown and tandau grinding at large. Not aggressive, not letting our peak get close to us.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " It's coming.",
+              "avg_logprob": -0.6900177853448051,
+              "no_speech_prob": 0.1517445296049118,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783981540.m4a": {
+      "index": 1478,
+      "epoch": 1783981540,
+      "sha256": "cafa675466f8fcb26462d8f9dac74058a21dacfa1171b57033bb3900ed7ee103",
+      "passes": {
+        "original": {
+          "text": "7G31, copy animal complaint.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7G31, copy animal complaint.",
+              "avg_logprob": -0.431523241780021,
+              "no_speech_prob": 0.03701715171337128,
+              "compression_ratio": 0.8235294117647058
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G31 copy animal complaint.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7G31 copy animal complaint.",
+              "avg_logprob": -0.5363640189170837,
+              "no_speech_prob": 0.047759197652339935,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "context": {
+          "text": "7G31, copy animal complaint.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7G31, copy animal complaint.",
+              "avg_logprob": -0.431523241780021,
+              "no_speech_prob": 0.03701715171337128,
+              "compression_ratio": 0.8235294117647058
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783981546.m4a": {
+      "index": 1479,
+      "epoch": 1783981546,
+      "sha256": "174798ab3d2763d446dcf5cd43202c5dd4cdd847bcab1be2692c70d6b847dd7c",
+      "passes": {
+        "original": {
+          "text": "Canyon Grove Academy, 588 West Mill Creek Road. Harpies worried that individuals of this address are dumping deceased animals into the trash to the farm just behind the address.",
+          "prompt": null,
+          "duration_seconds": 10.368,
+          "token_limit": 107,
+          "token_count": 43,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.38,
+              "text": " Canyon Grove Academy, 588 West Mill Creek Road.",
+              "avg_logprob": -0.34269924665039236,
+              "no_speech_prob": 0.023665666580200195,
+              "compression_ratio": 1.2733812949640289
+            },
+            {
+              "start": 3.38,
+              "end": 5.78,
+              "text": " Harpies worried that individuals of this address",
+              "avg_logprob": -0.34269924665039236,
+              "no_speech_prob": 0.023665666580200195,
+              "compression_ratio": 1.2733812949640289
+            },
+            {
+              "start": 5.78,
+              "end": 8.42,
+              "text": " are dumping deceased animals into the trash",
+              "avg_logprob": -0.34269924665039236,
+              "no_speech_prob": 0.023665666580200195,
+              "compression_ratio": 1.2733812949640289
+            },
+            {
+              "start": 8.42,
+              "end": 10.22,
+              "text": " to the farm just behind the address.",
+              "avg_logprob": -0.34269924665039236,
+              "no_speech_prob": 0.023665666580200195,
+              "compression_ratio": 1.2733812949640289
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Canyon Grove Academy, 588 West Mill Creek Road. Harpies worried that individuals of this address are dumping deceased animals into the trash instead of farms buying the address.",
+          "prompt": null,
+          "duration_seconds": 10.368,
+          "token_limit": 107,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " Canyon Grove Academy, 588 West Mill Creek Road. Harpies worried that individuals of this address are dumping deceased animals into the trash instead of farms buying the address.",
+              "avg_logprob": -0.3078430439974811,
+              "no_speech_prob": 0.07938558608293533,
+              "compression_ratio": 1.2642857142857142
+            }
+          ]
+        },
+        "context": {
+          "text": "Canyon Grove Academy, 588 West Mill Creek Road. Harpies worried that individuals of this address are dumping deceased animals into the trash to the farm just behind the address.",
+          "prompt": "7G31, copy animal complaint.",
+          "duration_seconds": 10.368,
+          "token_limit": 107,
+          "token_count": 41,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.3200000000000003,
+              "text": " Canyon Grove Academy, 588 West Mill Creek Road.",
+              "avg_logprob": -0.3514113624890645,
+              "no_speech_prob": 0.01238772552460432,
+              "compression_ratio": 1.2733812949640289
+            },
+            {
+              "start": 3.3200000000000003,
+              "end": 8.36,
+              "text": " Harpies worried that individuals of this address are dumping deceased animals into the trash",
+              "avg_logprob": -0.3514113624890645,
+              "no_speech_prob": 0.01238772552460432,
+              "compression_ratio": 1.2733812949640289
+            },
+            {
+              "start": 8.36,
+              "end": 10.0,
+              "text": " to the farm just behind the address.",
+              "avg_logprob": -0.3514113624890645,
+              "no_speech_prob": 0.01238772552460432,
+              "compression_ratio": 1.2733812949640289
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783981557.m4a": {
+      "index": 1480,
+      "epoch": 1783981557,
+      "sha256": "946c7ea632f7dd0e118ca4f99fc52518ef6e1bf567c9a2341d408742946b573f",
+      "passes": {
+        "original": {
+          "text": "We will see you in the next video.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " We will see you in the next video.",
+              "avg_logprob": -1.0613792439301808,
+              "no_speech_prob": 0.14722995460033417,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Harpies and ahas.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Harpies and ahas.",
+              "avg_logprob": -0.8690355062484741,
+              "no_speech_prob": 0.09652220457792282,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "Harpies and on-house.",
+          "prompt": "7G31, copy animal complaint. Canyon Grove Academy, 588 West Mill Creek Road. Harpies worried that individuals of this address are dumping deceased animals into the trash to the farm just behind the address.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Harpies and on-house.",
+              "avg_logprob": -0.7146765969016335,
+              "no_speech_prob": 0.20898567140102386,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    }
+  }
+}
