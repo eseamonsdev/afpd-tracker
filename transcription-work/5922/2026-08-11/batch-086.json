@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-11",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1786473925.m4a": {
+      "index": 851,
+      "epoch": 1786473925,
+      "sha256": "b0f65075546c58ded62d1769db77aaa9914581e38a5648dee7a22a6bf4f935d6",
+      "passes": {
+        "original": {
+          "text": "There was a male who passed out. He is awake now. We're still gathering.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " There was a male who passed out. He is awake now. We're still gathering.",
+              "avg_logprob": -0.20001207079206193,
+              "no_speech_prob": 0.00272828689776361,
+              "compression_ratio": 0.972972972972973
+            }
+          ]
+        },
+        "filtered": {
+          "text": "There was a male who passed out. He is awake now. We're still gathering.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " There was a male who passed out. He is awake now. We're still gathering.",
+              "avg_logprob": -0.2172239905311948,
+              "no_speech_prob": 0.001985497074201703,
+              "compression_ratio": 0.972972972972973
+            }
+          ]
+        },
+        "context": {
+          "text": "There was a male who passed out. He is awake now. We're still gathering.",
+          "prompt": "I have J4E, copy medical assist. 48, go ahead please. 54 East Main Street, 54 East Main. This is going to be at the Senior Center.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " There was a male who passed out. He is awake now. We're still gathering.",
+              "avg_logprob": -0.18255987337657384,
+              "no_speech_prob": 0.005688925739377737,
+              "compression_ratio": 0.972972972972973
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786473953.m4a": {
+      "index": 852,
+      "epoch": 1786473953,
+      "sha256": "b8459d451ea01db77528d55147e30052a1e91dbd7b522350e087d463ba5b57a7",
+      "passes": {
+        "original": {
+          "text": "7th, June 5th, 23th.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.58,
+              "text": " 7th, June 5th, 23th.",
+              "avg_logprob": -0.9228147543393649,
+              "no_speech_prob": 0.02776217833161354,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7th, June, 5th, 23rd, 10th.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " 7th, June, 5th, 23rd, 10th.",
+              "avg_logprob": -0.7842850965612075,
+              "no_speech_prob": 0.020901961252093315,
+              "compression_ratio": 0.84375
+            }
+          ]
+        },
+        "context": {
+          "text": "7th of January, 5th of January, 5th of January, 5th of January, 5th of January, 5th of January, 5th of January, 5th of January, 5th of January,",
+          "prompt": "48, go ahead please. 54 East Main Street, 54 East Main. This is going to be at the Senior Center. There was a male who passed out. He is awake now. We're still gathering.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 46,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.56,
+              "text": " 7th of January, 5th of January, 5th of January, 5th of January, 5th of January, 5th of January, 5th of January, 5th of January, 5th of January,",
+              "avg_logprob": -0.3501863657160008,
+              "no_speech_prob": 0.050282012671232224,
+              "compression_ratio": 5.296296296296297
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786473956.m4a": {
+      "index": 853,
+      "epoch": 1786473956,
+      "sha256": "2418d0ad7af6eabb4b6c9d5c5af6f057bbd57a1b7d358b90fcf60b375267929f",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.5126743465662003,
+              "no_speech_prob": 0.1157684400677681,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.6626653522253036,
+              "no_speech_prob": 0.09639948606491089,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "54 East Main Street, 54 East Main. This is going to be at the Senior Center. There was a male who passed out. He is awake now. We're still gathering. 7th, June 5th, 23th.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.6313116550445557,
+              "no_speech_prob": 0.152125284075737,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786473960.m4a": {
+      "index": 854,
+      "epoch": 1786473960,
+      "sha256": "7e26095c094f1b00ef61b4c254b5749a25171f40a90cb40583a1be02287b4aaf",
+      "passes": {
+        "original": {
+          "text": "7J11 arrived at 2.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J11 arrived at 2.",
+              "avg_logprob": -0.6103720664978027,
+              "no_speech_prob": 0.03388938680291176,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J11 arrived at 10.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J11 arrived at 10.",
+              "avg_logprob": -0.7572989702224732,
+              "no_speech_prob": 0.03136990964412689,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "7th, June 11th arrived at 2.",
+          "prompt": "There was a male who passed out. He is awake now. We're still gathering. 7th, June 5th, 23th. copy",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7th, June 11th arrived at 2.",
+              "avg_logprob": -0.4304148508952214,
+              "no_speech_prob": 0.03506175056099892,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786473963.m4a": {
+      "index": 855,
+      "epoch": 1786473963,
+      "sha256": "387b6ae2a35b5b0b484e2a093f2dae4f2080ae6a74ff34926a6e76f74357c501",
+      "passes": {
+        "original": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.6621809959411621,
+              "no_speech_prob": 0.004040541127324104,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.8576696395874024,
+              "no_speech_prob": 0.011617165990173817,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "copy",
+          "prompt": "7th, June 5th, 23th. copy 7J11 arrived at 2.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " copy",
+              "avg_logprob": -0.7015810757875443,
+              "no_speech_prob": 0.02466975338757038,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786474007.m4a": {
+      "index": 856,
+      "epoch": 1786474007,
+      "sha256": "f434fb0278daab28b216e651c20f7884584cd268ee2f129f7332a3682666b39d",
+      "passes": {
+        "original": {
+          "text": "7J28 units code 4.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J28 units code 4.",
+              "avg_logprob": -0.49753646850585936,
+              "no_speech_prob": 0.013355731964111328,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J28 units go far.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J28 units go far.",
+              "avg_logprob": -0.5444411158561706,
+              "no_speech_prob": 0.00789551343768835,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "7J28 units code 4.",
+          "prompt": "copy 7J11 arrived at 2. Happy.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2600000000000002,
+              "text": " 7J28 units code 4.",
+              "avg_logprob": -0.4390371412038803,
+              "no_speech_prob": 0.016906386241316795,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786474011.m4a": {
+      "index": 857,
+      "epoch": 1786474011,
+      "sha256": "cf2307609195ffccdb69cab629066f065219533fb79f981c54625af5ca4d2f15",
+      "passes": {
+        "original": {
+          "text": "total",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " total",
+              "avg_logprob": -0.9011180698871613,
+              "no_speech_prob": 0.11628097295761108,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.7767824956348964,
+              "no_speech_prob": 0.09966745227575302,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Code 4.",
+          "prompt": "7J11 arrived at 2. Happy. 7J28 units code 4.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.72,
+              "text": " Code 4.",
+              "avg_logprob": -0.4563382764657338,
+              "no_speech_prob": 0.05753158777952194,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786474013.m4a": {
+      "index": 858,
+      "epoch": 1786474013,
+      "sha256": "108b3acfbec5996da1cad4d0a234bea9e346e6d895444d9c4a9a65c0a1f7f702",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.6878211975097657,
+              "no_speech_prob": 0.021663634106516838,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy.",
+              "avg_logprob": -0.5523147583007812,
+              "no_speech_prob": 0.008432035334408283,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy.",
+          "prompt": "Happy. 7J28 units code 4. total",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy.",
+              "avg_logprob": -0.7463982582092286,
+              "no_speech_prob": 0.0744570717215538,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786474158.m4a": {
+      "index": 859,
+      "epoch": 1786474158,
+      "sha256": "9c7cd055c4646534f0dae9bac6708c033f4b9a5febcb9e69bca517c6c729e30a",
+      "passes": {
+        "original": {
+          "text": "I'll be clear, I have medical advice.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I'll be clear, I have medical advice.",
+              "avg_logprob": -0.4545547320292546,
+              "no_speech_prob": 0.0555834025144577,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be clear. I have a medical address.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'll be clear. I have a medical address.",
+              "avg_logprob": -0.7364361073289599,
+              "no_speech_prob": 0.17937935888767242,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll be clear, I have medical advice.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I'll be clear, I have medical advice.",
+              "avg_logprob": -0.4545547320292546,
+              "no_speech_prob": 0.0555834025144577,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786474162.m4a": {
+      "index": 860,
+      "epoch": 1786474162,
+      "sha256": "73ff8ebddc5de782702b41229cdc495a03ede4b6fac2eb36910fd661505e7faf",
+      "passes": {
+        "original": {
+          "text": "Time for it.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.84,
+              "text": " Time for it.",
+              "avg_logprob": -0.7451270137514386,
+              "no_speech_prob": 0.03830656036734581,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Time for it.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for it.",
+              "avg_logprob": -0.7336147683007377,
+              "no_speech_prob": 0.013930506072938442,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "Time for it.",
+          "prompt": "I'll be clear, I have medical advice.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for it.",
+              "avg_logprob": -0.6664459194455828,
+              "no_speech_prob": 0.018658606335520744,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    }
+  }
+}
