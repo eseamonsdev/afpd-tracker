@@ -1,46 +1,24 @@
 {
-  "id": "pi-m4a-dec24-2026-three-pass-v1",
-  "source": "raspberry-pi",
-  "scope": "Transcribe all 474 uploaded Raspberry Pi M4A recordings from both supplied archives, using the existing original, filtered, and context passes. One worker per talkgroup. Preserve all raw source files, including WAVs, for analysis. Keep transcripts in R2 without reconciliation or publication.",
+  "id": "lehi-6010-dec7-8-9-12-three-pass-2026-12-26",
+  "scope": "Transcribe all 86 verified saved Lehi 6010 recordings for December 7, 8, 9 and 12 using the existing original, filtered and context passes. One worker per day; use saved R2 audio only.",
+  "action": "transcribe",
   "dates": [
-    "2026-12-24"
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-12"
   ],
   "talkgroups": [
-    2261,
-    2876,
-    2923,
-    5922,
-    5935,
-    63485
+    6010
   ],
-  "expected_counts": {
-    "2261": 11,
-    "2876": 61,
-    "2923": 55,
-    "5922": 80,
-    "5935": 13,
-    "63485": 254
-  },
-  "manifest_sha256": {
-    "2261": "a5ef652b31c2653f4a96283ca8d4cea4ef2146025af8a1a86e3e4b42b18c5e0b",
-    "2876": "40e468edd97b543b6ba113673daa2e83bb40af99dc1bae8b06ea2c88952d858d",
-    "2923": "52dd278f702b07914999a51aab33299d0ebb3fdb8dede8fd5ecb0b59c19b15f3",
-    "5922": "e8ad99c16a6b68b6c683cbc83b4965a6a35f73af967c698d0c4dd5ad0f8200df",
-    "5935": "e2c8d7bb33b7f8c9c56b993383e8529a8d8cb144fe1a92059ba01f56955d19b5",
-    "63485": "5329f99ddba10b913cd030968cca200fde3a6f1597fc8c1867158d1621235c35"
-  },
-  "target_calls": 474,
+  "target_calls": 86,
   "saved_audio_only": true,
   "one_runner_per_day": true,
+  "canonical_audio_verified": true,
   "passes": [
     "original",
     "filtered",
     "context"
   ],
-  "results_bucket": "utah-county-radio",
-  "maximum_parallel_jobs": 6,
-  "action": "transcribe",
-  "revision": 2,
-  "input_prefix": "transcription-runs/pi-m4a-dec24-2026-three-pass-v1/source-inputs",
-  "canonical_audio_verified": true
+  "results_bucket": "utah-county-radio"
 }
