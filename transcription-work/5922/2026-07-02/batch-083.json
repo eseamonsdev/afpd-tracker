@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-02",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783019424.m4a": {
+      "index": 821,
+      "epoch": 1783019424,
+      "sha256": "4cf585268dc83afcaa23f65f58b42c6ebb342ef33c5e7bb050d6f457622867bc",
+      "passes": {
+        "original": {
+          "text": "I'm Jay D3. It's medical requesting.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'm Jay D3.",
+              "avg_logprob": -0.5525559559464455,
+              "no_speech_prob": 0.012924650683999062,
+              "compression_ratio": 0.8181818181818182
+            },
+            {
+              "start": 1.0,
+              "end": 2.44,
+              "text": " It's medical requesting.",
+              "avg_logprob": -0.5525559559464455,
+              "no_speech_prob": 0.012924650683999062,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "J.D. 3 is medical requesting.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " J.D. 3 is medical requesting.",
+              "avg_logprob": -0.776975229382515,
+              "no_speech_prob": 0.014603561721742153,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "context": {
+          "text": "Code 83 is medical requesting.",
+          "prompt": "Code 4, 1078, 8-pound. Is there a unit closed, 2771 North Deer Meadow Drive? HA-60, I'll be glad there's an Internet on that.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Code 83 is medical requesting.",
+              "avg_logprob": -0.6239741643269857,
+              "no_speech_prob": 0.023854367434978485,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783019436.m4a": {
+      "index": 822,
+      "epoch": 1783019436,
+      "sha256": "3f9e7fed3c93ba87748604342810ebdc93183ea1a580ee53fb91903135de8ae3",
+      "passes": {
+        "original": {
+          "text": "The medical's advising the patient's declining medical. Do you want me to ask if they're requesting they haven't requested?",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " The medical's advising the patient's declining medical. Do you want me to ask if they're requesting they haven't requested?",
+              "avg_logprob": -0.3208658631358828,
+              "no_speech_prob": 0.01569964922964573,
+              "compression_ratio": 1.2424242424242424
+            }
+          ]
+        },
+        "filtered": {
+          "text": "And medical advising, the patient declining medical, do you want me to ask if they're",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " And medical advising, the patient declining medical, do you want me to ask if they're",
+              "avg_logprob": -0.4253727481478736,
+              "no_speech_prob": 0.010107984766364098,
+              "compression_ratio": 1.103896103896104
+            }
+          ]
+        },
+        "context": {
+          "text": "The medical's advising the patient's declining medical. Do you want me to ask if they're requesting? They haven't requested.",
+          "prompt": "Is there a unit closed, 2771 North Deer Meadow Drive? HA-60, I'll be glad there's an Internet on that. I'm Jay D3. It's medical requesting.",
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " The medical's advising the patient's declining medical. Do you want me to ask if they're requesting? They haven't requested.",
+              "avg_logprob": -0.24529424618030415,
+              "no_speech_prob": 0.014018606394529343,
+              "compression_ratio": 1.2156862745098038
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783019447.m4a": {
+      "index": 823,
+      "epoch": 1783019447,
+      "sha256": "a025c923043de65913a5a5f787ce3c8ec27907452b0ccc9b5590edb01d888b4a",
+      "passes": {
+        "original": {
+          "text": "Bye-bye. Bye-bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.880962610244751,
+              "no_speech_prob": 0.06152280420064926,
+              "compression_ratio": 0.8947368421052632
+            },
+            {
+              "start": 1.0,
+              "end": 1.5,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.880962610244751,
+              "no_speech_prob": 0.06152280420064926,
+              "compression_ratio": 0.8947368421052632
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye-bye. Bye-bye. Bye-bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.41683865848340484,
+              "no_speech_prob": 0.07040160149335861,
+              "compression_ratio": 1.3
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.41683865848340484,
+              "no_speech_prob": 0.07040160149335861,
+              "compression_ratio": 1.3
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.41683865848340484,
+              "no_speech_prob": 0.07040160149335861,
+              "compression_ratio": 1.3
+            }
+          ]
+        },
+        "context": {
+          "text": "No, sir.",
+          "prompt": "HA-60, I'll be glad there's an Internet on that. I'm Jay D3. It's medical requesting. The medical's advising the patient's declining medical. Do you want me to ask if they're requesting they haven't requested?",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " No, sir.",
+              "avg_logprob": -0.9690983636038644,
+              "no_speech_prob": 0.03988802060484886,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783019449.m4a": {
+      "index": 824,
+      "epoch": 1783019449,
+      "sha256": "2d01598cb91eb452af1be50449da45fc758df952bac3fe0aaf18bdb5c3889045",
+      "passes": {
+        "original": {
+          "text": "Stand for.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Stand for.",
+              "avg_logprob": -0.6775202850500742,
+              "no_speech_prob": 0.0696004331111908,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "That far",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " That far",
+              "avg_logprob": -0.567566204071045,
+              "no_speech_prob": 0.03604208678007126,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Stand for.",
+          "prompt": "I'm Jay D3. It's medical requesting. The medical's advising the patient's declining medical. Do you want me to ask if they're requesting they haven't requested? Bye-bye. Bye-bye.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Stand for.",
+              "avg_logprob": -0.4568346341451009,
+              "no_speech_prob": 0.04968266189098358,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783019461.m4a": {
+      "index": 825,
+      "epoch": 1783019461,
+      "sha256": "68eff769d35d72386dde19ab96c4009da44edadbc93c23c6eea7ed70be4c1fad",
+      "passes": {
+        "original": {
+          "text": "5J83, I'm sorry, but it looks like they actually cleared.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.4,
+              "text": " 5J83, I'm sorry, but it looks like they actually cleared.",
+              "avg_logprob": -0.4286786631533974,
+              "no_speech_prob": 0.0364021398127079,
+              "compression_ratio": 0.8769230769230769
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J83, I'm sorry, but it looks like they actually cleared.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2800000000000002,
+              "text": " 5J83, I'm sorry, but it looks like they actually cleared.",
+              "avg_logprob": -0.48629612671701533,
+              "no_speech_prob": 0.013756295666098595,
+              "compression_ratio": 0.8769230769230769
+            }
+          ]
+        },
+        "context": {
+          "text": "5J83, I am sorry that it looks like they actually cleared.",
+          "prompt": "The medical's advising the patient's declining medical. Do you want me to ask if they're requesting they haven't requested? Bye-bye. Bye-bye. Stand for.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.44,
+              "text": " 5J83, I am sorry that it looks like they actually cleared.",
+              "avg_logprob": -0.39143844445546466,
+              "no_speech_prob": 0.03707503527402878,
+              "compression_ratio": 0.8923076923076924
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783019467.m4a": {
+      "index": 826,
+      "epoch": 1783019467,
+      "sha256": "f1c24bff5dfa3f57d18be9f0f3781ede0958b9d1ff77a364cf95053f5838fb3c",
+      "passes": {
+        "original": {
+          "text": "Copy. Clear. Copy.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy. Clear. Copy.",
+              "avg_logprob": -0.43021660380893284,
+              "no_speech_prob": 0.028492482379078865,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " Copy.",
+              "avg_logprob": -0.6261660575866699,
+              "no_speech_prob": 0.03671415150165558,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy. Clear. Copy.",
+          "prompt": "Bye-bye. Bye-bye. Stand for. 5J83, I'm sorry, but it looks like they actually cleared.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Copy. Clear. Copy.",
+              "avg_logprob": -0.444846683078342,
+              "no_speech_prob": 0.01440803986042738,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783019472.m4a": {
+      "index": 827,
+      "epoch": 1783019472,
+      "sha256": "c61a300f0796ce9b3557c76c9740afacdd0c9fc50afa387e749831d6a85c1091",
+      "passes": {
+        "original": {
+          "text": "7J13, I copy. Is the conduct?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7J13, I copy.",
+              "avg_logprob": -0.9957447275519371,
+              "no_speech_prob": 0.11490941792726517,
+              "compression_ratio": 0.8285714285714286
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Is the conduct?",
+              "avg_logprob": -0.9957447275519371,
+              "no_speech_prob": 0.11490941792726517,
+              "compression_ratio": 0.8285714285714286
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J13 inbound, this is in conduct.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.48,
+              "text": " 7J13 inbound, this is in conduct.",
+              "avg_logprob": -0.83084636926651,
+              "no_speech_prob": 0.10586188733577728,
+              "compression_ratio": 0.868421052631579
+            }
+          ]
+        },
+        "context": {
+          "text": "7J13, I copy. Dizzy, contact.",
+          "prompt": "Stand for. 5J83, I'm sorry, but it looks like they actually cleared. Copy. Clear. Copy.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.52,
+              "text": " 7J13, I copy. Dizzy, contact.",
+              "avg_logprob": -0.5936091025670369,
+              "no_speech_prob": 0.003962826449424028,
+              "compression_ratio": 0.8285714285714286
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783019475.m4a": {
+      "index": 828,
+      "epoch": 1783019475,
+      "sha256": "fda3e4eb7ba9e1058f4f234d1695cad8b1ad483b68539bc34dd0a63ddcfb00a6",
+      "passes": {
+        "original": {
+          "text": "7J13.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J13.",
+              "avg_logprob": -0.5248397418430873,
+              "no_speech_prob": 0.05038191378116608,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7 day 13.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7 day 13.",
+              "avg_logprob": -0.7506369863237653,
+              "no_speech_prob": 0.023765388876199722,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "7J13.",
+          "prompt": "5J83, I'm sorry, but it looks like they actually cleared. Copy. Clear. Copy. 7J13, I copy. Is the conduct?",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " 7J13.",
+              "avg_logprob": -0.3971288629940578,
+              "no_speech_prob": 0.004762152675539255,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783019523.m4a": {
+      "index": 829,
+      "epoch": 1783019523,
+      "sha256": "26ac65842165e47a395ff81c2f5c7df0dc5780b31140d600f326ac81dd3067f9",
+      "passes": {
+        "original": {
+          "text": "A.J. 27",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " A.J. 27",
+              "avg_logprob": -0.7571861073374748,
+              "no_speech_prob": 0.05494490638375282,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you, 27.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you, 27.",
+              "avg_logprob": -0.7999270409345627,
+              "no_speech_prob": 0.07151371240615845,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "8J27.",
+          "prompt": "Copy. Clear. Copy. 7J13, I copy. Is the conduct? 7J13.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 8J27.",
+              "avg_logprob": -0.5418066808155605,
+              "no_speech_prob": 0.028015343472361565,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783019528.m4a": {
+      "index": 830,
+      "epoch": 1783019528,
+      "sha256": "d8da1416797224a694ac4221e3eb31bc87bf69d171642f796eae5b72815e4171",
+      "passes": {
+        "original": {
+          "text": "A.J. 27.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " A.J. 27.",
+              "avg_logprob": -0.644100136227078,
+              "no_speech_prob": 0.04527570679783821,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "AHA 27.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " AHA 27.",
+              "avg_logprob": -0.8067759275436401,
+              "no_speech_prob": 0.035851456224918365,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "A.J. 27",
+          "prompt": "7J13, I copy. Is the conduct? 7J13. A.J. 27",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " A.J. 27",
+              "avg_logprob": -0.4664492607116699,
+              "no_speech_prob": 0.11812473088502884,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    }
+  }
+}
