@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-04",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1788546568.m4a": {
+      "index": 551,
+      "epoch": 1788546568,
+      "sha256": "b0208922ec41eb8336a755838b867d9ade85a16bda2d6ce3e4bf214e0579df77",
+      "passes": {
+        "original": {
+          "text": "1386 East 1000 South, 65 year old female passed out.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 1386 East 1000 South, 65 year old female passed out.",
+              "avg_logprob": -0.3427334502339363,
+              "no_speech_prob": 0.020388035103678703,
+              "compression_ratio": 0.8813559322033898
+            }
+          ]
+        },
+        "filtered": {
+          "text": "1386 East 1000 South, 65-year-old female, passed out.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.38,
+              "text": " 1386 East 1000 South, 65-year-old female, passed out.",
+              "avg_logprob": -0.3474486689818533,
+              "no_speech_prob": 0.01276153139770031,
+              "compression_ratio": 0.8833333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "1386 East 1000 South. 65 year old female passed out.",
+          "prompt": "AHHH! 7 day 12 copy medical assist. Good.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 1386 East 1000 South. 65 year old female passed out.",
+              "avg_logprob": -0.34938856959342957,
+              "no_speech_prob": 0.025397438555955887,
+              "compression_ratio": 0.8813559322033898
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788546580.m4a": {
+      "index": 552,
+      "epoch": 1788546580,
+      "sha256": "4feca9b4aead02712e6594e953c4d41b4789466e82340418d94e579a77e63ad0",
+      "passes": {
+        "original": {
+          "text": "7G12, what's your breathing status?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G12, what's your breathing status?",
+              "avg_logprob": -0.26397473078507644,
+              "no_speech_prob": 0.007375956512987614,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J12, what's your breathing status?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J12, what's your breathing status?",
+              "avg_logprob": -0.41176491517287034,
+              "no_speech_prob": 0.0023234779946506023,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "context": {
+          "text": "7 day 12, what's your breathing status?",
+          "prompt": "7 day 12 copy medical assist. Good. 1386 East 1000 South, 65 year old female passed out.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7 day 12, what's your breathing status?",
+              "avg_logprob": -0.23814866176018348,
+              "no_speech_prob": 0.002661949722096324,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788546583.m4a": {
+      "index": 553,
+      "epoch": 1788546583,
+      "sha256": "7377899d1887b247a00e7639a4f6ba5dcce0afbcac575b5cee61f44c81736ce4",
+      "passes": {
+        "original": {
+          "text": "Conscious and breathing.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Conscious and breathing.",
+              "avg_logprob": -0.6837178639003209,
+              "no_speech_prob": 0.027165867388248444,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "conscious and breathing.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " conscious and breathing.",
+              "avg_logprob": -0.5958725554602486,
+              "no_speech_prob": 0.028416000306606293,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "Conscious and breathing.",
+          "prompt": "Good. 1386 East 1000 South, 65 year old female passed out. 7G12, what's your breathing status?",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Conscious and breathing.",
+              "avg_logprob": -0.5236878224781581,
+              "no_speech_prob": 0.016947556287050247,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788546588.m4a": {
+      "index": 554,
+      "epoch": 1788546588,
+      "sha256": "28f4b3ef423b55d822fc22b3500a48d4c2c0ebe653457beab2a3aaee60130940",
+      "passes": {
+        "original": {
+          "text": "I copy. Clear when I request it.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy. Clear when I request it.",
+              "avg_logprob": -0.6491904159386953,
+              "no_speech_prob": 0.013121390715241432,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy. Clearness requested.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy. Clearness requested.",
+              "avg_logprob": -0.6107982158660888,
+              "no_speech_prob": 0.004152809269726276,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy, clear to not requested.",
+          "prompt": "1386 East 1000 South, 65 year old female passed out. 7G12, what's your breathing status? Conscious and breathing.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy, clear to not requested.",
+              "avg_logprob": -0.6095478751442649,
+              "no_speech_prob": 0.02193448692560196,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788546590.m4a": {
+      "index": 555,
+      "epoch": 1788546590,
+      "sha256": "2e5b8667732f59eeee2c116affc9f69ff51b56d39645f89edff0f0e889be0f66",
+      "passes": {
+        "original": {
+          "text": "Tambor.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Tambor.",
+              "avg_logprob": -0.8988396326700846,
+              "no_speech_prob": 0.011243537999689579,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Tambor.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Tambor.",
+              "avg_logprob": -0.7079162696997324,
+              "no_speech_prob": 0.009702407754957676,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Come for it.",
+          "prompt": "7G12, what's your breathing status? Conscious and breathing. I copy. Clear when I request it.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Come for it.",
+              "avg_logprob": -1.0666197027478899,
+              "no_speech_prob": 0.0024142905604094267,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788546885.m4a": {
+      "index": 556,
+      "epoch": 1788546885,
+      "sha256": "32c5afb7427a0a744dd6ecf78726089ee47063c98403f87af478202cbce41329",
+      "passes": {
+        "original": {
+          "text": "7G6, you go for it.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G6, you go for it.",
+              "avg_logprob": -0.48436098794142407,
+              "no_speech_prob": 0.13074173033237457,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Seventy-six. Equals four.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Seventy-six. Equals four.",
+              "avg_logprob": -0.5835950920979182,
+              "no_speech_prob": 0.07913525402545929,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "context": {
+          "text": "7G6, you go for it.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G6, you go for it.",
+              "avg_logprob": -0.48436098794142407,
+              "no_speech_prob": 0.13074173033237457,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788546890.m4a": {
+      "index": 557,
+      "epoch": 1788546890,
+      "sha256": "a86e776abeb49d0dcb2e1c07365d94c2b6ecf8fc0691154e3fe9787d361d0a63",
+      "passes": {
+        "original": {
+          "text": "Caught for.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Caught for.",
+              "avg_logprob": -0.8116328205381121,
+              "no_speech_prob": 0.1388092041015625,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.7716843570981707,
+              "no_speech_prob": 0.16266702115535736,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Go for it.",
+          "prompt": "7G6, you go for it.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.45619894777025494,
+              "no_speech_prob": 0.024093445390462875,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788546892.m4a": {
+      "index": 558,
+      "epoch": 1788546892,
+      "sha256": "e798a9b051c74ab524c097f36174bef0266da92a95299d11c00d8d327a2c4a57",
+      "passes": {
+        "original": {
+          "text": "Stand for.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Stand for.",
+              "avg_logprob": -1.0548718770345051,
+              "no_speech_prob": 0.09033241122961044,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Stand for.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Stand for.",
+              "avg_logprob": -0.8191710213820139,
+              "no_speech_prob": 0.05468936264514923,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Stand for.",
+          "prompt": "7G6, you go for it. Caught for.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Stand for.",
+              "avg_logprob": -0.9273326396942139,
+              "no_speech_prob": 0.006564536597579718,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788547286.m4a": {
+      "index": 559,
+      "epoch": 1788547286,
+      "sha256": "733aa3e1ae137db51ebfcb7ba0188743f3cc3ceb5273b48f938758ce7f80cb5b",
+      "passes": {
+        "original": {
+          "text": "AT&T 20, shall we clear?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " AT&T 20, shall we clear?",
+              "avg_logprob": -0.7625987678766251,
+              "no_speech_prob": 0.029049983248114586,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "filtered": {
+          "text": "AT&T 20, shall we clear?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " AT&T 20, shall we clear?",
+              "avg_logprob": -0.7332981576522192,
+              "no_speech_prob": 0.05465349182486534,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "AT&T 20, shall we clear?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " AT&T 20, shall we clear?",
+              "avg_logprob": -0.7625987678766251,
+              "no_speech_prob": 0.029049983248114586,
+              "compression_ratio": 0.75
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788547290.m4a": {
+      "index": 560,
+      "epoch": 1788547290,
+      "sha256": "58160e4c5e41fba898479da25b074f7836b5bdc7416e13153e7e3863f1758847",
+      "passes": {
+        "original": {
+          "text": "Hey, KG-20.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, KG-20.",
+              "avg_logprob": -0.8577905595302582,
+              "no_speech_prob": 0.03197736293077469,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "8KG20.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 8KG20.",
+              "avg_logprob": -0.8564895838499069,
+              "no_speech_prob": 0.04661392420530319,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "AT&T 20?",
+          "prompt": "AT&T 20, shall we clear?",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " AT&T 20?",
+              "avg_logprob": -0.5158214792609215,
+              "no_speech_prob": 0.02771596983075142,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    }
+  }
+}
