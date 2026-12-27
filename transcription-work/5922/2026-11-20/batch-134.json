@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-20",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1795244191.m4a": {
+      "index": 1331,
+      "epoch": 1795244191,
+      "sha256": "1e15ad157993c10743c8fea2211c6eb3c8900599ec8d37553e1616a2957f4548",
+      "passes": {
+        "original": {
+          "text": "Happy 600's and 400's, huh?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy 600's and 400's, huh?",
+              "avg_logprob": -0.7341649283965429,
+              "no_speech_prob": 0.0036884378641843796,
+              "compression_ratio": 0.84375
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy six hundredies and four hundredths, huh?",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy six hundredies and four hundredths, huh?",
+              "avg_logprob": -0.7854037412575313,
+              "no_speech_prob": 0.0021694491151720285,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy 600 east front, 400 south.",
+          "prompt": "If I hit the rail, I'll be making contact. It's going to be 600 east front cell.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " Happy 600 east front, 400 south.",
+              "avg_logprob": -0.39204719391736115,
+              "no_speech_prob": 0.004278806038200855,
+              "compression_ratio": 0.8421052631578947
+            }
+          ]
+        }
+      }
+    }
+  }
+}
