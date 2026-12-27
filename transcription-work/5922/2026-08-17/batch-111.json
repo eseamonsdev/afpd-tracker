@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-17",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1787010882.m4a": {
+      "index": 1101,
+      "epoch": 1787010882,
+      "sha256": "eb6e8c6664a707300606e5dbbf94f89990808197fd39dda6553044192cd73412",
+      "passes": {
+        "original": {
+          "text": "I'm 10-4. Do you want us to have a medical stage?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I'm 10-4. Do you want us to have a medical stage?",
+              "avg_logprob": -0.4481853246688843,
+              "no_speech_prob": 0.0105032529681921,
+              "compression_ratio": 0.8596491228070176
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm 10-4. Do you want us to have medical stage?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'm 10-4.",
+              "avg_logprob": -0.4651162654161453,
+              "no_speech_prob": 0.012722738087177277,
+              "compression_ratio": 0.8545454545454545
+            },
+            {
+              "start": 1.0,
+              "end": 2.2800000000000002,
+              "text": " Do you want us to have medical stage?",
+              "avg_logprob": -0.4651162654161453,
+              "no_speech_prob": 0.012722738087177277,
+              "compression_ratio": 0.8545454545454545
+            }
+          ]
+        },
+        "context": {
+          "text": "1040, do you want us to have a medical stage?",
+          "prompt": "BEEP BEEP BEEP BEEP BEEP Ten for you. My owner responded. The 21 shows a history of trespass warnings and 1040-70 is a 59-year-old male. 5k37, you can sign that to me.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 1040, do you want us to have a medical stage?",
+              "avg_logprob": -0.4011217877268791,
+              "no_speech_prob": 0.024231988936662674,
+              "compression_ratio": 0.8490566037735849
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787010887.m4a": {
+      "index": 1102,
+      "epoch": 1787010887,
+      "sha256": "985894d4faa8d2c22084513a17c9c7b77d874e5aa1936fcd1728bd4619dd7990",
+      "passes": {
+        "original": {
+          "text": "Negative.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Negative.",
+              "avg_logprob": -0.7171539783477783,
+              "no_speech_prob": 0.048760391771793365,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Negative.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Negative.",
+              "avg_logprob": -0.7658587455749511,
+              "no_speech_prob": 0.06895142793655396,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Negative.",
+          "prompt": "Ten for you. My owner responded. The 21 shows a history of trespass warnings and 1040-70 is a 59-year-old male. 5k37, you can sign that to me. I'm 10-4. Do you want us to have a medical stage?",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Negative.",
+              "avg_logprob": -0.5689406871795655,
+              "no_speech_prob": 0.02992214821279049,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787010893.m4a": {
+      "index": 1103,
+      "epoch": 1787010893,
+      "sha256": "8a30341caf5479ff8d951a7a8988268759d60db09479301a99b0d5f1031dac69",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7589460849761963,
+              "no_speech_prob": 0.027463026344776154,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7792148590087891,
+              "no_speech_prob": 0.02230040729045868,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5k37, you can sign that to me. I'm 10-4. Do you want us to have a medical stage? Negative.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5295831680297851,
+              "no_speech_prob": 0.005662176292389631,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787010923.m4a": {
+      "index": 1104,
+      "epoch": 1787010923,
+      "sha256": "4e529ba53b2095e8a933fe37d06661e0999e2b2c400b11728186ba5e7ffb6040",
+      "passes": {
+        "original": {
+          "text": "I should go for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I should go for it.",
+              "avg_logprob": -0.9159764183892144,
+              "no_speech_prob": 0.14738966524600983,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you very much.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you very much.",
+              "avg_logprob": -0.900054395198822,
+              "no_speech_prob": 0.07850061357021332,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm 10-4.",
+          "prompt": "I'm 10-4. Do you want us to have a medical stage? Negative. Copy.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.12,
+              "text": " I'm 10-4.",
+              "avg_logprob": -0.7656025886535645,
+              "no_speech_prob": 0.1080593392252922,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787010933.m4a": {
+      "index": 1105,
+      "epoch": 1787010933,
+      "sha256": "7c5509ed88b13f8a1cb51579b629562e77c1e9686074dee2f99b78ed8a9d0d7d",
+      "passes": {
+        "original": {
+          "text": "subject 13 1042",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.34,
+              "text": " subject 13 1042",
+              "avg_logprob": -0.7946949005126953,
+              "no_speech_prob": 0.041461389511823654,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Subject 13, 1042.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Subject 13, 1042.",
+              "avg_logprob": -0.676005999247233,
+              "no_speech_prob": 0.044756509363651276,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "Subject 13, 1042.",
+          "prompt": "Negative. Copy. I should go for it.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.32,
+              "text": " Subject 13, 1042.",
+              "avg_logprob": -0.5937417348225912,
+              "no_speech_prob": 0.014788435772061348,
+              "compression_ratio": 0.68
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787010938.m4a": {
+      "index": 1106,
+      "epoch": 1787010938,
+      "sha256": "bc14ba9a10b3d18097843095cdcbf75927e62c2e969f79a8bbb4e77113af2b54",
+      "passes": {
+        "original": {
+          "text": "It's okay.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " It's okay.",
+              "avg_logprob": -0.8809991904667446,
+              "no_speech_prob": 0.14316828548908234,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's okay.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " It's okay.",
+              "avg_logprob": -0.7610053845814296,
+              "no_speech_prob": 0.1033422201871872,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Copy. I should go for it. subject 13 1042",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.64,
+              "text": " Copy.",
+              "avg_logprob": -0.6869508743286132,
+              "no_speech_prob": 0.09359882771968842,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787010941.m4a": {
+      "index": 1107,
+      "epoch": 1787010941,
+      "sha256": "a946d10e6241b125ad0bc94f80d1342b7e6302f5af973a0cec28a3631daf7f44",
+      "passes": {
+        "original": {
+          "text": "Hey, T.J. 15, same traffic.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, T.J. 15, same traffic.",
+              "avg_logprob": -0.5292124833379473,
+              "no_speech_prob": 0.03487899526953697,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, T.J. 15, same traffic.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, T.J. 15, same traffic.",
+              "avg_logprob": -0.6219493789332253,
+              "no_speech_prob": 0.04478557035326958,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, T.J. 15 same traffic.",
+          "prompt": "I should go for it. subject 13 1042 It's okay.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " Hey, T.J. 15 same traffic.",
+              "avg_logprob": -0.7786733920757587,
+              "no_speech_prob": 0.023406624794006348,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787010945.m4a": {
+      "index": 1108,
+      "epoch": 1787010945,
+      "sha256": "2b9c620f7d5248476151a99951f1b8aa1ef5cd5943826c5a7e00a0687f60daf2",
+      "passes": {
+        "original": {
+          "text": "Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8830060742118142,
+              "no_speech_prob": 0.4128051996231079,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 1.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.8830060742118142,
+              "no_speech_prob": 0.4128051996231079,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7390391826629639,
+              "no_speech_prob": 0.3352418541908264,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 1.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.7390391826629639,
+              "no_speech_prob": 0.3352418541908264,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "It's okay.",
+          "prompt": "subject 13 1042 It's okay. Hey, T.J. 15, same traffic.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " It's okay.",
+              "avg_logprob": -0.8366537945611137,
+              "no_speech_prob": 0.2768750488758087,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787011075.m4a": {
+      "index": 1109,
+      "epoch": 1787011075,
+      "sha256": "4206e09a756dbef8fe392216581d3712fed794e44e39eedaad9fa7810fa6df6c",
+      "passes": {
+        "original": {
+          "text": "5J34, you can hold my call and show me in route 37.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.4,
+              "text": " 5J34, you can hold my call and show me in route 37.",
+              "avg_logprob": -0.5615570482454801,
+              "no_speech_prob": 0.06782829761505127,
+              "compression_ratio": 0.8947368421052632
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J34, you can hold my call and show me now at 37.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.42,
+              "text": " 5J34, you can hold my call and show me now at 37.",
+              "avg_logprob": -0.6245672200855455,
+              "no_speech_prob": 0.10758865624666214,
+              "compression_ratio": 0.9074074074074074
+            }
+          ]
+        },
+        "context": {
+          "text": "5J34, you can hold my call and show me in route 37.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.4,
+              "text": " 5J34, you can hold my call and show me in route 37.",
+              "avg_logprob": -0.5615570482454801,
+              "no_speech_prob": 0.06782829761505127,
+              "compression_ratio": 0.8947368421052632
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787011081.m4a": {
+      "index": 1110,
+      "epoch": 1787011081,
+      "sha256": "ffa4187eb7bcc135cae7f9f48665d0dff489a0652c1be77d19c7447eb5869502",
+      "passes": {
+        "original": {
+          "text": "Okay. Okay. Okay. Okay.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.5702124520352012,
+              "no_speech_prob": 0.2531038224697113,
+              "compression_ratio": 1.6470588235294117
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Okay.",
+              "avg_logprob": -0.5702124520352012,
+              "no_speech_prob": 0.2531038224697113,
+              "compression_ratio": 1.6470588235294117
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Okay.",
+              "avg_logprob": -0.5702124520352012,
+              "no_speech_prob": 0.2531038224697113,
+              "compression_ratio": 1.6470588235294117
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Okay.",
+              "avg_logprob": -0.5702124520352012,
+              "no_speech_prob": 0.2531038224697113,
+              "compression_ratio": 1.6470588235294117
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7151613011956215,
+              "no_speech_prob": 0.56086266040802,
+              "compression_ratio": 1.4545454545454546
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7151613011956215,
+              "no_speech_prob": 0.56086266040802,
+              "compression_ratio": 1.4545454545454546
+            },
+            {
+              "start": 2.0,
+              "end": 2.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.7151613011956215,
+              "no_speech_prob": 0.56086266040802,
+              "compression_ratio": 1.4545454545454546
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm sorry.",
+          "prompt": "5J34, you can hold my call and show me in route 37.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'm sorry.",
+              "avg_logprob": -0.9145440714699882,
+              "no_speech_prob": 0.31415852904319763,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    }
+  }
+}
