@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-17",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1786981983.m4a": {
+      "index": 341,
+      "epoch": 1786981983,
+      "sha256": "2c9f0ce6e4cfc59ebddb3deff0b7f95c1465f6246f2258360dc4a1ec64d4387b",
+      "passes": {
+        "original": {
+          "text": "Good.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Good.",
+              "avg_logprob": -0.6543773651123047,
+              "no_speech_prob": 0.06547089666128159,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Good.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Good.",
+              "avg_logprob": -0.6849154472351074,
+              "no_speech_prob": 0.08303840458393097,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Good.",
+          "prompt": "Roger, authority, 10-15.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Good.",
+              "avg_logprob": -0.47091054916381836,
+              "no_speech_prob": 0.010345895774662495,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786981986.m4a": {
+      "index": 342,
+      "epoch": 1786981986,
+      "sha256": "af397cd8c4a684d1e984119a9f0b927fd32018ba5c51bb213b33498585c0e7d6",
+      "passes": {
+        "original": {
+          "text": "100 East, 1120 North. It's a Honda Civic versus a Gray Dodge truck. Negative injuries, they're not blocking.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 100 East, 1120 North. It's a Honda Civic versus a Gray Dodge truck. Negative injuries, they're not blocking.",
+              "avg_logprob": -0.4382863538018588,
+              "no_speech_prob": 0.08346515893936157,
+              "compression_ratio": 1.0384615384615385
+            }
+          ]
+        },
+        "filtered": {
+          "text": "100 East, 1120 North, it's a Honda Civic, firstly gray Dodge truck, negative injuries, they're not blocking.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.8,
+              "text": " 100 East, 1120 North, it's a Honda Civic, firstly gray Dodge truck, negative injuries,",
+              "avg_logprob": -0.5987191721796989,
+              "no_speech_prob": 0.056359924376010895,
+              "compression_ratio": 1.0588235294117647
+            },
+            {
+              "start": 5.8,
+              "end": 6.8,
+              "text": " they're not blocking.",
+              "avg_logprob": -0.5987191721796989,
+              "no_speech_prob": 0.056359924376010895,
+              "compression_ratio": 1.0588235294117647
+            }
+          ]
+        },
+        "context": {
+          "text": "100 East, 11-20 North. It's a Honda Civic versus a Gray Dodge truck. Negative injuries, they're not blocking.",
+          "prompt": "Roger, authority, 10-15. Good.",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 100 East, 11-20 North. It's a Honda Civic versus a Gray Dodge truck. Negative injuries, they're not blocking.",
+              "avg_logprob": -0.33160466055075327,
+              "no_speech_prob": 0.02002042345702648,
+              "compression_ratio": 1.0380952380952382
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786981994.m4a": {
+      "index": 343,
+      "epoch": 1786981994,
+      "sha256": "ddb16ced8c17cfc33ec20329c6ed301944f398311d6da88b8ad02c006cbc6d06",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.8627207756042481,
+              "no_speech_prob": 0.04451805725693703,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7620002746582031,
+              "no_speech_prob": 0.06344250589609146,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Roger, authority, 10-15. Good. 100 East, 1120 North. It's a Honda Civic versus a Gray Dodge truck. Negative injuries, they're not blocking.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6621284484863281,
+              "no_speech_prob": 0.038089241832494736,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786982087.m4a": {
+      "index": 344,
+      "epoch": 1786982087,
+      "sha256": "c8981311c229d62fbc89d43e4542ce8ea648662a8173816ea83089cd504f38fd",
+      "passes": {
+        "original": {
+          "text": "5J34, can you show me arriving on 30th call?",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 5J34, can you show me arriving on 30th call?",
+              "avg_logprob": -0.3933120615342084,
+              "no_speech_prob": 0.02411389909684658,
+              "compression_ratio": 0.8627450980392157
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J34, can you show me arriving on 30th call?",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.4,
+              "text": " 5J34, can you show me arriving on 30th call?",
+              "avg_logprob": -0.4190406799316406,
+              "no_speech_prob": 0.02789982594549656,
+              "compression_ratio": 0.8627450980392157
+            }
+          ]
+        },
+        "context": {
+          "text": "5J34, can you show me arriving on 30th call?",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 5J34, can you show me arriving on 30th call?",
+              "avg_logprob": -0.3933120615342084,
+              "no_speech_prob": 0.02411389909684658,
+              "compression_ratio": 0.8627450980392157
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786982116.m4a": {
+      "index": 345,
+      "epoch": 1786982116,
+      "sha256": "89cd27767cbf7f1a2a3bda468a1b5c97f4281dd1b338834139bb83b936e0f5e7",
+      "passes": {
+        "original": {
+          "text": "I'm so personal.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm so personal.",
+              "avg_logprob": -0.7368869110941887,
+              "no_speech_prob": 0.07724403589963913,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm so personal.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm so personal.",
+              "avg_logprob": -0.7581330686807632,
+              "no_speech_prob": 0.1258416771888733,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm so personal.",
+          "prompt": "5J34, can you show me arriving on 30th call?",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm so personal.",
+              "avg_logprob": -0.697263278067112,
+              "no_speech_prob": 0.050620291382074356,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786982119.m4a": {
+      "index": 346,
+      "epoch": 1786982119,
+      "sha256": "b373a06450fc9415b06ea4591ea4ef0cfde98ff99facb4a156751b716b52f391",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6044878959655762,
+              "no_speech_prob": 0.06289415061473846,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7696943283081055,
+              "no_speech_prob": 0.10650719702243805,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5J34, can you show me arriving on 30th call? I'm so personal.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5042044162750244,
+              "no_speech_prob": 0.029334941878914833,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786982123.m4a": {
+      "index": 347,
+      "epoch": 1786982123,
+      "sha256": "3da186c61cfe86499eddebc158f88aa13a2a9f37b231d6851eebc9e0676d808a",
+      "passes": {
+        "original": {
+          "text": "7J170, I've arrived. I'll be looking for the trap.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J170, I've arrived. I'll be looking for the trap.",
+              "avg_logprob": -0.2668761548243071,
+              "no_speech_prob": 0.010439117439091206,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J170, I've arrived. I'll be looking for the trap.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J170, I've arrived. I'll be looking for the trap.",
+              "avg_logprob": -0.3256760490568061,
+              "no_speech_prob": 0.00675635552033782,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        },
+        "context": {
+          "text": "7J170, I've arrived. I'll be looking for the trap.",
+          "prompt": "5J34, can you show me arriving on 30th call? I'm so personal. Copy.",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J170, I've arrived. I'll be looking for the trap.",
+              "avg_logprob": -0.17729825095126503,
+              "no_speech_prob": 0.0010745145846158266,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786982130.m4a": {
+      "index": 348,
+      "epoch": 1786982130,
+      "sha256": "62046456fb3ec622a21083b52ae2fca6dc3816fed85262ffc50950b81f3215cc",
+      "passes": {
+        "original": {
+          "text": "70, 170, I copy.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 70, 170, I copy.",
+              "avg_logprob": -0.935711145401001,
+              "no_speech_prob": 0.12203839421272278,
+              "compression_ratio": 0.7272727272727273
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So I'm doing one something",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " So I'm doing one something",
+              "avg_logprob": -0.7925504578484429,
+              "no_speech_prob": 0.21005576848983765,
+              "compression_ratio": 0.8125
+            }
+          ]
+        },
+        "context": {
+          "text": "7J170, I copy.",
+          "prompt": "I'm so personal. Copy. 7J170, I've arrived. I'll be looking for the trap.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.5,
+              "text": " 7J170, I copy.",
+              "avg_logprob": -0.3644957631826401,
+              "no_speech_prob": 0.01995539292693138,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786982161.m4a": {
+      "index": 349,
+      "epoch": 1786982161,
+      "sha256": "c28a6c0d0f97d0e5adb719fd78e00906a645ba84162fb2958a846bd3e3d59410",
+      "passes": {
+        "original": {
+          "text": "Plenty, because we're just clean.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Plenty, because we're just clean.",
+              "avg_logprob": -0.85365891456604,
+              "no_speech_prob": 0.04627363011240959,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Plenty, because we're just clean.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Plenty, because we're just clean.",
+              "avg_logprob": -0.8429635654796254,
+              "no_speech_prob": 0.17595380544662476,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "20, because we're just cleaning.",
+          "prompt": "Copy. 7J170, I've arrived. I'll be looking for the trap. 70, 170, I copy.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 20, because we're just cleaning.",
+              "avg_logprob": -0.6936521421779286,
+              "no_speech_prob": 0.0819302573800087,
+              "compression_ratio": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786982165.m4a": {
+      "index": 350,
+      "epoch": 1786982165,
+      "sha256": "80162e675e2ec0e8082a25431a1028036a44928dd54837370b469dd6edd9f791",
+      "passes": {
+        "original": {
+          "text": "I'll cover you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'll cover you.",
+              "avg_logprob": -0.6961223557591438,
+              "no_speech_prob": 0.05536149814724922,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I got it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I got it.",
+              "avg_logprob": -0.6564684595380511,
+              "no_speech_prob": 0.10517852008342743,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy.",
+          "prompt": "7J170, I've arrived. I'll be looking for the trap. 70, 170, I copy. Plenty, because we're just clean.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.33791278799374896,
+              "no_speech_prob": 0.06968995183706284,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    }
+  }
+}
