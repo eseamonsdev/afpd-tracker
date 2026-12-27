@@ -42,6 +42,10 @@ class ChronologyReferences(unittest.TestCase):
         item={'url':'/police-radio/?talkgroup=5922&date=2026-10-01&clips=2','label':'Law 2 · Clip 2'}
         out=self.m.walk(item);self.assertEqual(out['label'],'Law 2 · Clip 3')
 
+    def test_directory_dates_do_not_override_the_evidence_recording_date(self):
+        item={'date':self.day,'talkgroup':5922,'evidence':'The September 28, 2026 directory supports clip 2.'}
+        self.assertEqual(self.m.walk(item)['evidence'],'The September 28, 2026 directory supports clip 3.')
+
     def test_note_reference_labels_and_colons_are_renumbered(self):
         item={'date':self.day,'talkgroup':5922,'evidence':'Owner-provided clip references: 2. Clip numbers: 3.'}
         self.assertEqual(self.m.walk(item)['evidence'],'Owner-provided clip references: 3. Clip numbers: 2.')

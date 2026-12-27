@@ -74,9 +74,9 @@ class Remapper:
     def text(self,value,day,tg,at):
         value=self.url(value)
         explicit=MONTH_DATE.search(value)
-        if explicit:
+        if day is None and explicit:
             day=datetime.datetime.strptime(' '.join(explicit.groups()),'%B %d %Y').date().isoformat()
-        elif DATE.search(value) and len(set(DATE.findall(value)))==1:day=DATE.search(value)[0]
+        elif day is None and DATE.search(value) and len(set(DATE.findall(value)))==1:day=DATE.search(value)[0]
         if re.search(r'\bLaw\s*2\b|\b5922\b',value,re.I):tg=5922
         if tg!=5922 or day not in self.numbers:return value
         def change(match):
