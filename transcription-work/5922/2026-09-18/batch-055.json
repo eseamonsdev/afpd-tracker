@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-18",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789752689.m4a": {
+      "index": 541,
+      "epoch": 1789752689,
+      "sha256": "663df9a456c9710abe6c9363a07c19c8fcf287af63f07eb1ca60d85bafc353d4",
+      "passes": {
+        "original": {
+          "text": "7J6, sit back.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J6, sit back.",
+              "avg_logprob": -0.5638222754001617,
+              "no_speech_prob": 0.035962097346782684,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Seventeen-six, sit back.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Seventeen-six, sit back.",
+              "avg_logprob": -0.790155909278176,
+              "no_speech_prob": 0.04168541729450226,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "7J6, sit back.",
+          "prompt": "Negative weapons as far as Arpino's last time you had a nail gun on him. It's not threatened anyone else no alcohol or drugs R.P. is not on scene, but in contact with one of his techs. There's a 21 for the tech in the notes. And are not aware that police have been called. They do believe he will cooperate. Copy.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J6, sit back.",
+              "avg_logprob": -0.5921633005142212,
+              "no_speech_prob": 0.027969680726528168,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    }
+  }
+}
