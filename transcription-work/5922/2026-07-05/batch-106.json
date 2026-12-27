@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-05",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783281785.m4a": {
+      "index": 1051,
+      "epoch": 1783281785,
+      "sha256": "fa3dc1694af6371e48db6712ec2058a9eb312431eb96287ffef22d9ea0457168",
+      "passes": {
+        "original": {
+          "text": "I'll be in the UCCU parking lot off State Street on local Alpha 997 Delta Kilo.",
+          "prompt": null,
+          "duration_seconds": 10.368,
+          "token_limit": 107,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.84,
+              "text": " I'll be in the UCCU parking lot off State Street on local Alpha 997 Delta Kilo.",
+              "avg_logprob": -0.2877113914489746,
+              "no_speech_prob": 0.00608057901263237,
+              "compression_ratio": 0.9753086419753086
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be in the ECCU parking lot off State Street on local Alpha 997 Delta Kilo.",
+          "prompt": null,
+          "duration_seconds": 10.368,
+          "token_limit": 107,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " I'll be in the ECCU parking lot off State Street on local Alpha 997 Delta Kilo.",
+              "avg_logprob": -0.2886525249481201,
+              "no_speech_prob": 0.0060377418994903564,
+              "compression_ratio": 0.9753086419753086
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll be in the UCCU parking lot off State Street on local Alpha 997 Delta Kilo.",
+          "prompt": "P.J. 16. 5J44 traffic Go ahead.",
+          "duration_seconds": 10.368,
+          "token_limit": 107,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.84,
+              "text": " I'll be in the UCCU parking lot off State Street on local Alpha 997 Delta Kilo.",
+              "avg_logprob": -0.24835979461669921,
+              "no_speech_prob": 0.016585880890488625,
+              "compression_ratio": 0.9753086419753086
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783281797.m4a": {
+      "index": 1052,
+      "epoch": 1783281797,
+      "sha256": "f9d9ce4347910b05e8430c8ecd13db966bf6eb064b403dec3bfcf8c9e6290515",
+      "passes": {
+        "original": {
+          "text": "Copy, UCCU State Street.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.44,
+              "text": " Copy, UCCU State Street.",
+              "avg_logprob": -0.6055249409242109,
+              "no_speech_prob": 0.021821962669491768,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. UCCU State Street.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5401816551501935,
+              "no_speech_prob": 0.005012829788029194,
+              "compression_ratio": 0.8
+            },
+            {
+              "start": 1.0,
+              "end": 2.48,
+              "text": " UCCU State Street.",
+              "avg_logprob": -0.5401816551501935,
+              "no_speech_prob": 0.005012829788029194,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy UCCU State Street.",
+          "prompt": "5J44 traffic Go ahead. I'll be in the UCCU parking lot off State Street on local Alpha 997 Delta Kilo.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " Copy UCCU State Street.",
+              "avg_logprob": -0.5138999283313751,
+              "no_speech_prob": 0.021250728517770767,
+              "compression_ratio": 0.7931034482758621
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783281904.m4a": {
+      "index": 1053,
+      "epoch": 1783281904,
+      "sha256": "001312b031e0451cfe8f997577c28b55552896d65d0144f1db8254a9847bc504",
+      "passes": {
+        "original": {
+          "text": "5G, 27 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G, 27 traffic.",
+              "avg_logprob": -0.6172020700242784,
+              "no_speech_prob": 0.04564935341477394,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J27 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J27 traffic.",
+              "avg_logprob": -0.5980303138494492,
+              "no_speech_prob": 0.023381203413009644,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "5G, 27 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G, 27 traffic.",
+              "avg_logprob": -0.6172020700242784,
+              "no_speech_prob": 0.04564935341477394,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783281907.m4a": {
+      "index": 1054,
+      "epoch": 1783281907,
+      "sha256": "793ae399e6f15ff9af47707f577096459df9621688c87042867f38576af5ace6",
+      "passes": {
+        "original": {
+          "text": "5J27",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J27",
+              "avg_logprob": -0.5558233459790548,
+              "no_speech_prob": 0.02138623595237732,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J27.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J27.",
+              "avg_logprob": -0.6404788664409092,
+              "no_speech_prob": 0.02350349724292755,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "5G, 27.",
+          "prompt": "5G, 27 traffic.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5G, 27.",
+              "avg_logprob": -0.3791351951658726,
+              "no_speech_prob": 0.004063739906996489,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783281909.m4a": {
+      "index": 1055,
+      "epoch": 1783281909,
+      "sha256": "884726fbc31fc9e6fec354a47984e0abab053519acb1c3be1568f12cb0ac7ffe",
+      "passes": {
+        "original": {
+          "text": "300 West and Maine on an Arizona listing November 6th Alpha 7 Whiskey 5",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.08,
+              "text": " 300 West and Maine on an Arizona listing November 6th Alpha 7 Whiskey 5",
+              "avg_logprob": -0.4488675939409356,
+              "no_speech_prob": 0.011941502802073956,
+              "compression_ratio": 0.922077922077922
+            }
+          ]
+        },
+        "filtered": {
+          "text": "300 west and main on an Arizona listing November 6th alpha 7 whiskey 5",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.1,
+              "text": " 300 west and main on an Arizona listing November 6th alpha 7 whiskey 5",
+              "avg_logprob": -0.4602282924784554,
+              "no_speech_prob": 0.008639566600322723,
+              "compression_ratio": 0.9333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "300W in Maine on an Arizona listing. November 6, Alpha 7, Whiskey 5.",
+          "prompt": "5G, 27 traffic. 5J27",
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 300W in Maine on an Arizona listing. November 6, Alpha 7, Whiskey 5.",
+              "avg_logprob": -0.43173651126298035,
+              "no_speech_prob": 0.014213237911462784,
+              "compression_ratio": 0.8947368421052632
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783281919.m4a": {
+      "index": 1056,
+      "epoch": 1783281919,
+      "sha256": "5a7132d8665a6d70d33e98bb68f5c39ff63cc83fc8c1bdf095508f974c78c028",
+      "passes": {
+        "original": {
+          "text": "300 West, mate.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 300 West, mate.",
+              "avg_logprob": -0.7747209817171097,
+              "no_speech_prob": 0.023982221260666847,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "300 West Main.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.2,
+              "text": " 300 West Main.",
+              "avg_logprob": -0.8359864098685128,
+              "no_speech_prob": 0.009567259810864925,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "300 West, Maine.",
+          "prompt": "5G, 27 traffic. 5J27 300 West and Maine on an Arizona listing November 6th Alpha 7 Whiskey 5",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 300 West, Maine.",
+              "avg_logprob": -0.5724007114768028,
+              "no_speech_prob": 0.004072023089975119,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783281979.m4a": {
+      "index": 1057,
+      "epoch": 1783281979,
+      "sha256": "be943bf0cf58a65a0d8ad1124b7307c3f8f38041f5fed8724de8d00079cf69ff",
+      "passes": {
+        "original": {
+          "text": "Bye, Jay. Bye, Jay. Bye, Jay.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye, Jay.",
+              "avg_logprob": -0.8233504169865659,
+              "no_speech_prob": 0.18129315972328186,
+              "compression_ratio": 1.380952380952381
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Bye, Jay.",
+              "avg_logprob": -0.8233504169865659,
+              "no_speech_prob": 0.18129315972328186,
+              "compression_ratio": 1.380952380952381
+            },
+            {
+              "start": 2.0,
+              "end": 2.5,
+              "text": " Bye, Jay.",
+              "avg_logprob": -0.8233504169865659,
+              "no_speech_prob": 0.18129315972328186,
+              "compression_ratio": 1.380952380952381
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I do",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I do",
+              "avg_logprob": -0.940091609954834,
+              "no_speech_prob": 0.11377651989459991,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "IJ, I need to try it.",
+          "prompt": "300 West, mate.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " IJ, I need to try it.",
+              "avg_logprob": -0.9322876632213593,
+              "no_speech_prob": 0.06796268373727798,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783281982.m4a": {
+      "index": 1058,
+      "epoch": 1783281982,
+      "sha256": "ba09403b5e8465d1969754c3a619f8f3dc436a560d76132794e0ce75075f464b",
+      "passes": {
+        "original": {
+          "text": "5J32, K35 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J32, K35 traffic.",
+              "avg_logprob": -0.7524860447103326,
+              "no_speech_prob": 0.021481303498148918,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J32. K35 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5J32.",
+              "avg_logprob": -0.7024497985839844,
+              "no_speech_prob": 0.03320923075079918,
+              "compression_ratio": 0.6923076923076923
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " K35 traffic.",
+              "avg_logprob": -0.7024497985839844,
+              "no_speech_prob": 0.03320923075079918,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye, Jay. Bye, Jay. Bye, Jay. Bye, Jay. Bye, Jay. Bye, Jay. Bye, Jay",
+          "prompt": "Bye, Jay. Bye, Jay. Bye, Jay.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.04,
+              "text": " Bye, Jay. Bye, Jay. Bye, Jay. Bye, Jay. Bye, Jay. Bye, Jay. Bye, Jay",
+              "avg_logprob": -0.24461257457733154,
+              "no_speech_prob": 0.005256657022982836,
+              "compression_ratio": 3.238095238095238
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783281985.m4a": {
+      "index": 1059,
+      "epoch": 1783281985,
+      "sha256": "204a86439eda066339ffca0f3310294e4b8e1c6f78fdb939ce7a7e31a7e60ece",
+      "passes": {
+        "original": {
+          "text": "35.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 35.",
+              "avg_logprob": -0.5364879131317138,
+              "no_speech_prob": 0.028017304837703705,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "35.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 35.",
+              "avg_logprob": -0.5179364204406738,
+              "no_speech_prob": 0.03439448028802872,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "35.",
+          "prompt": "Bye, Jay. Bye, Jay. Bye, Jay. 5J32, K35 traffic.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 35.",
+              "avg_logprob": -0.4802541255950928,
+              "no_speech_prob": 0.03419419005513191,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783281995.m4a": {
+      "index": 1060,
+      "epoch": 1783281995,
+      "sha256": "9213bee91f972d42391523b1291c1db36282435f5b3e2c8bc7f2ef34caf271bb",
+      "passes": {
+        "original": {
+          "text": "Confirming 500 West 8.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.08,
+              "text": " Confirming 500 West 8.",
+              "avg_logprob": -0.5494376288519965,
+              "no_speech_prob": 0.023068353533744812,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Confirming 500 West 8th.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Confirming 500 West 8th.",
+              "avg_logprob": -0.536736685037613,
+              "no_speech_prob": 0.011680549010634422,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "Confirming 500 West 8.",
+          "prompt": "Bye, Jay. Bye, Jay. Bye, Jay. 5J32, K35 traffic. 35.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.04,
+              "text": " Confirming 500 West 8.",
+              "avg_logprob": -0.4934084150526259,
+              "no_speech_prob": 0.01686747744679451,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    }
+  }
+}
