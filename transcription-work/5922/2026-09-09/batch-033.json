@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-09",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1788966987.m4a": {
+      "index": 321,
+      "epoch": 1788966987,
+      "sha256": "f54add1d49d5f9b0bcc002d8e11011ca5d0346e0455a8ea9072cb7be87981816",
+      "passes": {
+        "original": {
+          "text": "God",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " God",
+              "avg_logprob": -0.6441746950149536,
+              "no_speech_prob": 0.03158549964427948,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.8812663952509562,
+              "no_speech_prob": 0.025019226595759392,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "God.",
+          "prompt": "5 to 81 copy medical.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " God.",
+              "avg_logprob": -0.7911549091339112,
+              "no_speech_prob": 0.013646588660776615,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788966990.m4a": {
+      "index": 322,
+      "epoch": 1788966990,
+      "sha256": "8a1b94682cf9d51de384b851ee99453a69afd139c661f7852dd96e7aee20900c",
+      "passes": {
+        "original": {
+          "text": "It's going to be west, state, and main. West, state, and main. It's going to be a...",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " It's going to be west, state, and main.",
+              "avg_logprob": -0.36387189229329425,
+              "no_speech_prob": 0.052796218544244766,
+              "compression_ratio": 1.4482758620689655
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " West, state, and main.",
+              "avg_logprob": -0.36387189229329425,
+              "no_speech_prob": 0.052796218544244766,
+              "compression_ratio": 1.4482758620689655
+            },
+            {
+              "start": 4.0,
+              "end": 5.0,
+              "text": " It's going to be a...",
+              "avg_logprob": -0.36387189229329425,
+              "no_speech_prob": 0.052796218544244766,
+              "compression_ratio": 1.4482758620689655
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's going to be West, state, and Maine, and West, state, and Maine, it's going to be a...",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 25.0,
+              "text": " It's going to be West, state, and Maine, and West, state, and Maine, it's going to be a...",
+              "avg_logprob": -0.5020778602169406,
+              "no_speech_prob": 0.0922289490699768,
+              "compression_ratio": 1.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "It's going to be West state and main West state. It's going to be a",
+          "prompt": "5 to 81 copy medical. God",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.24,
+              "text": " It's going to be West state and main West state. It's going to be a",
+              "avg_logprob": -0.6529663950204849,
+              "no_speech_prob": 0.104487843811512,
+              "compression_ratio": 1.2884615384615385
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788966997.m4a": {
+      "index": 323,
+      "epoch": 1788966997,
+      "sha256": "ed4cd8969ce32bfe6679ac6f05f2d17ec1f318f7a0ae337b95c35720486ef7c4",
+      "passes": {
+        "original": {
+          "text": "Maybe have an allergic reaction to peanut butter has hives on her stomach and lids starting to struggle to breathe.",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Maybe have an allergic reaction to peanut butter has hives on her stomach and lids starting to struggle to breathe.",
+              "avg_logprob": -0.3952669696165965,
+              "no_speech_prob": 0.002399965887889266,
+              "compression_ratio": 1.2105263157894737
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Maybe have an allergic reaction to peanut butter has hives on her stomach and lids starting to struggle to breathe.",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.36,
+              "text": " Maybe have an allergic reaction to peanut butter has hives on her stomach and lids starting",
+              "avg_logprob": -0.3841301405004093,
+              "no_speech_prob": 0.0030757386703044176,
+              "compression_ratio": 1.2105263157894737
+            },
+            {
+              "start": 5.36,
+              "end": 6.48,
+              "text": " to struggle to breathe.",
+              "avg_logprob": -0.3841301405004093,
+              "no_speech_prob": 0.0030757386703044176,
+              "compression_ratio": 1.2105263157894737
+            }
+          ]
+        },
+        "context": {
+          "text": "Maybe have an allergic reaction to peanut butter, has hives on her stomach, and lids starting to struggle to breathe.",
+          "prompt": "5 to 81 copy medical. God It's going to be west, state, and main. West, state, and main. It's going to be a...",
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.5,
+              "text": " Maybe have an allergic reaction to peanut butter, has hives on her stomach, and lids starting to struggle to breathe.",
+              "avg_logprob": -0.3237180475677763,
+              "no_speech_prob": 0.030553586781024933,
+              "compression_ratio": 1.1938775510204083
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788967005.m4a": {
+      "index": 324,
+      "epoch": 1788967005,
+      "sha256": "7862592dcda20149d4c0144aed543ca4908fb3949df6f113298ec3e7b8b16262",
+      "passes": {
+        "original": {
+          "text": "R.P.'s in a gray Toyota. Can't wait for our attention to gear to pull over at this time.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " R.P.'s in a gray Toyota. Can't wait for our attention to gear to pull over at this time.",
+              "avg_logprob": -0.4159340315631458,
+              "no_speech_prob": 0.012281186878681183,
+              "compression_ratio": 1.0602409638554218
+            }
+          ]
+        },
+        "filtered": {
+          "text": "ARP is in a grey Toyota. Can't we wear attention to gear to pull over at this time?",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " ARP is in a grey Toyota. Can't we wear attention to gear to pull over at this time?",
+              "avg_logprob": -0.5152913475036621,
+              "no_speech_prob": 0.07379160821437836,
+              "compression_ratio": 1.0121951219512195
+            }
+          ]
+        },
+        "context": {
+          "text": "RPs in a gray Toyota. Can't wait for our attention to gear to pull over at this time.",
+          "prompt": "God It's going to be west, state, and main. West, state, and main. It's going to be a... Maybe have an allergic reaction to peanut butter has hives on her stomach and lids starting to struggle to breathe.",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " RPs in a gray Toyota. Can't wait for our attention to gear to pull over at this time.",
+              "avg_logprob": -0.3632094669342041,
+              "no_speech_prob": 0.011121938936412334,
+              "compression_ratio": 1.0493827160493827
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788967017.m4a": {
+      "index": 325,
+      "epoch": 1788967017,
+      "sha256": "6a97f0269daef33b459e6205081c5370ca7455d94c2d900535e2b18794ea9521",
+      "passes": {
+        "original": {
+          "text": "I",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I",
+              "avg_logprob": -0.771511048078537,
+              "no_speech_prob": 0.38363802433013916,
+              "compression_ratio": 0.1111111111111111
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.7952950894832611,
+              "no_speech_prob": 0.2772567570209503,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy.",
+          "prompt": "It's going to be west, state, and main. West, state, and main. It's going to be a... Maybe have an allergic reaction to peanut butter has hives on her stomach and lids starting to struggle to breathe. R.P.'s in a gray Toyota. Can't wait for our attention to gear to pull over at this time.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.8107160568237305,
+              "no_speech_prob": 0.2089252918958664,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788967031.m4a": {
+      "index": 326,
+      "epoch": 1788967031,
+      "sha256": "78e0b36ef1993a8f771d802b45d4385167443de51fb20f10b0b639ff076c6134",
+      "passes": {
+        "original": {
+          "text": "This is 7J170.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " This is 7J170.",
+              "avg_logprob": -0.6119474305046929,
+              "no_speech_prob": 0.007033808156847954,
+              "compression_ratio": 0.7
+            }
+          ]
+        },
+        "filtered": {
+          "text": "This is 7J170.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " This is 7J170.",
+              "avg_logprob": -0.661930137210422,
+              "no_speech_prob": 0.008430535905063152,
+              "compression_ratio": 0.7
+            }
+          ]
+        },
+        "context": {
+          "text": "can't wait for our attention to gear",
+          "prompt": "Maybe have an allergic reaction to peanut butter has hives on her stomach and lids starting to struggle to breathe. R.P.'s in a gray Toyota. Can't wait for our attention to gear to pull over at this time. I",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.43,
+              "text": " can't wait for our attention to gear",
+              "avg_logprob": -0.9280588030815125,
+              "no_speech_prob": 0.04383635148406029,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788967034.m4a": {
+      "index": 327,
+      "epoch": 1788967034,
+      "sha256": "f86256032080c33f5675c3b49ab90222192472315f87d147dc8005023a1c4c0e",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.6244279444217682,
+              "no_speech_prob": 0.06067812815308571,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.6429930528004965,
+              "no_speech_prob": 0.06453897058963776,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "R.P.'s in a gray Toyota. Can't wait for our attention to gear to pull over at this time. I This is 7J170.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.48611114422480267,
+              "no_speech_prob": 0.07610943913459778,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788967036.m4a": {
+      "index": 328,
+      "epoch": 1788967036,
+      "sha256": "3994fa9c6e7d9aaa8a9fcfb1fe57e7b8e2426b7b21b2a01d8ef4376238917dc0",
+      "passes": {
+        "original": {
+          "text": "I'm in the area of that hazard if you could have streets come out there is a lot of glass",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.32,
+              "text": " I'm in the area of that hazard if you could have streets come out there is a lot of glass",
+              "avg_logprob": -0.15630551303426424,
+              "no_speech_prob": 0.0015767869772389531,
+              "compression_ratio": 1.1125
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm in the area of that hazard if you could have streets come out there is a lot of glass",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.36,
+              "text": " I'm in the area of that hazard if you could have streets come out there is a lot of glass",
+              "avg_logprob": -0.16574294989307722,
+              "no_speech_prob": 0.0012073068646714091,
+              "compression_ratio": 1.1125
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm in the area of that hazard. If you could have streets come out, there is a lot of glass.",
+          "prompt": "I This is 7J170. Go ahead.",
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.36,
+              "text": " I'm in the area of that hazard. If you could have streets come out, there is a lot of glass.",
+              "avg_logprob": -0.09843110265555205,
+              "no_speech_prob": 0.002004848560318351,
+              "compression_ratio": 1.0952380952380953
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788967043.m4a": {
+      "index": 329,
+      "epoch": 1788967043,
+      "sha256": "d24bdc7af3e2d8a1fb945e1c4c29d7eb9ad9bef1563f59a317593b4975ca59a2",
+      "passes": {
+        "original": {
+          "text": "I'll give him a call in a minute.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll give him a call in a minute.",
+              "avg_logprob": -0.7471570235032302,
+              "no_speech_prob": 0.11691472679376602,
+              "compression_ratio": 0.868421052631579
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay, I'll give him a call number one.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, I'll give him a call number one.",
+              "avg_logprob": -0.8335909800870078,
+              "no_speech_prob": 0.05339425429701805,
+              "compression_ratio": 0.8636363636363636
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll give him a call in a minute.",
+          "prompt": "This is 7J170. Go ahead. I'm in the area of that hazard if you could have streets come out there is a lot of glass",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2800000000000002,
+              "text": " I'll give him a call in a minute.",
+              "avg_logprob": -0.9188129535088172,
+              "no_speech_prob": 0.08671244233846664,
+              "compression_ratio": 0.868421052631579
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788967086.m4a": {
+      "index": 330,
+      "epoch": 1788967086,
+      "sha256": "bb19b46d3f92ccb2b7f07d5e3da30a93c7db9a248bbe8cf68ca7f48f7b1b6f81",
+      "passes": {
+        "original": {
+          "text": "5J81, it's nearly a 7 month old female who's conscious of breathing.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.76,
+              "text": " 5J81, it's nearly a 7 month old female who's conscious of breathing.",
+              "avg_logprob": -0.41877899851117817,
+              "no_speech_prob": 0.04965566098690033,
+              "compression_ratio": 0.9066666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's only a seven-month-old female who's conscious of breathing.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.76,
+              "text": " It's only a seven-month-old female who's conscious of breathing.",
+              "avg_logprob": -0.37284876484619944,
+              "no_speech_prob": 0.039768509566783905,
+              "compression_ratio": 0.927536231884058
+            }
+          ]
+        },
+        "context": {
+          "text": "5J81, it's nearly a seven month old female who's conscious of breathing.",
+          "prompt": "Go ahead. I'm in the area of that hazard if you could have streets come out there is a lot of glass I'll give him a call in a minute.",
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 5J81, it's nearly a seven month old female who's conscious of breathing.",
+              "avg_logprob": -0.41756031059083487,
+              "no_speech_prob": 0.057836323976516724,
+              "compression_ratio": 0.9230769230769231
+            }
+          ]
+        }
+      }
+    }
+  }
+}
