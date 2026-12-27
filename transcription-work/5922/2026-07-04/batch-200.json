@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-04",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783223777.m4a": {
+      "index": 1991,
+      "epoch": 1783223777,
+      "sha256": "87e0e8403cd267661b78f669f0352a86dfc44ef5b5a3eb5aa50d5706b4d7d949",
+      "passes": {
+        "original": {
+          "text": "Hey J-90, how long to arrive before my arrival? Dog's okay.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Hey J-90, how long to arrive before my arrival?",
+              "avg_logprob": -0.5955543328415264,
+              "no_speech_prob": 0.0161883644759655,
+              "compression_ratio": 0.9365079365079365
+            },
+            {
+              "start": 4.0,
+              "end": 5.0,
+              "text": " Dog's okay.",
+              "avg_logprob": -0.5955543328415264,
+              "no_speech_prob": 0.0161883644759655,
+              "compression_ratio": 0.9365079365079365
+            }
+          ]
+        },
+        "filtered": {
+          "text": "8K90, owner arrived before my arrival. Dog's okay.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 8K90, owner arrived before my arrival. Dog's okay.",
+              "avg_logprob": -0.6465692520141602,
+              "no_speech_prob": 0.013461227528750896,
+              "compression_ratio": 0.9259259259259259
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey J-90, how long to arrive before my arrival? Dog's okay.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Hey J-90, how long to arrive before my arrival?",
+              "avg_logprob": -0.5955543328415264,
+              "no_speech_prob": 0.0161883644759655,
+              "compression_ratio": 0.9365079365079365
+            },
+            {
+              "start": 4.0,
+              "end": 5.0,
+              "text": " Dog's okay.",
+              "avg_logprob": -0.5955543328415264,
+              "no_speech_prob": 0.0161883644759655,
+              "compression_ratio": 0.9365079365079365
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783223786.m4a": {
+      "index": 1992,
+      "epoch": 1783223786,
+      "sha256": "53a03390a9e2bb07f85239c5d326b12454c03c7d212f91631c7b39468743c8d3",
+      "passes": {
+        "original": {
+          "text": "Can you show me clear?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can you show me clear?",
+              "avg_logprob": -0.7361166742112901,
+              "no_speech_prob": 0.0431361123919487,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Shall we quit?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Shall we quit?",
+              "avg_logprob": -0.8917668546949115,
+              "no_speech_prob": 0.03783787786960602,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "Can you show me clear?",
+          "prompt": "Hey J-90, how long to arrive before my arrival? Dog's okay.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can you show me clear?",
+              "avg_logprob": -0.6684696939256456,
+              "no_speech_prob": 0.02189057506620884,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783223790.m4a": {
+      "index": 1993,
+      "epoch": 1783223790,
+      "sha256": "468bac6a9af67f4ba166e0f759d89697492d39b923e69afaa94bb07931d1397c",
+      "passes": {
+        "original": {
+          "text": "Confirming you're clear of both calls.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Confirming you're clear of both calls.",
+              "avg_logprob": -0.4550773426890373,
+              "no_speech_prob": 0.014897709712386131,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "filtered": {
+          "text": "confirming you're clear of both calls.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " confirming you're clear of both calls.",
+              "avg_logprob": -0.6011425906961615,
+              "no_speech_prob": 0.03147370368242264,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "context": {
+          "text": "Confirming you're clear of both calls.",
+          "prompt": "Hey J-90, how long to arrive before my arrival? Dog's okay. Can you show me clear?",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Confirming you're clear of both calls.",
+              "avg_logprob": -0.43933630734682083,
+              "no_speech_prob": 0.0015347341541200876,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783223796.m4a": {
+      "index": 1994,
+      "epoch": 1783223796,
+      "sha256": "283bbe89814e52fb3895ea39a5b1beeeb54aaf051c61cd7899d7b227c475896f",
+      "passes": {
+        "original": {
+          "text": "I just had an animal called in the book I bought.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I just had an animal called in the book I bought.",
+              "avg_logprob": -0.5603079954783122,
+              "no_speech_prob": 0.043377380818128586,
+              "compression_ratio": 0.9074074074074074
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I just had to add more code in the bucketboard.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I just had to add more code in the bucketboard.",
+              "avg_logprob": -0.5784848133722941,
+              "no_speech_prob": 0.019340883940458298,
+              "compression_ratio": 0.8545454545454545
+            }
+          ]
+        },
+        "context": {
+          "text": "I just had an animal called in the book I bought.",
+          "prompt": "Hey J-90, how long to arrive before my arrival? Dog's okay. Can you show me clear? Confirming you're clear of both calls.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I just had an animal called in the book I bought.",
+              "avg_logprob": -0.44528427918752034,
+              "no_speech_prob": 0.0009469785145483911,
+              "compression_ratio": 0.9074074074074074
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783223803.m4a": {
+      "index": 1995,
+      "epoch": 1783223803,
+      "sha256": "0db0fd8a1d3401db00748c55ee8fc7bc700911132f2c72659cf219be5befa55a",
+      "passes": {
+        "original": {
+          "text": "those are gonna be duplicates that was just the exact address of 1910 North Center",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " those are gonna be duplicates that was just the exact address of 1910 North",
+              "avg_logprob": -0.4581103154591152,
+              "no_speech_prob": 0.006414629053324461,
+              "compression_ratio": 1.0512820512820513
+            },
+            {
+              "start": 4.4,
+              "end": 6.76,
+              "text": " Center",
+              "avg_logprob": -0.4581103154591152,
+              "no_speech_prob": 0.006414629053324461,
+              "compression_ratio": 1.0512820512820513
+            }
+          ]
+        },
+        "filtered": {
+          "text": "those are gonna be duplicates that was just the exact address of 1910 North Center",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " those are gonna be duplicates that was just the exact address of 1910 North",
+              "avg_logprob": -0.4424982411520822,
+              "no_speech_prob": 0.00744079053401947,
+              "compression_ratio": 1.0512820512820513
+            },
+            {
+              "start": 4.4,
+              "end": 6.8,
+              "text": " Center",
+              "avg_logprob": -0.4424982411520822,
+              "no_speech_prob": 0.00744079053401947,
+              "compression_ratio": 1.0512820512820513
+            }
+          ]
+        },
+        "context": {
+          "text": "Those are gonna be duplicates that was just the exact address of 1910 North Center.",
+          "prompt": "Can you show me clear? Confirming you're clear of both calls. I just had an animal called in the book I bought.",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "text": " Those are gonna be duplicates that was just the exact address of 1910 North Center.",
+              "avg_logprob": -0.4838253676891327,
+              "no_speech_prob": 0.005144235212355852,
+              "compression_ratio": 1.0246913580246915
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783223827.m4a": {
+      "index": 1996,
+      "epoch": 1783223827,
+      "sha256": "9f799a64499503a58b6b97390dda84b5c10c1db4155ad97563aa4bbfeacdff29",
+      "passes": {
+        "original": {
+          "text": "7J20, happy fireworks.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J20, happy fireworks.",
+              "avg_logprob": -0.4763366639614105,
+              "no_speech_prob": 0.05138585343956947,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7-320, happy fireworks.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7-320, happy fireworks.",
+              "avg_logprob": -0.678184050321579,
+              "no_speech_prob": 0.052154477685689926,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "7j20 happy fireworks",
+          "prompt": "Confirming you're clear of both calls. I just had an animal called in the book I bought. those are gonna be duplicates that was just the exact address of 1910 North Center",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7j20 happy fireworks",
+              "avg_logprob": -0.5614158138632774,
+              "no_speech_prob": 0.01899280585348606,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783223830.m4a": {
+      "index": 1997,
+      "epoch": 1783223830,
+      "sha256": "6a26c9d4a72c471d887575853527dab6f77af9709c7040b8065505715955a97c",
+      "passes": {
+        "original": {
+          "text": "Coming.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Coming.",
+              "avg_logprob": -0.9064275741577148,
+              "no_speech_prob": 0.06451599299907684,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Coming.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Coming.",
+              "avg_logprob": -0.8036355018615723,
+              "no_speech_prob": 0.024400947615504265,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Coming.",
+          "prompt": "I just had an animal called in the book I bought. those are gonna be duplicates that was just the exact address of 1910 North Center 7J20, happy fireworks.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Coming.",
+              "avg_logprob": -1.0476866722106934,
+              "no_speech_prob": 0.1725277602672577,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783223895.m4a": {
+      "index": 1998,
+      "epoch": 1783223895,
+      "sha256": "f5b7f10e4e4fdc3b510ce9a0706630c489cb525af0d48365e7738e540c3d52a5",
+      "passes": {
+        "original": {
+          "text": "A243 area.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " A243 area.",
+              "avg_logprob": -0.6123725346156529,
+              "no_speech_prob": 0.0413571298122406,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "H-243 area.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " H-243 area.",
+              "avg_logprob": -0.7981387302279472,
+              "no_speech_prob": 0.01153745036572218,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "A243 area.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " A243 area.",
+              "avg_logprob": -0.6123725346156529,
+              "no_speech_prob": 0.0413571298122406,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783223897.m4a": {
+      "index": 1999,
+      "epoch": 1783223897,
+      "sha256": "e924d46250145ee14fc38a7e394ab02172925f42401e3ad69fb790329cb6defb",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4758387565612793,
+              "no_speech_prob": 0.011990061961114407,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5738929271697998,
+              "no_speech_prob": 0.015589961782097816,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "A243 area.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4699594497680664,
+              "no_speech_prob": 0.00340029108338058,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783223999.m4a": {
+      "index": 2000,
+      "epoch": 1783223999,
+      "sha256": "b7663c973498b0723ad749248ffeb7ae60aaf9a69dbf8f485a6e189cf1a7f95a",
+      "passes": {
+        "original": {
+          "text": "A.J. 36, fireworks.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " A.J. 36, fireworks.",
+              "avg_logprob": -0.6941080635244196,
+              "no_speech_prob": 0.01804596185684204,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "1836, fireworks.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 1836, fireworks.",
+              "avg_logprob": -1.0586787909269333,
+              "no_speech_prob": 0.018865054473280907,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "A.J. 36, fireworks.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " A.J. 36, fireworks.",
+              "avg_logprob": -0.6941080635244196,
+              "no_speech_prob": 0.01804596185684204,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    }
+  }
+}
