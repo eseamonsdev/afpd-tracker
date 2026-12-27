@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-06",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1788725521.m4a": {
+      "index": 401,
+      "epoch": 1788725521,
+      "sha256": "79d09fb3ba364e40009783121eb1e809959cd30a0fc83b432449ebcced7255a8",
+      "passes": {
+        "original": {
+          "text": "This will be 555 East, 1030 North, 555 East, 1030 North, of a 66-year-old male who fell possibly having a seizure.",
+          "prompt": null,
+          "duration_seconds": 11.264,
+          "token_limit": 115,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " This will be 555 East, 1030 North, 555 East, 1030 North,",
+              "avg_logprob": -0.3335684731199935,
+              "no_speech_prob": 0.008757919073104858,
+              "compression_ratio": 1.1875
+            },
+            {
+              "start": 6.0,
+              "end": 11.0,
+              "text": " of a 66-year-old male who fell possibly having a seizure.",
+              "avg_logprob": -0.3335684731199935,
+              "no_speech_prob": 0.008757919073104858,
+              "compression_ratio": 1.1875
+            }
+          ]
+        },
+        "filtered": {
+          "text": "This would be 555 East, 1030 North, 555 East, 1030 North of a 66-year-old male who fell possibly having a seizure.",
+          "prompt": null,
+          "duration_seconds": 11.264,
+          "token_limit": 115,
+          "token_count": 35,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.86,
+              "text": " This would be 555 East, 1030 North, 555 East, 1030 North of a 66-year-old male",
+              "avg_logprob": -0.25547317746612763,
+              "no_speech_prob": 0.02304299920797348,
+              "compression_ratio": 1.175257731958763
+            },
+            {
+              "start": 8.86,
+              "end": 10.72,
+              "text": " who fell possibly having a seizure.",
+              "avg_logprob": -0.25547317746612763,
+              "no_speech_prob": 0.02304299920797348,
+              "compression_ratio": 1.175257731958763
+            }
+          ]
+        },
+        "context": {
+          "text": "This will be 555 East, 1030 North, 555 East, 1030 North, of a 66-year-old male who fell possibly having a seizure.",
+          "prompt": "787, copy medical. Sorry, twenty-seven.",
+          "duration_seconds": 11.264,
+          "token_limit": 115,
+          "token_count": 34,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 11.0,
+              "text": " This will be 555 East, 1030 North, 555 East, 1030 North, of a 66-year-old male who fell possibly having a seizure.",
+              "avg_logprob": -0.2786781174795968,
+              "no_speech_prob": 0.01740945130586624,
+              "compression_ratio": 1.1875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788725534.m4a": {
+      "index": 402,
+      "epoch": 1788725534,
+      "sha256": "a00926e72a43edd789893ec63a545835a4c21968b6bfae6c764898a268e274cb",
+      "passes": {
+        "original": {
+          "text": "And copy and out.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " And copy and out.",
+              "avg_logprob": -0.9929608106613159,
+              "no_speech_prob": 0.05748136341571808,
+              "compression_ratio": 0.7391304347826086
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm copy now.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'm copy now.",
+              "avg_logprob": -0.9813621640205383,
+              "no_speech_prob": 0.03262302652001381,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy and help.",
+          "prompt": "787, copy medical. Sorry, twenty-seven. This will be 555 East, 1030 North, 555 East, 1030 North, of a 66-year-old male who fell possibly having a seizure.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy and help.",
+              "avg_logprob": -0.6679885728018624,
+              "no_speech_prob": 0.027040326967835426,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788725536.m4a": {
+      "index": 403,
+      "epoch": 1788725536,
+      "sha256": "fe86b3f7331ae637f5558539ff638e7f6c30bdb614dd64064bbc845525c34a5b",
+      "passes": {
+        "original": {
+          "text": "It's Denver.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It's Denver.",
+              "avg_logprob": -0.8813324996403286,
+              "no_speech_prob": 0.02719949185848236,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yeah.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Yeah.",
+              "avg_logprob": -0.5305267810821533,
+              "no_speech_prob": 0.04441918060183525,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "It's Denver.",
+          "prompt": "Sorry, twenty-seven. This will be 555 East, 1030 North, 555 East, 1030 North, of a 66-year-old male who fell possibly having a seizure. And copy and out.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " It's Denver.",
+              "avg_logprob": -0.8257882935660226,
+              "no_speech_prob": 0.010496558621525764,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788725539.m4a": {
+      "index": 404,
+      "epoch": 1788725539,
+      "sha256": "8a702ce1ef332c9cd47518e7ca5e88c7a14587bcce494127bf3c5a4cddd7c35d",
+      "passes": {
+        "original": {
+          "text": "Hey, DJ.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Hey, DJ.",
+              "avg_logprob": -0.8456254005432129,
+              "no_speech_prob": 0.1649334877729416,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, DJ.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Hey, DJ.",
+              "avg_logprob": -0.9221008505140033,
+              "no_speech_prob": 0.16242673993110657,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, DJ.",
+          "prompt": "This will be 555 East, 1030 North, 555 East, 1030 North, of a 66-year-old male who fell possibly having a seizure. And copy and out. It's Denver.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Hey, DJ.",
+              "avg_logprob": -0.6969838653291974,
+              "no_speech_prob": 0.03984308987855911,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788725541.m4a": {
+      "index": 405,
+      "epoch": 1788725541,
+      "sha256": "ea92a637578d745d0a87c46dc1cf36c4b39c505db432d46fd787a0bb3c9e3345",
+      "passes": {
+        "original": {
+          "text": "Great",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Great",
+              "avg_logprob": -0.6126211881637573,
+              "no_speech_prob": 0.027221525087952614,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.4784621298313141,
+              "no_speech_prob": 0.03345094993710518,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Great.",
+          "prompt": "And copy and out. It's Denver. Hey, DJ.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Great.",
+              "avg_logprob": -0.5600222587585449,
+              "no_speech_prob": 0.006371359806507826,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788725543.m4a": {
+      "index": 406,
+      "epoch": 1788725543,
+      "sha256": "4ea625d016827f53e876d3391cc19341a061680a327978de0f08184fe66cab1b",
+      "passes": {
+        "original": {
+          "text": "Does 5G have a Spanish speaker nearby?",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Does 5G have a Spanish speaker nearby?",
+              "avg_logprob": -0.4532771160205205,
+              "no_speech_prob": 0.03113391250371933,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Does 5G have a Spanish speaker nearby?",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Does 5G have a Spanish speaker nearby?",
+              "avg_logprob": -0.5306870539983114,
+              "no_speech_prob": 0.07260289043188095,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        },
+        "context": {
+          "text": "Does 5G have a Spanish speaker nearby?",
+          "prompt": "It's Denver. Hey, DJ. Great",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " Does 5G have a Spanish speaker nearby?",
+              "avg_logprob": -0.6277439047892889,
+              "no_speech_prob": 0.0196134801954031,
+              "compression_ratio": 0.8260869565217391
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788725548.m4a": {
+      "index": 407,
+      "epoch": 1788725548,
+      "sha256": "9b1897688b40783f4b05406d98a3cbdfbff54cbff0dbdf3b21637d35bc581e39",
+      "passes": {
+        "original": {
+          "text": "Hi, J43, are you available to assist AT&T on a 1060?",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.84,
+              "text": " Hi, J43, are you available to assist AT&T on a 1060?",
+              "avg_logprob": -0.5462869008382162,
+              "no_speech_prob": 0.010066298767924309,
+              "compression_ratio": 0.8666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hi, J43, are you available to assist H&J 8 on a 10-0 key?",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.88,
+              "text": " Hi, J43, are you available to assist H&J 8 on a 10-0 key?",
+              "avg_logprob": -0.7122744644681612,
+              "no_speech_prob": 0.0050315395928919315,
+              "compression_ratio": 0.8769230769230769
+            }
+          ]
+        },
+        "context": {
+          "text": "Hi, J43. Are you available to assist 18G8 on a 1060?",
+          "prompt": "Hey, DJ. Great Does 5G have a Spanish speaker nearby?",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Hi, J43. Are you available to assist 18G8 on a 1060?",
+              "avg_logprob": -0.4922386578151158,
+              "no_speech_prob": 0.015957213938236237,
+              "compression_ratio": 0.8666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788725554.m4a": {
+      "index": 408,
+      "epoch": 1788725554,
+      "sha256": "b1445c5c45bb7b3263259c6df33211e8f3db548201586a578836a8c2288deb60",
+      "passes": {
+        "original": {
+          "text": "I copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy.",
+              "avg_logprob": -0.567915141582489,
+              "no_speech_prob": 0.00869932770729065,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I got it.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I got it.",
+              "avg_logprob": -0.647533689226423,
+              "no_speech_prob": 0.0063569508492946625,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy.",
+          "prompt": "Great Does 5G have a Spanish speaker nearby? Hi, J43, are you available to assist AT&T on a 1060?",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.52107701698939,
+              "no_speech_prob": 0.008207641541957855,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788725556.m4a": {
+      "index": 409,
+      "epoch": 1788725556,
+      "sha256": "285f36c8e368468d4e6664d7748317cbadbeaefaec837ec39da6e8086a373a28",
+      "passes": {
+        "original": {
+          "text": "September, I'll make an agent CSX.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " September, I'll make an agent CSX.",
+              "avg_logprob": -0.8736360256488507,
+              "no_speech_prob": 0.021596815437078476,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "filtered": {
+          "text": "However, I'll make an agent see a second.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " However, I'll make an agent see a second.",
+              "avg_logprob": -0.7832626359803336,
+              "no_speech_prob": 0.008552389219403267,
+              "compression_ratio": 0.8913043478260869
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll make an agent CSX.",
+          "prompt": "Does 5G have a Spanish speaker nearby? Hi, J43, are you available to assist AT&T on a 1060? I copy.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll make an agent CSX.",
+              "avg_logprob": -0.8107442205602472,
+              "no_speech_prob": 0.03575906902551651,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788725562.m4a": {
+      "index": 410,
+      "epoch": 1788725562,
+      "sha256": "d79d1366910beb971766e04afdbc6d5d6be906e656ea47907128c21cc4d6be21",
+      "passes": {
+        "original": {
+          "text": "a copy thing",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " a copy thing",
+              "avg_logprob": -0.4503542681535085,
+              "no_speech_prob": 0.04608631879091263,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "a copy thing",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " a copy thing",
+              "avg_logprob": -0.5328237016995748,
+              "no_speech_prob": 0.029267117381095886,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy, thanks.",
+          "prompt": "Hi, J43, are you available to assist AT&T on a 1060? I copy. September, I'll make an agent CSX.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy, thanks.",
+              "avg_logprob": -0.5326094031333923,
+              "no_speech_prob": 0.019894298166036606,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    }
+  }
+}
