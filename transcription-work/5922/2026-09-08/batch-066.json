@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-08",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1788901289.m4a": {
+      "index": 651,
+      "epoch": 1788901289,
+      "sha256": "ddab5ba5756a5f9483f11250261bcbf20d5571a0d0dfaca7bb82bdca27d7ad66",
+      "passes": {
+        "original": {
+          "text": "5J49, 841 West Main, 841 West Main at eastbound, second from the left lane at the stalled silver dodge ramp. Unknown sight, the driver appears to be injured or slumped back with his head leaning back",
+          "prompt": null,
+          "duration_seconds": 13.44,
+          "token_limit": 132,
+          "token_count": 52,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.88,
+              "text": " 5J49, 841 West Main, 841 West Main at eastbound, second from the left lane at the stalled silver",
+              "avg_logprob": -0.33288785428912554,
+              "no_speech_prob": 0.02920406311750412,
+              "compression_ratio": 1.3537414965986394
+            },
+            {
+              "start": 7.88,
+              "end": 8.88,
+              "text": " dodge ramp.",
+              "avg_logprob": -0.33288785428912554,
+              "no_speech_prob": 0.02920406311750412,
+              "compression_ratio": 1.3537414965986394
+            },
+            {
+              "start": 8.88,
+              "end": 12.72,
+              "text": " Unknown sight, the driver appears to be injured or slumped back with his head leaning back",
+              "avg_logprob": -0.33288785428912554,
+              "no_speech_prob": 0.02920406311750412,
+              "compression_ratio": 1.3537414965986394
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J49, 841 West Main, 841 West Main, at eastbound, second from the left lane, at the stalled Silver Dodge ramp, a known sighted driver appears to be injured or slumped back with his head leaning back. Thank you.",
+          "prompt": null,
+          "duration_seconds": 13.44,
+          "token_limit": 132,
+          "token_count": 60,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.640000000000001,
+              "text": " 5J49, 841 West Main, 841 West Main, at eastbound, second from the left lane, at the stalled",
+              "avg_logprob": -0.4099551292887905,
+              "no_speech_prob": 0.02957555651664734,
+              "compression_ratio": 1.3445945945945945
+            },
+            {
+              "start": 7.640000000000001,
+              "end": 11.8,
+              "text": " Silver Dodge ramp, a known sighted driver appears to be injured or slumped back with",
+              "avg_logprob": -0.4099551292887905,
+              "no_speech_prob": 0.02957555651664734,
+              "compression_ratio": 1.3445945945945945
+            },
+            {
+              "start": 11.8,
+              "end": 12.8,
+              "text": " his head leaning back.",
+              "avg_logprob": -0.4099551292887905,
+              "no_speech_prob": 0.02957555651664734,
+              "compression_ratio": 1.3445945945945945
+            },
+            {
+              "start": 12.8,
+              "end": 14.8,
+              "text": " Thank you.",
+              "avg_logprob": -0.9561198949813843,
+              "no_speech_prob": 0.721068263053894,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "5J49, 841 West Main, 841 West Main at eastbound, second from the left lane at the stalled silver dodge ramp. Unknown sight, the driver appears to be injured or slumped back with his head leaning back.",
+          "prompt": "5J48, copy Welter. 49, go ahead.",
+          "duration_seconds": 13.44,
+          "token_limit": 132,
+          "token_count": 53,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.84,
+              "text": " 5J49, 841 West Main, 841 West Main at eastbound, second from the left lane at the stalled silver",
+              "avg_logprob": -0.2959254052903917,
+              "no_speech_prob": 0.008917480707168579,
+              "compression_ratio": 1.3513513513513513
+            },
+            {
+              "start": 7.84,
+              "end": 8.84,
+              "text": " dodge ramp.",
+              "avg_logprob": -0.2959254052903917,
+              "no_speech_prob": 0.008917480707168579,
+              "compression_ratio": 1.3513513513513513
+            },
+            {
+              "start": 8.84,
+              "end": 12.8,
+              "text": " Unknown sight, the driver appears to be injured or slumped back with his head leaning back.",
+              "avg_logprob": -0.2959254052903917,
+              "no_speech_prob": 0.008917480707168579,
+              "compression_ratio": 1.3513513513513513
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788901303.m4a": {
+      "index": 652,
+      "epoch": 1788901303,
+      "sha256": "21edf2618a54e87aaf65fd070a66507a6eae95f1cd2d810485638e1d594c921d",
+      "passes": {
+        "original": {
+          "text": "males in a white pickup blocking traffic just prior to the freeway entrance.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " males in a white pickup blocking traffic just prior to the freeway entrance.",
+              "avg_logprob": -0.3712802494273466,
+              "no_speech_prob": 0.022091584280133247,
+              "compression_ratio": 1.0555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "males in a white pickup blocking traffic just prior to the freeway entrance.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " males in a white pickup blocking traffic just prior to the freeway entrance.",
+              "avg_logprob": -0.36324172861435833,
+              "no_speech_prob": 0.021482599899172783,
+              "compression_ratio": 1.0555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "males in a white pickup blocking traffic just prior to the freeway entrance",
+          "prompt": "5J48, copy Welter. 49, go ahead. 5J49, 841 West Main, 841 West Main at eastbound, second from the left lane at the stalled silver dodge ramp. Unknown sight, the driver appears to be injured or slumped back with his head leaning back",
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.2,
+              "text": " males in a white pickup blocking traffic just prior to the freeway entrance",
+              "avg_logprob": -0.3588642831891775,
+              "no_speech_prob": 0.049881789833307266,
+              "compression_ratio": 1.0714285714285714
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788901316.m4a": {
+      "index": 653,
+      "epoch": 1788901316,
+      "sha256": "4519cbde6f6dbd25ad6f751bb59286ac79a4a48d81d3f100deaab426d30c18eb",
+      "passes": {
+        "original": {
+          "text": "I think I'll be 17.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I think I'll be 17.",
+              "avg_logprob": -0.695564603805542,
+              "no_speech_prob": 0.08116210997104645,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy 70.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I copy 70.",
+              "avg_logprob": -0.7256265878677368,
+              "no_speech_prob": 0.03530776873230934,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy, 17.",
+          "prompt": "49, go ahead. 5J49, 841 West Main, 841 West Main at eastbound, second from the left lane at the stalled silver dodge ramp. Unknown sight, the driver appears to be injured or slumped back with his head leaning back males in a white pickup blocking traffic just prior to the freeway entrance.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.5,
+              "text": " I copy, 17.",
+              "avg_logprob": -0.6744169816374779,
+              "no_speech_prob": 0.13729897141456604,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788901319.m4a": {
+      "index": 654,
+      "epoch": 1788901319,
+      "sha256": "ed9a66a8201a31c040dc1d0caeac57b7283654efa28e7e8c42e163e423354be0",
+      "passes": {
+        "original": {
+          "text": "5G, 48, I'll be in round 12.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.4,
+              "text": " 5G, 48, I'll be in round 12.",
+              "avg_logprob": -0.5796499490737915,
+              "no_speech_prob": 0.02148365043103695,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G48, copy and run as well.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G48, copy and run as well.",
+              "avg_logprob": -0.6989259536449726,
+              "no_speech_prob": 0.030392952263355255,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "context": {
+          "text": "5J48, I'll be in round 12.",
+          "prompt": "5J49, 841 West Main, 841 West Main at eastbound, second from the left lane at the stalled silver dodge ramp. Unknown sight, the driver appears to be injured or slumped back with his head leaning back males in a white pickup blocking traffic just prior to the freeway entrance. I think I'll be 17.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2,
+              "text": " 5J48, I'll be in round 12.",
+              "avg_logprob": -0.33237279100077494,
+              "no_speech_prob": 0.04888918995857239,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788901326.m4a": {
+      "index": 655,
+      "epoch": 1788901326,
+      "sha256": "3d66c0a04e43bbb5ffe39e5b28aa2f5d3f5f841c584ff37edf545f6471a0da73",
+      "passes": {
+        "original": {
+          "text": "Okay, thanks Matt.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, thanks Matt.",
+              "avg_logprob": -0.7571134567260742,
+              "no_speech_prob": 0.08371046185493469,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "All right, let's open it up.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " All right, let's open it up.",
+              "avg_logprob": -0.8989570389191309,
+              "no_speech_prob": 0.060083698481321335,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay, thanks for that.",
+          "prompt": "males in a white pickup blocking traffic just prior to the freeway entrance. I think I'll be 17. 5G, 48, I'll be in round 12.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay, thanks for that.",
+              "avg_logprob": -0.6730005476209853,
+              "no_speech_prob": 0.10506456345319748,
+              "compression_ratio": 0.8148148148148148
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788901328.m4a": {
+      "index": 656,
+      "epoch": 1788901328,
+      "sha256": "1f69507f3c34de32350c3b220ebc0c9dbdab340f00d972cc1db9db669d75d935",
+      "passes": {
+        "original": {
+          "text": "10-4",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 10-4",
+              "avg_logprob": -0.4993706941604614,
+              "no_speech_prob": 0.03631608188152313,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Stand for.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Stand for.",
+              "avg_logprob": -0.7130262752374014,
+              "no_speech_prob": 0.03666927292943001,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4.",
+          "prompt": "I think I'll be 17. 5G, 48, I'll be in round 12. Okay, thanks Matt.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.3435519422803606,
+              "no_speech_prob": 0.011693846434354782,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788901439.m4a": {
+      "index": 657,
+      "epoch": 1788901439,
+      "sha256": "30f6e31c1d001cb3adbda550796f095248954af16b1438b9b9e38812c3d5d34a",
+      "passes": {
+        "original": {
+          "text": "J52 I'll be responding to the welfare check. I'll be running code.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " J52 I'll be responding to the welfare check. I'll be running code.",
+              "avg_logprob": -0.4596126556396484,
+              "no_speech_prob": 0.054319772869348526,
+              "compression_ratio": 1.03125
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Uh, J-52, you're responding to the welfare check, uh, I'll be running code.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.8,
+              "text": " Uh, J-52, you're responding to the welfare check, uh, I'll be running code.",
+              "avg_logprob": -0.5268156623840332,
+              "no_speech_prob": 0.05654432997107506,
+              "compression_ratio": 0.9615384615384616
+            }
+          ]
+        },
+        "context": {
+          "text": "J52 I'll be responding to the welfare check. I'll be running code.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " J52 I'll be responding to the welfare check. I'll be running code.",
+              "avg_logprob": -0.4596126556396484,
+              "no_speech_prob": 0.054319772869348526,
+              "compression_ratio": 1.03125
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788901444.m4a": {
+      "index": 658,
+      "epoch": 1788901444,
+      "sha256": "fa7140c568c9d990356504d39c21989619774df68f8ebb64d9fad6b02aee8d4e",
+      "passes": {
+        "original": {
+          "text": "Thanks, happy running class.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.6,
+              "text": " Thanks, happy running class.",
+              "avg_logprob": -0.6296233071221246,
+              "no_speech_prob": 0.006601946894079447,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thanks. Happy riding car.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thanks.",
+              "avg_logprob": -0.6674951856786554,
+              "no_speech_prob": 0.011823611333966255,
+              "compression_ratio": 0.7575757575757576
+            },
+            {
+              "start": 1.0,
+              "end": 1.5,
+              "text": " Happy riding car.",
+              "avg_logprob": -0.6674951856786554,
+              "no_speech_prob": 0.011823611333966255,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll be running code.",
+          "prompt": "J52 I'll be responding to the welfare check. I'll be running code.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.6,
+              "text": " I'll be running code.",
+              "avg_logprob": -0.63470549053616,
+              "no_speech_prob": 0.05727314203977585,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788901451.m4a": {
+      "index": 659,
+      "epoch": 1788901451,
+      "sha256": "a84486dc3c8894da75f4a8dc0521db10915434e1a51b071786fca66eca5e16e5",
+      "passes": {
+        "original": {
+          "text": "I'll be coming from Pacific Drive 300 West.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.24,
+              "text": " I'll be coming from Pacific Drive 300 West.",
+              "avg_logprob": -0.565752597955557,
+              "no_speech_prob": 0.0237127598375082,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We're coming from Pacific Drive, 300 West.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " We're coming from Pacific Drive, 300 West.",
+              "avg_logprob": -0.5397559129274808,
+              "no_speech_prob": 0.01397576741874218,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll be coming from Pacific Drive 300 West.",
+          "prompt": "J52 I'll be responding to the welfare check. I'll be running code. Thanks, happy running class.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.24,
+              "text": " I'll be coming from Pacific Drive 300 West.",
+              "avg_logprob": -0.3923213757001437,
+              "no_speech_prob": 0.05635283514857292,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788901458.m4a": {
+      "index": 660,
+      "epoch": 1788901458,
+      "sha256": "d5f15dc73941f50a911edea5ac3f4331853545b58371512b24f3f308430a96d5",
+      "passes": {
+        "original": {
+          "text": "Happy?",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy?",
+              "avg_logprob": -0.7315427780151367,
+              "no_speech_prob": 0.07005993276834488,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy?",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy?",
+              "avg_logprob": -0.9259454727172851,
+              "no_speech_prob": 0.03659877926111221,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy?",
+          "prompt": "J52 I'll be responding to the welfare check. I'll be running code. Thanks, happy running class. I'll be coming from Pacific Drive 300 West.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy?",
+              "avg_logprob": -0.720292043685913,
+              "no_speech_prob": 0.09409081190824509,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    }
+  }
+}
