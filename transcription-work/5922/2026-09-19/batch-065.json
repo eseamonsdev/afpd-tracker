@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-19",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789845589.m4a": {
+      "index": 641,
+      "epoch": 1789845589,
+      "sha256": "4a06fd87475252c508c5b130747cfc8f885dc532e80eae5f1e31f89af3e5ebe3",
+      "passes": {
+        "original": {
+          "text": "It's going to be at the CVS parking lot. I have 475 to East State Street.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.32,
+              "text": " It's going to be at the CVS parking lot. I have 475 to East State Street.",
+              "avg_logprob": -0.3448561974193739,
+              "no_speech_prob": 0.005686108488589525,
+              "compression_ratio": 0.9733333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's going to be at the CVS parking lot. I have $4.75 at East State Street.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " It's going to be at the CVS parking lot. I have $4.75 at East State Street.",
+              "avg_logprob": -0.31976115245085496,
+              "no_speech_prob": 0.0032691205851733685,
+              "compression_ratio": 0.974025974025974
+            }
+          ]
+        },
+        "context": {
+          "text": "at the CVS parking lot. I have 475 to East State Street.",
+          "prompt": "5J3, copy citizen contact. I'll be",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.28,
+              "text": " at the CVS parking lot. I have 475 to East State Street.",
+              "avg_logprob": -0.3382199638419681,
+              "no_speech_prob": 0.0038320429157465696,
+              "compression_ratio": 0.9032258064516129
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789845593.m4a": {
+      "index": 642,
+      "epoch": 1789845593,
+      "sha256": "a283b6b11107447aa0af65c87834a4051988cbd2c15323e9c35d57f63f570edc",
+      "passes": {
+        "original": {
+          "text": "He's requesting you to meet him. He's in a gray Ram truck. We'll be regarding problems with his son",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.6000000000000005,
+              "text": " He's requesting you to meet him. He's in a gray Ram truck. We'll be regarding problems with his son",
+              "avg_logprob": -0.20254398385683695,
+              "no_speech_prob": 0.006193934008479118,
+              "compression_ratio": 1.1123595505617978
+            }
+          ]
+        },
+        "filtered": {
+          "text": "He's requesting you meet him. He's in a gray ram truck. We'll be regarding problems with his son.",
+          "prompt": null,
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.6000000000000005,
+              "text": " He's requesting you meet him. He's in a gray ram truck. We'll be regarding problems with his son.",
+              "avg_logprob": -0.26454115134698375,
+              "no_speech_prob": 0.003997439052909613,
+              "compression_ratio": 1.1149425287356323
+            }
+          ]
+        },
+        "context": {
+          "text": "He's requesting you to meet him. He's in a gray ram truck. We'll be regarding problems with his son.",
+          "prompt": "5J3, copy citizen contact. I'll be It's going to be at the CVS parking lot. I have 475 to East State Street.",
+          "duration_seconds": 6.016,
+          "token_limit": 73,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " He's requesting you to meet him. He's in a gray ram truck. We'll be regarding problems with his son.",
+              "avg_logprob": -0.23253282212785312,
+              "no_speech_prob": 0.011618240736424923,
+              "compression_ratio": 1.1235955056179776
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789845730.m4a": {
+      "index": 643,
+      "epoch": 1789845730,
+      "sha256": "5531a32858c32608f85b4bf37fcdb6613b2972901db2340b32c2678cf860de22",
+      "passes": {
+        "original": {
+          "text": "7J83, copy accident PD.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J83, copy accident PD.",
+              "avg_logprob": -0.49696044488386676,
+              "no_speech_prob": 0.04326478764414787,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J83, copy accident PD.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " 7J83, copy accident PD.",
+              "avg_logprob": -0.6046241521835327,
+              "no_speech_prob": 0.03201282396912575,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "7J83, copy accident PD.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J83, copy accident PD.",
+              "avg_logprob": -0.49696044488386676,
+              "no_speech_prob": 0.04326478764414787,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789845735.m4a": {
+      "index": 644,
+      "epoch": 1789845735,
+      "sha256": "2f0777d06a88176322483b5fe4fd1e405132034bfecc3c46a83625ef5736dce7",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5568302671114603,
+              "no_speech_prob": 0.18375714123249054,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.61553955078125,
+              "no_speech_prob": 0.0931144505739212,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "7J83, copy accident PD.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5646044512589773,
+              "no_speech_prob": 0.13207361102104187,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789845737.m4a": {
+      "index": 645,
+      "epoch": 1789845737,
+      "sha256": "c782737e89d3cebe776ea0b3bab786f9ecac22df77cec626e722f1b581158af4",
+      "passes": {
+        "original": {
+          "text": "It's gonna be a purple turtle at 85 East State Street or an Audi and a truck there in the parking lot",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.08,
+              "text": " It's gonna be a purple turtle at 85 East State Street or an Audi and a truck there in the parking lot",
+              "avg_logprob": -0.2795251802756236,
+              "no_speech_prob": 0.00254788133315742,
+              "compression_ratio": 1.1348314606741574
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's gonna be a purple turtle at 85 East State Street or an Audi in a truck during the parking lot.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.12,
+              "text": " It's gonna be a purple turtle at 85 East State Street or an Audi in a truck during the parking lot.",
+              "avg_logprob": -0.3564784446587929,
+              "no_speech_prob": 0.0023477133363485336,
+              "compression_ratio": 1.1123595505617978
+            }
+          ]
+        },
+        "context": {
+          "text": "It's going to be at the Purple Turtle at 85 East State Street or an Audi and a truck there in the parking lot.",
+          "prompt": "7J83, copy accident PD. Go ahead.",
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " It's going to be at the Purple Turtle at 85 East State Street or an Audi and a truck there in the parking lot.",
+              "avg_logprob": -0.30659603250437767,
+              "no_speech_prob": 0.0004031157586723566,
+              "compression_ratio": 1.134020618556701
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789845745.m4a": {
+      "index": 646,
+      "epoch": 1789845745,
+      "sha256": "8d76da514308b7acdfc162ef26dbf4ab8dd80db872c03b826d65efdd435d30d3",
+      "passes": {
+        "original": {
+          "text": "You're welcome.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You're welcome.",
+              "avg_logprob": -0.6224134479250226,
+              "no_speech_prob": 0.10522207617759705,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You're welcome.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You're welcome.",
+              "avg_logprob": -0.673107351575579,
+              "no_speech_prob": 0.11712215095758438,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "You're not.",
+          "prompt": "7J83, copy accident PD. Go ahead. It's gonna be a purple turtle at 85 East State Street or an Audi and a truck there in the parking lot",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You're not.",
+              "avg_logprob": -0.7096773045403617,
+              "no_speech_prob": 0.14162476360797882,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789845946.m4a": {
+      "index": 647,
+      "epoch": 1789845946,
+      "sha256": "79fc7f9b8414085a5a46c7cae5f3865055d8a61173debc3cb8a5e5c2128a5d58",
+      "passes": {
+        "original": {
+          "text": "5J30 arrives to spend checks.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 5J30 arrives to spend checks.",
+              "avg_logprob": -0.5582688071511008,
+              "no_speech_prob": 0.011890909634530544,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J30 arrives to spend checks.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 5J30 arrives to spend checks.",
+              "avg_logprob": -0.5929841778495095,
+              "no_speech_prob": 0.01582270860671997,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "context": {
+          "text": "5J30 arrives to spend checks.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 5J30 arrives to spend checks.",
+              "avg_logprob": -0.5582688071511008,
+              "no_speech_prob": 0.011890909634530544,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789845951.m4a": {
+      "index": 648,
+      "epoch": 1789845951,
+      "sha256": "7046b6420b1487445ed51da73f3f5238daa2ad5b879c8a9e44f08f1907e58a24",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7078336238861084,
+              "no_speech_prob": 0.012976272031664848,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.5371139198541641,
+              "no_speech_prob": 0.016453590244054794,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5J30 arrives to spend checks.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4365717887878418,
+              "no_speech_prob": 0.003579420270398259,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789845973.m4a": {
+      "index": 649,
+      "epoch": 1789845973,
+      "sha256": "a5bbfdf3096614391336675a660ba58abdbae0ccd2d4a4cc02b1d5552c2b0c17",
+      "passes": {
+        "original": {
+          "text": "5 day 28. Code for it.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5 day 28. Code for it.",
+              "avg_logprob": -0.5081485618244518,
+              "no_speech_prob": 0.018811315298080444,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5 day 28, go for it.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5 day 28, go for it.",
+              "avg_logprob": -0.3728434443473816,
+              "no_speech_prob": 0.029059579595923424,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "5J28, go for it.",
+          "prompt": "5J30 arrives to spend checks. Copy.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J28, go for it.",
+              "avg_logprob": -0.34370514479550446,
+              "no_speech_prob": 0.0010508103296160698,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789845976.m4a": {
+      "index": 650,
+      "epoch": 1789845976,
+      "sha256": "133b530177f70193f31dccfad910b7ca026d95d5b37d739bf30d4907943e02bb",
+      "passes": {
+        "original": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.7449726206915719,
+              "no_speech_prob": 0.17145708203315735,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -1.1276641845703126,
+              "no_speech_prob": 0.22009827196598053,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Code for it.",
+          "prompt": "5J30 arrives to spend checks. Copy. 5 day 28. Code for it.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Code for it.",
+              "avg_logprob": -0.4300039325441633,
+              "no_speech_prob": 0.03481712192296982,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    }
+  }
+}
