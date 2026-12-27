@@ -93,6 +93,19 @@ class RequestTests(unittest.TestCase):
 
 
 class AfpdSelectionTests(unittest.TestCase):
+    def test_bulk_law2_missing_queue_preserves_priority_and_restricts_scope(self):
+        import datetime
+        days = ['2026-09-08'] + [(datetime.date(2026, 6, 30) + datetime.timedelta(days=n)).isoformat()
+                                  for n in range(60)]
+        payload = {'days': days, 'talkgroup': 5922, 'selection': 'missing'}
+        rows = requests(payload)
+        self.assertEqual([r['day'] for r in rows], days)
+        self.assertTrue(all(r['target_branch'] == 'staging' for r in rows))
+        with self.assertRaises(ValueError):
+            requests({**payload, 'talkgroup': 6001})
+        with self.assertRaises(ValueError):
+            requests({**payload, 'requests': [{'day': DAY, 'talkgroup': 6001}]})
+
     def test_missing_selection_covers_all_ids_and_preserves_published_calls(self):
         calls = [{'radio_ids': ['14590001']}, {'radio_ids': ['9040001']},
                  {'radio_ids': []}, {'transcript': '   '},

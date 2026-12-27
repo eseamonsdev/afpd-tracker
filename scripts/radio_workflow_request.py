@@ -20,7 +20,8 @@ def requests(payload, default_branch='staging'):
     rows = payload.get('requests')
     if rows is None:
         rows = [{'day': d} for d in payload['days']] if 'days' in payload else [payload]
-    limit = 93 if payload.get('selection') == SELECTION else 32
+    bulk_law2 = str(payload.get('talkgroup')) == '5922' and payload.get('selection') == 'missing'
+    limit = 256 if bulk_law2 else 93 if payload.get('selection') == SELECTION else 32
     if not isinstance(rows, list) or not 1 <= len(rows) <= limit:
         raise ValueError(f'Provide one to {limit} date requests')
     result = []
@@ -37,7 +38,9 @@ def requests(payload, default_branch='staging'):
                        'target_branch': valid_branch(row.get('target_branch') or default_branch),
                        'mode': mode, 'proof': proof,
                        'pause_ms': valid_pause_ms(row.get('pause_ms', DEFAULT_PAUSE_MS))})
-        if limit > 32 and row.get('selection') != SELECTION:
+        if bulk_law2 and (result[-1]['talkgroup'] != 5922 or row.get('selection') != 'missing'):
+            raise ValueError('Extended Law 2 queue must contain only missing Law 2 transcription')
+        if limit > 32 and not bulk_law2 and row.get('selection') != SELECTION:
             raise ValueError('Extended queue is restricted to receiver recovery')
         if 'selection' in row:
             if row['selection'] not in ('all', 'afpd_missing', 'dispatch_missing', 'missing', SELECTION):
