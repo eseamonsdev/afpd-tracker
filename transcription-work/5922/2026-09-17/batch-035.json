@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-17",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789662407.m4a": {
+      "index": 341,
+      "epoch": 1789662407,
+      "sha256": "d943a4a9b33dd1b01bc81d72abaadc27e555b39bb606cfbc2e515227a4a160f6",
+      "passes": {
+        "original": {
+          "text": "Copy. You can show me clear the follow-up of the 17 to the vent.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy. You can show me clear the follow-up of the 17 to the vent.",
+              "avg_logprob": -0.48301248323349727,
+              "no_speech_prob": 0.0329752117395401,
+              "compression_ratio": 0.9846153846153847
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. You can show me clear the follow-up of the 17 citizens.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy. You can show me clear the follow-up of the 17 citizens.",
+              "avg_logprob": -0.47822194350393193,
+              "no_speech_prob": 0.05900345370173454,
+              "compression_ratio": 0.9242424242424242
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy. You can show me clear of the follow-up of the 17 to the VIN.",
+          "prompt": "to 5342, copy of an inspection. 52, go ahead. Just a VIN inspection at 391 North, North County Boulevard.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Copy. You can show me clear of the follow-up of the 17 to the VIN.",
+              "avg_logprob": -0.3408789038658142,
+              "no_speech_prob": 0.010315407067537308,
+              "compression_ratio": 1.03125
+            }
+          ]
+        }
+      }
+    }
+  }
+}
