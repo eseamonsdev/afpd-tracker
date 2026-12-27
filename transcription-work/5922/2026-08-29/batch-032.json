@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-29",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1788004368.m4a": {
+      "index": 311,
+      "epoch": 1788004368,
+      "sha256": "374c1b234f95442e428c677d429faa2657431c1bed4ab22b004f65f820fa3364",
+      "passes": {
+        "original": {
+          "text": "I hope you get five jail on it.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I hope you get five jail on it.",
+              "avg_logprob": -0.6735508590936661,
+              "no_speech_prob": 0.028914526104927063,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I hope you get five jail on it.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I hope you get five jail on it.",
+              "avg_logprob": -0.8508362919092178,
+              "no_speech_prob": 0.01892705447971821,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "context": {
+          "text": "5J11",
+          "prompt": "5J11, 1042",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J11",
+              "avg_logprob": -0.6284168859322866,
+              "no_speech_prob": 0.029717491939663887,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788004424.m4a": {
+      "index": 312,
+      "epoch": 1788004424,
+      "sha256": "0046e85d41b9e8b2737df020cb6fe7b2d50cd4e4a205db4636336cded1d98ffb",
+      "passes": {
+        "original": {
+          "text": "5J31, I'll be transporting one male to the hearts off of 1020 West for the Friday Test.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.76,
+              "text": " 5J31, I'll be transporting one male to the hearts off of 1020 West for the Friday Test.",
+              "avg_logprob": -0.3830220550298691,
+              "no_speech_prob": 0.021330872550606728,
+              "compression_ratio": 0.9886363636363636
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J31, I'll be transporting one male to the hearts off of 1020 West for our fields Friday test.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.48,
+              "text": " 5J31, I'll be transporting one male to the hearts off of 1020 West for our fields Friday",
+              "avg_logprob": -0.46203258119780444,
+              "no_speech_prob": 0.02760971710085869,
+              "compression_ratio": 1.0217391304347827
+            },
+            {
+              "start": 7.48,
+              "end": 7.8,
+              "text": " test.",
+              "avg_logprob": -0.46203258119780444,
+              "no_speech_prob": 0.02760971710085869,
+              "compression_ratio": 1.0217391304347827
+            }
+          ]
+        },
+        "context": {
+          "text": "5J31, I'll be transporting one male to the hearts off of 1020 West for those Friday tests.",
+          "prompt": "5J11, 1042 I hope you get five jail on it.",
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.76,
+              "text": " 5J31, I'll be transporting one male to the hearts off of 1020 West for those Friday tests.",
+              "avg_logprob": -0.31481350843723005,
+              "no_speech_prob": 0.0017380549106746912,
+              "compression_ratio": 1.0112359550561798
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788004434.m4a": {
+      "index": 313,
+      "epoch": 1788004434,
+      "sha256": "92f1397f803ebdbab9e69f53ba07b96b94b31659b88d21e1d679c27b9c1383d9",
+      "passes": {
+        "original": {
+          "text": "jump work",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " jump work",
+              "avg_logprob": -0.6185808658599854,
+              "no_speech_prob": 0.03184119984507561,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Jump for it",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Jump for it",
+              "avg_logprob": -0.747596671183904,
+              "no_speech_prob": 0.03383924812078476,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "Tramp work.",
+          "prompt": "5J31, I'll be transporting one male to the hearts off of 1020 West for the Friday Test.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Tramp work.",
+              "avg_logprob": -0.7897074733461652,
+              "no_speech_prob": 0.07166291028261185,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788004597.m4a": {
+      "index": 314,
+      "epoch": 1788004597,
+      "sha256": "696676af2bfb48c703a1368745e9153596c752a68d79b234a4c42a762c246870",
+      "passes": {
+        "original": {
+          "text": "7J30, 1042.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " 7J30, 1042.",
+              "avg_logprob": -0.8101069450378418,
+              "no_speech_prob": 0.040337417274713516,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7, 8, 30, 10, 42.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7, 8, 30, 10, 42.",
+              "avg_logprob": -0.6256881126990685,
+              "no_speech_prob": 0.05577922984957695,
+              "compression_ratio": 0.7391304347826086
+            }
+          ]
+        },
+        "context": {
+          "text": "7J30, 1042.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " 7J30, 1042.",
+              "avg_logprob": -0.8101069450378418,
+              "no_speech_prob": 0.040337417274713516,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788004601.m4a": {
+      "index": 315,
+      "epoch": 1788004601,
+      "sha256": "568a41f99808dd9f19c638ccd51e9ebe39fdec28646a530f14027f97428a1b73",
+      "passes": {
+        "original": {
+          "text": "Tim for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Tim for",
+              "avg_logprob": -0.8798771858215332,
+              "no_speech_prob": 0.05885690078139305,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "10-4.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -1.0545976843152727,
+              "no_speech_prob": 0.10876203328371048,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "1042.",
+          "prompt": "7J30, 1042.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 1042.",
+              "avg_logprob": -0.7799505194028219,
+              "no_speech_prob": 0.09698691219091415,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788004621.m4a": {
+      "index": 316,
+      "epoch": 1788004621,
+      "sha256": "b9b4ed72de928dfb0bdfe5003a9cd2c152628bc6639bcca6df4db6e3b7d9d4c2",
+      "passes": {
+        "original": {
+          "text": "5G31 arrived.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G31 arrived.",
+              "avg_logprob": -0.5577783808112144,
+              "no_speech_prob": 0.019534094259142876,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I have you three on the right.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have you three on the right.",
+              "avg_logprob": -0.6415459242734042,
+              "no_speech_prob": 0.05180017277598381,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "context": {
+          "text": "5J31 arrived.",
+          "prompt": "7J30, 1042. Tim for",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.36,
+              "text": " 5J31 arrived.",
+              "avg_logprob": -0.4279171861708164,
+              "no_speech_prob": 0.017747482284903526,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788004697.m4a": {
+      "index": 317,
+      "epoch": 1788004697,
+      "sha256": "4fe6573da5d38225aa9774d72c9d0361a71a423397d2ecba0b243eac0f24498b",
+      "passes": {
+        "original": {
+          "text": "18J6, 1041",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J6, 1041",
+              "avg_logprob": -0.4350319438510471,
+              "no_speech_prob": 0.08489686250686646,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J6 1041",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J6 1041",
+              "avg_logprob": -0.5083312168717384,
+              "no_speech_prob": 0.052077047526836395,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "18J6, 1041",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J6, 1041",
+              "avg_logprob": -0.4350319438510471,
+              "no_speech_prob": 0.08489686250686646,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788004701.m4a": {
+      "index": 318,
+      "epoch": 1788004701,
+      "sha256": "73c569af74434ab6048ec14269e5292afd3dfb24d19ff803b15b06812e5f47ba",
+      "passes": {
+        "original": {
+          "text": "Come for it",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Come for it",
+              "avg_logprob": -0.7829998930295309,
+              "no_speech_prob": 0.04132791981101036,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's important.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It's important.",
+              "avg_logprob": -0.672117897442409,
+              "no_speech_prob": 0.035054709762334824,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "1041",
+          "prompt": "18J6, 1041",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 1041",
+              "avg_logprob": -0.5772323131561279,
+              "no_speech_prob": 0.035994287580251694,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788004863.m4a": {
+      "index": 319,
+      "epoch": 1788004863,
+      "sha256": "4e2c5a18a9806e6f4016efbb065240b5fedd1389eea33be858b29e0ebc88b435",
+      "passes": {
+        "original": {
+          "text": "7J31, I'll be 10.22",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " 7J31, I'll be 10.22",
+              "avg_logprob": -0.5036095289083627,
+              "no_speech_prob": 0.05919589102268219,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7-j31, I'll be 10-22.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7-j31, I'll be 10-22.",
+              "avg_logprob": -0.4769036054611206,
+              "no_speech_prob": 0.037642113864421844,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "7J31, I'll be 10.22",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " 7J31, I'll be 10.22",
+              "avg_logprob": -0.5036095289083627,
+              "no_speech_prob": 0.05919589102268219,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788004866.m4a": {
+      "index": 320,
+      "epoch": 1788004866,
+      "sha256": "896c139a06c32e3bb5161e5edc31635c5fb9c9a6a7de7b128ace2575c9e63dd1",
+      "passes": {
+        "original": {
+          "text": "Probably 7J31.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Probably 7J31.",
+              "avg_logprob": -0.4622035026550293,
+              "no_speech_prob": 0.01790587045252323,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Probably 7J31.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Probably 7J31.",
+              "avg_logprob": -0.43569518253207207,
+              "no_speech_prob": 0.016916679218411446,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "Probably 7J31",
+          "prompt": "7J31, I'll be 10.22",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Probably 7J31",
+              "avg_logprob": -0.4877427986689976,
+              "no_speech_prob": 0.03782776743173599,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    }
+  }
+}
