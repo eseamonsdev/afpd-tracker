@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-01",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1785607254.m4a": {
+      "index": 401,
+      "epoch": 1785607254,
+      "sha256": "b83df9e9f0f8d503ebf2d28ec2d33a602608b2beed910ba028fb688c78e0c9f4",
+      "passes": {
+        "original": {
+          "text": "It's an elderly female driver driving a white Hyundai iconic local Zulu, Romeo 7, November.",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.84,
+              "text": " It's an elderly female driver driving a white Hyundai iconic local Zulu, Romeo 7, November.",
+              "avg_logprob": -0.5035095940465513,
+              "no_speech_prob": 0.008327553048729897,
+              "compression_ratio": 1.0340909090909092
+            }
+          ]
+        },
+        "filtered": {
+          "text": "An elderly female driver driving a white Hyundai iconic local Zulu Romeo 7 November.",
+          "prompt": null,
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.8,
+              "text": " An elderly female driver driving a white Hyundai iconic local Zulu Romeo 7 November.",
+              "avg_logprob": -0.527995555024398,
+              "no_speech_prob": 0.014250308275222778,
+              "compression_ratio": 1.0120481927710843
+            }
+          ]
+        },
+        "context": {
+          "text": "It's an elderly female driver driving a white Hyundai iconic local Zulu Romeo 7 November.",
+          "prompt": "7J28, copy traffic signs. Go ahead. There you have Pleasant Grove Boulevard, North County Boulevard. Time ops was two minutes.",
+          "duration_seconds": 8.192,
+          "token_limit": 90,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.84,
+              "text": " It's an elderly female driver driving a white Hyundai iconic local Zulu Romeo 7 November.",
+              "avg_logprob": -0.41604283310118173,
+              "no_speech_prob": 0.015710793435573578,
+              "compression_ratio": 1.0348837209302326
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785607262.m4a": {
+      "index": 402,
+      "epoch": 1785607262,
+      "sha256": "0235f22ed50220caac7bb8ba489b7eeda7e91f2f7dbfc2dab2edb52327309fc9",
+      "passes": {
+        "original": {
+          "text": "I was swerving in and out of lanes, I was stopping in the middle of the road.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I was swerving in and out of lanes, I was stopping in the middle of the road.",
+              "avg_logprob": -0.355216225852137,
+              "no_speech_prob": 0.03908696398139,
+              "compression_ratio": 1.0845070422535212
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm swerving in and out of lanes, but stopping them in all the roads.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I'm swerving in and out of lanes, but stopping them in all the roads.",
+              "avg_logprob": -0.48845603352501277,
+              "no_speech_prob": 0.024828655645251274,
+              "compression_ratio": 1.0147058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "I was swerving in and out of lanes, I was stopping in the middle of the road.",
+          "prompt": "Go ahead. There you have Pleasant Grove Boulevard, North County Boulevard. Time ops was two minutes. It's an elderly female driver driving a white Hyundai iconic local Zulu, Romeo 7, November.",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I was swerving in and out of lanes, I was stopping in the middle of the road.",
+              "avg_logprob": -0.3548502015030902,
+              "no_speech_prob": 0.03634045645594597,
+              "compression_ratio": 1.0845070422535212
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785607269.m4a": {
+      "index": 403,
+      "epoch": 1785607269,
+      "sha256": "a108228176cee3a32bc1c1ba7bf79dd5c74efb203b795bb928fde292547a999b",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.7224038690328598,
+              "no_speech_prob": 0.06002116948366165,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.728561595082283,
+              "no_speech_prob": 0.03783750534057617,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "There you have Pleasant Grove Boulevard, North County Boulevard. Time ops was two minutes. It's an elderly female driver driving a white Hyundai iconic local Zulu, Romeo 7, November. I was swerving in and out of lanes, I was stopping in the middle of the road.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.4941869258880615,
+              "no_speech_prob": 0.026257961988449097,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785607319.m4a": {
+      "index": 404,
+      "epoch": 1785607319,
+      "sha256": "f82147453fe2a7e268b7e66c10b250bcc20963d0ea8272e9d6941f44f90256e6",
+      "passes": {
+        "original": {
+          "text": "18J21, 1042.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J21, 1042.",
+              "avg_logprob": -0.7364920556545258,
+              "no_speech_prob": 0.03999217972159386,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J21, 1042.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J21, 1042.",
+              "avg_logprob": -0.6592528045177459,
+              "no_speech_prob": 0.0199628546833992,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "18J21, 1042",
+          "prompt": "I was swerving in and out of lanes, I was stopping in the middle of the road. copy",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.16,
+              "text": " 18J21, 1042",
+              "avg_logprob": -0.7108634312947592,
+              "no_speech_prob": 0.06224743649363518,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785607323.m4a": {
+      "index": 405,
+      "epoch": 1785607323,
+      "sha256": "02f80608829528e76d7952a73ccadfe5c990159d21825e6a4d111dd23446dab4",
+      "passes": {
+        "original": {
+          "text": "18 day 21 coming",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18 day 21 coming",
+              "avg_logprob": -0.5216037716184344,
+              "no_speech_prob": 0.03816762566566467,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18 day 21 coming.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18 day 21 coming.",
+              "avg_logprob": -0.6484915092587471,
+              "no_speech_prob": 0.018703214824199677,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "18J21, copy.",
+          "prompt": "copy 18J21, 1042.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J21, copy.",
+              "avg_logprob": -0.38227176666259766,
+              "no_speech_prob": 0.009650995954871178,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785607547.m4a": {
+      "index": 406,
+      "epoch": 1785607547,
+      "sha256": "040e81834804b0d48246e602955cf1653763e2145c75b9a7b7cbfa5d880ab596",
+      "passes": {
+        "original": {
+          "text": "7G's media area.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G's media area.",
+              "avg_logprob": -1.0495146645439997,
+              "no_speech_prob": 0.030230116099119186,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So just me",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " So just me",
+              "avg_logprob": -0.8618504802385966,
+              "no_speech_prob": 0.06840505450963974,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "7G's media area.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G's media area.",
+              "avg_logprob": -1.0495146645439997,
+              "no_speech_prob": 0.030230116099119186,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785607550.m4a": {
+      "index": 407,
+      "epoch": 1785607550,
+      "sha256": "fc14691a5e4dc9d6d9fc6d89347ab833ac24d363c4f6cd205763c8a09536ad4b",
+      "passes": {
+        "original": {
+          "text": "7 to 28 coming.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7 to 28 coming.",
+              "avg_logprob": -0.5879524797201157,
+              "no_speech_prob": 0.0653185322880745,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7 to 28 coming.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7 to 28 coming.",
+              "avg_logprob": -0.8949818909168243,
+              "no_speech_prob": 0.051439668983221054,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "7 to 28, coming.",
+          "prompt": "7G's media area.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7 to 28, coming.",
+              "avg_logprob": -0.5539375411139594,
+              "no_speech_prob": 0.02227703295648098,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785607614.m4a": {
+      "index": 408,
+      "epoch": 1785607614,
+      "sha256": "cd528b494be377242a5a0d283ad2c99d62258a2cfdf08a12dac899becfe7601f",
+      "passes": {
+        "original": {
+          "text": "7828, tonight.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7828, tonight.",
+              "avg_logprob": -0.6496322751045227,
+              "no_speech_prob": 0.021872607991099358,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm gonna send you 28 tonight.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm gonna send you 28 tonight.",
+              "avg_logprob": -0.7943580909208818,
+              "no_speech_prob": 0.007105457130819559,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "context": {
+          "text": "7828, tonight.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7828, tonight.",
+              "avg_logprob": -0.6496322751045227,
+              "no_speech_prob": 0.021872607991099358,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785607618.m4a": {
+      "index": 409,
+      "epoch": 1785607618,
+      "sha256": "012bafec609b1d5353c681588186657862dfd93f38219031302b6d2774cee5d7",
+      "passes": {
+        "original": {
+          "text": "70, 20, copy.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 70, 20, copy.",
+              "avg_logprob": -0.899174690246582,
+              "no_speech_prob": 0.07311907410621643,
+              "compression_ratio": 0.6842105263157895
+            }
+          ]
+        },
+        "filtered": {
+          "text": "So just right",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " So just right",
+              "avg_logprob": -0.8087649941444397,
+              "no_speech_prob": 0.0785524770617485,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "7828, coming.",
+          "prompt": "7828, tonight.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7828, coming.",
+              "avg_logprob": -0.6015970781445503,
+              "no_speech_prob": 0.018435604870319366,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785607977.m4a": {
+      "index": 410,
+      "epoch": 1785607977,
+      "sha256": "bf915b573ebec08d809f84f3fd89cbeb4257ddb7684e361f6c3e9c122f71b332",
+      "passes": {
+        "original": {
+          "text": "I do think traffic",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I do think traffic",
+              "avg_logprob": -0.7023157392229352,
+              "no_speech_prob": 0.03025432676076889,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "How do you fix traffic?",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " How do you fix traffic?",
+              "avg_logprob": -0.8778134451972114,
+              "no_speech_prob": 0.04070594906806946,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "I do think traffic",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I do think traffic",
+              "avg_logprob": -0.7023157392229352,
+              "no_speech_prob": 0.03025432676076889,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    }
+  }
+}
