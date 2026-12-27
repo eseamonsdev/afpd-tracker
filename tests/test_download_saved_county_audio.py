@@ -95,6 +95,46 @@ class DownloadOnlyTests(unittest.TestCase):
         self.assertIn('429', stored['calls'][0]['download_error'])
         self.assertFalse(stored['calls'][0]['audio_downloaded'])
 
+    def test_500ms_delay_after_single_failed_attempt_and_no_retry_on_resume(self):
+        s3, _, row = self.setup_source()
+        key, data, _ = download.prepare_day(s3, row)
+        etag = download.archive.write_json(s3, key, data, None)
+        with patch.object(download.audio_engine, 'audio', side_effect=OSError('Source unavailable')) as audio, \
+             patch.object(download.time, 'sleep') as sleep:
+            download.download_day(s3, key, data, etag, pause_ms=500)
+            saved, etag = download.archive.read_json(s3, key)
+            download.download_day(s3, key, saved, etag, pause_ms=500)
+        audio.assert_called_once()
+        self.assertEqual(audio.call_args.kwargs['pause_ms'], 500)
+        sleep.assert_called_once_with(.5)
+        self.assertIn('source_attempted_at', saved['calls'][0])
+
+    def test_saved_audio_and_interrupted_attempt_are_skipped_without_source_request(self):
+        for state in [dict(audio_status='downloaded', audio_storage={'verified': True}),
+                      dict(source_attempted_at='2026-12-27T00:00:00Z')]:
+            s3, _, row = self.setup_source()
+            key, data, _ = download.prepare_day(s3, row)
+            data['calls'][0].update(state)
+            etag = download.archive.write_json(s3, key, data, None)
+            with patch.object(download.audio_engine, 'audio') as audio, patch.object(download.time, 'sleep') as sleep:
+                download.download_day(s3, key, data, etag, pause_ms=500)
+            audio.assert_not_called()
+            sleep.assert_not_called()
+
+    def test_delay_validation_and_shared_half_second_reservation(self):
+        s3, _, row = self.setup_source()
+        request = dict(id='test-no-retry', requests=[row], pause_ms=500, retry_failed=False)
+        self.assertEqual(download.request_rows(request), [row])
+        for value in [True, -1, 499, '500']:
+            with self.assertRaises(ValueError):
+                download.request_rows(dict(request, pause_ms=value))
+        with self.assertRaises(ValueError):
+            download.request_rows(dict(request, retry_failed=True))
+        with patch.object(download.audio_engine.time, 'time', return_value=100):
+            download.audio_engine.reserve_download(s3, pause_ms=500)
+        state, _ = download.archive.read_json(s3, 'locks/county-source-audio-rate.json')
+        self.assertEqual(state['next_request_at'], 100.5)
+
     def test_no_collection_or_asr_dependencies_in_download_workflow(self):
         text = (Path(__file__).parents[1] / '.github/workflows/county-download-audio.yml').read_text()
         self.assertNotIn('faster-whisper', text)
@@ -105,3 +145,4 @@ class DownloadOnlyTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+

@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import time
 import urllib.error
 
 import utah_county_transcribe as audio_engine
@@ -18,6 +19,11 @@ REQUEST = Path('data/collection-requests/utah-county-audio-download.json')
 def request_rows(request):
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,79}', request.get('id', '')):
         raise ValueError('Invalid download request ID')
+    pause = request.get('pause_ms', 1000)
+    if type(pause) is not int or not 500 <= pause <= 60000:
+        raise ValueError('pause_ms must be an integer from 500 to 60000')
+    if request.get('retry_failed', False) is not False:
+        raise ValueError('Download-only requests do not retry failed audio')
     rows = request.get('requests')
     if not isinstance(rows, list) or not 1 <= len(rows) <= 32:
         raise ValueError('Provide one to 32 saved-metadata day requests')
@@ -93,13 +99,20 @@ def prepare_day(s3, row):
     return key, data, etag
 
 
-def download_day(s3, key, data, etag):
+def download_day(s3, key, data, etag, pause_ms=1000):
     errors = []
     try:
         for call in data['calls']:
+            if call.get('audio_status') == 'downloaded' and call.get('audio_storage', {}).get('verified') is True:
+                continue
+            if call.get('audio_status') == 'failed' or call.get('download_error') or call.get('source_attempted_at'):
+                errors.append(dict(call_id=call['id'], error='Prior attempt/failure skipped; no retry'))
+                continue
+            call['source_attempted_at'] = datetime.now(timezone.utc).isoformat()
+            etag = archive.write_json(s3, key, data, etag)
             try:
                 with tempfile.TemporaryDirectory(prefix='county-download-only-') as tmp:
-                    _, saved = audio_engine.audio(s3, call, data['date'], data['talkgroup'], Path(tmp))
+                    _, saved = audio_engine.audio(s3, call, data['date'], data['talkgroup'], Path(tmp), pause_ms=pause_ms)
                 call.update(audio_status='downloaded', audio_downloaded=True,
                             sha256=saved['sha256'], size_bytes=saved['size_bytes'],
                             audio_duration_seconds=saved['duration_seconds'], source_duration_matches=True,
@@ -121,6 +134,7 @@ def download_day(s3, key, data, etag):
                     raise
             finally:
                 etag = archive.write_json(s3, key, data, etag)
+                time.sleep(pause_ms / 1000)
     finally:
         archive.update_index(s3, data)
     return dict(date=data['date'], talkgroup=data['talkgroup'], count=data['count'],
@@ -141,7 +155,7 @@ def run(s3, request):
         saved_plans.append((key, data, etag))
     results = []
     for key, data, etag in saved_plans:
-        results.append(download_day(s3, key, data, etag))
+        results.append(download_day(s3, key, data, etag, pause_ms=request.get('pause_ms', 1000)))
     summary = dict(days=results, total=sum(r['count'] for r in results),
                    downloaded=sum(r['downloaded'] for r in results), transcription_started=False)
     status_key = f"download-runs/{request['id']}/status.json"
@@ -161,3 +175,4 @@ if __name__ == '__main__':
     if request.get('saved_audio_only'):
         raise ValueError('This request downloads source audio; saved_audio_only is not supported')
     run(archive.client(), request)
+

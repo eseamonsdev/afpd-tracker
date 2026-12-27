@@ -19,7 +19,7 @@ env:
 jobs:
   download:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,3 +45,4 @@ jobs:
         run: PYTHONPATH=scripts:tests python3 -m unittest test_download_saved_county_audio test_utah_county_openmhz test_utah_county_transcribe
       - name: Create daily calls.json and download verified audio to R2
         run: python3 -u scripts/download_saved_county_audio.py
+
