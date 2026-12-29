@@ -1,0 +1,697 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-28",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1785269363.m4a": {
+      "index": 911,
+      "epoch": 1785269363,
+      "sha256": "3caa44c7c28ee71b1e5a03ab1735f3ac525302e67f8e46ab65e59b3ab8c167a4",
+      "passes": {
+        "original": {
+          "text": "I copy. You can hold it for me.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " I copy. You can hold it for me.",
+              "avg_logprob": -0.5072911152472863,
+              "no_speech_prob": 0.04738706350326538,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hi, copy. You can hold it for me.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hi, copy. You can hold it for me.",
+              "avg_logprob": -0.5540500240666526,
+              "no_speech_prob": 0.041233327239751816,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "Hi, copy. You can hold it for me.",
+          "prompt": "Time to 48, copy, follow it by 21 on the cap.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Hi, copy. You can hold it for me.",
+              "avg_logprob": -0.4369286873510906,
+              "no_speech_prob": 0.026046406477689743,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785269366.m4a": {
+      "index": 912,
+      "epoch": 1785269366,
+      "sha256": "87f63fd25d02c3cf3c5fc69246e905a9c26b92c73e11b46808652eac72005201",
+      "passes": {
+        "original": {
+          "text": "And it shows that your app cleared out that last follow up that I just created. Are you still on that?",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " And it shows that your app cleared out that last follow up that I just created.",
+              "avg_logprob": -0.3505546120660646,
+              "no_speech_prob": 0.054176971316337585,
+              "compression_ratio": 1.186046511627907
+            },
+            {
+              "start": 5.04,
+              "end": 10.040000000000001,
+              "text": " Are you still on that?",
+              "avg_logprob": -0.3505546120660646,
+              "no_speech_prob": 0.054176971316337585,
+              "compression_ratio": 1.186046511627907
+            }
+          ]
+        },
+        "filtered": {
+          "text": "and it shows that your app cleared out that last column that I just created. Are you still on that?",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " and it shows that your app cleared out that last column that I just created. Are you still on that?",
+              "avg_logprob": -0.3758552169799805,
+              "no_speech_prob": 0.08426780253648758,
+              "compression_ratio": 1.2222222222222223
+            }
+          ]
+        },
+        "context": {
+          "text": "And it shows that your app cleared out that last follow-up that I just created. Are you still on that?",
+          "prompt": "Time to 48, copy, follow it by 21 on the cap. I copy. You can hold it for me.",
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " And it shows that your app cleared out that last follow-up that I just created. Are you still on that?",
+              "avg_logprob": -0.21083798894175776,
+              "no_speech_prob": 0.0400557816028595,
+              "compression_ratio": 1.1724137931034482
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785269374.m4a": {
+      "index": 913,
+      "epoch": 1785269374,
+      "sha256": "4e9ec5a0210c04c62478f54c3e926159986a27e205f5b73f208ecf7a81bf3e51",
+      "passes": {
+        "original": {
+          "text": "Oh, sorry. I'm not sure how I got close out. Can you reopen? No, sir.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Oh, sorry. I'm not sure how I got close out. Can you reopen?",
+              "avg_logprob": -0.5357099418286924,
+              "no_speech_prob": 0.09195967763662338,
+              "compression_ratio": 0.9324324324324325
+            },
+            {
+              "start": 4.0,
+              "end": 8.0,
+              "text": " No, sir.",
+              "avg_logprob": -0.5357099418286924,
+              "no_speech_prob": 0.09195967763662338,
+              "compression_ratio": 0.9324324324324325
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm not sure how I'm going to close out. Can you reopen? Yes.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'm not sure how I'm going to close out. Can you reopen?",
+              "avg_logprob": -0.5609766711359438,
+              "no_speech_prob": 0.20920535922050476,
+              "compression_ratio": 0.8970588235294118
+            },
+            {
+              "start": 4.0,
+              "end": 8.0,
+              "text": " Yes.",
+              "avg_logprob": -0.5609766711359438,
+              "no_speech_prob": 0.20920535922050476,
+              "compression_ratio": 0.8970588235294118
+            }
+          ]
+        },
+        "context": {
+          "text": "Oh, sorry. I'm not sure how it got cleared out. Can you reopen?",
+          "prompt": "Time to 48, copy, follow it by 21 on the cap. I copy. You can hold it for me. And it shows that your app cleared out that last follow up that I just created. Are you still on that?",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Oh, sorry. I'm not sure how it got cleared out. Can you reopen?",
+              "avg_logprob": -0.3519304593404134,
+              "no_speech_prob": 0.053321387618780136,
+              "compression_ratio": 0.9130434782608695
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785269413.m4a": {
+      "index": 914,
+      "epoch": 1785269413,
+      "sha256": "a98baeab8789913d84a55bb87e8b32594f96441429f66989a9d514aa130da9f7",
+      "passes": {
+        "original": {
+          "text": "7J31, still code 4.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J31, still code 4.",
+              "avg_logprob": -0.49993238665840845,
+              "no_speech_prob": 0.009218617342412472,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J31, still code 4.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.8,
+              "text": " 7J31, still code 4.",
+              "avg_logprob": -0.6359599937092174,
+              "no_speech_prob": 0.009493597783148289,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "7J31, still code 4.",
+          "prompt": "I copy. You can hold it for me. And it shows that your app cleared out that last follow up that I just created. Are you still on that? Oh, sorry. I'm not sure how I got close out. Can you reopen? No, sir.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J31, still code 4.",
+              "avg_logprob": -0.41548000140623614,
+              "no_speech_prob": 0.005686101503670216,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785269416.m4a": {
+      "index": 915,
+      "epoch": 1785269416,
+      "sha256": "855be062ddaf4a49427382bb69b30c48ace396ee85d2ccf1a725cfab2208794f",
+      "passes": {
+        "original": {
+          "text": "subject everyone, code 4, you can clear it out.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " subject everyone, code 4, you can clear it out.",
+              "avg_logprob": -0.6277286529541015,
+              "no_speech_prob": 0.04531051963567734,
+              "compression_ratio": 0.8545454545454545
+            }
+          ]
+        },
+        "filtered": {
+          "text": "subject everyone go for it. You can clear it out.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " subject everyone go for it. You can clear it out.",
+              "avg_logprob": -0.6185327927271526,
+              "no_speech_prob": 0.044455189257860184,
+              "compression_ratio": 0.8909090909090909
+            }
+          ]
+        },
+        "context": {
+          "text": "7J31, code 4. You can clear it out.",
+          "prompt": "And it shows that your app cleared out that last follow up that I just created. Are you still on that? Oh, sorry. I'm not sure how I got close out. Can you reopen? No, sir. 7J31, still code 4.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J31, code 4. You can clear it out.",
+              "avg_logprob": -0.2313932916149497,
+              "no_speech_prob": 0.004402647260576487,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785269462.m4a": {
+      "index": 916,
+      "epoch": 1785269462,
+      "sha256": "ce87aa30485cec9692a8dda4bcd4761093bb245cb495639ce45df28aa15bf54a",
+      "passes": {
+        "original": {
+          "text": "5J27 clear.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J27 clear.",
+              "avg_logprob": -0.5569524690508842,
+              "no_speech_prob": 0.045523501932621,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J27, clear.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J27, clear.",
+              "avg_logprob": -0.6335379282633463,
+              "no_speech_prob": 0.04694938287138939,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "5J27, clear.",
+          "prompt": "7J31, still code 4. subject everyone, code 4, you can clear it out.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J27, clear.",
+              "avg_logprob": -0.3524715370602078,
+              "no_speech_prob": 0.01905592903494835,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785269465.m4a": {
+      "index": 917,
+      "epoch": 1785269465,
+      "sha256": "15c0122a8641136a34015af021f7a53c5eb8f61117ae87dca14491b71200c56e",
+      "passes": {
+        "original": {
+          "text": "Ten-four.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Ten-four.",
+              "avg_logprob": -0.7375762122017997,
+              "no_speech_prob": 0.014868703670799732,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thanks for watching.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thanks for watching.",
+              "avg_logprob": -1.0810643945421492,
+              "no_speech_prob": 0.04629262164235115,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4.",
+          "prompt": "7J31, still code 4. subject everyone, code 4, you can clear it out. 5J27 clear.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.5944568599973407,
+              "no_speech_prob": 0.04074038937687874,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785269499.m4a": {
+      "index": 918,
+      "epoch": 1785269499,
+      "sha256": "4f6db41cf41d28af084fab6e020b752b2b55aff4148e20c95718f85ce8b7c7c7",
+      "passes": {
+        "original": {
+          "text": "5J27, copy follow-up.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J27, copy follow-up.",
+              "avg_logprob": -0.4445901761452357,
+              "no_speech_prob": 0.0319589264690876,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J27, copy, follow up.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J27, copy, follow up.",
+              "avg_logprob": -0.4903344064950943,
+              "no_speech_prob": 0.03364519774913788,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "5J27 copy follow-up.",
+          "prompt": "5J27 clear. Ten-four.",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.84,
+              "text": " 5J27 copy follow-up.",
+              "avg_logprob": -0.3613909808072177,
+              "no_speech_prob": 0.006196923088282347,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785269503.m4a": {
+      "index": 919,
+      "epoch": 1785269503,
+      "sha256": "5321502f8e265639e4a651a8500508e7838ebe3864a77e42f3771b83b1a736b4",
+      "passes": {
+        "original": {
+          "text": "Time to 20 seconds.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Time to 20 seconds.",
+              "avg_logprob": -0.7876496091485023,
+              "no_speech_prob": 0.03981194272637367,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay. Okay. Okay. Okay. Okay.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.47137064593178885,
+              "no_speech_prob": 0.05541891232132912,
+              "compression_ratio": 1.7058823529411764
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Okay.",
+              "avg_logprob": -0.47137064593178885,
+              "no_speech_prob": 0.05541891232132912,
+              "compression_ratio": 1.7058823529411764
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Okay.",
+              "avg_logprob": -0.47137064593178885,
+              "no_speech_prob": 0.05541891232132912,
+              "compression_ratio": 1.7058823529411764
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Okay.",
+              "avg_logprob": -0.47137064593178885,
+              "no_speech_prob": 0.05541891232132912,
+              "compression_ratio": 1.7058823529411764
+            },
+            {
+              "start": 4.0,
+              "end": 5.0,
+              "text": " Okay.",
+              "avg_logprob": -0.47137064593178885,
+              "no_speech_prob": 0.05541891232132912,
+              "compression_ratio": 1.7058823529411764
+            }
+          ]
+        },
+        "context": {
+          "text": "5J27.",
+          "prompt": "5J27 clear. Ten-four. 5J27, copy follow-up.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.5,
+              "text": " 5J27.",
+              "avg_logprob": -0.5328561748777118,
+              "no_speech_prob": 0.01940416358411312,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785269505.m4a": {
+      "index": 920,
+      "epoch": 1785269505,
+      "sha256": "4a5e7da31f5651428e4a72a6250223926634ef8f54b0581eab6fba4b01f00f5b",
+      "passes": {
+        "original": {
+          "text": "It's going to be 1017 to 608 Weston, Main Street. Negative check on arrival.",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " It's going to be 1017 to 608 Weston, Main Street. Negative check on arrival.",
+              "avg_logprob": -0.31990868665955285,
+              "no_speech_prob": 0.023080455139279366,
+              "compression_ratio": 0.9382716049382716
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's going to be 1017 to 608 Weston, Main Street. Negative check on arrival.",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " It's going to be 1017 to 608 Weston, Main Street. Negative check on arrival.",
+              "avg_logprob": -0.37085263431072235,
+              "no_speech_prob": 0.009297320619225502,
+              "compression_ratio": 0.9382716049382716
+            }
+          ]
+        },
+        "context": {
+          "text": "It's going to be 1017 to 608 Weston, Main Street. Negative check on arrival.",
+          "prompt": "Ten-four. 5J27, copy follow-up. Time to 20 seconds.",
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " It's going to be 1017 to 608 Weston, Main Street. Negative check on arrival.",
+              "avg_logprob": -0.3270583545619791,
+              "no_speech_prob": 0.00419609947130084,
+              "compression_ratio": 0.9382716049382716
+            }
+          ]
+        }
+      }
+    }
+  }
+}

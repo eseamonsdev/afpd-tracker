@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-19",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1787158737.m4a": {
+      "index": 931,
+      "epoch": 1787158737,
+      "sha256": "1b0f26c6385fee021b6e552726283998a948ea5ebe2bb4fbfcd450d911f2f3e1",
+      "passes": {
+        "original": {
+          "text": "1375 West Robinson Lane in 7J, can you just give me a case number, clear it out to me in 10-11.",
+          "prompt": null,
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " 1375 West Robinson Lane in 7J, can you just give me a case number, clear it out to me in 10-11.",
+              "avg_logprob": -0.37080711895419705,
+              "no_speech_prob": 0.08995780348777771,
+              "compression_ratio": 1.0326086956521738
+            }
+          ]
+        },
+        "filtered": {
+          "text": "1375 West Robinson Lane in 7-J. Can you give me a case number, clear it out to me in 10-11.",
+          "prompt": null,
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 1375 West Robinson Lane in 7-J. Can you give me a case number, clear it out to me in 10-11.",
+              "avg_logprob": -0.4964354153602354,
+              "no_speech_prob": 0.05780152976512909,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "1375 West Robinson Lane in 7J. Can you just give me a case number? Clear it out to me in 10-11.",
+          "prompt": "Go ahead. Copy, mental subject. But...",
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " 1375 West Robinson Lane in 7J. Can you just give me a case number? Clear it out to me in 10-11.",
+              "avg_logprob": -0.32131906478635724,
+              "no_speech_prob": 0.003443916793912649,
+              "compression_ratio": 1.021505376344086
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787158778.m4a": {
+      "index": 932,
+      "epoch": 1787158778,
+      "sha256": "3a218376ed4001cffc7bdd65fb7b7df3bbfc33a212b402432326602a0533fda5",
+      "passes": {
+        "original": {
+          "text": "7J32, your case number is going to be 5845 and that's 5845.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 7J32, your case number is going to be 5845 and that's 5845.",
+              "avg_logprob": -0.31454715403643524,
+              "no_speech_prob": 0.03561073914170265,
+              "compression_ratio": 0.9365079365079365
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J32, your case number is going to be 5845 and that's 5845.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 7J32, your case number is going to be 5845 and that's 5845.",
+              "avg_logprob": -0.2999524176120758,
+              "no_speech_prob": 0.010563778690993786,
+              "compression_ratio": 0.9365079365079365
+            }
+          ]
+        },
+        "context": {
+          "text": "7J-32, your case number is going to be 5845 and that's 5845.",
+          "prompt": "Copy, mental subject. But... 1375 West Robinson Lane in 7J, can you just give me a case number, clear it out to me in 10-11.",
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 7J-32, your case number is going to be 5845 and that's 5845.",
+              "avg_logprob": -0.27207624653111334,
+              "no_speech_prob": 0.0034510043915361166,
+              "compression_ratio": 0.9375
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787158785.m4a": {
+      "index": 933,
+      "epoch": 1787158785,
+      "sha256": "950736e554f3fb3d9ac042ad559e4dfdf64b2d8f72ddbd3b280ab971c3de8407",
+      "passes": {
+        "original": {
+          "text": "Copy. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.12,
+              "text": " Copy. Thank you.",
+              "avg_logprob": -0.6755069494247437,
+              "no_speech_prob": 0.03258991986513138,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.36,
+              "text": " Thank you.",
+              "avg_logprob": -0.6919088462988535,
+              "no_speech_prob": 0.02008555456995964,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, thank you.",
+          "prompt": "But... 1375 West Robinson Lane in 7J, can you just give me a case number, clear it out to me in 10-11. 7J32, your case number is going to be 5845 and that's 5845.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.1,
+              "text": " Copy, thank you.",
+              "avg_logprob": -0.5420848578214645,
+              "no_speech_prob": 0.017334269359707832,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787158787.m4a": {
+      "index": 934,
+      "epoch": 1787158787,
+      "sha256": "e80b5e47c9139e855532df562f41eece2c3c1400739a09924a674de61136accb",
+      "passes": {
+        "original": {
+          "text": "Empire.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Empire.",
+              "avg_logprob": -0.8606829643249512,
+              "no_speech_prob": 0.028825178742408752,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "and work.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " and work.",
+              "avg_logprob": -1.002633770306905,
+              "no_speech_prob": 0.010041830129921436,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Empire.",
+          "prompt": "1375 West Robinson Lane in 7J, can you just give me a case number, clear it out to me in 10-11. 7J32, your case number is going to be 5845 and that's 5845. Copy. Thank you.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Empire.",
+              "avg_logprob": -0.7932415962219238,
+              "no_speech_prob": 0.04938112199306488,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787158789.m4a": {
+      "index": 935,
+      "epoch": 1787158789,
+      "sha256": "22dd18418f4806e95413fd49192ac274c5e1f7f32860eefe9a7f84228ebcdf6f",
+      "passes": {
+        "original": {
+          "text": "7J10, alright.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J10, alright.",
+              "avg_logprob": -0.6813447740342882,
+              "no_speech_prob": 0.0661582350730896,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J, 10 to right.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J, 10 to right.",
+              "avg_logprob": -0.7367717027664185,
+              "no_speech_prob": 0.052015576511621475,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "7J10, all right.",
+          "prompt": "7J32, your case number is going to be 5845 and that's 5845. Copy. Thank you. Empire.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J10, all right.",
+              "avg_logprob": -0.4497144252061844,
+              "no_speech_prob": 0.01040197629481554,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787158792.m4a": {
+      "index": 936,
+      "epoch": 1787158792,
+      "sha256": "ef4c76377a6cf815324a415ddd1b7d170bcede5243f9776746295fac07a8485e",
+      "passes": {
+        "original": {
+          "text": "7, Jason.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7, Jason.",
+              "avg_logprob": -1.0235474109649658,
+              "no_speech_prob": 0.04945087805390358,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7, Jason.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7, Jason.",
+              "avg_logprob": -0.8766917160579136,
+              "no_speech_prob": 0.028760045766830444,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "7J10.",
+          "prompt": "Copy. Thank you. Empire. 7J10, alright.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7J10.",
+              "avg_logprob": -0.314508855342865,
+              "no_speech_prob": 0.010713029652833939,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787158932.m4a": {
+      "index": 937,
+      "epoch": 1787158932,
+      "sha256": "5fbee3346ad2296ab7d8f3acf5046e0b218fe0e00b1b20f6a21dd0f0cf55f371",
+      "passes": {
+        "original": {
+          "text": "5J6, go for it.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J6, go for it.",
+              "avg_logprob": -0.500981482592496,
+              "no_speech_prob": 0.010280982591211796,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye, Jason. Bye-bye.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye, Jason.",
+              "avg_logprob": -0.4824051673595722,
+              "no_speech_prob": 0.003988699521869421,
+              "compression_ratio": 0.7142857142857143
+            },
+            {
+              "start": 1.0,
+              "end": 1.5,
+              "text": " Bye-bye.",
+              "avg_logprob": -0.4824051673595722,
+              "no_speech_prob": 0.003988699521869421,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "5J6, go for it.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J6, go for it.",
+              "avg_logprob": -0.500981482592496,
+              "no_speech_prob": 0.010280982591211796,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787158935.m4a": {
+      "index": 938,
+      "epoch": 1787158935,
+      "sha256": "744f2a91595b60fa8f913f1e589dce33daa1d01554445598171a5b5b6b66fedf",
+      "passes": {
+        "original": {
+          "text": "So for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " So for",
+              "avg_logprob": -0.9552525520324707,
+              "no_speech_prob": 0.03552781045436859,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "vote for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.7600000000000002,
+              "text": " vote for",
+              "avg_logprob": -0.9046067237854004,
+              "no_speech_prob": 0.030294686555862427,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Go for it.",
+          "prompt": "5J6, go for it.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.29861188786370413,
+              "no_speech_prob": 0.0333823636174202,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787159108.m4a": {
+      "index": 939,
+      "epoch": 1787159108,
+      "sha256": "b32a782b704ef1f6d86ce779b0097e297fb83d6f51ee7356b18d4385a8abc2a1",
+      "passes": {
+        "original": {
+          "text": "5d6 clear",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5d6 clear",
+              "avg_logprob": -0.8310378619602748,
+              "no_speech_prob": 0.050765667110681534,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G6 clear.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " 5G6 clear.",
+              "avg_logprob": -0.6665971055626869,
+              "no_speech_prob": 0.017502618953585625,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "5d6 clear",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5d6 clear",
+              "avg_logprob": -0.8310378619602748,
+              "no_speech_prob": 0.050765667110681534,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787159111.m4a": {
+      "index": 940,
+      "epoch": 1787159111,
+      "sha256": "2d13efff16f8702d305626e8438b8e4d7371bc76c4c44c3a72a6a285065dc1f0",
+      "passes": {
+        "original": {
+          "text": "I'll be clear.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'll be clear.",
+              "avg_logprob": -0.28951286897063255,
+              "no_speech_prob": 0.012254194356501102,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be clear.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll be clear.",
+              "avg_logprob": -0.41113512963056564,
+              "no_speech_prob": 0.020144442096352577,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll be clear",
+          "prompt": "5d6 clear",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'll be clear",
+              "avg_logprob": -0.3937911220959255,
+              "no_speech_prob": 0.025499271228909492,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    }
+  }
+}

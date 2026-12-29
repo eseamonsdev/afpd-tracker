@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-25",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1787681296.m4a": {
+      "index": 601,
+      "epoch": 1787681296,
+      "sha256": "3b618fad51158d64612a28c897bcbfa378f8d24cdc213ff22bc77993b424619b",
+      "passes": {
+        "original": {
+          "text": "100 East, 300 North on June 8, 9, 1 with the Alpha.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 100 East, 300 North on June 8, 9, 1 with the Alpha.",
+              "avg_logprob": -0.5726176876770822,
+              "no_speech_prob": 0.01738886535167694,
+              "compression_ratio": 0.9107142857142857
+            }
+          ]
+        },
+        "filtered": {
+          "text": "One hundred east, three hundred north on two, eight nine one with the alpha.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " One hundred east, three hundred north on two, eight nine one with the alpha.",
+              "avg_logprob": -0.58214952647686,
+              "no_speech_prob": 0.019441723823547363,
+              "compression_ratio": 1.0857142857142856
+            }
+          ]
+        },
+        "context": {
+          "text": "100 East, 300 North on June 8, 9, 1 with the Alpha.",
+          "prompt": "5J27 traffic Copy, go ahead.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 100 East, 300 North on June 8, 9, 1 with the Alpha.",
+              "avg_logprob": -0.5303417256003932,
+              "no_speech_prob": 0.002243785420432687,
+              "compression_ratio": 0.9107142857142857
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787681454.m4a": {
+      "index": 602,
+      "epoch": 1787681454,
+      "sha256": "db674f80ebe78e3e51b88837f0de35e4e0579ad5c741371c31bf8f02fe5db9c6",
+      "passes": {
+        "original": {
+          "text": "Hey, can you hear me?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, can you hear me?",
+              "avg_logprob": -0.7708955705165863,
+              "no_speech_prob": 0.047154419124126434,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay. Can you hear me? Okay. Okay.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.6270758310953776,
+              "no_speech_prob": 0.04766571894288063,
+              "compression_ratio": 0.9714285714285714
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Can you hear me?",
+              "avg_logprob": -0.6270758310953776,
+              "no_speech_prob": 0.04766571894288063,
+              "compression_ratio": 0.9714285714285714
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Okay.",
+              "avg_logprob": -0.6270758310953776,
+              "no_speech_prob": 0.04766571894288063,
+              "compression_ratio": 0.9714285714285714
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Okay.",
+              "avg_logprob": -0.6270758310953776,
+              "no_speech_prob": 0.04766571894288063,
+              "compression_ratio": 0.9714285714285714
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, can you hear me?",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, can you hear me?",
+              "avg_logprob": -0.7708955705165863,
+              "no_speech_prob": 0.047154419124126434,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787681457.m4a": {
+      "index": 603,
+      "epoch": 1787681457,
+      "sha256": "3f446bc4154a6860c1e92da60dac3a79f9a7947049d5fcb071fbb4f0ec0f1fbd",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.7732832729816437,
+              "no_speech_prob": 0.015480472706258297,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy.",
+              "avg_logprob": -1.0703641891479492,
+              "no_speech_prob": 0.022908907383680344,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Hey, can you hear me?",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.815788459777832,
+              "no_speech_prob": 0.009291167370975018,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787681519.m4a": {
+      "index": 604,
+      "epoch": 1787681519,
+      "sha256": "fbcf884721154b804a66e09365390f7af00a0dee8dc79e9931fa6a6b114ab570",
+      "passes": {
+        "original": {
+          "text": "5J27, code 4 and clear.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J27, code 4 and clear.",
+              "avg_logprob": -0.4459204648931821,
+              "no_speech_prob": 0.0413663424551487,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J27, Code 4 and clear.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J27, Code 4 and clear.",
+              "avg_logprob": -0.4506065125266711,
+              "no_speech_prob": 0.017875464633107185,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "5J27, code 4 and clear.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5J27, code 4 and clear.",
+              "avg_logprob": -0.4459204648931821,
+              "no_speech_prob": 0.0413663424551487,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787681524.m4a": {
+      "index": 605,
+      "epoch": 1787681524,
+      "sha256": "93e2cb24296ea667d1d67711970202ad9da49b4f6735627de988aac2ac0bf5f9",
+      "passes": {
+        "original": {
+          "text": "Abby.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Abby.",
+              "avg_logprob": -0.9358957290649415,
+              "no_speech_prob": 0.012330031022429466,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Dobby?",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Dobby?",
+              "avg_logprob": -1.1931401491165161,
+              "no_speech_prob": 0.0531829334795475,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5J27, code 4 and clear.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.8006608009338378,
+              "no_speech_prob": 0.02292752079665661,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787681700.m4a": {
+      "index": 606,
+      "epoch": 1787681700,
+      "sha256": "108fbfe7d909a159b85f12c5cc5f310dafee0189e8e3177c15684d9fceeb8e7f",
+      "passes": {
+        "original": {
+          "text": "5J31, will you update the address to 445 East, 500 South?",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 5J31, will you update the address to 445 East, 500 South?",
+              "avg_logprob": -0.39809549482245193,
+              "no_speech_prob": 0.019887732341885567,
+              "compression_ratio": 0.8769230769230769
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J31, will you update the address to 445 East 500 South?",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.72,
+              "text": " 5J31, will you update the address to 445 East 500 South?",
+              "avg_logprob": -0.3879193547699187,
+              "no_speech_prob": 0.010840155184268951,
+              "compression_ratio": 0.875
+            }
+          ]
+        },
+        "context": {
+          "text": "5J31, will you update the address to 445 East, 500 South?",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 5J31, will you update the address to 445 East, 500 South?",
+              "avg_logprob": -0.39809549482245193,
+              "no_speech_prob": 0.019887732341885567,
+              "compression_ratio": 0.8769230769230769
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787681765.m4a": {
+      "index": 607,
+      "epoch": 1787681765,
+      "sha256": "b824098d5f046fdeea1727ce92fa8910c231f9e55213cbc5bfb058cc1455bedd",
+      "passes": {
+        "original": {
+          "text": "728 Carpenees citizen conduct based on last again.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 728 Carpenees citizen conduct based on last again.",
+              "avg_logprob": -0.9993746504187584,
+              "no_speech_prob": 0.0954652950167656,
+              "compression_ratio": 0.8620689655172413
+            }
+          ]
+        },
+        "filtered": {
+          "text": "728 Cabernet citizen contact, both on and off the cab.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 728 Cabernet citizen contact, both on and off the cab.",
+              "avg_logprob": -0.8376768165164523,
+              "no_speech_prob": 0.07404690980911255,
+              "compression_ratio": 0.8709677419354839
+            }
+          ]
+        },
+        "context": {
+          "text": "728 Carpenees citizen conduct based on last again.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 728 Carpenees citizen conduct based on last again.",
+              "avg_logprob": -0.9993746504187584,
+              "no_speech_prob": 0.0954652950167656,
+              "compression_ratio": 0.8620689655172413
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787681770.m4a": {
+      "index": 608,
+      "epoch": 1787681770,
+      "sha256": "79b1d7ac128a84d2d50289bf43b69e24b54891e2aa576cb6d1116eba3ef189ab",
+      "passes": {
+        "original": {
+          "text": "Twenty-eight, I copy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Twenty-eight, I copy.",
+              "avg_logprob": -0.8970626592636108,
+              "no_speech_prob": 0.07730061560869217,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "20 other copies.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 20 other copies.",
+              "avg_logprob": -0.7009107725960868,
+              "no_speech_prob": 0.1162032037973404,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "28 Carpenees citizen conduct based on last again.",
+          "prompt": "728 Carpenees citizen conduct based on last again.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 28 Carpenees citizen conduct based on last again.",
+              "avg_logprob": -0.4112416386604309,
+              "no_speech_prob": 0.06525065749883652,
+              "compression_ratio": 0.8596491228070176
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787681777.m4a": {
+      "index": 609,
+      "epoch": 1787681777,
+      "sha256": "9a3c55c1cfa48cf5b9276721134aa034543e50ffa9984a43e1d6f7df7c17b655",
+      "passes": {
+        "original": {
+          "text": "7J16 SRO detail.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J16 SRO detail.",
+              "avg_logprob": -0.45359641313552856,
+              "no_speech_prob": 0.01272717583924532,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J16, that's a row detail.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J16, that's a row detail.",
+              "avg_logprob": -0.4471530455809373,
+              "no_speech_prob": 0.013962226919829845,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "7J16 SRO detail.",
+          "prompt": "728 Carpenees citizen conduct based on last again. Twenty-eight, I copy.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J16 SRO detail.",
+              "avg_logprob": -0.4005904644727707,
+              "no_speech_prob": 0.0056394971907138824,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787681781.m4a": {
+      "index": 610,
+      "epoch": 1787681781,
+      "sha256": "455b97392563091ce8bfb98f8a657caa4b88a543338e3c4770fdaf1b11d1b3d8",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.657917833328247,
+              "no_speech_prob": 0.01061207614839077,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Copy.",
+              "avg_logprob": -0.5564095497131347,
+              "no_speech_prob": 0.012471199966967106,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "728 Carpenees citizen conduct based on last again. Twenty-eight, I copy. 7J16 SRO detail.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4547293186187744,
+              "no_speech_prob": 0.014893943443894386,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  }
+}

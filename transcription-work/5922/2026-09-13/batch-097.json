@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-13",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789345674.m4a": {
+      "index": 961,
+      "epoch": 1789345674,
+      "sha256": "de0d531cb0007ca30e9e0acd2772a8b0dc21aebca98631a0ac1e540668cbdb03",
+      "passes": {
+        "original": {
+          "text": "About 250 West Center Street on a Zulu 752 Victor Lima.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " About 250 West Center Street on a Zulu 752 Victor Lima.",
+              "avg_logprob": -0.523467737085679,
+              "no_speech_prob": 0.019601354375481606,
+              "compression_ratio": 0.873015873015873
+            }
+          ]
+        },
+        "filtered": {
+          "text": "About 250 West Center Street on a Zulu 752 Victor Lima.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " About 250 West Center Street on a Zulu 752 Victor Lima.",
+              "avg_logprob": -0.4601323744829963,
+              "no_speech_prob": 0.007581154350191355,
+              "compression_ratio": 0.873015873015873
+            }
+          ]
+        },
+        "context": {
+          "text": "About 250 West Center Street on a Zulu 752, Victor Lima.",
+          "prompt": "78, 24 traffic. Go ahead.",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5,
+              "text": " About 250 West Center Street on a Zulu 752, Victor Lima.",
+              "avg_logprob": -0.4493357406722175,
+              "no_speech_prob": 0.00413363566622138,
+              "compression_ratio": 0.875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789345679.m4a": {
+      "index": 962,
+      "epoch": 1789345679,
+      "sha256": "fa0c529b7ec7f1d527a19c578cd170580f9e64915b3d16c0afc14ea774204e07",
+      "passes": {
+        "original": {
+          "text": "Copy, 250 West Center.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.6600000000000001,
+              "text": " Copy, 250 West Center.",
+              "avg_logprob": -0.7394350899590386,
+              "no_speech_prob": 0.009256398305296898,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be at 250 White Center.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll be at 250 White Center.",
+              "avg_logprob": -0.8297346396879717,
+              "no_speech_prob": 0.01709108054637909,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, 250 West Center.",
+          "prompt": "78, 24 traffic. Go ahead. About 250 West Center Street on a Zulu 752 Victor Lima.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy, 250 West Center.",
+              "avg_logprob": -0.3952322006225586,
+              "no_speech_prob": 0.005292237736284733,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-12",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1786588839.m4a": {
+      "index": 1421,
+      "epoch": 1786588839,
+      "sha256": "5fb4f176bffc525b6e9c10765461ca2fa5aa6aabeba1569ebe251d3596077486",
+      "passes": {
+        "original": {
+          "text": "Thank you for your time.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you for your time.",
+              "avg_logprob": -0.9125749799940321,
+              "no_speech_prob": 0.0573105588555336,
+              "compression_ratio": 0.8275862068965517
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8735293691808527,
+              "no_speech_prob": 0.044945452362298965,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 1.1,
+              "text": " Thank you.",
+              "avg_logprob": -0.8735293691808527,
+              "no_speech_prob": 0.044945452362298965,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye-bye. Bye-bye. Bye-bye. Bye-bye. Bye-bye. Bye-bye. Bye",
+          "prompt": "We'll be right back. Bye-bye. Bye-bye.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.1500000000000001,
+              "text": " Bye-bye. Bye-bye. Bye-bye. Bye-bye. Bye-bye. Bye-bye. Bye",
+              "avg_logprob": -0.14063720239533317,
+              "no_speech_prob": 0.047421056777238846,
+              "compression_ratio": 2.85
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786588841.m4a": {
+      "index": 1422,
+      "epoch": 1786588841,
+      "sha256": "ea051d9ba9e099f25e6c8a89f7f0ab6fe62c85865c1c8eb2833149462678f2c9",
+      "passes": {
+        "original": {
+          "text": "Main Street 101st. Local 8. This is the one by Julia.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Main Street 101st. Local 8. This is the one by Julia.",
+              "avg_logprob": -0.9274799591965146,
+              "no_speech_prob": 0.04682409018278122,
+              "compression_ratio": 0.8983050847457628
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Main Street 101st, Local 8, Street 1, Lake Julia.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Main Street 101st, Local 8, Street 1, Lake Julia.",
+              "avg_logprob": -0.8708833806654986,
+              "no_speech_prob": 0.07516815513372421,
+              "compression_ratio": 1.0208333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Main Street 101. Local 8. This is the one by Julia.",
+          "prompt": "We'll be right back. Bye-bye. Bye-bye. Thank you for your time.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Main Street 101. Local 8. This is the one by Julia.",
+              "avg_logprob": -0.8082016215604895,
+              "no_speech_prob": 0.09790121018886566,
+              "compression_ratio": 0.8947368421052632
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786588849.m4a": {
+      "index": 1423,
+      "epoch": 1786588849,
+      "sha256": "0ca273787d09a7bde6379cd749d91cc28a8207b1270f94b094f8a186e2163017",
+      "passes": {
+        "original": {
+          "text": "Coming.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Coming.",
+              "avg_logprob": -1.0384675979614257,
+              "no_speech_prob": 0.24712592363357544,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Coming.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Coming.",
+              "avg_logprob": -0.8729733467102051,
+              "no_speech_prob": 0.17787973582744598,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye.",
+          "prompt": "We'll be right back. Bye-bye. Bye-bye. Thank you for your time. Main Street 101st. Local 8. This is the one by Julia.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Bye.",
+              "avg_logprob": -0.5151882171630859,
+              "no_speech_prob": 0.26540690660476685,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786588923.m4a": {
+      "index": 1424,
+      "epoch": 1786588923,
+      "sha256": "35df7c4a8d1356d9f4b01887ae07a3b725dbe9313e0db0f72e664fe0fbd562bb",
+      "passes": {
+        "original": {
+          "text": "5,846 traffic",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5,846 traffic",
+              "avg_logprob": -0.8075194731354713,
+              "no_speech_prob": 0.022665681317448616,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5,846 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.84,
+              "text": " 5,846 traffic.",
+              "avg_logprob": -0.6002395417955186,
+              "no_speech_prob": 0.007667373865842819,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "5,846 traffic",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5,846 traffic",
+              "avg_logprob": -0.8075194731354713,
+              "no_speech_prob": 0.022665681317448616,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786588925.m4a": {
+      "index": 1425,
+      "epoch": 1786588925,
+      "sha256": "7ff32646be4ff87dcdc4c62359c8f21f711e906744a0edac1b0551fed847c688",
+      "passes": {
+        "original": {
+          "text": "5G46.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5G46.",
+              "avg_logprob": -0.640387875693185,
+              "no_speech_prob": 0.0397769957780838,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G46.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5G46.",
+              "avg_logprob": -0.7897791010992867,
+              "no_speech_prob": 0.03159740939736366,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "5G46",
+          "prompt": "5,846 traffic",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 5G46",
+              "avg_logprob": -0.5262001355489095,
+              "no_speech_prob": 0.01577422395348549,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786588928.m4a": {
+      "index": 1426,
+      "epoch": 1786588928,
+      "sha256": "8c9652d9cee1ea34ba83c17a0d9771dd10630d10825e6f2348dabe502ab327a1",
+      "passes": {
+        "original": {
+          "text": "Pulling into the parking lot of the tabernacle on 100 east lane, 1 alpha 0 4 6 0.",
+          "prompt": null,
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.44,
+              "text": " Pulling into the parking lot of the tabernacle on 100 east lane, 1 alpha 0 4 6 0.",
+              "avg_logprob": -0.44406400277064395,
+              "no_speech_prob": 0.055633701384067535,
+              "compression_ratio": 1.0657894736842106
+            }
+          ]
+        },
+        "filtered": {
+          "text": "He's pulling into the parking lot of the tabernacle on 100 east lane, 1 alpha 0 4 6 0",
+          "prompt": null,
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.44,
+              "text": " He's pulling into the parking lot of the tabernacle on 100 east lane, 1 alpha 0 4 6 0",
+              "avg_logprob": -0.4761663480446889,
+              "no_speech_prob": 0.04176502674818039,
+              "compression_ratio": 1.0759493670886076
+            }
+          ]
+        },
+        "context": {
+          "text": "Pulling into the parking lot of the tabernacle on 100 east lane, 1 alpha 0,4,6,0.",
+          "prompt": "5,846 traffic 5G46.",
+          "duration_seconds": 8.448,
+          "token_limit": 92,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.44,
+              "text": " Pulling into the parking lot of the tabernacle on 100 east lane, 1 alpha 0,4,6,0.",
+              "avg_logprob": -0.42366356274177286,
+              "no_speech_prob": 0.026712948456406593,
+              "compression_ratio": 1.051948051948052
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786588939.m4a": {
+      "index": 1427,
+      "epoch": 1786588939,
+      "sha256": "b45bc0dd26e54d0fe86bafc915d2e79d4572266afca39a66aeb6061846049102",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.948667335510254,
+              "no_speech_prob": 0.01396885048598051,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Gabi.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Gabi.",
+              "avg_logprob": -0.9368219971656799,
+              "no_speech_prob": 0.012579538859426975,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5,846 traffic 5G46. Pulling into the parking lot of the tabernacle on 100 east lane, 1 alpha 0 4 6 0.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.6078144073486328,
+              "no_speech_prob": 0.0579521469771862,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786589242.m4a": {
+      "index": 1428,
+      "epoch": 1786589242,
+      "sha256": "548df54bc7261f2f75c4761b5d4c72d8117296b3f2f1e520eed3153b2986ef1c",
+      "passes": {
+        "original": {
+          "text": "5J47, Code 4.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.6,
+              "text": " 5J47, Code 4.",
+              "avg_logprob": -0.6520597636699677,
+              "no_speech_prob": 0.01047626230865717,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G, 847, Code 4.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.5,
+              "text": " 5G, 847, Code 4.",
+              "avg_logprob": -0.8777438849210739,
+              "no_speech_prob": 0.022933484986424446,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "5J47, Code 4.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.6,
+              "text": " 5J47, Code 4.",
+              "avg_logprob": -0.6520597636699677,
+              "no_speech_prob": 0.01047626230865717,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786589253.m4a": {
+      "index": 1429,
+      "epoch": 1786589253,
+      "sha256": "67d30e88783ee8090d993d11edf81c83423bbb633addc27f78f1f9f662b2a8be",
+      "passes": {
+        "original": {
+          "text": "5J47 Central, Code 4.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J47 Central, Code 4.",
+              "avg_logprob": -0.6381705132397738,
+              "no_speech_prob": 0.010963636450469494,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J47 Central, Code 4.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.12,
+              "text": " 5J47 Central, Code 4.",
+              "avg_logprob": -0.6415628303181041,
+              "no_speech_prob": 0.012401501648128033,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "5J47 Central, Code 4.",
+          "prompt": "5J47, Code 4.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.1,
+              "text": " 5J47 Central, Code 4.",
+              "avg_logprob": -0.3145124153657393,
+              "no_speech_prob": 0.032600708305835724,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1786589256.m4a": {
+      "index": 1430,
+      "epoch": 1786589256,
+      "sha256": "380640789efdad966bfb582026bc8cbf57ce5151269da472a57960a84964215b",
+      "passes": {
+        "original": {
+          "text": "Go for it, Claire. Gabby, 5J46, go for it.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go for it, Claire.",
+              "avg_logprob": -0.4264639914035797,
+              "no_speech_prob": 0.010747206397354603,
+              "compression_ratio": 0.9545454545454546
+            },
+            {
+              "start": 2.0,
+              "end": 4.0,
+              "text": " Gabby, 5J46, go for it.",
+              "avg_logprob": -0.4264639914035797,
+              "no_speech_prob": 0.010747206397354603,
+              "compression_ratio": 0.9545454545454546
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Going for it, Claire. Copy. 5G46. Code for it.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Going for it, Claire.",
+              "avg_logprob": -0.6855003547668457,
+              "no_speech_prob": 0.037788666784763336,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6855003547668457,
+              "no_speech_prob": 0.037788666784763336,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " 5G46.",
+              "avg_logprob": -0.6855003547668457,
+              "no_speech_prob": 0.037788666784763336,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 3.0,
+              "end": 3.72,
+              "text": " Code for it.",
+              "avg_logprob": -0.6855003547668457,
+              "no_speech_prob": 0.037788666784763336,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "Code 4, I'm clear. Copy. 5J46, Code 4. 5J47 Central, Code 4. 26, Cooper.",
+          "prompt": "5J47, Code 4. 5J47 Central, Code 4.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 36,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Code 4, I'm clear.",
+              "avg_logprob": -0.46828224706022364,
+              "no_speech_prob": 0.02145160175859928,
+              "compression_ratio": 1.462962962962963
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Copy. 5J46, Code 4.",
+              "avg_logprob": -0.46828224706022364,
+              "no_speech_prob": 0.02145160175859928,
+              "compression_ratio": 1.462962962962963
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " 5J47 Central, Code 4.",
+              "avg_logprob": -0.46828224706022364,
+              "no_speech_prob": 0.02145160175859928,
+              "compression_ratio": 1.462962962962963
+            },
+            {
+              "start": 3.0,
+              "end": 5.0,
+              "text": " 26, Cooper.",
+              "avg_logprob": -1.0476692063467843,
+              "no_speech_prob": 0.1784818321466446,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    }
+  }
+}

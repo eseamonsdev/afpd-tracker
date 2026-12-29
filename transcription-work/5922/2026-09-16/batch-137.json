@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-16",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789602269.m4a": {
+      "index": 1361,
+      "epoch": 1789602269,
+      "sha256": "c9bccf58307f2c13ecfab4d2c40d892fb6091c493167f4102ebcb90926a28396",
+      "passes": {
+        "original": {
+          "text": "The father would be on Mike Evans and his 21's in the notes, so we're still trying to get the other information.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " The father would be on Mike Evans and his 21's in the notes, so we're still trying to get the other information.",
+              "avg_logprob": -0.21222238294009504,
+              "no_speech_prob": 0.08909819275140762,
+              "compression_ratio": 1.1313131313131313
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The father would be on Mike Evans and his 21's in the notes, so we're still trying to get the other information.",
+          "prompt": null,
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.8,
+              "text": " The father would be on Mike Evans and his 21's in the notes, so we're still trying to get",
+              "avg_logprob": -0.31632709887719923,
+              "no_speech_prob": 0.06018877029418945,
+              "compression_ratio": 1.1313131313131313
+            },
+            {
+              "start": 5.8,
+              "end": 7.0,
+              "text": " the other information.",
+              "avg_logprob": -0.31632709887719923,
+              "no_speech_prob": 0.06018877029418945,
+              "compression_ratio": 1.1313131313131313
+            }
+          ]
+        },
+        "context": {
+          "text": "The father would be a Mike Evans and his 21 is in the notes, so we're still trying to get the other information.",
+          "prompt": "copy 5J49 and 31, it sounds like his father possibly picked him up in a burgundy mid-sized vehicle. Copy.",
+          "duration_seconds": 7.296,
+          "token_limit": 83,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " The father would be a Mike Evans and his 21 is in the notes, so we're still trying to get the other information.",
+              "avg_logprob": -0.17904041347832517,
+              "no_speech_prob": 0.07020850479602814,
+              "compression_ratio": 1.12
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789602278.m4a": {
+      "index": 1362,
+      "epoch": 1789602278,
+      "sha256": "7c7feb06cabe915553a072fc9cedafc522e10dea083c27c972a799b2934d6170",
+      "passes": {
+        "original": {
+          "text": "Probably",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Probably",
+              "avg_logprob": -0.6978335827589035,
+              "no_speech_prob": 0.057684965431690216,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " I'll be.",
+              "avg_logprob": -0.6086953026907784,
+              "no_speech_prob": 0.05281231179833412,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5J49 and 31, it sounds like his father possibly picked him up in a burgundy mid-sized vehicle. Copy. The father would be on Mike Evans and his 21's in the notes, so we're still trying to get the other information.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.37738358974456787,
+              "no_speech_prob": 0.032772380858659744,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789602396.m4a": {
+      "index": 1363,
+      "epoch": 1789602396,
+      "sha256": "5c5ecdbea684955073f3065ff61016556f1649f997c85241ef99ad991e8ab248",
+      "passes": {
+        "original": {
+          "text": "5J49, we're no longer online on one further.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J49, we're no longer online on one further.",
+              "avg_logprob": -0.5063329450786114,
+              "no_speech_prob": 0.014887657016515732,
+              "compression_ratio": 0.8979591836734694
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Five three forty-nine. We're no longer online unknown further",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.88,
+              "text": " Five three forty-nine. We're no longer online unknown further",
+              "avg_logprob": -0.48918362706899643,
+              "no_speech_prob": 0.02475431002676487,
+              "compression_ratio": 0.9384615384615385
+            }
+          ]
+        },
+        "context": {
+          "text": "5J49, we're no longer online on one further.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5J49, we're no longer online on one further.",
+              "avg_logprob": -0.5063329450786114,
+              "no_speech_prob": 0.014887657016515732,
+              "compression_ratio": 0.8979591836734694
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789602566.m4a": {
+      "index": 1364,
+      "epoch": 1789602566,
+      "sha256": "72b5ef13b41f8c366fa72d9639b184d18ecc29e45c8c3b61ea559557bcfcfe6f",
+      "passes": {
+        "original": {
+          "text": "7J21, Code 4.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J21, Code 4.",
+              "avg_logprob": -0.4989184498786926,
+              "no_speech_prob": 0.042801156640052795,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J21.4",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J21.4",
+              "avg_logprob": -0.41910872980952263,
+              "no_speech_prob": 0.036655351519584656,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "7J21, Code 4.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J21, Code 4.",
+              "avg_logprob": -0.4989184498786926,
+              "no_speech_prob": 0.042801156640052795,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789602569.m4a": {
+      "index": 1365,
+      "epoch": 1789602569,
+      "sha256": "dc773698180a87258e428bd97227cb802a8d75f4c91ea9ad6a1180720f413dee",
+      "passes": {
+        "original": {
+          "text": "Go for it.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go for it.",
+              "avg_logprob": -0.5183722461972918,
+              "no_speech_prob": 0.045642703771591187,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8346480131149292,
+              "no_speech_prob": 0.18625251948833466,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Code 4.",
+          "prompt": "7J21, Code 4.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Code 4.",
+              "avg_logprob": -0.4669981201489766,
+              "no_speech_prob": 0.13247917592525482,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789602570.m4a": {
+      "index": 1366,
+      "epoch": 1789602570,
+      "sha256": "3132d96d8e7ca273a9e1d1cdec8017a55901b829fb95462a922c9e8733d9e345",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5808991432189942,
+              "no_speech_prob": 0.029446765780448914,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7859561443328857,
+              "no_speech_prob": 0.05822652578353882,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7J21, Code 4. Go for it.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.48966965675354,
+              "no_speech_prob": 0.008475152775645256,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789602616.m4a": {
+      "index": 1367,
+      "epoch": 1789602616,
+      "sha256": "6d9423f688989cb27e911637481bab294951a882631e3be6d5f96659aa7af57f",
+      "passes": {
+        "original": {
+          "text": "18J-10, just be advised there's a parking problem holding.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.5,
+              "text": " 18J-10, just be advised there's a parking problem holding.",
+              "avg_logprob": -0.4422098845243454,
+              "no_speech_prob": 0.026356305927038193,
+              "compression_ratio": 0.90625
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Just be advised there's a parking problem holding.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.52,
+              "text": " Just be advised there's a parking problem holding.",
+              "avg_logprob": -0.6166954223926251,
+              "no_speech_prob": 0.013143517076969147,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        },
+        "context": {
+          "text": "18J10, just be advised there's a parking problem holding.",
+          "prompt": "7J21, Code 4. Go for it. Copy.",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.5,
+              "text": " 18J10, just be advised there's a parking problem holding.",
+              "avg_logprob": -0.37511250552009134,
+              "no_speech_prob": 0.027346722781658173,
+              "compression_ratio": 0.9047619047619048
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789602621.m4a": {
+      "index": 1368,
+      "epoch": 1789602621,
+      "sha256": "45effe51be71ecc6a73213bc8c4851b87028f8dd2658b84b7c7f2155d199f890",
+      "passes": {
+        "original": {
+          "text": "Anything you need to do, you can hold that for me, I'm almost done here. Copy.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Anything you need to do, you can hold that for me, I'm almost done here.",
+              "avg_logprob": -0.41618413076950955,
+              "no_speech_prob": 0.07100630551576614,
+              "compression_ratio": 0.9873417721518988
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Copy.",
+              "avg_logprob": -0.41618413076950955,
+              "no_speech_prob": 0.07100630551576614,
+              "compression_ratio": 0.9873417721518988
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Anything you need, can you hold that for me? I'm almost out here. Copy.",
+          "prompt": null,
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Anything you need, can you hold that for me? I'm almost out here.",
+              "avg_logprob": -0.4409666334589322,
+              "no_speech_prob": 0.10799816995859146,
+              "compression_ratio": 0.9466666666666667
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4409666334589322,
+              "no_speech_prob": 0.10799816995859146,
+              "compression_ratio": 0.9466666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "18J-19, you can hold that for me, I'm almost done here. Copy.",
+          "prompt": "Go for it. Copy. 18J-10, just be advised there's a parking problem holding.",
+          "duration_seconds": 4.864,
+          "token_limit": 63,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " 18J-19, you can hold that for me, I'm almost done here. Copy.",
+              "avg_logprob": -0.2717643561570541,
+              "no_speech_prob": 0.001952541759237647,
+              "compression_ratio": 0.8840579710144928
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789602635.m4a": {
+      "index": 1369,
+      "epoch": 1789602635,
+      "sha256": "e3818c56b0271f61702cc78640864a017f0e63a91ddd58a2dcb09b9deb54a51f",
+      "passes": {
+        "original": {
+          "text": "7J21 clear stop.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J21 clear stop.",
+              "avg_logprob": -0.5963184568617079,
+              "no_speech_prob": 0.025087928399443626,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J21, clear stop.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J21, clear stop.",
+              "avg_logprob": -0.5918638586997986,
+              "no_speech_prob": 0.01971651054918766,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "17J-21, clear stop.",
+          "prompt": "18J-10, just be advised there's a parking problem holding. Anything you need to do, you can hold that for me, I'm almost done here. Copy.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 17J-21, clear stop.",
+              "avg_logprob": -0.41448338465257123,
+              "no_speech_prob": 0.006985018495470285,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789602638.m4a": {
+      "index": 1370,
+      "epoch": 1789602638,
+      "sha256": "5ed1afa2b70718402694b089c7fcec63c47b0dfa5e1ef0e57e07df03fdd5f269",
+      "passes": {
+        "original": {
+          "text": "Time for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for",
+              "avg_logprob": -0.5212531566619873,
+              "no_speech_prob": 0.046743303537368774,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Time for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for",
+              "avg_logprob": -0.5544073581695557,
+              "no_speech_prob": 0.07470738887786865,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Time for...",
+          "prompt": "18J-10, just be advised there's a parking problem holding. Anything you need to do, you can hold that for me, I'm almost done here. Copy. 7J21 clear stop.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for...",
+              "avg_logprob": -0.5537080268065134,
+              "no_speech_prob": 0.014018074609339237,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    }
+  }
+}

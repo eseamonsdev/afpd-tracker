@@ -1,5 +1,34 @@
 # Reusable radio actions
 
+## One priority day alongside the backlog
+
+Use **Transcribe one priority radio day** (`radio-priority-transcribe.yml`) in
+GitHub Actions and choose **Run workflow**. Enter one Mountain calendar date
+and numeric talkgroup. This workflow uses exactly one hosted job, with no
+matrix or separate preparation/report runners. It does not change the bulk
+queue's 15-job setting; account-wide hosted runner limits still apply.
+
+`archive=auto` uses the project archive for 6001, 5922 and 6036, and the separate
+`utah-county-radio` archive for other talkgroups, including 6010 and 5923.
+Choose `county` explicitly to use a county copy of one of the project groups.
+The selected archive must already contain the day's metadata and saved audio.
+County priorities use saved audio only and never fetch missing source audio.
+
+Both routes reuse the existing pinned original, filtered and context passes
+and matching saved checkpoints. Project results are saved to staging; county
+results stay in R2. The default `selection=missing` skips published/verified
+project clips; `all` processes the full available project selection while still
+reusing matching passes. `afpd_missing` and `dispatch_missing` require project
+Law 2. County runs reuse their per-call passes regardless of `missing`/`all`.
+Reconciliation and human verification remain separate.
+
+The existing day/talkgroup writer lock prevents overlapping project writes.
+A priority for a date already running waits for that date; another date can
+run alongside the backlog. County priorities share the existing county
+transcription lock and wait for any running county transcription workflow.
+Jobs checkpoint progress and have the same 350-minute timeout as the batch
+workflow; rerun an interrupted priority to resume saved passes.
+
 Use **Download radio audio** (`radio-audio.yml`) or **Generate radio transcription
 passes** (`radio-transcribe.yml`) in GitHub Actions. Both accept:
 

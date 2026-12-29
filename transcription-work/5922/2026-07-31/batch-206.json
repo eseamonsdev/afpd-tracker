@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-31",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1785563123.m4a": {
+      "index": 2051,
+      "epoch": 1785563123,
+      "sha256": "3ef92940937286fe4cab01ce4b0a9c074900038a5e5e32b2bccefa3e5843629c",
+      "passes": {
+        "original": {
+          "text": "Happy 5J35, 1249 North on 6th to East.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Happy 5J35, 1249 North on 6th to East.",
+              "avg_logprob": -0.6749632218304802,
+              "no_speech_prob": 0.0413711853325367,
+              "compression_ratio": 0.8636363636363636
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy 5J35, 1249 North, 16 East.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Happy 5J35, 1249 North, 16 East.",
+              "avg_logprob": -0.6521966695785523,
+              "no_speech_prob": 0.014364954084157944,
+              "compression_ratio": 0.8421052631578947
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm K-35J35, 1249 North on 6th to East.",
+          "prompt": "I'm K-35, I copy the financials.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I'm K-35J35, 1249 North on 6th to East.",
+              "avg_logprob": -0.6203784793615341,
+              "no_speech_prob": 0.03956042602658272,
+              "compression_ratio": 0.8666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785563128.m4a": {
+      "index": 2052,
+      "epoch": 1785563128,
+      "sha256": "6e69dbd58b629b8c7424e7cec6037c497682028aef093b5359bc765244c7cc53",
+      "passes": {
+        "original": {
+          "text": "smell alarm going off in the attic, possibly related to a new air conditioner that was installed today.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " smell alarm going off in the attic, possibly related to a new air conditioner that was installed today.",
+              "avg_logprob": -0.4066399832566579,
+              "no_speech_prob": 0.014365117065608501,
+              "compression_ratio": 1.197674418604651
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's an alarm going off in the attic, possibly related to a new air conditioner that was installed today. Thanks for watching!",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " It's an alarm going off in the attic, possibly related to a new air conditioner that was installed",
+              "avg_logprob": -0.4446515091534319,
+              "no_speech_prob": 0.010334277525544167,
+              "compression_ratio": 1.141304347826087
+            },
+            {
+              "start": 5.0,
+              "end": 6.0,
+              "text": " today.",
+              "avg_logprob": -0.4446515091534319,
+              "no_speech_prob": 0.010334277525544167,
+              "compression_ratio": 1.141304347826087
+            },
+            {
+              "start": 6.0,
+              "end": 8.0,
+              "text": " Thanks for watching!",
+              "avg_logprob": -0.9619316032954625,
+              "no_speech_prob": 0.8725860118865967,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Smoke alarm going off in the attic, possibly related to a new air conditioner that was installed today.",
+          "prompt": "I'm K-35, I copy the financials. Happy 5J35, 1249 North on 6th to East.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Smoke alarm going off in the attic, possibly related to a new air conditioner that was installed today.",
+              "avg_logprob": -0.3535981985429923,
+              "no_speech_prob": 0.02857164666056633,
+              "compression_ratio": 1.1573033707865168
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785563135.m4a": {
+      "index": 2053,
+      "epoch": 1785563135,
+      "sha256": "aadace495b4b3a601a79c6606c97e799d95ffaf9adab9a9c711924a40f3c3766",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.4052293449640274,
+              "no_speech_prob": 0.038406405597925186,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.41090454161167145,
+              "no_speech_prob": 0.02179623395204544,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "I'm K-35, I copy the financials. Happy 5J35, 1249 North on 6th to East. smell alarm going off in the attic, possibly related to a new air conditioner that was installed today.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.688073205947876,
+              "no_speech_prob": 0.07044364511966705,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785563427.m4a": {
+      "index": 2054,
+      "epoch": 1785563427,
+      "sha256": "640f016d58fa359908e4dd03ebe111b6acdebfa6e733dc1a98f3b665065baa5d",
+      "passes": {
+        "original": {
+          "text": "5G, 32 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5G, 32 traffic.",
+              "avg_logprob": -0.5377351972791884,
+              "no_speech_prob": 0.13278843462467194,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G, 32 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5G, 32 traffic.",
+              "avg_logprob": -0.41649479336208767,
+              "no_speech_prob": 0.09492374211549759,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "5G, 32 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 5G, 32 traffic.",
+              "avg_logprob": -0.5377351972791884,
+              "no_speech_prob": 0.13278843462467194,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785563433.m4a": {
+      "index": 2055,
+      "epoch": 1785563433,
+      "sha256": "0b8ea837e607740bd2c7553e507ac34b0b13aac644a2f03f75bb4e400e10f8d5",
+      "passes": {
+        "original": {
+          "text": "me on a hundred east and turning on to 300 north on a local uniform 702 uniform zero",
+          "prompt": null,
+          "duration_seconds": 9.856,
+          "token_limit": 103,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.84,
+              "text": " me on a hundred east and turning on to 300 north on a local uniform 702 uniform",
+              "avg_logprob": -0.4565550270287887,
+              "no_speech_prob": 0.011488665826618671,
+              "compression_ratio": 1.105263157894737
+            },
+            {
+              "start": 8.84,
+              "end": 11.120000000000001,
+              "text": " zero",
+              "avg_logprob": -0.4565550270287887,
+              "no_speech_prob": 0.011488665826618671,
+              "compression_ratio": 1.105263157894737
+            }
+          ]
+        },
+        "filtered": {
+          "text": "me on a hundred east and turning on to 300 north on a local uniform 702 uniform 0",
+          "prompt": null,
+          "duration_seconds": 9.856,
+          "token_limit": 103,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.120000000000001,
+              "text": " me on a hundred east and turning on to 300 north on a local uniform 702 uniform 0",
+              "avg_logprob": -0.46559748195466544,
+              "no_speech_prob": 0.009400557726621628,
+              "compression_ratio": 1.1095890410958904
+            }
+          ]
+        },
+        "context": {
+          "text": "Me on 100 East and turning on to 300 North on a local uniform 7-0-2, uniform 0.",
+          "prompt": "5G, 32 traffic.",
+          "duration_seconds": 9.856,
+          "token_limit": 103,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " Me on 100 East and turning on to 300 North on a local uniform 7-0-2, uniform 0.",
+              "avg_logprob": -0.479690100138004,
+              "no_speech_prob": 0.008709941059350967,
+              "compression_ratio": 1.0675675675675675
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785563444.m4a": {
+      "index": 2056,
+      "epoch": 1785563444,
+      "sha256": "5cb19dbe158706401750f9e0089d37e6f56440e7e021cbac36c7413507430c43",
+      "passes": {
+        "original": {
+          "text": "Tower, 100 East, 300 North.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Tower, 100 East, 300 North.",
+              "avg_logprob": -0.6045105240561746,
+              "no_speech_prob": 0.006432992406189442,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Now we're at one hundred east, three hundred north.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Now we're at one hundred east, three hundred north.",
+              "avg_logprob": -0.5421717325846355,
+              "no_speech_prob": 0.007899045944213867,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "tower, one hundred east, three hundred north",
+          "prompt": "5G, 32 traffic. me on a hundred east and turning on to 300 north on a local uniform 702 uniform zero",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " tower, one hundred east, three hundred north",
+              "avg_logprob": -0.6132074097792307,
+              "no_speech_prob": 0.0025401501916348934,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785563568.m4a": {
+      "index": 2057,
+      "epoch": 1785563568,
+      "sha256": "52d1b18fee6a368df3474cf49b81b1add7f3533f5ade76e945b82dcd8e6a79d9",
+      "passes": {
+        "original": {
+          "text": "7G93 copy residential alarm.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7G93 copy residential alarm.",
+              "avg_logprob": -0.46072250604629517,
+              "no_speech_prob": 0.013121630996465683,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G93 copy residential alarm.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G93 copy residential alarm.",
+              "avg_logprob": -0.7766511619091034,
+              "no_speech_prob": 0.003163333749398589,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "7G93 copy residential alarm.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7G93 copy residential alarm.",
+              "avg_logprob": -0.46072250604629517,
+              "no_speech_prob": 0.013121630996465683,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785563575.m4a": {
+      "index": 2058,
+      "epoch": 1785563575,
+      "sha256": "1bfa813b3deef123b15f82b2568e080890a79a61dbf7afa051ea9026420cb421",
+      "passes": {
+        "original": {
+          "text": "7G95, go ahead.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G95, go ahead.",
+              "avg_logprob": -0.5088122606277465,
+              "no_speech_prob": 0.03835660591721535,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7g 95 go ahead",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7g 95 go ahead",
+              "avg_logprob": -0.49191974103450775,
+              "no_speech_prob": 0.01822929084300995,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "7G95 go ahead.",
+          "prompt": "7G93 copy residential alarm.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G95 go ahead.",
+              "avg_logprob": -0.30297260814242893,
+              "no_speech_prob": 0.0076325866393744946,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785563578.m4a": {
+      "index": 2059,
+      "epoch": 1785563578,
+      "sha256": "cd24496c4296652dcacbcafade875a7851ef111f1060c0ff4c19911a63700dc2",
+      "passes": {
+        "original": {
+          "text": "Queen 95, 95 West Center Street, showing at door one at the Singh residence, 95 West Center.",
+          "prompt": null,
+          "duration_seconds": 9.088,
+          "token_limit": 97,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " Queen 95, 95 West Center Street, showing at door one at the Singh residence, 95 West Center.",
+              "avg_logprob": -0.48309168716271716,
+              "no_speech_prob": 0.06407172232866287,
+              "compression_ratio": 1.15
+            }
+          ]
+        },
+        "filtered": {
+          "text": "between 95 West Center Street showing at door 1 at the same residence, 95 West Center.",
+          "prompt": null,
+          "duration_seconds": 9.088,
+          "token_limit": 97,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " between 95 West Center Street showing at door 1 at the same residence, 95 West Center.",
+              "avg_logprob": -0.5339596385047549,
+              "no_speech_prob": 0.019756458699703217,
+              "compression_ratio": 1.1025641025641026
+            }
+          ]
+        },
+        "context": {
+          "text": "Queen 95, 95 West Center Street, showing at door one at the Singh residence, 95 West Center.",
+          "prompt": "7G93 copy residential alarm. 7G95, go ahead.",
+          "duration_seconds": 9.088,
+          "token_limit": 97,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " Queen 95, 95 West Center Street, showing at door one at the Singh residence, 95 West Center.",
+              "avg_logprob": -0.498296986023585,
+              "no_speech_prob": 0.0076835909858345985,
+              "compression_ratio": 1.15
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785563649.m4a": {
+      "index": 2060,
+      "epoch": 1785563649,
+      "sha256": "fde3571641be799c1015a6253b678fe390cea7c045a391fd3f86b0faf559a4b2",
+      "passes": {
+        "original": {
+          "text": "7J95 arriving.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J95 arriving.",
+              "avg_logprob": -0.6914902925491333,
+              "no_speech_prob": 0.05838450416922569,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J95 riding.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J95 riding.",
+              "avg_logprob": -0.8421902433037758,
+              "no_speech_prob": 0.03878842294216156,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "7J95 arriving.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J95 arriving.",
+              "avg_logprob": -0.6914902925491333,
+              "no_speech_prob": 0.05838450416922569,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    }
+  }
+}

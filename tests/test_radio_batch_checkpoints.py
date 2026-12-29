@@ -13,6 +13,31 @@ from transcribe_6001_batches import checkpoint, cleanup_audio, completed, restor
 
 
 class CheckpointTests(unittest.TestCase):
+    def test_law2_reindex_reuses_identical_audio_and_rejects_changed_audio(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            name = 'dcfems-5922-123.m4a'
+            data = {'date': '2026-09-08', 'talkgroup': 5922, 'calls': [
+                {'original_filename': name, 'epoch': 123, 'sha256': 'a' * 64}]}
+            record = {'index': 8, 'epoch': 123, 'sha256': 'a' * 64,
+                      'passes': {'original': {'text': 'Saved text'}}}
+            (directory / 'batch-001.json').write_text(json.dumps({
+                'date': data['date'], 'talkgroup': 5922,
+                'settings_sha256': 'settings', 'clips': {name: record}}))
+            with self.assertRaises(ValueError):
+                batches.restore(directory, data, 'settings')
+            restored = batches.restore(directory, data, 'settings', allow_reindex=True)
+            self.assertEqual(restored[name]['index'], 1)
+            self.assertEqual(restored[name]['passes'], record['passes'])
+            self.assertEqual(json.loads((directory / 'batch-001.json').read_text())['clips'][name]['index'], 8)
+            for field, value in [('sha256', 'b' * 64), ('epoch', 124)]:
+                with self.subTest(field=field):
+                    original = data['calls'][0][field]
+                    data['calls'][0][field] = value
+                    with self.assertRaises(ValueError):
+                        batches.restore(directory, data, 'settings', allow_reindex=True)
+                    data['calls'][0][field] = original
+
     def test_checkpoint_retries_rejected_pushes_without_force(self):
         commands = []
         failures = [1, 1, 1, 1, 0]

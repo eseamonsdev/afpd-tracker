@@ -365,7 +365,7 @@ def validate_call_selection(days, selected):
         raise ValueError(f'{len(set(selected)-set(found))} selected calls lack source metadata; no workers started')
 
 
-def reserve_download(s3):
+def reserve_download(s3, pause_ms=1000):
     # Atomic reservation paces all county workers together, including 429 cooldowns.
     key = 'locks/county-source-audio-rate.json'
     while True:
@@ -377,7 +377,7 @@ def reserve_download(s3):
             time.sleep(min(wait, 30)+random.uniform(.02,.15))
             continue
         try:
-            archive.write_json(s3, key, {'next_request_at':now+1}, etag)
+            archive.write_json(s3, key, {'next_request_at':now+pause_ms/1000}, etag)
             return
         except Exception as e:
             if getattr(e,'response',{}).get('Error',{}).get('Code') not in ('PreconditionFailed','ConditionalRequestConflict','412'):
@@ -398,7 +398,7 @@ def cooldown(s3, seconds):
     raise RuntimeError('Could not save source cooldown')
 
 
-def audio(s3, call, day, group, folder):
+def audio(s3, call, day, group, folder, *, pause_ms=1000):
     prefix = transcription_identity(day, group)[2]
     key = prefix+'/'+call['original_filename']
     metadata_key = prefix+'/audio-metadata/'+call['id']+'.json'
@@ -415,7 +415,7 @@ def audio(s3, call, day, group, folder):
                  'duration_seconds':call['audio_duration_seconds'], 'verified':True}
         save(s3, metadata_key, saved)
     if not saved:
-        reserve_download(s3)
+        reserve_download(s3, pause_ms=pause_ms)
         try:
             content, duration = archive.fetch_audio(call, group)
         except urllib.error.HTTPError as e:
@@ -603,4 +603,5 @@ def main():
     else:report(s3,root)
 
 if __name__=='__main__':main()
+
 

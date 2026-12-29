@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-28",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1787973856.m4a": {
+      "index": 1561,
+      "epoch": 1787973856,
+      "sha256": "55edbf3da546e47ab9f9a81a26439ac7eb5474815357e864434dcfbaa3b17220",
+      "passes": {
+        "original": {
+          "text": "7J31 arriving at 1J. Ending mileage is 2, 2, or 1, 7.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0200000000000005,
+              "text": " 7J31 arriving at 1J. Ending mileage is",
+              "avg_logprob": -0.2764997863769531,
+              "no_speech_prob": 0.04147738590836525,
+              "compression_ratio": 0.9464285714285714
+            },
+            {
+              "start": 4.04,
+              "end": 8.040000000000001,
+              "text": " 2, 2, or 1, 7.",
+              "avg_logprob": -0.2764997863769531,
+              "no_speech_prob": 0.04147738590836525,
+              "compression_ratio": 0.9464285714285714
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J31 arriving at 1J. Ending mileage is 22 or 17.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 7J31 arriving at 1J. Ending mileage is 22 or 17.",
+              "avg_logprob": -0.37051310804155135,
+              "no_speech_prob": 0.04295065626502037,
+              "compression_ratio": 0.9056603773584906
+            }
+          ]
+        },
+        "context": {
+          "text": "7G31 arriving at 1J, ending mileage is 22417.",
+          "prompt": "Happy vehicles impounded at 2124. 7G32, can you also update it to the mile marker 275? Happy Tuesday, bye.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 7G31 arriving at 1J, ending mileage is 22417.",
+              "avg_logprob": -0.2632313055150649,
+              "no_speech_prob": 0.004042503889650106,
+              "compression_ratio": 0.9
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787973864.m4a": {
+      "index": 1562,
+      "epoch": 1787973864,
+      "sha256": "d3f943259a60ea6965eec1e683d9d4b20e1613555cc6d2f2d8c20d421d221964",
+      "passes": {
+        "original": {
+          "text": "Tap your ending to 2-2-4-7 at 21-24 hours.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.12,
+              "text": " Tap your ending to 2-2-4-7 at 21-24 hours.",
+              "avg_logprob": -0.49815513789653776,
+              "no_speech_prob": 0.0022734287194907665,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy you're ending 22417 at 21, 24 hours.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.12,
+              "text": " Happy you're ending 22417 at 21, 24 hours.",
+              "avg_logprob": -0.6267350276311239,
+              "no_speech_prob": 0.0024607365485280752,
+              "compression_ratio": 0.84
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy ending 2, 2, 4, 7 at 21, 24 hours.",
+          "prompt": "7G32, can you also update it to the mile marker 275? Happy Tuesday, bye. 7J31 arriving at 1J. Ending mileage is 2, 2, or 1, 7.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.12,
+              "text": " Happy ending 2, 2, 4, 7 at 21, 24 hours.",
+              "avg_logprob": -0.3483196248610814,
+              "no_speech_prob": 0.008123613893985748,
+              "compression_ratio": 0.9090909090909091
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787973928.m4a": {
+      "index": 1563,
+      "epoch": 1787973928,
+      "sha256": "343aa1d9c6da26c50ad1dea0ff5d4906ede6b31cd687017c9c9dca3d1ec88f02",
+      "passes": {
+        "original": {
+          "text": "7J32, 7J89 is still on that traffic stop.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J32, 7J89 is still on that traffic stop.",
+              "avg_logprob": -0.3659683115342084,
+              "no_speech_prob": 0.054303839802742004,
+              "compression_ratio": 0.8541666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J32, 7J89 is still on that traffic stop.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J32, 7J89 is still on that traffic stop.",
+              "avg_logprob": -0.32712577371036305,
+              "no_speech_prob": 0.04039757326245308,
+              "compression_ratio": 0.8541666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "7J32, 7J89 is still on that traffic stop.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J32, 7J89 is still on that traffic stop.",
+              "avg_logprob": -0.3659683115342084,
+              "no_speech_prob": 0.054303839802742004,
+              "compression_ratio": 0.8541666666666666
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787973936.m4a": {
+      "index": 1564,
+      "epoch": 1787973936,
+      "sha256": "c3be5f0c2d97f493f92726f95b0e4beab31f732926dd12f9df253f097459eb8c",
+      "passes": {
+        "original": {
+          "text": "I have her on at jail.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " I have her on at jail.",
+              "avg_logprob": -0.5499383568763733,
+              "no_speech_prob": 0.003916360903531313,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I have her on at jail.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have her on at jail.",
+              "avg_logprob": -0.5109249830245972,
+              "no_speech_prob": 0.003067190758883953,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy. I have her on it at jail.",
+          "prompt": "7J32, 7J89 is still on that traffic stop.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " I copy. I have her on it at jail.",
+              "avg_logprob": -0.4912620910576412,
+              "no_speech_prob": 0.015921954065561295,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787974048.m4a": {
+      "index": 1565,
+      "epoch": 1787974048,
+      "sha256": "9808d3adfe2aac58bdc27de9e8625f47747393bf2a46ecfa4075cb514d73537d",
+      "passes": {
+        "original": {
+          "text": "7J32 copy and I know I'm on sale.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J32 copy and I know I'm on sale.",
+              "avg_logprob": -0.6624233722686768,
+              "no_speech_prob": 0.0024173734709620476,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7j32 copy and I know one's off.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7j32 copy and I know one's off.",
+              "avg_logprob": -0.8414449649197715,
+              "no_speech_prob": 0.004036486614495516,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "context": {
+          "text": "7J32 copy and I know I'm on sale.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J32 copy and I know I'm on sale.",
+              "avg_logprob": -0.6624233722686768,
+              "no_speech_prob": 0.0024173734709620476,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787974051.m4a": {
+      "index": 1566,
+      "epoch": 1787974051,
+      "sha256": "0d232fc93c096a77256af3c2655dad0d5f57d6a9deb0e9aa21d7f77bf535bc2f",
+      "passes": {
+        "original": {
+          "text": "If there's nothing for it, you can clear it.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.12,
+              "text": " If there's nothing for it, you can clear it.",
+              "avg_logprob": -0.5001385609308878,
+              "no_speech_prob": 0.07848260551691055,
+              "compression_ratio": 0.88
+            }
+          ]
+        },
+        "filtered": {
+          "text": "If there's nothing for seven, you can clear it.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.16,
+              "text": " If there's nothing for seven, you can clear it.",
+              "avg_logprob": -0.5202867746353149,
+              "no_speech_prob": 0.05626789480447769,
+              "compression_ratio": 0.8545454545454545
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy, if there's nothing for 7, you can clear it.",
+          "prompt": "7J32 copy and I know I'm on sale.",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.12,
+              "text": " I copy, if there's nothing for 7, you can clear it.",
+              "avg_logprob": -0.4555148565106922,
+              "no_speech_prob": 0.025386372581124306,
+              "compression_ratio": 0.864406779661017
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787974055.m4a": {
+      "index": 1567,
+      "epoch": 1787974055,
+      "sha256": "1b49186c21cfdaa4786b79eede1c211c399503d6dfce56aecc0d399c454f3066",
+      "passes": {
+        "original": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy.",
+              "avg_logprob": -0.5107677459716797,
+              "no_speech_prob": 0.01386166363954544,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy.",
+              "avg_logprob": -0.6338144302368164,
+              "no_speech_prob": 0.017620287835597992,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy.",
+          "prompt": "7J32 copy and I know I'm on sale. If there's nothing for it, you can clear it.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy.",
+              "avg_logprob": -0.3519786834716797,
+              "no_speech_prob": 0.020135214552283287,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787974078.m4a": {
+      "index": 1568,
+      "epoch": 1787974078,
+      "sha256": "337fd6e49598f405888674dda41cf4bbd3e9fb5de4cab80ed55adbe4b98b49a9",
+      "passes": {
+        "original": {
+          "text": "5J-84-4",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J-84-4",
+              "avg_logprob": -0.7475847668117948,
+              "no_speech_prob": 0.008164340630173683,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J-85-4.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J-85-4.",
+              "avg_logprob": -0.7676704287528991,
+              "no_speech_prob": 0.014729629270732403,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "5J8044.",
+          "prompt": "7J32 copy and I know I'm on sale. If there's nothing for it, you can clear it. Happy.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.44,
+              "text": " 5J8044.",
+              "avg_logprob": -0.6897263899445534,
+              "no_speech_prob": 0.006040615029633045,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787974081.m4a": {
+      "index": 1569,
+      "epoch": 1787974081,
+      "sha256": "5cc591d60edc3e3b22eb04b1993803a12241425fb3d21c17e126b6372bf16196",
+      "passes": {
+        "original": {
+          "text": "Code Forces, Ben, you can clear me from that call.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Code Forces, Ben, you can clear me from that call.",
+              "avg_logprob": -0.5072933435440063,
+              "no_speech_prob": 0.014808171428740025,
+              "compression_ratio": 0.8771929824561403
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Code Forces, Van, you can claim me from that call.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Code Forces, Van, you can claim me from that call.",
+              "avg_logprob": -0.548747107386589,
+              "no_speech_prob": 0.010476845316588879,
+              "compression_ratio": 0.8771929824561403
+            }
+          ]
+        },
+        "context": {
+          "text": "Code Forces Ven, you can clear me from that call.",
+          "prompt": "If there's nothing for it, you can clear it. Happy. 5J-84-4",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Code Forces Ven, you can clear me from that call.",
+              "avg_logprob": -0.47717463970184326,
+              "no_speech_prob": 0.005459571722894907,
+              "compression_ratio": 0.875
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787974094.m4a": {
+      "index": 1570,
+      "epoch": 1787974094,
+      "sha256": "ac0ead282b8705dc2171503938d665fa0aec2ce61a3cb3bd344e030b9ceb657e",
+      "passes": {
+        "original": {
+          "text": "Negative, they're leaving.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Negative, they're leaving.",
+              "avg_logprob": -0.3813563982645671,
+              "no_speech_prob": 0.03384532034397125,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Negative they're leaving",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Negative they're leaving",
+              "avg_logprob": -0.34024825266429354,
+              "no_speech_prob": 0.023664474487304688,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "Negative, they're leaving.",
+          "prompt": "Happy. 5J-84-4 Code Forces, Ben, you can clear me from that call.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Negative, they're leaving.",
+              "avg_logprob": -0.28564272986518013,
+              "no_speech_prob": 0.038740452378988266,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    }
+  }
+}

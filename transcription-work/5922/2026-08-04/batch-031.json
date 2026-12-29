@@ -1,0 +1,817 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-04",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1785855675.m4a": {
+      "index": 301,
+      "epoch": 1785855675,
+      "sha256": "b045c97aae1a75a6910d20eb71b1a8d8881fbb454e7c693859c0f2ec328adb85",
+      "passes": {
+        "original": {
+          "text": "There's a male on the south side of the road westbound. He's flipping off cars while they drive by. No weapons seen. He's carrying a phone. White male approximately 20 years old with long black hair wearing a black shirt and shorts. Copy. 17.",
+          "prompt": null,
+          "duration_seconds": 20.992,
+          "token_limit": 192,
+          "token_count": 65,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " There's a male on the south side of the road westbound.",
+              "avg_logprob": -0.2367461450172193,
+              "no_speech_prob": 0.007487200666218996,
+              "compression_ratio": 1.3988439306358382
+            },
+            {
+              "start": 6.0,
+              "end": 9.0,
+              "text": " He's flipping off cars while they drive by.",
+              "avg_logprob": -0.2367461450172193,
+              "no_speech_prob": 0.007487200666218996,
+              "compression_ratio": 1.3988439306358382
+            },
+            {
+              "start": 9.0,
+              "end": 13.0,
+              "text": " No weapons seen. He's carrying a phone.",
+              "avg_logprob": -0.2367461450172193,
+              "no_speech_prob": 0.007487200666218996,
+              "compression_ratio": 1.3988439306358382
+            },
+            {
+              "start": 13.0,
+              "end": 19.0,
+              "text": " White male approximately 20 years old with long black hair wearing a black shirt and shorts.",
+              "avg_logprob": -0.2367461450172193,
+              "no_speech_prob": 0.007487200666218996,
+              "compression_ratio": 1.3988439306358382
+            },
+            {
+              "start": 19.0,
+              "end": 21.0,
+              "text": " Copy. 17.",
+              "avg_logprob": -0.2367461450172193,
+              "no_speech_prob": 0.007487200666218996,
+              "compression_ratio": 1.3988439306358382
+            }
+          ]
+        },
+        "filtered": {
+          "text": "There's a male on foot south side of the road westbound, he's flipping off cars while they drive by, no weapons seen, he's carrying a phone, white male approximately 20 years old with long black hair wearing a black shirt and shorts. Copy. 17.",
+          "prompt": null,
+          "duration_seconds": 20.992,
+          "token_limit": 192,
+          "token_count": 65,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.44,
+              "text": " There's a male on foot south side of the road westbound, he's flipping off cars while",
+              "avg_logprob": -0.30100714626596936,
+              "no_speech_prob": 0.044844623655080795,
+              "compression_ratio": 1.4127906976744187
+            },
+            {
+              "start": 8.44,
+              "end": 14.92,
+              "text": " they drive by, no weapons seen, he's carrying a phone, white male approximately 20 years",
+              "avg_logprob": -0.30100714626596936,
+              "no_speech_prob": 0.044844623655080795,
+              "compression_ratio": 1.4127906976744187
+            },
+            {
+              "start": 14.92,
+              "end": 19.0,
+              "text": " old with long black hair wearing a black shirt and shorts.",
+              "avg_logprob": -0.30100714626596936,
+              "no_speech_prob": 0.044844623655080795,
+              "compression_ratio": 1.4127906976744187
+            },
+            {
+              "start": 19.0,
+              "end": 20.0,
+              "text": " Copy.",
+              "avg_logprob": -0.30100714626596936,
+              "no_speech_prob": 0.044844623655080795,
+              "compression_ratio": 1.4127906976744187
+            },
+            {
+              "start": 20.0,
+              "end": 21.0,
+              "text": " 17.",
+              "avg_logprob": -0.30100714626596936,
+              "no_speech_prob": 0.044844623655080795,
+              "compression_ratio": 1.4127906976744187
+            }
+          ]
+        },
+        "context": {
+          "text": "There's a male on the south side of the road westbound. He's flipping off cars while they drive by. No weapons seen. He's carrying a phone. White male approximately 20 years old with long black hair wearing a black shirt and shorts. Copy. 17.",
+          "prompt": "The 18J20 copy will protect. Go ahead. 6,407 west to 9,600 north.",
+          "duration_seconds": 20.992,
+          "token_limit": 192,
+          "token_count": 59,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 19.0,
+              "text": " There's a male on the south side of the road westbound. He's flipping off cars while they drive by. No weapons seen. He's carrying a phone. White male approximately 20 years old with long black hair wearing a black shirt and shorts.",
+              "avg_logprob": -0.20235840653379758,
+              "no_speech_prob": 0.016104981303215027,
+              "compression_ratio": 1.3988439306358382
+            },
+            {
+              "start": 19.0,
+              "end": 21.0,
+              "text": " Copy. 17.",
+              "avg_logprob": -0.20235840653379758,
+              "no_speech_prob": 0.016104981303215027,
+              "compression_ratio": 1.3988439306358382
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785855699.m4a": {
+      "index": 302,
+      "epoch": 1785855699,
+      "sha256": "c510593bb3f1eda7a3efb5a93539185ff82c716a70d48e2d79bd5d408259731d",
+      "passes": {
+        "original": {
+          "text": "18J, that'll be around as well.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J, that'll be around as well.",
+              "avg_logprob": -0.7764041607196515,
+              "no_speech_prob": 0.08888894319534302,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The 18J is off being rung as well.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " The 18J is off being rung as well.",
+              "avg_logprob": -0.8076156675815582,
+              "no_speech_prob": 0.06843969225883484,
+              "compression_ratio": 0.85
+            }
+          ]
+        },
+        "context": {
+          "text": "18J, copy and roger as well.",
+          "prompt": "Go ahead. 6,407 west to 9,600 north. There's a male on the south side of the road westbound. He's flipping off cars while they drive by. No weapons seen. He's carrying a phone. White male approximately 20 years old with long black hair wearing a black shirt and shorts. Copy. 17.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.14,
+              "text": " 18J, copy and roger as well.",
+              "avg_logprob": -0.6503104613377497,
+              "no_speech_prob": 0.03617400676012039,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785855702.m4a": {
+      "index": 303,
+      "epoch": 1785855702,
+      "sha256": "f7bf5177181c129f743ed0811f4129332f009334b9e170de5ece5b48b228de05",
+      "passes": {
+        "original": {
+          "text": "Thank you, James.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you, James.",
+              "avg_logprob": -0.7439004853367805,
+              "no_speech_prob": 0.022196384146809578,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you, Jay.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you, Jay.",
+              "avg_logprob": -0.6287297606468201,
+              "no_speech_prob": 0.034482888877391815,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "18J.",
+          "prompt": "6,407 west to 9,600 north. There's a male on the south side of the road westbound. He's flipping off cars while they drive by. No weapons seen. He's carrying a phone. White male approximately 20 years old with long black hair wearing a black shirt and shorts. Copy. 17. 18J, that'll be around as well.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.1500000000000001,
+              "text": " 18J.",
+              "avg_logprob": -0.35639152526855467,
+              "no_speech_prob": 0.01360461488366127,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785855746.m4a": {
+      "index": 304,
+      "epoch": 1785855746,
+      "sha256": "087a67ac439603a1d6dde665e3eeb436af2db9f4e0d26f7ff0e3c9f059228d76",
+      "passes": {
+        "original": {
+          "text": "18, J20, and 8, as well as 5, J38, and 34, I believe your calls are going to be related.",
+          "prompt": null,
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.32,
+              "text": " 18, J20, and 8, as well as 5, J38, and 34, I believe your calls are going to be related.",
+              "avg_logprob": -0.29696196503937244,
+              "no_speech_prob": 0.022200077772140503,
+              "compression_ratio": 1.0476190476190477
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18, J20, and 8, as well as 5, J38, and 34. I believe your calls are going to be related.",
+          "prompt": null,
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.68,
+              "text": " 18, J20, and 8, as well as 5, J38, and 34.",
+              "avg_logprob": -0.27274196463472705,
+              "no_speech_prob": 0.01625315099954605,
+              "compression_ratio": 1.0476190476190477
+            },
+            {
+              "start": 6.68,
+              "end": 9.36,
+              "text": " I believe your calls are going to be related.",
+              "avg_logprob": -0.27274196463472705,
+              "no_speech_prob": 0.01625315099954605,
+              "compression_ratio": 1.0476190476190477
+            }
+          ]
+        },
+        "context": {
+          "text": "18J20 and 8, as well as 5J38 and 34, I believe your calls are going to be related.",
+          "prompt": "18J, that'll be around as well. Thank you, James.",
+          "duration_seconds": 9.984,
+          "token_limit": 104,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.5,
+              "text": " 18J20 and 8, as well as 5J38 and 34, I believe your calls are going to be related.",
+              "avg_logprob": -0.23688334599137306,
+              "no_speech_prob": 0.018131347373127937,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785855759.m4a": {
+      "index": 305,
+      "epoch": 1785855759,
+      "sha256": "f709855dd7650acaf6d07272ab3c1d751cb847561e0ca98fe0af85e37acb8fef",
+      "passes": {
+        "original": {
+          "text": "I'm coming.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.84,
+              "text": " I'm coming.",
+              "avg_logprob": -1.0027378627232142,
+              "no_speech_prob": 0.1329512894153595,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Coming.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Coming.",
+              "avg_logprob": -0.9768293380737305,
+              "no_speech_prob": 0.24352280795574188,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Thank you.",
+          "prompt": "18J, that'll be around as well. Thank you, James. 18, J20, and 8, as well as 5, J38, and 34, I believe your calls are going to be related.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.72,
+              "text": " Thank you.",
+              "avg_logprob": -0.645998070637385,
+              "no_speech_prob": 0.20176281034946442,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785855770.m4a": {
+      "index": 306,
+      "epoch": 1785855770,
+      "sha256": "cd3516c6331444e752d79e24653a746ff35f156b8e2b45ac086d5c3439b17b97",
+      "passes": {
+        "original": {
+          "text": "18J21, clear of a follow-up. I'll be en route on that welfare check as well.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 18J21, clear of a follow-up. I'll be en route on that welfare check as well.",
+              "avg_logprob": -0.4846162520922147,
+              "no_speech_prob": 0.0498635396361351,
+              "compression_ratio": 0.987012987012987
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J21 clear of a follow-up all being routed on that welfare check as well.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 18J21 clear of a follow-up all being routed on that welfare check as well.",
+              "avg_logprob": -0.5304700434207916,
+              "no_speech_prob": 0.04989883676171303,
+              "compression_ratio": 0.9866666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "18, J21, clear of a follow-up. I'll be en route on that welfare check as well.",
+          "prompt": "18, J20, and 8, as well as 5, J38, and 34, I believe your calls are going to be related. I'm coming.",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.94,
+              "text": " 18, J21, clear of a follow-up. I'll be en route on that welfare check as well.",
+              "avg_logprob": -0.4094367998617667,
+              "no_speech_prob": 0.015952778980135918,
+              "compression_ratio": 0.9873417721518988
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785855776.m4a": {
+      "index": 307,
+      "epoch": 1785855776,
+      "sha256": "a01fe843ca9c1b7e69934fc503c4512ca9109d0a21e94d5248fb4dd76c9f7b5b",
+      "passes": {
+        "original": {
+          "text": "Probably.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Probably.",
+              "avg_logprob": -0.6390817642211915,
+              "no_speech_prob": 0.01747281290590763,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "tell me",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " tell me",
+              "avg_logprob": -0.7437833786010742,
+              "no_speech_prob": 0.02216908521950245,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Probably.",
+          "prompt": "18, J20, and 8, as well as 5, J38, and 34, I believe your calls are going to be related. I'm coming. 18J21, clear of a follow-up. I'll be en route on that welfare check as well.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Probably.",
+              "avg_logprob": -0.6420299530029296,
+              "no_speech_prob": 0.007782026659697294,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785855811.m4a": {
+      "index": 308,
+      "epoch": 1785855811,
+      "sha256": "054c096227da3f9a1d5acb79f812a13e1ef1c03f8f07a40aeb6cd23fbafa0af6",
+      "passes": {
+        "original": {
+          "text": "Okay, change rate.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay, change rate.",
+              "avg_logprob": -0.8161620274186134,
+              "no_speech_prob": 0.021593395620584488,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, T.J.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Hey, T.J.",
+              "avg_logprob": -0.8631988631354438,
+              "no_speech_prob": 0.018123488873243332,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "18J.",
+          "prompt": "I'm coming. 18J21, clear of a follow-up. I'll be en route on that welfare check as well. Probably.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 18J.",
+              "avg_logprob": -0.4871728519598643,
+              "no_speech_prob": 0.011020864360034466,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785855813.m4a": {
+      "index": 309,
+      "epoch": 1785855813,
+      "sha256": "2be969577569b2a647a50f46d034f2cec944295c08a74c77bc8e640c976cc6c8",
+      "passes": {
+        "original": {
+          "text": "Just for clarification, the individual that's on I-6, is he the victim on assault of the suspect?",
+          "prompt": null,
+          "duration_seconds": 9.728,
+          "token_limit": 102,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.3,
+              "text": " Just for clarification, the individual that's on I-6, is he the victim on assault of the suspect?",
+              "avg_logprob": -0.4425183511697329,
+              "no_speech_prob": 0.020998189225792885,
+              "compression_ratio": 1.1149425287356323
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Just for clarification, the individual that's on 96 is he the victim on the assault of the suspect?",
+          "prompt": null,
+          "duration_seconds": 9.728,
+          "token_limit": 102,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.5,
+              "text": " Just for clarification, the individual that's on 96 is he the victim on the assault of the suspect?",
+              "avg_logprob": -0.496245081226031,
+              "no_speech_prob": 0.05567900091409683,
+              "compression_ratio": 1.1379310344827587
+            }
+          ]
+        },
+        "context": {
+          "text": "Just for clarification, the individual that's on I6, is he the victim on assault of the suspect?",
+          "prompt": "18J21, clear of a follow-up. I'll be en route on that welfare check as well. Probably. Okay, change rate.",
+          "duration_seconds": 9.728,
+          "token_limit": 102,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.44,
+              "text": " Just for clarification, the individual that's on I6, is he the victim on assault of the suspect?",
+              "avg_logprob": -0.3870182418823242,
+              "no_speech_prob": 0.034682225435972214,
+              "compression_ratio": 1.1428571428571428
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785855823.m4a": {
+      "index": 310,
+      "epoch": 1785855823,
+      "sha256": "571b7a0fcf3921179a0d9a31cd42a641e8d7f8e1a87946472b4d4fd9f58f7ef6",
+      "passes": {
+        "original": {
+          "text": "I believe it will be the assault victim. I believe your welfare subject is 5J38's caller. He was extremely belligerent with dispatch, very escalated. We do not know the location of the original assault. The location we had for 5J's subject was his phase two from his phone call.",
+          "prompt": null,
+          "duration_seconds": 22.784,
+          "token_limit": 207,
+          "token_count": 73,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I believe it will be the assault victim.",
+              "avg_logprob": -0.18645590805524104,
+              "no_speech_prob": 0.004874125123023987,
+              "compression_ratio": 1.4866310160427807
+            },
+            {
+              "start": 3.2,
+              "end": 8.8,
+              "text": " I believe your welfare subject is 5J38's caller.",
+              "avg_logprob": -0.18645590805524104,
+              "no_speech_prob": 0.004874125123023987,
+              "compression_ratio": 1.4866310160427807
+            },
+            {
+              "start": 8.8,
+              "end": 13.88,
+              "text": " He was extremely belligerent with dispatch, very escalated.",
+              "avg_logprob": -0.18645590805524104,
+              "no_speech_prob": 0.004874125123023987,
+              "compression_ratio": 1.4866310160427807
+            },
+            {
+              "start": 13.88,
+              "end": 17.240000000000002,
+              "text": " We do not know the location of the original assault.",
+              "avg_logprob": -0.18645590805524104,
+              "no_speech_prob": 0.004874125123023987,
+              "compression_ratio": 1.4866310160427807
+            },
+            {
+              "start": 17.240000000000002,
+              "end": 19.92,
+              "text": " The location we had for 5J's subject",
+              "avg_logprob": -0.18645590805524104,
+              "no_speech_prob": 0.004874125123023987,
+              "compression_ratio": 1.4866310160427807
+            },
+            {
+              "start": 19.92,
+              "end": 21.84,
+              "text": " was his phase two from his phone call.",
+              "avg_logprob": -0.18645590805524104,
+              "no_speech_prob": 0.004874125123023987,
+              "compression_ratio": 1.4866310160427807
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I believe it will be the assault victim. I believe your welfare subject is 5J38's caller. He was extremely belligerent with dispatch, very escalated. We do not know the location of the original assault. the location we had. Four or five days subject was his fees too from his phone call.",
+          "prompt": null,
+          "duration_seconds": 22.784,
+          "token_limit": 207,
+          "token_count": 72,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2,
+              "text": " I believe it will be the assault victim.",
+              "avg_logprob": -0.16206450507325945,
+              "no_speech_prob": 0.024374645203351974,
+              "compression_ratio": 1.3466666666666667
+            },
+            {
+              "start": 3.2,
+              "end": 8.88,
+              "text": " I believe your welfare subject is 5J38's caller.",
+              "avg_logprob": -0.16206450507325945,
+              "no_speech_prob": 0.024374645203351974,
+              "compression_ratio": 1.3466666666666667
+            },
+            {
+              "start": 8.88,
+              "end": 14.02,
+              "text": " He was extremely belligerent with dispatch, very escalated.",
+              "avg_logprob": -0.16206450507325945,
+              "no_speech_prob": 0.024374645203351974,
+              "compression_ratio": 1.3466666666666667
+            },
+            {
+              "start": 14.02,
+              "end": 17.28,
+              "text": " We do not know the location of the original assault.",
+              "avg_logprob": -0.16206450507325945,
+              "no_speech_prob": 0.024374645203351974,
+              "compression_ratio": 1.3466666666666667
+            },
+            {
+              "start": 17.28,
+              "end": 22.28,
+              "text": " the location we had. Four or five days subject was his fees too from his phone call.",
+              "avg_logprob": -0.4280901456421072,
+              "no_speech_prob": 0.0033706550020724535,
+              "compression_ratio": 1.0769230769230769
+            }
+          ]
+        },
+        "context": {
+          "text": "I believe it will be the assault victim. I believe your welfare subject is 5J38's caller. He was extremely belligerent with dispatch, very escalated. We do not know the location of the original the location we had for 5J subject was his phase two from his phone call.",
+          "prompt": "Probably. Okay, change rate. Just for clarification, the individual that's on I-6, is he the victim on assault of the suspect?",
+          "duration_seconds": 22.784,
+          "token_limit": 207,
+          "token_count": 66,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.200000000000001,
+              "text": " I believe it will be the assault victim. I believe your welfare subject is 5J38's caller. He was",
+              "avg_logprob": -0.15707771702015655,
+              "no_speech_prob": 0.019251784309744835,
+              "compression_ratio": 1.3129251700680271
+            },
+            {
+              "start": 9.200000000000001,
+              "end": 16.64,
+              "text": " extremely belligerent with dispatch, very escalated. We do not know the location of the original",
+              "avg_logprob": -0.15707771702015655,
+              "no_speech_prob": 0.019251784309744835,
+              "compression_ratio": 1.3129251700680271
+            },
+            {
+              "start": 16.64,
+              "end": 21.0,
+              "text": " the location we had for 5J subject was his phase two",
+              "avg_logprob": -0.46971654214642267,
+              "no_speech_prob": 0.004379764664918184,
+              "compression_ratio": 1.028169014084507
+            },
+            {
+              "start": 21.0,
+              "end": 21.880000000000003,
+              "text": " from his phone call.",
+              "avg_logprob": -0.46971654214642267,
+              "no_speech_prob": 0.004379764664918184,
+              "compression_ratio": 1.028169014084507
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1790396840.m4a": {
+      "index": 1641,
+      "epoch": 1790396840,
+      "sha256": "286e78b7cadb6a4c700787bb97b91e3ce309eb0791d0ccc73a67f6d06519e46d",
+      "passes": {
+        "original": {
+          "text": "294 North, Allenhurst Street, fire alarm. Keep going off, no one's feeling ill.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 294 North, Allenhurst Street, fire alarm. Keep going off, no one's feeling ill.",
+              "avg_logprob": -0.38635121480278345,
+              "no_speech_prob": 0.1371447890996933,
+              "compression_ratio": 0.9753086419753086
+            }
+          ]
+        },
+        "filtered": {
+          "text": "294 North, Allenhurst Street, fire alarm, keep going off, no one's feeling ill.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 294 North, Allenhurst Street, fire alarm, keep going off, no one's feeling ill.",
+              "avg_logprob": -0.49235708298890485,
+              "no_speech_prob": 0.02688266523182392,
+              "compression_ratio": 0.9753086419753086
+            }
+          ]
+        },
+        "context": {
+          "text": "294 North, Allenhurst Street fire alarm. Keep going off, no one's feeling ill.",
+          "prompt": "7J17 copy fire assist. Good.",
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 294 North, Allenhurst Street fire alarm. Keep going off, no one's feeling ill.",
+              "avg_logprob": -0.37979689511385833,
+              "no_speech_prob": 0.10019242763519287,
+              "compression_ratio": 0.975
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790396847.m4a": {
+      "index": 1642,
+      "epoch": 1790396847,
+      "sha256": "324d3a26f5bb1e0d9ae1cbcddeaf57b89624c1a91c8f71a4fa4a47aa5588a61e",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -1.022342586517334,
+              "no_speech_prob": 0.08364515751600266,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey! Copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Hey!",
+              "avg_logprob": -0.8864162117242813,
+              "no_speech_prob": 0.15609003603458405,
+              "compression_ratio": 0.5294117647058824
+            },
+            {
+              "start": 0.5,
+              "end": 1.0,
+              "text": " Copy",
+              "avg_logprob": -0.8864162117242813,
+              "no_speech_prob": 0.15609003603458405,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7J17 copy fire assist. Good. 294 North, Allenhurst Street, fire alarm. Keep going off, no one's feeling ill.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.7748112201690673,
+              "no_speech_prob": 0.03603497892618179,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790396932.m4a": {
+      "index": 1644,
+      "epoch": 1790396932,
+      "sha256": "fd452b0101de11452c1de9f40b452590a8155735e0b87a10d9de496573f2376f",
+      "passes": {
+        "original": {
+          "text": "7J14.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J14.",
+              "avg_logprob": -0.6029949188232422,
+              "no_speech_prob": 0.07492949813604355,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J14.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J14.",
+              "avg_logprob": -0.6984192303248814,
+              "no_speech_prob": 0.020349208265542984,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "7J14.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J14.",
+              "avg_logprob": -0.6029949188232422,
+              "no_speech_prob": 0.07492949813604355,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790396934.m4a": {
+      "index": 1645,
+      "epoch": 1790396934,
+      "sha256": "7a263f8f8b9469cd0aed1ca15a85ce86f0e56f8adef9212c4986df5806a572eb",
+      "passes": {
+        "original": {
+          "text": "1830 North 1300 West, no checks.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 1830 North 1300 West, no checks.",
+              "avg_logprob": -0.6757024201479825,
+              "no_speech_prob": 0.011161500588059425,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "filtered": {
+          "text": "1830 north, 1300 west, no checks.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 1830 north, 1300 west, no checks.",
+              "avg_logprob": -0.6278110467470609,
+              "no_speech_prob": 0.014400403015315533,
+              "compression_ratio": 0.825
+            }
+          ]
+        },
+        "context": {
+          "text": "1830 North 1300 West, no checks.",
+          "prompt": "7J14.",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 1830 North 1300 West, no checks.",
+              "avg_logprob": -0.5768150633031671,
+              "no_speech_prob": 0.019187260419130325,
+              "compression_ratio": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790396942.m4a": {
+      "index": 1646,
+      "epoch": 1790396942,
+      "sha256": "b85d634a2e48d938a6b8a8bba0a92f2b30d672f9d10834f67cf736ea19d279c9",
+      "passes": {
+        "original": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.5897369861602784,
+              "no_speech_prob": 0.0276317335665226,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.4679910659790039,
+              "no_speech_prob": 0.011214436031877995,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy.",
+          "prompt": "7J14. 1830 North 1300 West, no checks.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy.",
+              "avg_logprob": -0.6322718620300293,
+              "no_speech_prob": 0.02276924066245556,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790397123.m4a": {
+      "index": 1648,
+      "epoch": 1790397123,
+      "sha256": "3712fb0749eb7c6f4ae393b89d3d619a4ddef49669b470f4f9b704f12b370562",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6067042827606202,
+              "no_speech_prob": 0.013075298629701138,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6193153381347656,
+              "no_speech_prob": 0.029493454843759537,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6067042827606202,
+              "no_speech_prob": 0.013075298629701138,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790397188.m4a": {
+      "index": 1650,
+      "epoch": 1790397188,
+      "sha256": "5a83a6f13ce7deae0c6c2985d8c9dd6345663e0226ead850c358893aa6a5265d",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5440734326839447,
+              "no_speech_prob": 0.03998081758618355,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5796364446481069,
+              "no_speech_prob": 0.03375735878944397,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5440734326839447,
+              "no_speech_prob": 0.03998081758618355,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    }
+  }
+}

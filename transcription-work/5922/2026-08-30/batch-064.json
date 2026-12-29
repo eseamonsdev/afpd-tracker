@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-30",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1788142166.m4a": {
+      "index": 631,
+      "epoch": 1788142166,
+      "sha256": "68824e8ed9cd2cd7b3a20bd1d56dd338181fc63dc1eea6c7397db0e30226d60b",
+      "passes": {
+        "original": {
+          "text": "735 South 1680 East",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 735 South 1680 East",
+              "avg_logprob": -0.5420313411288791,
+              "no_speech_prob": 0.0875890925526619,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "735 South, 1680 East.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 735 South, 1680 East.",
+              "avg_logprob": -0.5536607178774747,
+              "no_speech_prob": 0.07207142561674118,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "sorry. 7J35 south, 16E East.",
+          "prompt": "Sorry. 7J25, central copy, medical assist. 70, 25, I can't be",
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.2800000000000002,
+              "text": " sorry. 7J35 south, 16E East.",
+              "avg_logprob": -0.8488237942968097,
+              "no_speech_prob": 0.02627182938158512,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788142169.m4a": {
+      "index": 632,
+      "epoch": 1788142169,
+      "sha256": "59a5686d64f1d211e3e823c38f0df79b7340b07670dd097b4ef71032f4374e52",
+      "passes": {
+        "original": {
+          "text": "Every 16-year-old sister is having a mental breakdown and walking herself in the bathroom is possibly cutting herself.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Every 16-year-old sister is having a mental breakdown and walking herself in the bathroom is possibly cutting herself.",
+              "avg_logprob": -0.3627164432635674,
+              "no_speech_prob": 0.009134787134826183,
+              "compression_ratio": 1.18
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Every 16-year-old sister is having a mental breakdown and lock herself in the bathroom and is possibly cutting herself.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " Every 16-year-old sister is having a mental breakdown and lock herself in the bathroom",
+              "avg_logprob": -0.3714571286892069,
+              "no_speech_prob": 0.006106175482273102,
+              "compression_ratio": 1.1782178217821782
+            },
+            {
+              "start": 4.6000000000000005,
+              "end": 6.0,
+              "text": " and is possibly cutting herself.",
+              "avg_logprob": -0.3714571286892069,
+              "no_speech_prob": 0.006106175482273102,
+              "compression_ratio": 1.1782178217821782
+            }
+          ]
+        },
+        "context": {
+          "text": "Every 16 year old sister is having a mental breakdown and lock herself in the bathroom and is possibly cutting herself",
+          "prompt": "7J25, central copy, medical assist. 70, 25, I can't be 735 South 1680 East",
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Every 16 year old sister is having a mental breakdown and lock herself in the bathroom and is possibly cutting herself",
+              "avg_logprob": -0.39996135359009105,
+              "no_speech_prob": 0.01740437000989914,
+              "compression_ratio": 1.2040816326530612
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788142176.m4a": {
+      "index": 633,
+      "epoch": 1788142176,
+      "sha256": "625334d416247a0a6f0b84e932775ebbb2670101ae9df7be544ed6dcf0a720f9",
+      "passes": {
+        "original": {
+          "text": "She was conscious and breathing, she devised that she was going to kill herself.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.7600000000000002,
+              "text": " She was conscious and breathing, she devised that she was going to kill herself.",
+              "avg_logprob": -0.4227207993206225,
+              "no_speech_prob": 0.006513462867587805,
+              "compression_ratio": 1.0810810810810811
+            }
+          ]
+        },
+        "filtered": {
+          "text": "She was conscious and breathing. She devised that she was going to kill herself.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " She was conscious and breathing.",
+              "avg_logprob": -0.4104381799697876,
+              "no_speech_prob": 0.003928624093532562,
+              "compression_ratio": 1.0666666666666667
+            },
+            {
+              "start": 1.0,
+              "end": 3.6,
+              "text": " She devised that she was going to kill herself.",
+              "avg_logprob": -0.4104381799697876,
+              "no_speech_prob": 0.003928624093532562,
+              "compression_ratio": 1.0666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "She was conscious and breathing. She devised that she was going to kill herself.",
+          "prompt": "70, 25, I can't be 735 South 1680 East Every 16-year-old sister is having a mental breakdown and walking herself in the bathroom is possibly cutting herself.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.7600000000000002,
+              "text": " She was conscious and breathing. She devised that she was going to kill herself.",
+              "avg_logprob": -0.35383060417677226,
+              "no_speech_prob": 0.017913902178406715,
+              "compression_ratio": 1.0666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788142182.m4a": {
+      "index": 634,
+      "epoch": 1788142182,
+      "sha256": "693e24d20de7e09763880b83f8befc944aeb4d9e54fc9912c4892b8cd5155f89",
+      "passes": {
+        "original": {
+          "text": "The RP said that she was going to kill herself and we heard the female in the background say no I'm not.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " The RP said that she was going to kill herself and we heard the female in the background say no I'm not.",
+              "avg_logprob": -0.28124694029490155,
+              "no_speech_prob": 0.032210562378168106,
+              "compression_ratio": 1.1304347826086956
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The RP said that she was going to kill herself and we heard the female in the background say, no I'm not.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " The RP said that she was going to kill herself and we heard the female in the background say,",
+              "avg_logprob": -0.3833727767070135,
+              "no_speech_prob": 0.025265755131840706,
+              "compression_ratio": 1.1290322580645162
+            },
+            {
+              "start": 4.6000000000000005,
+              "end": 5.2,
+              "text": " no I'm not.",
+              "avg_logprob": -0.3833727767070135,
+              "no_speech_prob": 0.025265755131840706,
+              "compression_ratio": 1.1290322580645162
+            }
+          ]
+        },
+        "context": {
+          "text": "The RP said that she was going to kill herself and we heard the female in the background say no I'm not.",
+          "prompt": "735 South 1680 East Every 16-year-old sister is having a mental breakdown and walking herself in the bathroom is possibly cutting herself. She was conscious and breathing, she devised that she was going to kill herself.",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " The RP said that she was going to kill herself and we heard the female in the background say no I'm not.",
+              "avg_logprob": -0.2953882857605263,
+              "no_speech_prob": 0.07346007972955704,
+              "compression_ratio": 1.1304347826086956
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788142191.m4a": {
+      "index": 635,
+      "epoch": 1788142191,
+      "sha256": "515e2f5d3f07d0655d478e6fc244ac7e88e0a7ebdaa193a6d500952588506c3d",
+      "passes": {
+        "original": {
+          "text": "Copy I'll be in route",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy I'll be in route",
+              "avg_logprob": -0.3749692440032959,
+              "no_speech_prob": 0.02864641323685646,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy I'll be in a row",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy I'll be in a row",
+              "avg_logprob": -0.26851591765880584,
+              "no_speech_prob": 0.012284738011658192,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, I'll be in route.",
+          "prompt": "Every 16-year-old sister is having a mental breakdown and walking herself in the bathroom is possibly cutting herself. She was conscious and breathing, she devised that she was going to kill herself. The RP said that she was going to kill herself and we heard the female in the background say no I'm not.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.2,
+              "text": " Copy, I'll be in route.",
+              "avg_logprob": -0.4727392846887762,
+              "no_speech_prob": 0.008221348747611046,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788142194.m4a": {
+      "index": 636,
+      "epoch": 1788142194,
+      "sha256": "cf59954bbb32bd635f6cde21a5ec06744dc7fd623bc872fa5adc93f1954680c2",
+      "passes": {
+        "original": {
+          "text": "10-4, break 18-23 Central, good for you.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 10-4, break 18-23 Central, good for you.",
+              "avg_logprob": -0.8535476572373334,
+              "no_speech_prob": 0.004917234182357788,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Time for break 18 to 23 Central Creek Park.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.64,
+              "text": " Time for break 18 to 23 Central Creek Park.",
+              "avg_logprob": -0.8481054122631366,
+              "no_speech_prob": 0.005792597774416208,
+              "compression_ratio": 0.8431372549019608
+            }
+          ]
+        },
+        "context": {
+          "text": "Time for break 18-23 central quiffer.",
+          "prompt": "She was conscious and breathing, she devised that she was going to kill herself. The RP said that she was going to kill herself and we heard the female in the background say no I'm not. Copy I'll be in route",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " Time for break 18-23 central quiffer.",
+              "avg_logprob": -0.8541068477290017,
+              "no_speech_prob": 0.0242701917886734,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788142197.m4a": {
+      "index": 637,
+      "epoch": 1788142197,
+      "sha256": "6e0975af577c9d98a21caac47293da4e75ac666bbbb999590aaf1eff02c3fda6",
+      "passes": {
+        "original": {
+          "text": "Before.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Before.",
+              "avg_logprob": -0.7392956256866455,
+              "no_speech_prob": 0.08515845984220505,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "A 4",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " A 4",
+              "avg_logprob": -0.8748777389526368,
+              "no_speech_prob": 0.03429450839757919,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Before.",
+          "prompt": "The RP said that she was going to kill herself and we heard the female in the background say no I'm not. Copy I'll be in route 10-4, break 18-23 Central, good for you.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Before.",
+              "avg_logprob": -0.6596136093139648,
+              "no_speech_prob": 0.0644463524222374,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788142199.m4a": {
+      "index": 638,
+      "epoch": 1788142199,
+      "sha256": "6d8bb22b26d0fc06db09bd83090e1d15498251743d1014318dac3a4d3afd6755",
+      "passes": {
+        "original": {
+          "text": "",
+          "prompt": null,
+          "duration_seconds": 0.512,
+          "token_limit": 29,
+          "token_count": 0,
+          "token_cap_reached": false,
+          "segments": []
+        },
+        "filtered": {
+          "text": "",
+          "prompt": null,
+          "duration_seconds": 0.512,
+          "token_limit": 29,
+          "token_count": 0,
+          "token_cap_reached": false,
+          "segments": []
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Copy I'll be in route 10-4, break 18-23 Central, good for you. Before.",
+          "duration_seconds": 0.512,
+          "token_limit": 29,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -1.1551503181457519,
+              "no_speech_prob": 0.5471698641777039,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788142348.m4a": {
+      "index": 639,
+      "epoch": 1788142348,
+      "sha256": "b7f7b8524bf57919b38f8ca30adf4a7476690f90046132b2caf82b6dbc4086d3",
+      "passes": {
+        "original": {
+          "text": "7G25 Central",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G25 Central",
+              "avg_logprob": -0.49318630354745047,
+              "no_speech_prob": 0.0131065146997571,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G25 Central.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G25 Central.",
+              "avg_logprob": -0.7399076223373413,
+              "no_speech_prob": 0.009489718824625015,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "7G25 Central",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G25 Central",
+              "avg_logprob": -0.49318630354745047,
+              "no_speech_prob": 0.0131065146997571,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788142351.m4a": {
+      "index": 640,
+      "epoch": 1788142351,
+      "sha256": "c01fe8b1b482f6d5901f09071900cffcf60e791086b70a3df601e8ce6ebf1b8a",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.72,
+              "text": " Go ahead.",
+              "avg_logprob": -0.6378869215647379,
+              "no_speech_prob": 0.041854191571474075,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Got it",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Got it",
+              "avg_logprob": -0.3480619192123413,
+              "no_speech_prob": 0.018906772136688232,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead",
+          "prompt": "7G25 Central",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.8,
+              "text": " Go ahead",
+              "avg_logprob": -0.6144733428955078,
+              "no_speech_prob": 0.10836049914360046,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,649 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-31",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1788175180.m4a": {
+      "index": 101,
+      "epoch": 1788175180,
+      "sha256": "c37efd58e9bf56203ab0334774b8facb11c5f06559fe89c38b2bb985f1245a83",
+      "passes": {
+        "original": {
+          "text": "13, J14. I'm in the area. 7, J25, copy of plate on this Jeep.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 13, J14. I'm in the area.",
+              "avg_logprob": -0.45479127977575573,
+              "no_speech_prob": 0.060954295098781586,
+              "compression_ratio": 0.9242424242424242
+            },
+            {
+              "start": 4.0200000000000005,
+              "end": 8.02,
+              "text": " 7, J25, copy of plate on this Jeep.",
+              "avg_logprob": -0.45479127977575573,
+              "no_speech_prob": 0.060954295098781586,
+              "compression_ratio": 0.9242424242424242
+            }
+          ]
+        },
+        "filtered": {
+          "text": "13J14, I'm in the area, 7A25 copy of plate on this Jeep.",
+          "prompt": null,
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 13J14, I'm in the area, 7A25 copy of plate on this Jeep.",
+              "avg_logprob": -0.5383827634479689,
+              "no_speech_prob": 0.0697825625538826,
+              "compression_ratio": 0.9032258064516129
+            }
+          ]
+        },
+        "context": {
+          "text": "13J14, I'm in the area. 7J25, copy of plate on this Jeep.",
+          "prompt": "7J25, I'll be out with one mail on 220. Coming.",
+          "duration_seconds": 6.656,
+          "token_limit": 78,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 13J14, I'm in the area. 7J25, copy of plate on this Jeep.",
+              "avg_logprob": -0.26918595284223557,
+              "no_speech_prob": 0.016418548300862312,
+              "compression_ratio": 0.9047619047619048
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788175192.m4a": {
+      "index": 102,
+      "epoch": 1788175192,
+      "sha256": "8befde5ca0dcb7d12a2adfc98622b125bead1aaca6f880a5766e32757a226965",
+      "passes": {
+        "original": {
+          "text": "You ready?",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You ready?",
+              "avg_logprob": -0.7417522370815277,
+              "no_speech_prob": 0.05997486039996147,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You all right?",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You all right?",
+              "avg_logprob": -0.8938039030347552,
+              "no_speech_prob": 0.05456048622727394,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "You ready?",
+          "prompt": "Coming. 13, J14. I'm in the area. 7, J25, copy of plate on this Jeep.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " You ready?",
+              "avg_logprob": -0.5661838253339132,
+              "no_speech_prob": 0.043719276785850525,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788175201.m4a": {
+      "index": 103,
+      "epoch": 1788175201,
+      "sha256": "31b3a49738455de3b14e7a3c527c61307120787e331386d950aa3ddda0fdebd4",
+      "passes": {
+        "original": {
+          "text": "Bravo, Oscar Tango, Fox, Romeo, Alpha, Alpha.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.7,
+              "text": " Bravo, Oscar Tango, Fox, Romeo, Alpha, Alpha.",
+              "avg_logprob": -0.7258277219884536,
+              "no_speech_prob": 0.08608219772577286,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bravo, Oscar, Tango, Fox, Romeo, and Elphondel.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.76,
+              "text": " Bravo, Oscar, Tango, Fox, Romeo, and Elphondel.",
+              "avg_logprob": -0.7828603059053421,
+              "no_speech_prob": 0.08078588545322418,
+              "compression_ratio": 0.9038461538461539
+            }
+          ]
+        },
+        "context": {
+          "text": "Bravo, Oscar, Tango, Fox, Romeo, Alpha, Delta.",
+          "prompt": "13, J14. I'm in the area. 7, J25, copy of plate on this Jeep. You ready?",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.72,
+              "text": " Bravo, Oscar, Tango, Fox, Romeo, Alpha, Delta.",
+              "avg_logprob": -0.5449487434493171,
+              "no_speech_prob": 0.15996301174163818,
+              "compression_ratio": 0.9019607843137255
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788175207.m4a": {
+      "index": 104,
+      "epoch": 1788175207,
+      "sha256": "0ee2889ce37b949174772596a7d40f74819211e0ea817e048cc4496fabb532b0",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.8538325309753418,
+              "no_speech_prob": 0.03270273655653,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7478487968444825,
+              "no_speech_prob": 0.0270353015512228,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "13, J14. I'm in the area. 7, J25, copy of plate on this Jeep. You ready? Bravo, Oscar Tango, Fox, Romeo, Alpha, Alpha.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5355358600616456,
+              "no_speech_prob": 0.019589558243751526,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788175218.m4a": {
+      "index": 105,
+      "epoch": 1788175218,
+      "sha256": "ffdd3680235aed225ccbadcd320b9b3d285c9044e9f5aa54668d7134b2a3762d",
+      "passes": {
+        "original": {
+          "text": "14. I'm not out with 25 now. That's the vehicle. That's why they were getting into it. It does not look like it was damaged.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 35,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 14. I'm not out with 25 now. That's the vehicle. That's why they were getting into it. It does not look like it was damaged.",
+              "avg_logprob": -0.2885076776146889,
+              "no_speech_prob": 0.07403383404016495,
+              "compression_ratio": 1.180952380952381
+            }
+          ]
+        },
+        "filtered": {
+          "text": "14, I'm not out with 25 now. That's the vehicle that probably they were getting into. It does not look like it was damaged.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 14, I'm not out with 25 now. That's the vehicle that probably they were getting into. It does not look like it was damaged.",
+              "avg_logprob": -0.38861381646358606,
+              "no_speech_prob": 0.04782898724079132,
+              "compression_ratio": 1.128440366972477
+            }
+          ]
+        },
+        "context": {
+          "text": "14. I'm not out with 25 now. That's the vehicle. That's why they were getting into it. It does not look like it was damaged.",
+          "prompt": "You ready? Bravo, Oscar Tango, Fox, Romeo, Alpha, Alpha. Copy.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 35,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 14. I'm not out with 25 now. That's the vehicle. That's why they were getting into it. It does not look like it was damaged.",
+              "avg_logprob": -0.2592462632391188,
+              "no_speech_prob": 0.009019944816827774,
+              "compression_ratio": 1.180952380952381
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788175228.m4a": {
+      "index": 106,
+      "epoch": 1788175228,
+      "sha256": "e9603bcc00c1c9b5a0dbcaa3348cbe8eaa88a57c961f4639b44a717bd33d1c96",
+      "passes": {
+        "original": {
+          "text": "Can for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can for",
+              "avg_logprob": -0.94375581741333,
+              "no_speech_prob": 0.048922099173069,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Stand for.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Stand for.",
+              "avg_logprob": -0.9287288784980774,
+              "no_speech_prob": 0.01967853680253029,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Can for.",
+          "prompt": "Bravo, Oscar Tango, Fox, Romeo, Alpha, Alpha. Copy. 14. I'm not out with 25 now. That's the vehicle. That's why they were getting into it. It does not look like it was damaged.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Can for.",
+              "avg_logprob": -0.9069091081619263,
+              "no_speech_prob": 0.019790170714259148,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788175470.m4a": {
+      "index": 107,
+      "epoch": 1788175470,
+      "sha256": "841d957697459713e7c52d25cb1f33d9bcae0e22750bec76e44edf28f38ee588",
+      "passes": {
+        "original": {
+          "text": "7-225 Central Court Board.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7-225 Central Court Board.",
+              "avg_logprob": -0.6478475153446197,
+              "no_speech_prob": 0.028654364868998528,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7-25 Central Court Board.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7-25 Central Court Board.",
+              "avg_logprob": -0.6731264233589173,
+              "no_speech_prob": 0.017275888472795486,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "context": {
+          "text": "7-225 Central Court Board.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7-225 Central Court Board.",
+              "avg_logprob": -0.6478475153446197,
+              "no_speech_prob": 0.028654364868998528,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788175474.m4a": {
+      "index": 108,
+      "epoch": 1788175474,
+      "sha256": "fe531e0a25518a8ae6a027e342d19b0159041c23bf0a68d702d110c456d5ecde",
+      "passes": {
+        "original": {
+          "text": "7525, go for it.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7525, go for it.",
+              "avg_logprob": -0.5092715620994568,
+              "no_speech_prob": 0.08114662766456604,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7 to 25, go for it.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7 to 25, go for it.",
+              "avg_logprob": -0.5931302634152499,
+              "no_speech_prob": 0.03174770250916481,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "7-225 Court Board.",
+          "prompt": "7-225 Central Court Board.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7-225 Court Board.",
+              "avg_logprob": -0.3165765603383382,
+              "no_speech_prob": 0.015811925753951073,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788175477.m4a": {
+      "index": 109,
+      "epoch": 1788175477,
+      "sha256": "92821d94fc8c3d4a2825e982d3e59ceafcb003c393eb92f1aad9d60655009ac7",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.6042356640100479,
+              "no_speech_prob": 0.045303672552108765,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.687032413482666,
+              "no_speech_prob": 0.04666123911738396,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7-225 Central Court Board. 7525, go for it.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5538749694824219,
+              "no_speech_prob": 0.03425896540284157,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1788175605.m4a": {
+      "index": 110,
+      "epoch": 1788175605,
+      "sha256": "fb9d0e91f91378a9af46817945bb4c82b0cf1ea6c9dbfef5d8632017fefe90d9",
+      "passes": {
+        "original": {
+          "text": "18J12, central copy, follow-up at central one of the cut.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 18J12, central copy, follow-up at central one of the cut.",
+              "avg_logprob": -0.7587461203336716,
+              "no_speech_prob": 0.052384987473487854,
+              "compression_ratio": 0.9827586206896551
+            }
+          ]
+        },
+        "filtered": {
+          "text": "AT&T 12 central copy follow-up at central one of the cut.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " AT&T 12 central copy follow-up at central one of the cut.",
+              "avg_logprob": -0.9185310037512529,
+              "no_speech_prob": 0.17255252599716187,
+              "compression_ratio": 0.9827586206896551
+            }
+          ]
+        },
+        "context": {
+          "text": "18J12, central copy, follow-up at central one of the cut.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 18J12, central copy, follow-up at central one of the cut.",
+              "avg_logprob": -0.7587461203336716,
+              "no_speech_prob": 0.052384987473487854,
+              "compression_ratio": 0.9827586206896551
+            }
+          ]
+        }
+      }
+    }
+  }
+}

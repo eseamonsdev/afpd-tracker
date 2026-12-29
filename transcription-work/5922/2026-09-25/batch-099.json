@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1790375371.m4a": {
+      "index": 981,
+      "epoch": 1790375371,
+      "sha256": "ec649d765e4d6d2891cb5dc651d22dcfda1d1b783a11a2b87e07713145e357cd",
+      "passes": {
+        "original": {
+          "text": "350 West Main Street, 350 West Main Street.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5200000000000005,
+              "text": " 350 West Main Street, 350 West Main Street.",
+              "avg_logprob": -0.4524480838042039,
+              "no_speech_prob": 0.049724940210580826,
+              "compression_ratio": 1.2647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "350 West Main Street, 3350 West Main Street.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.62,
+              "text": " 350 West Main Street, 3350 West Main Street.",
+              "avg_logprob": -0.5660124846867153,
+              "no_speech_prob": 0.05704575777053833,
+              "compression_ratio": 1.2571428571428571
+            }
+          ]
+        },
+        "context": {
+          "text": "350 West Main Street, 350 West Main Street.",
+          "prompt": "5J, A.D. Central, copy accident PD. Coffee.",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5200000000000005,
+              "text": " 350 West Main Street, 350 West Main Street.",
+              "avg_logprob": -0.40549115951244646,
+              "no_speech_prob": 0.0065170894376933575,
+              "compression_ratio": 1.2647058823529411
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790375377.m4a": {
+      "index": 982,
+      "epoch": 1790375377,
+      "sha256": "7a3cd689e5902fefc5e4280c67b218361385dcf6e03c7fb2ddcbf70c299d268e",
+      "passes": {
+        "original": {
+          "text": "As a crash notification, they did speak to the driver and confirmed they were at the address at the 2025 Chevy Silverado.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " As a crash notification, they did speak to the driver and confirmed they were at the address at the 2025 Chevy Silverado.",
+              "avg_logprob": -0.37582073360681534,
+              "no_speech_prob": 0.008521202020347118,
+              "compression_ratio": 1.1862745098039216
+            }
+          ]
+        },
+        "filtered": {
+          "text": "As a crash notification, they did speak to the driver and confirmed they were at the address. It's a 2025 Chevy Silverado.",
+          "prompt": null,
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.6000000000000005,
+              "text": " As a crash notification, they did speak to the driver and confirmed they were at the",
+              "avg_logprob": -0.327215115813648,
+              "no_speech_prob": 0.0076613640412688255,
+              "compression_ratio": 1.1296296296296295
+            },
+            {
+              "start": 4.6000000000000005,
+              "end": 5.6000000000000005,
+              "text": " address.",
+              "avg_logprob": -0.327215115813648,
+              "no_speech_prob": 0.0076613640412688255,
+              "compression_ratio": 1.1296296296296295
+            },
+            {
+              "start": 5.6000000000000005,
+              "end": 7.8,
+              "text": " It's a 2025 Chevy Silverado.",
+              "avg_logprob": -0.327215115813648,
+              "no_speech_prob": 0.0076613640412688255,
+              "compression_ratio": 1.1296296296296295
+            }
+          ]
+        },
+        "context": {
+          "text": "K-1 has a crash notification. They did speak to the driver and confirmed they were at the address. It's at 2025 Chevy Silverado.",
+          "prompt": "5J, A.D. Central, copy accident PD. Coffee. 350 West Main Street, 350 West Main Street.",
+          "duration_seconds": 8.064,
+          "token_limit": 89,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.0,
+              "text": " K-1 has a crash notification. They did speak to the driver and confirmed they were at the address. It's at 2025 Chevy Silverado.",
+              "avg_logprob": -0.28979480627811316,
+              "no_speech_prob": 0.007581175770610571,
+              "compression_ratio": 1.1428571428571428
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790375385.m4a": {
+      "index": 983,
+      "epoch": 1790375385,
+      "sha256": "95257a9a9b86614adeda683840cf48164777caab82f8d5fbda30fe33f3751130",
+      "passes": {
+        "original": {
+          "text": "They're traveling eastbound negative injuries to 2 p.o.clock spent plotting west of Gutter.",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " They're traveling eastbound negative injuries to 2 p.o.clock spent plotting west of Gutter.",
+              "avg_logprob": -0.5515522609154383,
+              "no_speech_prob": 0.010410106740891933,
+              "compression_ratio": 1.0340909090909092
+            }
+          ]
+        },
+        "filtered": {
+          "text": "They're traveling eastbound negative injuries to two view clock fence plotting west of Gutter",
+          "prompt": null,
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " They're traveling eastbound negative injuries to two view clock fence plotting west of Gutter",
+              "avg_logprob": -0.48879840672016145,
+              "no_speech_prob": 0.011174394749104977,
+              "compression_ratio": 1.0941176470588236
+            }
+          ]
+        },
+        "context": {
+          "text": "They're traveling eastbound, negative injuries to 2 p.m., plotting west of Gutter.",
+          "prompt": "Coffee. 350 West Main Street, 350 West Main Street. As a crash notification, they did speak to the driver and confirmed they were at the address at the 2025 Chevy Silverado.",
+          "duration_seconds": 6.784,
+          "token_limit": 79,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.4,
+              "text": " They're traveling eastbound, negative injuries to 2 p.m., plotting west of Gutter.",
+              "avg_logprob": -0.5451194929039996,
+              "no_speech_prob": 0.01263132132589817,
+              "compression_ratio": 1.0123456790123457
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790375430.m4a": {
+      "index": 984,
+      "epoch": 1790375430,
+      "sha256": "2ce03ad494285aa2004058e7f163c2a7d1e3ead4ca39190a1fd4d41f707f9993",
+      "passes": {
+        "original": {
+          "text": "5J49 Central",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J49 Central",
+              "avg_logprob": -0.41741688762392315,
+              "no_speech_prob": 0.012331528589129448,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J49 Central",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J49 Central",
+              "avg_logprob": -0.5004940203257969,
+              "no_speech_prob": 0.014023719355463982,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "5J49 Central.",
+          "prompt": "350 West Main Street, 350 West Main Street. As a crash notification, they did speak to the driver and confirmed they were at the address at the 2025 Chevy Silverado. They're traveling eastbound negative injuries to 2 p.o.clock spent plotting west of Gutter.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J49 Central.",
+              "avg_logprob": -0.322203166782856,
+              "no_speech_prob": 0.025638572871685028,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790375435.m4a": {
+      "index": 985,
+      "epoch": 1790375435,
+      "sha256": "70374f3de179274c6a444670b516cf436021d74c4cdca5a73152e8218e25f0ae",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5615879595279694,
+              "no_speech_prob": 0.03322158008813858,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.6520792345205942,
+              "no_speech_prob": 0.02807069569826126,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "As a crash notification, they did speak to the driver and confirmed they were at the address at the 2025 Chevy Silverado. They're traveling eastbound negative injuries to 2 p.o.clock spent plotting west of Gutter. 5J49 Central",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.47400633494059247,
+              "no_speech_prob": 0.11000383645296097,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790375437.m4a": {
+      "index": 986,
+      "epoch": 1790375437,
+      "sha256": "9b7ea0c647bb506256c59887f146321bf54784ec0fa42d6df90d9c7f423248f8",
+      "passes": {
+        "original": {
+          "text": "Can you call into this batch?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can you call into this batch?",
+              "avg_logprob": -0.40136184096336364,
+              "no_speech_prob": 0.004347335081547499,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Can you call under this batch?",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can you call under this batch?",
+              "avg_logprob": -0.4184893012046814,
+              "no_speech_prob": 0.003380146576091647,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "context": {
+          "text": "Can you call under this batch?",
+          "prompt": "They're traveling eastbound negative injuries to 2 p.o.clock spent plotting west of Gutter. 5J49 Central Go ahead.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Can you call under this batch?",
+              "avg_logprob": -0.3508260458707809,
+              "no_speech_prob": 0.0008402523235417902,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790375442.m4a": {
+      "index": 987,
+      "epoch": 1790375442,
+      "sha256": "b216eb00205a3aa5e0c20c6563aed4406af93c6d4d2e2ce0186da85fb481079e",
+      "passes": {
+        "original": {
+          "text": "Cuffins.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Cuffins.",
+              "avg_logprob": -1.1679888112204415,
+              "no_speech_prob": 0.02068500407040119,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Cuffins.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Cuffins.",
+              "avg_logprob": -1.1371502535683768,
+              "no_speech_prob": 0.0317356251180172,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Confidence.",
+          "prompt": "5J49 Central Go ahead. Can you call into this batch?",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Confidence.",
+              "avg_logprob": -1.0051093498865764,
+              "no_speech_prob": 0.009417887777090073,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790375448.m4a": {
+      "index": 988,
+      "epoch": 1790375448,
+      "sha256": "815f0ead57d3494ded0cfdc412533c7937cef83fc907e37e9d0bf98d5202cbc3",
+      "passes": {
+        "original": {
+          "text": "5J48, cut for.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J48, cut for.",
+              "avg_logprob": -0.7198287785053253,
+              "no_speech_prob": 0.045665450394153595,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J48CUT4",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J48CUT4",
+              "avg_logprob": -0.7563392851087782,
+              "no_speech_prob": 0.037322018295526505,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "5J48, cut for.",
+          "prompt": "Go ahead. Can you call into this batch? Cuffins.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J48, cut for.",
+              "avg_logprob": -0.5465407490730285,
+              "no_speech_prob": 0.014227604493498802,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790375451.m4a": {
+      "index": 989,
+      "epoch": 1790375451,
+      "sha256": "3072b50b97072079117cc818076b09b0a4c600b1661f2a4202d986f6655d8031",
+      "passes": {
+        "original": {
+          "text": "48, go for it.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 48, go for it.",
+              "avg_logprob": -0.5231169594658746,
+              "no_speech_prob": 0.0319538414478302,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "48, go for it.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 48, go for it.",
+              "avg_logprob": -0.3880351914299859,
+              "no_speech_prob": 0.05601324141025543,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "Cuffins. 5J48, cut for.",
+          "prompt": "Can you call into this batch? Cuffins. 5J48, cut for.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Cuffins. 5J48, cut for.",
+              "avg_logprob": -0.380489849618503,
+              "no_speech_prob": 0.022718533873558044,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790375454.m4a": {
+      "index": 990,
+      "epoch": 1790375454,
+      "sha256": "6546d5f2b07cd5f34c93c88c42b4ebf726b2ae5cdb816c8e22f4b1304bdd9095",
+      "passes": {
+        "original": {
+          "text": "Time for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Time for",
+              "avg_logprob": -0.637549638748169,
+              "no_speech_prob": 0.055367037653923035,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "10-4.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.650311895779201,
+              "no_speech_prob": 0.043457500636577606,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4.",
+          "prompt": "Cuffins. 5J48, cut for. 48, go for it.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.48555748803274973,
+              "no_speech_prob": 0.012117824517190456,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  }
+}

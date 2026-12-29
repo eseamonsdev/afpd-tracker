@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-09",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783619612.m4a": {
+      "index": 1071,
+      "epoch": 1783619612,
+      "sha256": "5b69d2afc65e1f07811d347d9bc0d1042305172c7ed53575c7207c3943078d0b",
+      "passes": {
+        "original": {
+          "text": "AHA 54, you can take 6-4 off the cat, but I can take it.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " AHA 54, you can take 6-4 off the cat, but I can take it.",
+              "avg_logprob": -0.4806620919186136,
+              "no_speech_prob": 0.07045650482177734,
+              "compression_ratio": 1.037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You can take 6-4 off the cat, but I can take it.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.12,
+              "text": " You can take 6-4 off the cat, but I can take it.",
+              "avg_logprob": -0.548963653413873,
+              "no_speech_prob": 0.04954007267951965,
+              "compression_ratio": 1.0434782608695652
+            }
+          ]
+        },
+        "context": {
+          "text": "8J54, you can take 6-4 off the cat, but I can't take it.",
+          "prompt": "27, code 400 is clear. Grabby. 8J64 copy, accident B.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 8J54, you can take 6-4 off the cat, but I can't take it.",
+              "avg_logprob": -0.4335661642253399,
+              "no_speech_prob": 0.023801840841770172,
+              "compression_ratio": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783619621.m4a": {
+      "index": 1072,
+      "epoch": 1783619621,
+      "sha256": "61fa8c0ba491ad760f45e3008d84ffed3ab13af6fd52b2d82c901353fefd7dff",
+      "passes": {
+        "original": {
+          "text": "Bicopy 966 West State, B.O. White Highlander vs. White 4 Explorer. No injuries, not blocking.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Bicopy 966 West State, B.O. White Highlander vs. White 4 Explorer. No injuries, not blocking.",
+              "avg_logprob": -0.5851794193530905,
+              "no_speech_prob": 0.032032985240221024,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bicopy 966 West State, B.O. at Highlander vs. White Fork 4, no injuries not walking.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " Bicopy 966 West State, B.O. at Highlander vs. White Fork 4, no injuries not walking.",
+              "avg_logprob": -0.6711954857621875,
+              "no_speech_prob": 0.03020648844540119,
+              "compression_ratio": 0.9545454545454546
+            }
+          ]
+        },
+        "context": {
+          "text": "5 copy 9, 6-6 West, state B. A. White Highlander vs. White 4 Explorer. No injuries, not blocking.",
+          "prompt": "Grabby. 8J64 copy, accident B. AHA 54, you can take 6-4 off the cat, but I can take it.",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 30,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " 5 copy 9, 6-6 West, state B. A. White Highlander vs. White 4 Explorer. No injuries, not blocking.",
+              "avg_logprob": -0.4992898625712241,
+              "no_speech_prob": 0.005298056174069643,
+              "compression_ratio": 1.0210526315789474
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783619629.m4a": {
+      "index": 1073,
+      "epoch": 1783619629,
+      "sha256": "24e4cf24512499e46c75447928f6315ad4ef453457fcefbb3c4638e573992409",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7488180160522461,
+              "no_speech_prob": 0.2918646037578583,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7072466373443603,
+              "no_speech_prob": 0.15362344682216644,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "8J64 copy, accident B. AHA 54, you can take 6-4 off the cat, but I can take it. Bicopy 966 West State, B.O. White Highlander vs. White 4 Explorer. No injuries, not blocking.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.47208738327026367,
+              "no_speech_prob": 0.17886096239089966,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783619631.m4a": {
+      "index": 1074,
+      "epoch": 1783619631,
+      "sha256": "db94b8cc8f4106c059b339c25b5171b9d7f1f566ca6ec45c5a4a45ce5c51b486",
+      "passes": {
+        "original": {
+          "text": "H849, you can show me 1040 while I'm making 1050.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.88,
+              "text": " H849, you can show me 1040 while I'm making 1050.",
+              "avg_logprob": -0.47980186343193054,
+              "no_speech_prob": 0.03124607354402542,
+              "compression_ratio": 0.875
+            }
+          ]
+        },
+        "filtered": {
+          "text": "HA49, you can show me 1040 while I'm baking 1050.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.88,
+              "text": " HA49, you can show me 1040 while I'm baking 1050.",
+              "avg_logprob": -0.5460393679769415,
+              "no_speech_prob": 0.020638175308704376,
+              "compression_ratio": 0.875
+            }
+          ]
+        },
+        "context": {
+          "text": "AHA 49, you can show me 10-40 while I'm baking 10-50.",
+          "prompt": "AHA 54, you can take 6-4 off the cat, but I can take it. Bicopy 966 West State, B.O. White Highlander vs. White 4 Explorer. No injuries, not blocking. Copy.",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.88,
+              "text": " AHA 49, you can show me 10-40 while I'm baking 10-50.",
+              "avg_logprob": -0.34405495632778516,
+              "no_speech_prob": 0.02584383822977543,
+              "compression_ratio": 0.8983050847457628
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783619644.m4a": {
+      "index": 1075,
+      "epoch": 1783619644,
+      "sha256": "63a9afeaec91aac3b24913633d02888d542d92bcf8299fad4d116c9fff361d77",
+      "passes": {
+        "original": {
+          "text": "Krabby.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Krabby.",
+              "avg_logprob": -0.9633104006449381,
+              "no_speech_prob": 0.02333584614098072,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Sharpie.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Sharpie.",
+              "avg_logprob": -1.0751887162526448,
+              "no_speech_prob": 0.029520496726036072,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Bicopy 966 West State, B.O. White Highlander vs. White 4 Explorer. No injuries, not blocking. Copy. H849, you can show me 1040 while I'm making 1050.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.3535993337631226,
+              "no_speech_prob": 0.017026925459504128,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783619695.m4a": {
+      "index": 1076,
+      "epoch": 1783619695,
+      "sha256": "d78692a630585dde1df0d7eaee40a884966c793efaf9f2b1ac8846fb50ca90e6",
+      "passes": {
+        "original": {
+          "text": "7J31 copy, harrassment.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J31 copy, harrassment.",
+              "avg_logprob": -0.6285045146942139,
+              "no_speech_prob": 0.057438045740127563,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J31 copy, harassment.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J31 copy, harassment.",
+              "avg_logprob": -0.6522332489490509,
+              "no_speech_prob": 0.05420831963419914,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "7J31 copy, harassment.",
+          "prompt": "Krabby.",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J31 copy, harassment.",
+              "avg_logprob": -0.5921118021011352,
+              "no_speech_prob": 0.01778148114681244,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783619700.m4a": {
+      "index": 1077,
+      "epoch": 1783619700,
+      "sha256": "5302e015a64eb30c6959ceb81436fc51a51e301f1a045bad4376a354fcb0445c",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.36471960693597794,
+              "no_speech_prob": 0.03086419589817524,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.5376942157745361,
+              "no_speech_prob": 0.03199737146496773,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Krabby. 7J31 copy, harrassment.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.6076095581054688,
+              "no_speech_prob": 0.023043815046548843,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783619704.m4a": {
+      "index": 1078,
+      "epoch": 1783619704,
+      "sha256": "e0cbd7f1ec53554a9eb478d1d14d2437bf4af0d1c0503051bbb92715663add0d",
+      "passes": {
+        "original": {
+          "text": "It will be 1025 at the base.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " It will be 1025 at the base.",
+              "avg_logprob": -0.397686372200648,
+              "no_speech_prob": 0.007310749962925911,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It will be 10.25 at the base.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It will be 10.25 at the base.",
+              "avg_logprob": -0.33946661765758807,
+              "no_speech_prob": 0.003521006554365158,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "context": {
+          "text": "It will be 10.25 at the base.",
+          "prompt": "Krabby. 7J31 copy, harrassment. copy",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It will be 10.25 at the base.",
+              "avg_logprob": -0.4926277674161471,
+              "no_speech_prob": 0.02722305618226528,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783619758.m4a": {
+      "index": 1079,
+      "epoch": 1783619758,
+      "sha256": "7053d22ffeb0cbf4ca477c72f4a3fafb3b48d3dac078c8bce0bb21dcb0297c6b",
+      "passes": {
+        "original": {
+          "text": "A.J. 58, copy, motorist list.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " A.J. 58, copy, motorist list.",
+              "avg_logprob": -0.849098817507426,
+              "no_speech_prob": 0.12214279919862747,
+              "compression_ratio": 0.8285714285714286
+            }
+          ]
+        },
+        "filtered": {
+          "text": "H-A-5-8. Copy, motorist.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " H-A-5-8. Copy, motorist.",
+              "avg_logprob": -0.8206201158463955,
+              "no_speech_prob": 0.07193376123905182,
+              "compression_ratio": 0.75
+            }
+          ]
+        },
+        "context": {
+          "text": "8J58 copy, motorist list.",
+          "prompt": "copy It will be 1025 at the base.",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 8J58 copy, motorist list.",
+              "avg_logprob": -0.984021375576655,
+              "no_speech_prob": 0.25138142704963684,
+              "compression_ratio": 0.8064516129032258
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783619764.m4a": {
+      "index": 1080,
+      "epoch": 1783619764,
+      "sha256": "a8cfe24467bfc645fc5c466a8c74f0a41e0fc46d0366dfdb9fe3fee43cf1a2ec",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5540352563063303,
+              "no_speech_prob": 0.00573387136682868,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead",
+              "avg_logprob": -0.19847588539123534,
+              "no_speech_prob": 0.00318782776594162,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "It will be 1025 at the base. A.J. 58, copy, motorist list.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.3932679941256841,
+              "no_speech_prob": 0.018740834668278694,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    }
+  }
+}

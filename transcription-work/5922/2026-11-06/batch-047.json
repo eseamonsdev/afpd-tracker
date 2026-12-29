@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-06",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1793988907.m4a": {
+      "index": 461,
+      "epoch": 1793988907,
+      "sha256": "06566a8b5428de12a5c3becd278dd15f1b61d1126148b395e6533b4c6e14c237",
+      "passes": {
+        "original": {
+          "text": "Medicals arrived, not requesting us to cut it further clear out.",
+          "prompt": null,
+          "duration_seconds": 3.584,
+          "token_limit": 53,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Medicals arrived, not requesting us to cut it further clear out.",
+              "avg_logprob": -0.5316091425278607,
+              "no_speech_prob": 0.003511427901685238,
+              "compression_ratio": 0.9846153846153847
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1793988912.m4a": {
+      "index": 462,
+      "epoch": 1793988912,
+      "sha256": "2c3dc78bc7205f7c532782fce80e79d8e03181f772e3ae4c7fd700947bf0af87",
+      "passes": {
+        "original": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 0.512,
+          "token_limit": 29,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.8089071214199066,
+              "no_speech_prob": 0.8201324939727783,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You",
+          "prompt": null,
+          "duration_seconds": 0.512,
+          "token_limit": 29,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You",
+              "avg_logprob": -0.7691512405872345,
+              "no_speech_prob": 0.8637171387672424,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Medicals arrived, not requesting us to cut it further clear out. Go ahead. Medicals arrived, not requesting us to",
+          "prompt": "5G37. Go ahead. Medicals arrived, not requesting us to cut it further clear out.",
+          "duration_seconds": 0.512,
+          "token_limit": 29,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.25,
+              "text": " Medicals arrived, not requesting us to cut it further clear out. Go ahead. Medicals arrived, not requesting us to",
+              "avg_logprob": -0.3140446565769337,
+              "no_speech_prob": 0.6623298525810242,
+              "compression_ratio": 1.4487179487179487
+            }
+          ]
+        }
+      }
+    }
+  }
+}

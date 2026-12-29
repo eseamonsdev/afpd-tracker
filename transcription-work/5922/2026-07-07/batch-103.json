@@ -1,0 +1,753 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-07",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783451541.m4a": {
+      "index": 1021,
+      "epoch": 1783451541,
+      "sha256": "a447b06230114fba17971978239cafc09f119f58eb86e22d0b2c5093546fafab",
+      "passes": {
+        "original": {
+          "text": "100 north, 400 east, brown and white dog has a collar. Our view is unable to catch it. At least it's a pointer-type dog, laughing hard towards the PD. It might be closer to the pink corner house by the post office.",
+          "prompt": null,
+          "duration_seconds": 14.592,
+          "token_limit": 141,
+          "token_count": 62,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.82,
+              "text": " 100 north, 400 east, brown and white dog has a collar.",
+              "avg_logprob": -0.3240783990375579,
+              "no_speech_prob": 0.011464938521385193,
+              "compression_ratio": 1.3209876543209877
+            },
+            {
+              "start": 4.82,
+              "end": 6.82,
+              "text": " Our view is unable to catch it.",
+              "avg_logprob": -0.3240783990375579,
+              "no_speech_prob": 0.011464938521385193,
+              "compression_ratio": 1.3209876543209877
+            },
+            {
+              "start": 6.82,
+              "end": 8.22,
+              "text": " At least it's a pointer-type dog,",
+              "avg_logprob": -0.3240783990375579,
+              "no_speech_prob": 0.011464938521385193,
+              "compression_ratio": 1.3209876543209877
+            },
+            {
+              "start": 8.22,
+              "end": 10.42,
+              "text": " laughing hard towards the PD.",
+              "avg_logprob": -0.3240783990375579,
+              "no_speech_prob": 0.011464938521385193,
+              "compression_ratio": 1.3209876543209877
+            },
+            {
+              "start": 10.42,
+              "end": 13.86,
+              "text": " It might be closer to the pink corner house by the post office.",
+              "avg_logprob": -0.3240783990375579,
+              "no_speech_prob": 0.011464938521385193,
+              "compression_ratio": 1.3209876543209877
+            }
+          ]
+        },
+        "filtered": {
+          "text": "100 north, 400 east, brown and white dog has a collar. Our view is unable to catch it. Police is a pointer-type dog laughing hard towards the PD. It might be closer to the pink corner house by the post office.",
+          "prompt": null,
+          "duration_seconds": 14.592,
+          "token_limit": 141,
+          "token_count": 57,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.82,
+              "text": " 100 north, 400 east, brown and white dog has a collar.",
+              "avg_logprob": -0.38118101810586863,
+              "no_speech_prob": 0.01807626150548458,
+              "compression_ratio": 1.3312101910828025
+            },
+            {
+              "start": 4.82,
+              "end": 6.82,
+              "text": " Our view is unable to catch it.",
+              "avg_logprob": -0.38118101810586863,
+              "no_speech_prob": 0.01807626150548458,
+              "compression_ratio": 1.3312101910828025
+            },
+            {
+              "start": 6.82,
+              "end": 10.42,
+              "text": " Police is a pointer-type dog laughing hard towards the PD.",
+              "avg_logprob": -0.38118101810586863,
+              "no_speech_prob": 0.01807626150548458,
+              "compression_ratio": 1.3312101910828025
+            },
+            {
+              "start": 10.42,
+              "end": 13.86,
+              "text": " It might be closer to the pink corner house by the post office.",
+              "avg_logprob": -0.38118101810586863,
+              "no_speech_prob": 0.01807626150548458,
+              "compression_ratio": 1.3312101910828025
+            }
+          ]
+        },
+        "context": {
+          "text": "One hundred north, four hundred east. Brown and white dog has a collar. Our view is unable to catch it. At least it's a pointer type dog, laughing hard towards the PD. It might be closer to the pink corner house by the post office.",
+          "prompt": "Copy. A.J. one seven zero copy animal complaint. Go ahead.",
+          "duration_seconds": 14.592,
+          "token_limit": 141,
+          "token_count": 59,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " One hundred north, four hundred east. Brown and white dog has a collar. Our view is unable to catch it.",
+              "avg_logprob": -0.23720647767186165,
+              "no_speech_prob": 0.0028436584398150444,
+              "compression_ratio": 1.4
+            },
+            {
+              "start": 6.0,
+              "end": 10.0,
+              "text": " At least it's a pointer type dog, laughing hard towards the PD.",
+              "avg_logprob": -0.23720647767186165,
+              "no_speech_prob": 0.0028436584398150444,
+              "compression_ratio": 1.4
+            },
+            {
+              "start": 10.0,
+              "end": 14.0,
+              "text": " It might be closer to the pink corner house by the post office.",
+              "avg_logprob": -0.23720647767186165,
+              "no_speech_prob": 0.0028436584398150444,
+              "compression_ratio": 1.4
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783451557.m4a": {
+      "index": 1022,
+      "epoch": 1783451557,
+      "sha256": "ca4810cbeacc5741ab3207bff05fa72743f0ebaa9a64bc6d839a96e686804afd",
+      "passes": {
+        "original": {
+          "text": "September.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " September.",
+              "avg_logprob": -0.8354412078857422,
+              "no_speech_prob": 0.016092220321297646,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Tempo.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Tempo.",
+              "avg_logprob": -1.05584849913915,
+              "no_speech_prob": 0.07185172289609909,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "September.",
+          "prompt": "A.J. one seven zero copy animal complaint. Go ahead. 100 north, 400 east, brown and white dog has a collar. Our view is unable to catch it. At least it's a pointer-type dog, laughing hard towards the PD. It might be closer to the pink corner house by the post office.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " September.",
+              "avg_logprob": -0.7606276512145996,
+              "no_speech_prob": 0.10162147879600525,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783451564.m4a": {
+      "index": 1023,
+      "epoch": 1783451564,
+      "sha256": "6a74ce6a0cd841828658b9d503b7c3bc90e5d4a6075bac2a6c63077aa596d2e8",
+      "passes": {
+        "original": {
+          "text": "All right, Jay, six-foot-herb.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " All right, Jay, six-foot-herb.",
+              "avg_logprob": -1.047706667582194,
+              "no_speech_prob": 0.06750304996967316,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I guess you could hurt.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.68,
+              "text": " I guess you could hurt.",
+              "avg_logprob": -1.016122817993164,
+              "no_speech_prob": 0.07043364644050598,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "Right, J6, right here.",
+          "prompt": "Go ahead. 100 north, 400 east, brown and white dog has a collar. Our view is unable to catch it. At least it's a pointer-type dog, laughing hard towards the PD. It might be closer to the pink corner house by the post office. September.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Right, J6, right here.",
+              "avg_logprob": -1.0066396539861506,
+              "no_speech_prob": 0.14348867535591125,
+              "compression_ratio": 0.8148148148148148
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783451567.m4a": {
+      "index": 1024,
+      "epoch": 1783451567,
+      "sha256": "7744325daa03b8dbadfa8f329d7aa4ad8096992ce4fc3ed02f5fdc861a6eef6a",
+      "passes": {
+        "original": {
+          "text": "Hey, two six eight.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, two six eight.",
+              "avg_logprob": -0.8739644686381022,
+              "no_speech_prob": 0.025219030678272247,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. It's great.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.6304410348335902,
+              "no_speech_prob": 0.005742545239627361,
+              "compression_ratio": 0.7333333333333333
+            },
+            {
+              "start": 1.0,
+              "end": 1.1,
+              "text": " It's great.",
+              "avg_logprob": -0.6304410348335902,
+              "no_speech_prob": 0.005742545239627361,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, two-six-eight.",
+          "prompt": "100 north, 400 east, brown and white dog has a collar. Our view is unable to catch it. At least it's a pointer-type dog, laughing hard towards the PD. It might be closer to the pink corner house by the post office. September. All right, Jay, six-foot-herb.",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.5,
+              "text": " Hey, two-six-eight.",
+              "avg_logprob": -0.44286359440196643,
+              "no_speech_prob": 0.02527402713894844,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783451619.m4a": {
+      "index": 1025,
+      "epoch": 1783451619,
+      "sha256": "eccc4b24cb50efd6b61cc6ee0a4dca78143acc2f004edb62535c4545e455618a",
+      "passes": {
+        "original": {
+          "text": "H.H.6A will be cleared in residence.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " H.H.6A will be cleared in residence.",
+              "avg_logprob": -0.6736655632654825,
+              "no_speech_prob": 0.0034861552994698286,
+              "compression_ratio": 0.8181818181818182
+            }
+          ]
+        },
+        "filtered": {
+          "text": "H.H.6A will be clear in residence.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " H.H.6A will be clear in residence.",
+              "avg_logprob": -0.6813883701960246,
+              "no_speech_prob": 0.003239154350012541,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, Jay, six eight. We'll be clear in residence.",
+          "prompt": "All right, Jay, six-foot-herb. Hey, two six eight.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, Jay, six eight. We'll be clear in residence.",
+              "avg_logprob": -0.4102009604958927,
+              "no_speech_prob": 0.0017633463721722364,
+              "compression_ratio": 0.8909090909090909
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783451622.m4a": {
+      "index": 1026,
+      "epoch": 1783451622,
+      "sha256": "fd78308811b07340b78edffff7ff4359e3cb00212173fe8119446a2e730acdea",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.654219388961792,
+              "no_speech_prob": 0.020369183272123337,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Stop it.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Stop it.",
+              "avg_logprob": -0.8479144175847372,
+              "no_speech_prob": 0.022703155875205994,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "All right, Jay, six-foot-herb. Hey, two six eight. H.H.6A will be cleared in residence.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5392110347747803,
+              "no_speech_prob": 0.015416879206895828,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783451664.m4a": {
+      "index": 1027,
+      "epoch": 1783451664,
+      "sha256": "8c45ca26fd4fb061472ee0159ee4f09d50a22fb788eb8341ba12ef671b0b65b8",
+      "passes": {
+        "original": {
+          "text": "5G46, copy follow-up.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G46, copy follow-up.",
+              "avg_logprob": -0.3702727531393369,
+              "no_speech_prob": 0.03240028768777847,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G46 copy follow-up",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G46 copy follow-up",
+              "avg_logprob": -0.3525704205036163,
+              "no_speech_prob": 0.0474955290555954,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "5G46, copy follow-up.",
+          "prompt": "H.H.6A will be cleared in residence. Copy.",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5G46, copy follow-up.",
+              "avg_logprob": -0.364322063823541,
+              "no_speech_prob": 0.05422985553741455,
+              "compression_ratio": 0.7241379310344828
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783451667.m4a": {
+      "index": 1028,
+      "epoch": 1783451667,
+      "sha256": "8f0e819fbfb8e84a7745f18f48dbb7d25262f5ac35a45a5a641374e1369ceac3",
+      "passes": {
+        "original": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.5091905146837234,
+              "no_speech_prob": 0.2159431278705597,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "But",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " But",
+              "avg_logprob": -0.8169083297252655,
+              "no_speech_prob": 0.13874925673007965,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "Good.",
+          "prompt": "H.H.6A will be cleared in residence. Copy. 5G46, copy follow-up.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Good.",
+              "avg_logprob": -1.0238767623901368,
+              "no_speech_prob": 0.15398220717906952,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783451669.m4a": {
+      "index": 1029,
+      "epoch": 1783451669,
+      "sha256": "52c9a39fe682c533dd303484dd7379861c5b6ee7e71385542e2604804e1a16c8",
+      "passes": {
+        "original": {
+          "text": "It's going to be at the base. RP wants to meet to follow up on a case from April and add more evidence.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.48,
+              "text": " It's going to be at the base.",
+              "avg_logprob": -0.28194554646809894,
+              "no_speech_prob": 0.006817387882620096,
+              "compression_ratio": 1.10752688172043
+            },
+            {
+              "start": 1.48,
+              "end": 4.32,
+              "text": " RP wants to meet to follow up on a case from April",
+              "avg_logprob": -0.28194554646809894,
+              "no_speech_prob": 0.006817387882620096,
+              "compression_ratio": 1.10752688172043
+            },
+            {
+              "start": 4.32,
+              "end": 6.36,
+              "text": " and add more evidence.",
+              "avg_logprob": -0.28194554646809894,
+              "no_speech_prob": 0.006817387882620096,
+              "compression_ratio": 1.10752688172043
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's going to be at the base. R.P. wants to meet to follow up on a case for April and add more evidence.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.56,
+              "text": " It's going to be at the base.",
+              "avg_logprob": -0.27935199790141163,
+              "no_speech_prob": 0.003218613797798753,
+              "compression_ratio": 1.1304347826086956
+            },
+            {
+              "start": 1.56,
+              "end": 5.24,
+              "text": " R.P. wants to meet to follow up on a case for April and add more evidence.",
+              "avg_logprob": -0.27935199790141163,
+              "no_speech_prob": 0.003218613797798753,
+              "compression_ratio": 1.1304347826086956
+            }
+          ]
+        },
+        "context": {
+          "text": "it's going to be at the base. RP wants to meet to follow-up on a case for April and add more evidence.",
+          "prompt": "Copy. 5G46, copy follow-up. But",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.5600000000000005,
+              "text": " it's going to be at the base. RP wants to meet to follow-up on a case for April and add",
+              "avg_logprob": -0.26116149220615625,
+              "no_speech_prob": 0.022213110700249672,
+              "compression_ratio": 1.120879120879121
+            },
+            {
+              "start": 4.5600000000000005,
+              "end": 5.08,
+              "text": " more evidence.",
+              "avg_logprob": -0.26116149220615625,
+              "no_speech_prob": 0.022213110700249672,
+              "compression_ratio": 1.120879120879121
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783451675.m4a": {
+      "index": 1030,
+      "epoch": 1783451675,
+      "sha256": "cb18620abb8b46334835803c2027ce2a238c66b41968453176891a1b78e67d20",
+      "passes": {
+        "original": {
+          "text": "Okay.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.8152810096740722,
+              "no_speech_prob": 0.38697153329849243,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Okay.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.7128506660461426,
+              "no_speech_prob": 0.17905865609645844,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay.",
+          "prompt": "5G46, copy follow-up. But It's going to be at the base. RP wants to meet to follow up on a case from April and add more evidence.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.6879766464233399,
+              "no_speech_prob": 0.44357097148895264,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  }
+}

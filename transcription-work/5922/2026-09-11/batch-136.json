@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-11",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789184242.m4a": {
+      "index": 1359,
+      "epoch": 1789184242,
+      "sha256": "b39b874b0c34d56252c16c7ed498808a52edfc0604a726c37ff75e42c15117cd",
+      "passes": {
+        "original": {
+          "text": "Jim G-9, I'll be clear to meet.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Jim G-9, I'll be clear to meet.",
+              "avg_logprob": -0.525116769472758,
+              "no_speech_prob": 0.028073955327272415,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789184245.m4a": {
+      "index": 1360,
+      "epoch": 1789184245,
+      "sha256": "2d2134775c56a1333da28eff853029b08b6d61810ac8e588734206b4927ca156",
+      "passes": {
+        "original": {
+          "text": "I'm going to do it again.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I'm going to do it again.",
+              "avg_logprob": -0.9250612692399458,
+              "no_speech_prob": 0.06357704102993011,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    }
+  }
+}

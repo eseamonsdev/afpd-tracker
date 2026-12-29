@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-12",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789271005.m4a": {
+      "index": 1591,
+      "epoch": 1789271005,
+      "sha256": "8a0931faca8c26b1ce6cb99af9cd54f460897bc454b796669be6248e79370567",
+      "passes": {
+        "original": {
+          "text": "You can cancel on the alarm.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You can cancel on the alarm.",
+              "avg_logprob": -0.5540578007698059,
+              "no_speech_prob": 0.0036616921424865723,
+              "compression_ratio": 0.8484848484848485
+            }
+          ]
+        },
+        "filtered": {
+          "text": "You can cancel, Mueller.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " You can cancel, Mueller.",
+              "avg_logprob": -0.42223480012681747,
+              "no_speech_prob": 0.0012507170904427767,
+              "compression_ratio": 0.8275862068965517
+            }
+          ]
+        },
+        "context": {
+          "text": "you can cancel the alarm.",
+          "prompt": "Happy break. I'm 7J96 from Central. So then",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.2,
+              "text": " you can cancel the alarm.",
+              "avg_logprob": -0.49204010433620876,
+              "no_speech_prob": 0.003885112702846527,
+              "compression_ratio": 0.8333333333333334
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789271009.m4a": {
+      "index": 1592,
+      "epoch": 1789271009,
+      "sha256": "650636fd885e2ce3ccc684e46b58ce17be61231ccdb5ef6fed864defd8750057",
+      "passes": {
+        "original": {
+          "text": "Never.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Never.",
+              "avg_logprob": -0.6705878257751465,
+              "no_speech_prob": 0.020658351480960846,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Never.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Never.",
+              "avg_logprob": -0.795982027053833,
+              "no_speech_prob": 0.03162727132439613,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Never.",
+          "prompt": "I'm 7J96 from Central. So then You can cancel on the alarm.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Never.",
+              "avg_logprob": -0.5690817356109619,
+              "no_speech_prob": 0.10506200045347214,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    }
+  }
+}

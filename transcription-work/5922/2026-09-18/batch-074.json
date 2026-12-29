@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-18",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789761685.m4a": {
+      "index": 731,
+      "epoch": 1789761685,
+      "sha256": "3658da9bf0c0ff0bb0efce939bc66d43d265f454ec88cab7242058a0dd28b396",
+      "passes": {
+        "original": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Bye.",
+              "avg_logprob": -0.570107889175415,
+              "no_speech_prob": 0.14484626054763794,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.8780778447786967,
+              "no_speech_prob": 0.3381395637989044,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Bye.",
+          "prompt": "Thank you.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Bye.",
+              "avg_logprob": -0.6571757316589355,
+              "no_speech_prob": 0.11364716291427612,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789761687.m4a": {
+      "index": 732,
+      "epoch": 1789761687,
+      "sha256": "07a87241c02de87b24afbdeb6017dce019aeb56e7f32a28ecc3f0fdf003ed019",
+      "passes": {
+        "original": {
+          "text": "Will you show me on a motor? This is near 623, excuse me, 600 East, Cayman Boulevard.",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.08,
+              "text": " Will you show me on a motor? This is near 623, excuse me, 600 East, Cayman Boulevard.",
+              "avg_logprob": -0.5515248996240122,
+              "no_speech_prob": 0.08372943103313446,
+              "compression_ratio": 0.9770114942528736
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Will you show me on a motor? Is this near 623? Excuse me. 600 East Cayman Boulevard.",
+          "prompt": null,
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Will you show me on a motor?",
+              "avg_logprob": -0.41177321925307764,
+              "no_speech_prob": 0.056708987802267075,
+              "compression_ratio": 0.9767441860465116
+            },
+            {
+              "start": 2.0,
+              "end": 4.0,
+              "text": " Is this near 623?",
+              "avg_logprob": -0.41177321925307764,
+              "no_speech_prob": 0.056708987802267075,
+              "compression_ratio": 0.9767441860465116
+            },
+            {
+              "start": 4.0,
+              "end": 6.0,
+              "text": " Excuse me.",
+              "avg_logprob": -0.41177321925307764,
+              "no_speech_prob": 0.056708987802267075,
+              "compression_ratio": 0.9767441860465116
+            },
+            {
+              "start": 6.0,
+              "end": 8.0,
+              "text": " 600 East Cayman Boulevard.",
+              "avg_logprob": -0.41177321925307764,
+              "no_speech_prob": 0.056708987802267075,
+              "compression_ratio": 0.9767441860465116
+            }
+          ]
+        },
+        "context": {
+          "text": "Will you show me on a motor? Is this near 623? Excuse me, 600 East, Cayman Boulevard.",
+          "prompt": "Thank you. Bye.",
+          "duration_seconds": 8.832,
+          "token_limit": 95,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.4,
+              "text": " Will you show me on a motor? Is this near 623? Excuse me, 600 East, Cayman Boulevard.",
+              "avg_logprob": -0.5021297016314098,
+              "no_speech_prob": 0.019252847880125046,
+              "compression_ratio": 0.9659090909090909
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789761698.m4a": {
+      "index": 733,
+      "epoch": 1789761698,
+      "sha256": "8de16d9b744dab45d56d623c43abfd3d19f9978cefe8dbb81e647b9d3ff85c6c",
+      "passes": {
+        "original": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy.",
+              "avg_logprob": -0.5729533195495605,
+              "no_speech_prob": 0.00933967437595129,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy.",
+              "avg_logprob": -0.533846092224121,
+              "no_speech_prob": 0.022539587691426277,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Happy.",
+          "prompt": "Thank you. Bye. Will you show me on a motor? This is near 623, excuse me, 600 East, Cayman Boulevard.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy.",
+              "avg_logprob": -0.5133938789367676,
+              "no_speech_prob": 0.021480487659573555,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789761892.m4a": {
+      "index": 734,
+      "epoch": 1789761892,
+      "sha256": "bc99f0bc65f53fcaf74fd6a3a2aac47c18a391322198f742b1f5eebfeb840320",
+      "passes": {
+        "original": {
+          "text": "18th year, 22 central.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18th year, 22 central.",
+              "avg_logprob": -0.826683908700943,
+              "no_speech_prob": 0.08780915290117264,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18th year, 22 central.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18th year, 22 central.",
+              "avg_logprob": -0.792635840177536,
+              "no_speech_prob": 0.07206421345472336,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "18th year, 22 central.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18th year, 22 central.",
+              "avg_logprob": -0.826683908700943,
+              "no_speech_prob": 0.08780915290117264,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789761895.m4a": {
+      "index": 735,
+      "epoch": 1789761895,
+      "sha256": "e334a585632ca6331fc11bda78c10cd2c935c3dec604a46ee92743128da8a321",
+      "passes": {
+        "original": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.5301858484745026,
+              "no_speech_prob": 0.07236041128635406,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Good.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Good.",
+              "avg_logprob": -0.7007338047027588,
+              "no_speech_prob": 0.1412486732006073,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Good.",
+          "prompt": "18th year, 22 central.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Good.",
+              "avg_logprob": -0.5676945209503174,
+              "no_speech_prob": 0.06448973715305328,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789761900.m4a": {
+      "index": 736,
+      "epoch": 1789761900,
+      "sha256": "b747184e643a4787872a769575577c1330bca3c1d3930390c272e46a37e6ba71",
+      "passes": {
+        "original": {
+          "text": "We have the homeowner at the address that you were just calling in. He saw you on his doorbell cameras that go forward to transfer.",
+          "prompt": null,
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.5600000000000005,
+              "text": " We have the homeowner at the address that you were just calling in. He saw you on",
+              "avg_logprob": -0.27689543637362396,
+              "no_speech_prob": 0.020067697390913963,
+              "compression_ratio": 1.2596153846153846
+            },
+            {
+              "start": 6.5600000000000005,
+              "end": 10.84,
+              "text": " his doorbell cameras that go forward to transfer.",
+              "avg_logprob": -0.27689543637362396,
+              "no_speech_prob": 0.020067697390913963,
+              "compression_ratio": 1.2596153846153846
+            }
+          ]
+        },
+        "filtered": {
+          "text": "We have the homeowner at the address that you were just at calling in. He saw you on his doorbell cameras that go forward to transfer.",
+          "prompt": null,
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.6000000000000005,
+              "text": " We have the homeowner at the address that you were just at calling in. He saw you on",
+              "avg_logprob": -0.2763681297793108,
+              "no_speech_prob": 0.025199044495821,
+              "compression_ratio": 1.276190476190476
+            },
+            {
+              "start": 6.6000000000000005,
+              "end": 10.88,
+              "text": " his doorbell cameras that go forward to transfer.",
+              "avg_logprob": -0.2763681297793108,
+              "no_speech_prob": 0.025199044495821,
+              "compression_ratio": 1.276190476190476
+            }
+          ]
+        },
+        "context": {
+          "text": "We have the homeowner at the address that you were just at calling in. He saw you on his doorbell cameras that go forward to transfer.",
+          "prompt": "18th year, 22 central. Go ahead.",
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 33,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.5600000000000005,
+              "text": " We have the homeowner at the address that you were just at calling in. He saw you on",
+              "avg_logprob": -0.20074615233084736,
+              "no_speech_prob": 0.0031582193914800882,
+              "compression_ratio": 1.276190476190476
+            },
+            {
+              "start": 6.5600000000000005,
+              "end": 10.84,
+              "text": " his doorbell cameras that go forward to transfer.",
+              "avg_logprob": -0.20074615233084736,
+              "no_speech_prob": 0.0031582193914800882,
+              "compression_ratio": 1.276190476190476
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789761911.m4a": {
+      "index": 737,
+      "epoch": 1789761911,
+      "sha256": "23ab854affe17d66bc3195dbc3179477e8a6f6ec42d4feba00d4efea0c2d0071",
+      "passes": {
+        "original": {
+          "text": "Okay, sir.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay, sir.",
+              "avg_logprob": -0.9718386105128697,
+              "no_speech_prob": 0.08885236829519272,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, Carl.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, Carl.",
+              "avg_logprob": -0.8789819649287632,
+              "no_speech_prob": 0.07217825949192047,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey, sir.",
+          "prompt": "18th year, 22 central. Go ahead. We have the homeowner at the address that you were just calling in. He saw you on his doorbell cameras that go forward to transfer.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Hey, sir.",
+              "avg_logprob": -0.7495773349489484,
+              "no_speech_prob": 0.061467986553907394,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789761912.m4a": {
+      "index": 738,
+      "epoch": 1789761912,
+      "sha256": "933a3ccc5a0413ba5e35fa689d6883482b894d4bbf70419b4dc62d26feeebfe8",
+      "passes": {
+        "original": {
+          "text": "Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Thank you.",
+              "avg_logprob": -1.0228384534517925,
+              "no_speech_prob": 0.05023699626326561,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Yep.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Yep.",
+              "avg_logprob": -0.5420919895172119,
+              "no_speech_prob": 0.02514634281396866,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay.",
+          "prompt": "Go ahead. We have the homeowner at the address that you were just calling in. He saw you on his doorbell cameras that go forward to transfer. Okay, sir.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Okay.",
+              "avg_logprob": -0.72256498336792,
+              "no_speech_prob": 0.06728626787662506,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789762199.m4a": {
+      "index": 739,
+      "epoch": 1789762199,
+      "sha256": "a892e359f6c3c7f767e78d2aab72d8b61ae75be4fd1df1404f213c6166af2770",
+      "passes": {
+        "original": {
+          "text": "18J, 22 clear.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J, 22 clear.",
+              "avg_logprob": -0.7098102569580078,
+              "no_speech_prob": 0.017972825095057487,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "K, KJ-20, too clear.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " K, KJ-20, too clear.",
+              "avg_logprob": -0.8460719952216516,
+              "no_speech_prob": 0.028830640017986298,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "18J, 22 clear.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J, 22 clear.",
+              "avg_logprob": -0.7098102569580078,
+              "no_speech_prob": 0.017972825095057487,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789762202.m4a": {
+      "index": 740,
+      "epoch": 1789762202,
+      "sha256": "d2d9db1917dc6707cd3addfb42c67f73b4bdf054add270ad2445902dc3b8e68a",
+      "passes": {
+        "original": {
+          "text": "Gotcha.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Gotcha.",
+              "avg_logprob": -0.8919962247212728,
+              "no_speech_prob": 0.042059242725372314,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Bye.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Bye.",
+              "avg_logprob": -0.8626068115234375,
+              "no_speech_prob": 0.02743326872587204,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Gotcha.",
+          "prompt": "18J, 22 clear.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Gotcha.",
+              "avg_logprob": -0.7437846561272939,
+              "no_speech_prob": 0.0504884198307991,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    }
+  }
+}

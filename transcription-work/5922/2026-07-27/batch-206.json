@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-27",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1785214906.m4a": {
+      "index": 2051,
+      "epoch": 1785214906,
+      "sha256": "f6114a2b89e5d06dcf7ed9f8d418bab2658e4ea685cdf477212cf2e143687e42",
+      "passes": {
+        "original": {
+          "text": "200 north, 100 east.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 200 north, 100 east.",
+              "avg_logprob": -0.6016317473517524,
+              "no_speech_prob": 0.19849400222301483,
+              "compression_ratio": 0.7692307692307693
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Two hundred north, one hundred east.",
+          "prompt": null,
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.4,
+              "text": " Two hundred north, one hundred east.",
+              "avg_logprob": -0.6131751428950917,
+              "no_speech_prob": 0.06966885924339294,
+              "compression_ratio": 0.972972972972973
+            }
+          ]
+        },
+        "context": {
+          "text": "200N, 100Vs.",
+          "prompt": "And again, there's traffic. 7J86.",
+          "duration_seconds": 4.608,
+          "token_limit": 61,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 200N, 100Vs.",
+              "avg_logprob": -0.599196645948622,
+              "no_speech_prob": 0.01739002950489521,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785214915.m4a": {
+      "index": 2052,
+      "epoch": 1785214915,
+      "sha256": "5a0c9ef7756bf86c84e864a6f18f6d8e3acd2e3a21965a10ae50fedd32df0f4e",
+      "passes": {
+        "original": {
+          "text": "Thank you very much. Thank you.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you very much.",
+              "avg_logprob": -0.8887959260206956,
+              "no_speech_prob": 0.7685217261314392,
+              "compression_ratio": 0.9393939393939394
+            },
+            {
+              "start": 1.0,
+              "end": 1.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.8887959260206956,
+              "no_speech_prob": 0.7685217261314392,
+              "compression_ratio": 0.9393939393939394
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8840585296804254,
+              "no_speech_prob": 0.6636861562728882,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 1.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.8840585296804254,
+              "no_speech_prob": 0.6636861562728882,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "And again, there's traffic.",
+          "prompt": "And again, there's traffic. 7J86. 200 north, 100 east.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " And again, there's traffic.",
+              "avg_logprob": -0.7877275586128235,
+              "no_speech_prob": 0.545943021774292,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785214917.m4a": {
+      "index": 2053,
+      "epoch": 1785214917,
+      "sha256": "74a595b5f0880033ed78292d82a3a56e1389fc793ab22d80ed76fa7f3a87638c",
+      "passes": {
+        "original": {
+          "text": "786, can you repeat your play? You're cutting out.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 786, can you repeat your play? You're cutting out.",
+              "avg_logprob": -0.28650926141177907,
+              "no_speech_prob": 0.055808838456869125,
+              "compression_ratio": 0.9090909090909091
+            }
+          ]
+        },
+        "filtered": {
+          "text": "70-86, can you repeat your play? You're cutting out.",
+          "prompt": null,
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 70-86, can you repeat your play? You're cutting out.",
+              "avg_logprob": -0.4404059946537018,
+              "no_speech_prob": 0.01964707486331463,
+              "compression_ratio": 0.9122807017543859
+            }
+          ]
+        },
+        "context": {
+          "text": "7J86, can you repeat your play? You're cutting out.",
+          "prompt": "7J86. 200 north, 100 east. Thank you very much. Thank you.",
+          "duration_seconds": 4.48,
+          "token_limit": 60,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 7J86, can you repeat your play? You're cutting out.",
+              "avg_logprob": -0.15932263599501717,
+              "no_speech_prob": 0.006546545773744583,
+              "compression_ratio": 0.9107142857142857
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785214922.m4a": {
+      "index": 2054,
+      "epoch": 1785214922,
+      "sha256": "21192405f7c0c7facfcf5f99580fac179077bd004c9712d4f4cb704d12081a96",
+      "passes": {
+        "original": {
+          "text": "Tango India, Mike Echo for Delta Bravo.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Tango India, Mike Echo for Delta Bravo.",
+              "avg_logprob": -0.351927060347337,
+              "no_speech_prob": 0.08562888950109482,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Tango India, Mike Echo for Delta Bravo.",
+          "prompt": null,
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Tango India, Mike Echo for Delta Bravo.",
+              "avg_logprob": -0.46929353934067947,
+              "no_speech_prob": 0.08620762079954147,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        },
+        "context": {
+          "text": "Tango, India, mic echo for Delta Bravo.",
+          "prompt": "200 north, 100 east. Thank you very much. Thank you. 786, can you repeat your play? You're cutting out.",
+          "duration_seconds": 4.224,
+          "token_limit": 58,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " Tango, India, mic echo for Delta Bravo.",
+              "avg_logprob": -0.33926514642579214,
+              "no_speech_prob": 0.04892667382955551,
+              "compression_ratio": 0.8297872340425532
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785214928.m4a": {
+      "index": 2055,
+      "epoch": 1785214928,
+      "sha256": "8f59ec85aaf9447d0d04c370a30e515643e36fdf1c2695e03dfb8edb082fb902",
+      "passes": {
+        "original": {
+          "text": "Semper.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Semper.",
+              "avg_logprob": -0.9938054283459982,
+              "no_speech_prob": 0.07035110145807266,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Timber.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Timber.",
+              "avg_logprob": -1.0899011611938476,
+              "no_speech_prob": 0.09914619475603104,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Semper.",
+          "prompt": "Thank you very much. Thank you. 786, can you repeat your play? You're cutting out. Tango India, Mike Echo for Delta Bravo.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Semper.",
+              "avg_logprob": -0.8905190229415894,
+              "no_speech_prob": 0.04379205405712128,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785215167.m4a": {
+      "index": 2056,
+      "epoch": 1785215167,
+      "sha256": "776f2c5bff1e3ae902f924246c84a47415e033fd349220507c64b9944d6cd471",
+      "passes": {
+        "original": {
+          "text": "1786 clear",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.16,
+              "text": " 1786 clear",
+              "avg_logprob": -1.0217172900835674,
+              "no_speech_prob": 0.017365582287311554,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "1786 clear",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 1786 clear",
+              "avg_logprob": -0.9904577334721884,
+              "no_speech_prob": 0.016432270407676697,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "context": {
+          "text": "1786 clear",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.16,
+              "text": " 1786 clear",
+              "avg_logprob": -1.0217172900835674,
+              "no_speech_prob": 0.017365582287311554,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785215170.m4a": {
+      "index": 2057,
+      "epoch": 1785215170,
+      "sha256": "49d8fed6f82c6e84b41d3b603e76b079f9b8eedd8e5ebe588ed17e4577c7ca54",
+      "passes": {
+        "original": {
+          "text": "786.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 786.",
+              "avg_logprob": -1.0157422224680583,
+              "no_speech_prob": 0.15096063911914825,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "726",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 726",
+              "avg_logprob": -0.8478071212768554,
+              "no_speech_prob": 0.11609286069869995,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "1786",
+          "prompt": "1786 clear",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 1786",
+              "avg_logprob": -0.5170874118804931,
+              "no_speech_prob": 0.014487444423139095,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785215249.m4a": {
+      "index": 2058,
+      "epoch": 1785215249,
+      "sha256": "b7d99c6d4866574515a632cc8e8cf4883c2cd8b83986f1fb2dce74a0d946ec48",
+      "passes": {
+        "original": {
+          "text": "7J20 traffic",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J20 traffic",
+              "avg_logprob": -0.40628173521586824,
+              "no_speech_prob": 0.028521642088890076,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J20 traffic",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J20 traffic",
+              "avg_logprob": -0.33864740814481464,
+              "no_speech_prob": 0.021116865798830986,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "context": {
+          "text": "7J20 traffic",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J20 traffic",
+              "avg_logprob": -0.40628173521586824,
+              "no_speech_prob": 0.028521642088890076,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785215251.m4a": {
+      "index": 2059,
+      "epoch": 1785215251,
+      "sha256": "9dc5bc995d608ab2ab11cec7c41b8473296ee1b3ffe70941edf9570bb82717f8",
+      "passes": {
+        "original": {
+          "text": "7G20.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G20.",
+              "avg_logprob": -0.5467348439352853,
+              "no_speech_prob": 0.05530906841158867,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7G20.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G20.",
+              "avg_logprob": -0.6634646824428013,
+              "no_speech_prob": 0.0497266948223114,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "7J20",
+          "prompt": "7J20 traffic",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J20",
+              "avg_logprob": -0.3298933804035187,
+              "no_speech_prob": 0.018086425960063934,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785215253.m4a": {
+      "index": 2060,
+      "epoch": 1785215253,
+      "sha256": "f7816e281d7262567174afc41422e251a3e4516f993dd54678d430295a85e681",
+      "passes": {
+        "original": {
+          "text": "100 West, State Street, Local 9, Atco, Yankee, Charlie 7",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.72,
+              "text": " 100 West, State Street, Local 9, Atco, Yankee, Charlie 7",
+              "avg_logprob": -0.5475772054571855,
+              "no_speech_prob": 0.015871241688728333,
+              "compression_ratio": 0.9180327868852459
+            }
+          ]
+        },
+        "filtered": {
+          "text": "100 West, State Street, Local 9, Atco Yankee, Charlie 7.",
+          "prompt": null,
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.72,
+              "text": " 100 West, State Street, Local 9, Atco Yankee, Charlie 7.",
+              "avg_logprob": -0.563794914044832,
+              "no_speech_prob": 0.013086743652820587,
+              "compression_ratio": 0.9180327868852459
+            }
+          ]
+        },
+        "context": {
+          "text": "100W, State Street, Local 9, Echo Yankee, Charlie 7.",
+          "prompt": "7J20 traffic 7G20.",
+          "duration_seconds": 5.12,
+          "token_limit": 65,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.72,
+              "text": " 100W, State Street, Local 9, Echo Yankee, Charlie 7.",
+              "avg_logprob": -0.4733908706241184,
+              "no_speech_prob": 0.030641723424196243,
+              "compression_ratio": 0.896551724137931
+            }
+          ]
+        }
+      }
+    }
+  }
+}

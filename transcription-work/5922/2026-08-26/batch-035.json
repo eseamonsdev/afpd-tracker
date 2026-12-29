@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "date": "2026-08-26",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1787755599.m4a": {
+      "index": 341,
+      "epoch": 1787755599,
+      "sha256": "96f7426d5d5ed959b1d9324e2ad4d8cb23f802997f060eebf10315f41482ef16",
+      "passes": {
+        "original": {
+          "text": "Hey DJ 20 traffic",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey DJ 20 traffic",
+              "avg_logprob": -0.5841669866016933,
+              "no_speech_prob": 0.02211400493979454,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hey, TJ, 20 traffic.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey, TJ, 20 traffic.",
+              "avg_logprob": -1.0022929072380067,
+              "no_speech_prob": 0.025932542979717255,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "context": {
+          "text": "Hey DJ 20 traffic",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Hey DJ 20 traffic",
+              "avg_logprob": -0.5841669866016933,
+              "no_speech_prob": 0.02211400493979454,
+              "compression_ratio": 0.68
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787755601.m4a": {
+      "index": 342,
+      "epoch": 1787755601,
+      "sha256": "be36785c23d1b5d775376cd566204c564321bc0c72959aed47baa711fa9d4a01",
+      "passes": {
+        "original": {
+          "text": "See you soon. Your 20.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " See you soon.",
+              "avg_logprob": -0.9415760536988577,
+              "no_speech_prob": 0.029219070449471474,
+              "compression_ratio": 0.7333333333333333
+            },
+            {
+              "start": 1.0,
+              "end": 1.5,
+              "text": " Your 20.",
+              "avg_logprob": -0.9415760536988577,
+              "no_speech_prob": 0.029219070449471474,
+              "compression_ratio": 0.7333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.6461408548057079,
+              "no_speech_prob": 0.0415782555937767,
+              "compression_ratio": 1.4545454545454546
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.6461408548057079,
+              "no_speech_prob": 0.0415782555937767,
+              "compression_ratio": 1.4545454545454546
+            },
+            {
+              "start": 2.0,
+              "end": 2.5,
+              "text": " Thank you.",
+              "avg_logprob": -0.6461408548057079,
+              "no_speech_prob": 0.0415782555937767,
+              "compression_ratio": 1.4545454545454546
+            }
+          ]
+        },
+        "context": {
+          "text": "DJ 20",
+          "prompt": "Hey DJ 20 traffic",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.5,
+              "text": " DJ 20",
+              "avg_logprob": -0.801569938659668,
+              "no_speech_prob": 0.01960439421236515,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787755605.m4a": {
+      "index": 343,
+      "epoch": 1787755605,
+      "sha256": "6169cfad4a093b179427fc404fec26384eabd05c5829c35b1ffe4f499c4b15b8",
+      "passes": {
+        "original": {
+          "text": "6500 West, 10400 North on local Gulf, 639 Gulf, Juliet.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "text": " 6500 West, 10400 North on local Gulf, 639 Gulf, Juliet.",
+              "avg_logprob": -0.34079983085393906,
+              "no_speech_prob": 0.03814948722720146,
+              "compression_ratio": 0.9821428571428571
+            }
+          ]
+        },
+        "filtered": {
+          "text": "6500 West, 10400 North on local Gulf, 639 Gulf, Juliet.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "text": " 6500 West, 10400 North on local Gulf, 639 Gulf, Juliet.",
+              "avg_logprob": -0.35446675568819047,
+              "no_speech_prob": 0.028317434713244438,
+              "compression_ratio": 0.9821428571428571
+            }
+          ]
+        },
+        "context": {
+          "text": "6500 west 10400 north on local gulf 639 gulf julia",
+          "prompt": "Hey DJ 20 traffic See you soon. Your 20.",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.640000000000001,
+              "text": " 6500 west 10400 north on local gulf 639 gulf julia",
+              "avg_logprob": -0.3881644641651827,
+              "no_speech_prob": 0.05135098472237587,
+              "compression_ratio": 0.9615384615384616
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787755614.m4a": {
+      "index": 344,
+      "epoch": 1787755614,
+      "sha256": "ed5ec41c07d292e5cadd9872bffdc0ecedc3d069e0fbbeea563a0340ec4aa4ab",
+      "passes": {
+        "original": {
+          "text": "2-4",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 2-4",
+              "avg_logprob": -1.0021052757898967,
+              "no_speech_prob": 0.3081866502761841,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.32783003229843943,
+              "no_speech_prob": 0.15583135187625885,
+              "compression_ratio": 1.9090909090909092
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.32783003229843943,
+              "no_speech_prob": 0.15583135187625885,
+              "compression_ratio": 1.9090909090909092
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.32783003229843943,
+              "no_speech_prob": 0.15583135187625885,
+              "compression_ratio": 1.9090909090909092
+            }
+          ]
+        },
+        "context": {
+          "text": "4th.",
+          "prompt": "Hey DJ 20 traffic See you soon. Your 20. 6500 West, 10400 North on local Gulf, 639 Gulf, Juliet.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 4th.",
+              "avg_logprob": -0.9421340624491373,
+              "no_speech_prob": 0.08991432934999466,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787755708.m4a": {
+      "index": 345,
+      "epoch": 1787755708,
+      "sha256": "233a4e2b9ccc6e77683f1cae2c5b8cf6cf6c63c9a4db28422caee92642e26363",
+      "passes": {
+        "original": {
+          "text": "18J3, I'm out with 18J22.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 18J3, I'm out with 18J22.",
+              "avg_logprob": -0.6006937106450398,
+              "no_speech_prob": 0.15169572830200195,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J3, I'm out with 18J22.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 18J3, I'm out with 18J22.",
+              "avg_logprob": -0.6023495117823283,
+              "no_speech_prob": 0.046500373631715775,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        },
+        "context": {
+          "text": "18J3, I'm out with 18J22.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 18J3, I'm out with 18J22.",
+              "avg_logprob": -0.6006937106450398,
+              "no_speech_prob": 0.15169572830200195,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787755711.m4a": {
+      "index": 346,
+      "epoch": 1787755711,
+      "sha256": "06f5a48b83f1207de81ec23ffbf4045f13c14de137797c6edeb54e8daf027495",
+      "passes": {
+        "original": {
+          "text": "Thank you for watching and see you next time!",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Thank you for watching and see you next time!",
+              "avg_logprob": -0.9064933336698092,
+              "no_speech_prob": 0.028984053060412407,
+              "compression_ratio": 0.9
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you. Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.4506573029186415,
+              "no_speech_prob": 0.007054983172565699,
+              "compression_ratio": 2.227272727272727
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.4506573029186415,
+              "no_speech_prob": 0.007054983172565699,
+              "compression_ratio": 2.227272727272727
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.4506573029186415,
+              "no_speech_prob": 0.007054983172565699,
+              "compression_ratio": 2.227272727272727
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.4506573029186415,
+              "no_speech_prob": 0.007054983172565699,
+              "compression_ratio": 2.227272727272727
+            }
+          ]
+        },
+        "context": {
+          "text": "18J3, I'm out with 18J23.",
+          "prompt": "18J3, I'm out with 18J22.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J3, I'm out with 18J23.",
+              "avg_logprob": -0.46535079876581825,
+              "no_speech_prob": 0.0291049275547266,
+              "compression_ratio": 0.7575757575757576
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787755835.m4a": {
+      "index": 347,
+      "epoch": 1787755835,
+      "sha256": "fb83994b407e429d3538f80ffcb96ec3e55010cc06b317b231c46ebabc42cf3d",
+      "passes": {
+        "original": {
+          "text": "7J170, turn 41.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J170, turn 41.",
+              "avg_logprob": -0.5774279952049255,
+              "no_speech_prob": 0.017811369150877,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Seven day one seven day one seven day ten forty one.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Seven day one seven day one seven day ten forty one.",
+              "avg_logprob": -0.7311109145482381,
+              "no_speech_prob": 0.02084450237452984,
+              "compression_ratio": 1.5294117647058822
+            }
+          ]
+        },
+        "context": {
+          "text": "7J170, turn 41.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J170, turn 41.",
+              "avg_logprob": -0.5774279952049255,
+              "no_speech_prob": 0.017811369150877,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787755839.m4a": {
+      "index": 348,
+      "epoch": 1787755839,
+      "sha256": "4359293f637acd372550a3a29bf43dcfe700b49725eb86ca3e6af11c49a9bf3f",
+      "passes": {
+        "original": {
+          "text": "78, 170.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " 78, 170.",
+              "avg_logprob": -0.6454641989299229,
+              "no_speech_prob": 0.09964046627283096,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "70, you want 70?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 70, you want 70?",
+              "avg_logprob": -0.6102522744072808,
+              "no_speech_prob": 0.08251523971557617,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "7J170, turn 41. 7J170, turn 41.",
+          "prompt": "7J170, turn 41.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 7J170, turn 41.",
+              "avg_logprob": -0.3530397151525204,
+              "no_speech_prob": 0.02387837879359722,
+              "compression_ratio": 1.7037037037037037
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " 7J170, turn 41.",
+              "avg_logprob": -0.3530397151525204,
+              "no_speech_prob": 0.02387837879359722,
+              "compression_ratio": 1.7037037037037037
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787755848.m4a": {
+      "index": 349,
+      "epoch": 1787755848,
+      "sha256": "6f4e837e45b590bb06015927291783afe87d14cc66314580ed5ca997a4518546",
+      "passes": {
+        "original": {
+          "text": "18J22 clear stop.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J22 clear stop.",
+              "avg_logprob": -0.6487953927781847,
+              "no_speech_prob": 0.06925024837255478,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J22 clear stop.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J22 clear stop.",
+              "avg_logprob": -0.860431088341607,
+              "no_speech_prob": 0.061680860817432404,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "18J22, clear stop.",
+          "prompt": "7J170, turn 41. 78, 170.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 18J22, clear stop.",
+              "avg_logprob": -0.4334154188632965,
+              "no_speech_prob": 0.016049133613705635,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1787755850.m4a": {
+      "index": 350,
+      "epoch": 1787755850,
+      "sha256": "e3d7bbd4c1af735ecbca19e2301cbbaabe4592ea4a599aac8ac625d7432cfc39",
+      "passes": {
+        "original": {
+          "text": "Trade your coffee.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Trade your coffee.",
+              "avg_logprob": -0.7586567912782941,
+              "no_speech_prob": 0.05895726755261421,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "trade your coffee.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " trade your coffee.",
+              "avg_logprob": -0.7782158170427594,
+              "no_speech_prob": 0.01343401987105608,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "3G across you.",
+          "prompt": "7J170, turn 41. 78, 170. 18J22 clear stop.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 3G across you.",
+              "avg_logprob": -0.9738435298204422,
+              "no_speech_prob": 0.007644548546522856,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    }
+  }
+}

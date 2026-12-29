@@ -1,0 +1,761 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-15",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1784181047.m4a": {
+      "index": 1931,
+      "epoch": 1784181047,
+      "sha256": "603284644748907fdd61fb5d8dc6683f977344c977c44fab5e5d728545c411e0",
+      "passes": {
+        "original": {
+          "text": "165 North, 1650 West, 165 North, 1650 West, in Gulf 104, Gulf 104. Neighbors at this location appear to be fighting. Seems like it's escalating. RP doesn't know them, hasn't ever seen children. Unknown alcohol or drugs, hasn't seen any weapons. Thank you.",
+          "prompt": null,
+          "duration_seconds": 23.936,
+          "token_limit": 216,
+          "token_count": 75,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 11.0,
+              "text": " 165 North, 1650 West, 165 North, 1650 West, in Gulf 104, Gulf 104.",
+              "avg_logprob": -0.2105329374058379,
+              "no_speech_prob": 0.031844574958086014,
+              "compression_ratio": 1.4523809523809523
+            },
+            {
+              "start": 11.0,
+              "end": 14.0,
+              "text": " Neighbors at this location appear to be fighting.",
+              "avg_logprob": -0.2105329374058379,
+              "no_speech_prob": 0.031844574958086014,
+              "compression_ratio": 1.4523809523809523
+            },
+            {
+              "start": 14.0,
+              "end": 16.0,
+              "text": " Seems like it's escalating.",
+              "avg_logprob": -0.2105329374058379,
+              "no_speech_prob": 0.031844574958086014,
+              "compression_ratio": 1.4523809523809523
+            },
+            {
+              "start": 16.0,
+              "end": 19.0,
+              "text": " RP doesn't know them, hasn't ever seen children.",
+              "avg_logprob": -0.2105329374058379,
+              "no_speech_prob": 0.031844574958086014,
+              "compression_ratio": 1.4523809523809523
+            },
+            {
+              "start": 19.0,
+              "end": 23.0,
+              "text": " Unknown alcohol or drugs, hasn't seen any weapons.",
+              "avg_logprob": -0.2105329374058379,
+              "no_speech_prob": 0.031844574958086014,
+              "compression_ratio": 1.4523809523809523
+            },
+            {
+              "start": 23.0,
+              "end": 24.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.8250293632348379,
+              "no_speech_prob": 0.29779624938964844,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "165 North, 1650 West, 165 North, 1650 West, in Gulf 104, Gulf 104, neighbors at this location appear to be fighting, seems like it's escalating or if he doesn't know them, hasn't ever seen children, unknown alcohol or drugs, hasn't seen any weapons.",
+          "prompt": null,
+          "duration_seconds": 23.936,
+          "token_limit": 216,
+          "token_count": 66,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 13.120000000000001,
+              "text": " 165 North, 1650 West, 165 North, 1650 West, in Gulf 104, Gulf 104, neighbors at this location",
+              "avg_logprob": -0.2947844989024676,
+              "no_speech_prob": 0.11871790140867233,
+              "compression_ratio": 1.3969465648854962
+            },
+            {
+              "start": 13.120000000000001,
+              "end": 18.080000000000002,
+              "text": " appear to be fighting, seems like it's escalating or if he doesn't know them, hasn't ever",
+              "avg_logprob": -0.2947844989024676,
+              "no_speech_prob": 0.11871790140867233,
+              "compression_ratio": 1.3969465648854962
+            },
+            {
+              "start": 18.080000000000002,
+              "end": 23.080000000000002,
+              "text": " seen children, unknown alcohol or drugs, hasn't seen any weapons.",
+              "avg_logprob": -0.4557085598216337,
+              "no_speech_prob": 0.0890674740076065,
+              "compression_ratio": 0.9701492537313433
+            }
+          ]
+        },
+        "context": {
+          "text": "165 North 1650 West 165 North 1650 West in Gulf 104 Gulf 104. Neighbors at this location appear to be fighting. Seems like it's escalating. RP doesn't know them. Hasn't ever seen children. alcohol or drugs, hasn't seen any weapons.",
+          "prompt": "copy 7J27, copy TV. Go ahead",
+          "duration_seconds": 23.936,
+          "token_limit": 216,
+          "token_count": 61,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 13.08,
+              "text": " 165 North 1650 West 165 North 1650 West in Gulf 104 Gulf 104. Neighbors at this location",
+              "avg_logprob": -0.28818997682309616,
+              "no_speech_prob": 0.1879725456237793,
+              "compression_ratio": 1.3525179856115108
+            },
+            {
+              "start": 13.08,
+              "end": 19.88,
+              "text": " appear to be fighting. Seems like it's escalating. RP doesn't know them. Hasn't ever seen children.",
+              "avg_logprob": -0.28818997682309616,
+              "no_speech_prob": 0.1879725456237793,
+              "compression_ratio": 1.3525179856115108
+            },
+            {
+              "start": 19.88,
+              "end": 25.04,
+              "text": " alcohol or drugs, hasn't seen any weapons.",
+              "avg_logprob": -0.4241263224528386,
+              "no_speech_prob": 0.014866159297525883,
+              "compression_ratio": 0.84
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784181074.m4a": {
+      "index": 1932,
+      "epoch": 1784181074,
+      "sha256": "814481a09ad2fe4c1b838229e0c17a3176fb72ecaa759a5d1cc1c0c4961e4192",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7131385326385498,
+              "no_speech_prob": 0.056345049291849136,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.7327037334442139,
+              "no_speech_prob": 0.014541991986334324,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7J27, copy TV. Go ahead 165 North, 1650 West, 165 North, 1650 West, in Gulf 104, Gulf 104. Neighbors at this location appear to be fighting. Seems like it's escalating. RP doesn't know them, hasn't ever seen children. Unknown alcohol or drugs, hasn't seen any weapons. Thank you.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4839411735534668,
+              "no_speech_prob": 0.04615536704659462,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784181078.m4a": {
+      "index": 1933,
+      "epoch": 1784181078,
+      "sha256": "9a2bfa0f75bb3c72039d5279eecb3e7ac95a0fe7355f30b47c0caf47b3157a9e",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.33371347188949585,
+              "no_speech_prob": 0.03533284738659859,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " Copy.",
+              "avg_logprob": -0.6867433547973633,
+              "no_speech_prob": 0.02407652512192726,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Go ahead 165 North, 1650 West, 165 North, 1650 West, in Gulf 104, Gulf 104. Neighbors at this location appear to be fighting. Seems like it's escalating. RP doesn't know them, hasn't ever seen children. Unknown alcohol or drugs, hasn't seen any weapons. Thank you. Copy.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.4358980178833008,
+              "no_speech_prob": 0.052072957158088684,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784181079.m4a": {
+      "index": 1934,
+      "epoch": 1784181079,
+      "sha256": "2e4ac25d6e47096f50eda472797e73d828c21c242b9c58e97636fbcd41fba45b",
+      "passes": {
+        "original": {
+          "text": "Ninety-one same.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Ninety-one same.",
+              "avg_logprob": -0.8822104136149088,
+              "no_speech_prob": 0.05612132325768471,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll do one thing",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll do one thing",
+              "avg_logprob": -0.5355551168322563,
+              "no_speech_prob": 0.014806504361331463,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "91 same.",
+          "prompt": "165 North, 1650 West, 165 North, 1650 West, in Gulf 104, Gulf 104. Neighbors at this location appear to be fighting. Seems like it's escalating. RP doesn't know them, hasn't ever seen children. Unknown alcohol or drugs, hasn't seen any weapons. Thank you. Copy. copy",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.12,
+              "text": " 91 same.",
+              "avg_logprob": -0.6702902913093567,
+              "no_speech_prob": 0.03215489163994789,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784181081.m4a": {
+      "index": 1935,
+      "epoch": 1784181081,
+      "sha256": "7b290be196606d56a8c98a9bff0f6a9f5a24d1620e124c444eafb497cc86109f",
+      "passes": {
+        "original": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy.",
+              "avg_logprob": -0.6058493614196777,
+              "no_speech_prob": 0.04186476394534111,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Happy.",
+              "avg_logprob": -0.6861586570739746,
+              "no_speech_prob": 0.029051026329398155,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "Copy. copy Ninety-one same.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.37880792617797854,
+              "no_speech_prob": 0.012644009664654732,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784181167.m4a": {
+      "index": 1936,
+      "epoch": 1784181167,
+      "sha256": "f9d161577c81c29ee82e6ddf12cfb9715feb38999ba236c53d9b52fff6260d5d",
+      "passes": {
+        "original": {
+          "text": "7J, now do you want to arrive?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J, now do you want to arrive?",
+              "avg_logprob": -0.6259161692399245,
+              "no_speech_prob": 0.012492873705923557,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J, now do you want to arrive?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J, now do you want to arrive?",
+              "avg_logprob": -0.5555195991809552,
+              "no_speech_prob": 0.018358811736106873,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        },
+        "context": {
+          "text": "7J, now do you want to arrive?",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J, now do you want to arrive?",
+              "avg_logprob": -0.6259161692399245,
+              "no_speech_prob": 0.012492873705923557,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784181170.m4a": {
+      "index": 1937,
+      "epoch": 1784181170,
+      "sha256": "528959aba8b9f40e4f85a2d2837330f2393a90d5f11e6f32f5516b23b6536664",
+      "passes": {
+        "original": {
+          "text": "Copy. This is 2014. It looks like we had a call last month at this apartment. The female was in an Amanda Verwer calling about her boyfriend, Colique Swanson. She did advise he is bipolar.",
+          "prompt": null,
+          "duration_seconds": 14.848,
+          "token_limit": 143,
+          "token_count": 49,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Copy. This is 2014. It looks like we had a call last month at this apartment.",
+              "avg_logprob": -0.3341978359222412,
+              "no_speech_prob": 0.012200440280139446,
+              "compression_ratio": 1.261744966442953
+            },
+            {
+              "start": 6.0,
+              "end": 12.0,
+              "text": " The female was in an Amanda Verwer calling about her boyfriend, Colique Swanson.",
+              "avg_logprob": -0.3341978359222412,
+              "no_speech_prob": 0.012200440280139446,
+              "compression_ratio": 1.261744966442953
+            },
+            {
+              "start": 12.0,
+              "end": 15.0,
+              "text": " She did advise he is bipolar.",
+              "avg_logprob": -0.3341978359222412,
+              "no_speech_prob": 0.012200440280139446,
+              "compression_ratio": 1.261744966442953
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy. This is 10-14. It looks like we had a call last month at this apartment. The female was in an Amanda Verwer calling about her boyfriend, Coley Johnson. She did advice he is bipolar.",
+          "prompt": null,
+          "duration_seconds": 14.848,
+          "token_limit": 143,
+          "token_count": 51,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "text": " Copy. This is 10-14. It looks like we had a call last month at this apartment. The female",
+              "avg_logprob": -0.4573648493244963,
+              "no_speech_prob": 0.021532973274588585,
+              "compression_ratio": 1.25503355704698
+            },
+            {
+              "start": 6.8,
+              "end": 13.24,
+              "text": " was in an Amanda Verwer calling about her boyfriend, Coley Johnson. She did advice he",
+              "avg_logprob": -0.4573648493244963,
+              "no_speech_prob": 0.021532973274588585,
+              "compression_ratio": 1.25503355704698
+            },
+            {
+              "start": 13.24,
+              "end": 14.24,
+              "text": " is bipolar.",
+              "avg_logprob": -0.4573648493244963,
+              "no_speech_prob": 0.021532973274588585,
+              "compression_ratio": 1.25503355704698
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy. This is 2014. It looks like we had a call last month at this apartment. The female was in an Amanda Verwer calling about her boyfriend, Colique Swanson. She did advise he is bipolar.",
+          "prompt": "7J, now do you want to arrive?",
+          "duration_seconds": 14.848,
+          "token_limit": 143,
+          "token_count": 49,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " Copy. This is 2014. It looks like we had a call last month at this apartment.",
+              "avg_logprob": -0.33772636294364927,
+              "no_speech_prob": 0.03139098733663559,
+              "compression_ratio": 1.261744966442953
+            },
+            {
+              "start": 6.0,
+              "end": 12.0,
+              "text": " The female was in an Amanda Verwer calling about her boyfriend, Colique Swanson.",
+              "avg_logprob": -0.33772636294364927,
+              "no_speech_prob": 0.03139098733663559,
+              "compression_ratio": 1.261744966442953
+            },
+            {
+              "start": 12.0,
+              "end": 15.0,
+              "text": " She did advise he is bipolar.",
+              "avg_logprob": -0.33772636294364927,
+              "no_speech_prob": 0.03139098733663559,
+              "compression_ratio": 1.261744966442953
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784181187.m4a": {
+      "index": 1938,
+      "epoch": 1784181187,
+      "sha256": "cc0135ab311137cd0bee018212ef80ee42ba546b998a619f1150f3d3b442c3a8",
+      "passes": {
+        "original": {
+          "text": "It's coming.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " It's coming.",
+              "avg_logprob": -0.8745851857321603,
+              "no_speech_prob": 0.06709098070859909,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Stop it.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Stop it.",
+              "avg_logprob": -0.8006877700487772,
+              "no_speech_prob": 0.06848007440567017,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7J, now do you want to arrive? Copy. This is 2014. It looks like we had a call last month at this apartment. The female was in an Amanda Verwer calling about her boyfriend, Colique Swanson. She did advise he is bipolar.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.72,
+              "text": " Copy.",
+              "avg_logprob": -0.5640878200531005,
+              "no_speech_prob": 0.032678376883268356,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784181246.m4a": {
+      "index": 1939,
+      "epoch": 1784181246,
+      "sha256": "cf9620b6eaa0691f3724fb6cd90747422c0db9ec37c0a943275b6df12c87496f",
+      "passes": {
+        "original": {
+          "text": "7G21 arriving.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G21 arriving.",
+              "avg_logprob": -0.6091793924570084,
+              "no_speech_prob": 0.010103065520524979,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7, G21 arriving.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7, G21 arriving.",
+              "avg_logprob": -0.6934194564819336,
+              "no_speech_prob": 0.029271703213453293,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "7G21 arriving.",
+          "prompt": "It's coming.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G21 arriving.",
+              "avg_logprob": -0.44428201019763947,
+              "no_speech_prob": 0.011702495627105236,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784181248.m4a": {
+      "index": 1940,
+      "epoch": 1784181248,
+      "sha256": "a6edc791140d9c5da2fade46ea2c2b7e4d1406cb44b656c2d9b7d8971c827972",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.752805233001709,
+              "no_speech_prob": 0.04556328430771828,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Coffee.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Coffee.",
+              "avg_logprob": -0.7166613578796387,
+              "no_speech_prob": 0.02006594091653824,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7G21 arriving.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Copy.",
+              "avg_logprob": -0.5788474082946777,
+              "no_speech_prob": 0.048547834157943726,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  }
+}

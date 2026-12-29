@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-22",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1784701638.m4a": {
+      "index": 21,
+      "epoch": 1784701638,
+      "sha256": "da822900ee08e2b3d23e3db0d0dc90da94b522e3a7a4e8bf1468a29fad589aba",
+      "passes": {
+        "original": {
+          "text": "I'm going to be on State Street in 400 North at 13J on a Georgia plate. Standby.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "text": " I'm going to be on State Street in 400 North at 13J on a Georgia plate. Standby.",
+              "avg_logprob": -0.3831118869781494,
+              "no_speech_prob": 0.01209438219666481,
+              "compression_ratio": 0.9876543209876543
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm going to be on State Street in 400 North of 13J on a Georgia plate. Standby.",
+          "prompt": null,
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.8,
+              "text": " I'm going to be on State Street in 400 North of 13J on a Georgia plate. Standby.",
+              "avg_logprob": -0.4330755615234375,
+              "no_speech_prob": 0.008075992576777935,
+              "compression_ratio": 0.9876543209876543
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm going to be on State Street in 400 North at 13J on a Georgia plate. Standby.",
+          "prompt": "5G83 copy. 7J27 traffic. 70-27.",
+          "duration_seconds": 7.168,
+          "token_limit": 82,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.4,
+              "text": " I'm going to be on State Street in 400 North at 13J on a Georgia plate. Standby.",
+              "avg_logprob": -0.3354863834381103,
+              "no_speech_prob": 0.01279689371585846,
+              "compression_ratio": 0.9876543209876543
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784701648.m4a": {
+      "index": 22,
+      "epoch": 1784701648,
+      "sha256": "b516d764e3e540836ee1107715f0f6055e72f224289edd790285ac948ce2cfba",
+      "passes": {
+        "original": {
+          "text": "My plate is going to be Tango Bravo Fox 2053, just on 14, we're coming to the stop in the middle of the road.",
+          "prompt": null,
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " My plate is going to be Tango Bravo Fox 2053, just on 14, we're coming to the stop in the middle of the road.",
+              "avg_logprob": -0.2997577262647224,
+              "no_speech_prob": 0.003485436551272869,
+              "compression_ratio": 1.0686274509803921
+            }
+          ]
+        },
+        "filtered": {
+          "text": "My plate is going to be tango Bravo Fox two zero five three just 10 14 we're coming to the stop in the middle of the road",
+          "prompt": null,
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 8.24,
+              "text": " My plate is going to be tango Bravo Fox two zero five three just 10 14 we're coming to the stop in the middle of the road",
+              "avg_logprob": -0.2829351918771863,
+              "no_speech_prob": 0.0018993194680660963,
+              "compression_ratio": 1.1634615384615385
+            }
+          ]
+        },
+        "context": {
+          "text": "That plate is going to be Tango Bravo Fox 2053, just on 14. We're coming to the stop in the middle of the road.",
+          "prompt": "7J27 traffic. 70-27. I'm going to be on State Street in 400 North at 13J on a Georgia plate. Standby.",
+          "duration_seconds": 9.472,
+          "token_limit": 100,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " That plate is going to be Tango Bravo Fox 2053, just on 14. We're coming to the stop in the middle of the road.",
+              "avg_logprob": -0.23228733467333246,
+              "no_speech_prob": 0.002202631440013647,
+              "compression_ratio": 1.0776699029126213
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784701658.m4a": {
+      "index": 23,
+      "epoch": 1784701658,
+      "sha256": "a66d725abc77420a0506db5da304512bdc11fb3909647de6d2834c4054047003",
+      "passes": {
+        "original": {
+          "text": "Copy that, 400 north statement.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy that, 400 north statement.",
+              "avg_logprob": -0.8760684728622437,
+              "no_speech_prob": 0.03145308420062065,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be at 400 North St. Lyndon.",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll be at 400 North St. Lyndon.",
+              "avg_logprob": -0.7860711171076848,
+              "no_speech_prob": 0.0594085231423378,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "Stop you at 400 North statement.",
+          "prompt": "70-27. I'm going to be on State Street in 400 North at 13J on a Georgia plate. Standby. My plate is going to be Tango Bravo Fox 2053, just on 14, we're coming to the stop in the middle of the road.",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Stop you at 400 North statement.",
+              "avg_logprob": -0.6600989878177643,
+              "no_speech_prob": 0.016071945428848267,
+              "compression_ratio": 0.8
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784701672.m4a": {
+      "index": 24,
+      "epoch": 1784701672,
+      "sha256": "c5a3cc78fb265c57702fee66cc86c9882835bbb3fe9da64b5dcdbc9ecae7b4db",
+      "passes": {
+        "original": {
+          "text": "7J27, can I get a 78? The driver is stopped in the middle of the road, impeding traffic.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 7J27, can I get a 78? The driver is stopped in the middle of the road, impeding traffic.",
+              "avg_logprob": -0.27140827583415167,
+              "no_speech_prob": 0.028801055625081062,
+              "compression_ratio": 1.0114942528735633
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J27, can I get a 78? The driver is stopped in the middle of the road, impeding traffic.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 7J27, can I get a 78? The driver is stopped in the middle of the road, impeding traffic.",
+              "avg_logprob": -0.2614319526723453,
+              "no_speech_prob": 0.008463221602141857,
+              "compression_ratio": 1.0114942528735633
+            }
+          ]
+        },
+        "context": {
+          "text": "7J27, can I get a 78? The driver is stopped in the middle of the road, impeding traffic.",
+          "prompt": "I'm going to be on State Street in 400 North at 13J on a Georgia plate. Standby. My plate is going to be Tango Bravo Fox 2053, just on 14, we're coming to the stop in the middle of the road. Copy that, 400 north statement.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " 7J27, can I get a 78? The driver is stopped in the middle of the road, impeding traffic.",
+              "avg_logprob": -0.2126583717763424,
+              "no_speech_prob": 0.0031332948710769415,
+              "compression_ratio": 1.0114942528735633
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784701679.m4a": {
+      "index": 25,
+      "epoch": 1784701679,
+      "sha256": "d75269884c5f21633b203ccfc70c772af0f58e8c20f34069b7a95209694fd843",
+      "passes": {
+        "original": {
+          "text": "30 in route.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 30 in route.",
+              "avg_logprob": -0.5740372283118111,
+              "no_speech_prob": 0.03949476778507233,
+              "compression_ratio": 0.6
+            }
+          ]
+        },
+        "filtered": {
+          "text": "30 and out.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 30 and out.",
+              "avg_logprob": -0.6095782858984811,
+              "no_speech_prob": 0.0352218933403492,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "30 in route.",
+          "prompt": "My plate is going to be Tango Bravo Fox 2053, just on 14, we're coming to the stop in the middle of the road. Copy that, 400 north statement. 7J27, can I get a 78? The driver is stopped in the middle of the road, impeding traffic.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 30 in route.",
+              "avg_logprob": -0.677772045135498,
+              "no_speech_prob": 0.0344444178044796,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784701682.m4a": {
+      "index": 26,
+      "epoch": 1784701682,
+      "sha256": "470ad6c44e02c4f5e92389562bd6245c26c08006f55c0d01905184aadbeb6377",
+      "passes": {
+        "original": {
+          "text": "Copy 3400 North State, 13J.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Copy 3400 North State, 13J.",
+              "avg_logprob": -0.5947995136181513,
+              "no_speech_prob": 0.00951310247182846,
+              "compression_ratio": 0.7714285714285715
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Copy, 3400 North State, 13J.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.2800000000000002,
+              "text": " Copy, 3400 North State, 13J.",
+              "avg_logprob": -0.5411177048316369,
+              "no_speech_prob": 0.003586094593629241,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, 3400 north state, 13J.",
+          "prompt": "Copy that, 400 north statement. 7J27, can I get a 78? The driver is stopped in the middle of the road, impeding traffic. 30 in route.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.68,
+              "text": " Copy, 3400 north state, 13J.",
+              "avg_logprob": -0.4575245288702158,
+              "no_speech_prob": 0.0034250160679221153,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784701686.m4a": {
+      "index": 27,
+      "epoch": 1784701686,
+      "sha256": "4111a7dcaf0ce769448f4be83b1154e129f003c9e714322a8efc90a59ac0dd2d",
+      "passes": {
+        "original": {
+          "text": "7 to 8 in round.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7 to 8 in round.",
+              "avg_logprob": -0.6775874031914605,
+              "no_speech_prob": 0.037184882909059525,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7 to 8 in round.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7 to 8 in round.",
+              "avg_logprob": -0.8607818815443251,
+              "no_speech_prob": 0.02145329862833023,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "78 in route.",
+          "prompt": "7J27, can I get a 78? The driver is stopped in the middle of the road, impeding traffic. 30 in route. Copy 3400 North State, 13J.",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 78 in route.",
+              "avg_logprob": -0.28722276857921053,
+              "no_speech_prob": 0.0102523323148489,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784701689.m4a": {
+      "index": 28,
+      "epoch": 1784701689,
+      "sha256": "dba3060bbe335a568fbff3eeb668346581fa9d5fa6cf4246598a06db20bf8d51",
+      "passes": {
+        "original": {
+          "text": "And we're",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " And we're",
+              "avg_logprob": -0.6697029868761698,
+              "no_speech_prob": 0.021501192823052406,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "and we're",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " and we're",
+              "avg_logprob": -0.9377660353978475,
+              "no_speech_prob": 0.02275240793824196,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "And we're.",
+          "prompt": "30 in route. Copy 3400 North State, 13J. 7 to 8 in round.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " And we're.",
+              "avg_logprob": -0.8660780361720494,
+              "no_speech_prob": 0.0138745391741395,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784701712.m4a": {
+      "index": 29,
+      "epoch": 1784701712,
+      "sha256": "6c0450f00732d626ee48ea53ebc4af8b70682f47ebd7addb1e9ac9d220dc7ef8",
+      "passes": {
+        "original": {
+          "text": "5J4382 on Fino",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J4382 on Fino",
+              "avg_logprob": -0.8094111263751984,
+              "no_speech_prob": 0.0798933133482933,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J4382 unfinished",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J4382 unfinished",
+              "avg_logprob": -0.5662240013480186,
+              "no_speech_prob": 0.053302884101867676,
+              "compression_ratio": 0.68
+            }
+          ]
+        },
+        "context": {
+          "text": "5J4382 on Fino.",
+          "prompt": "Copy 3400 North State, 13J. 7 to 8 in round. And we're",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.32,
+              "text": " 5J4382 on Fino.",
+              "avg_logprob": -0.7858283953233198,
+              "no_speech_prob": 0.0556747242808342,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1784701715.m4a": {
+      "index": 30,
+      "epoch": 1784701715,
+      "sha256": "424683ce609d06d3df23cf0cac80d9011e9647c1816364515eae4b1ed016e70c",
+      "passes": {
+        "original": {
+          "text": "I'm ready to open next week.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm ready to open next week.",
+              "avg_logprob": -0.6230883706699718,
+              "no_speech_prob": 0.030412381514906883,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'm ready to open the next week.",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm ready to open the next week.",
+              "avg_logprob": -0.4890001018842061,
+              "no_speech_prob": 0.009743229486048222,
+              "compression_ratio": 0.8
+            }
+          ]
+        },
+        "context": {
+          "text": "I'm ready to open it next week.",
+          "prompt": "7 to 8 in round. And we're 5J4382 on Fino",
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'm ready to open it next week.",
+              "avg_logprob": -0.6997872839371363,
+              "no_speech_prob": 0.048953134566545486,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        }
+      }
+    }
+  }
+}

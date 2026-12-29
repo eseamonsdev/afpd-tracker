@@ -1,0 +1,689 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-30",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1785477145.m4a": {
+      "index": 1631,
+      "epoch": 1785477145,
+      "sha256": "4b8622c8a6bf6b7e296ae940f719a59349f4a1c4add1e2372d8522d070f21992",
+      "passes": {
+        "original": {
+          "text": "Hi, copy. Is there another you and anybody back?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " Hi, copy. Is there another you and anybody back?",
+              "avg_logprob": -0.42618073225021363,
+              "no_speech_prob": 0.010095328092575073,
+              "compression_ratio": 0.9411764705882353
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Hi. Copy. Is there another you and anybody back?",
+          "prompt": null,
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Hi.",
+              "avg_logprob": -0.49924560597068385,
+              "no_speech_prob": 0.010942495428025723,
+              "compression_ratio": 0.9411764705882353
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Copy.",
+              "avg_logprob": -0.49924560597068385,
+              "no_speech_prob": 0.010942495428025723,
+              "compression_ratio": 0.9411764705882353
+            },
+            {
+              "start": 2.0,
+              "end": 2.02,
+              "text": " Is there another you and anybody back?",
+              "avg_logprob": -0.49924560597068385,
+              "no_speech_prob": 0.010942495428025723,
+              "compression_ratio": 0.9411764705882353
+            }
+          ]
+        },
+        "context": {
+          "text": "Hi, copy. Is there another you and anybody back?",
+          "prompt": "7J27, can I get a 78 on code 4?",
+          "duration_seconds": 2.816,
+          "token_limit": 47,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.4,
+              "text": " Hi, copy. Is there another you and anybody back?",
+              "avg_logprob": -0.4607461094856262,
+              "no_speech_prob": 0.0033925960306078196,
+              "compression_ratio": 0.9411764705882353
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785477150.m4a": {
+      "index": 1632,
+      "epoch": 1785477150,
+      "sha256": "d829a5777eeeb4456e04a2a23396c26f8634d26d955e2cb59798ebe94294e278",
+      "passes": {
+        "original": {
+          "text": "78 I'll be clearing en route",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 78 I'll be clearing en route",
+              "avg_logprob": -0.4206608712673187,
+              "no_speech_prob": 0.02259577438235283,
+              "compression_ratio": 0.7777777777777778
+            }
+          ]
+        },
+        "filtered": {
+          "text": "78 I'll be clearing and route",
+          "prompt": null,
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 78 I'll be clearing and route",
+              "avg_logprob": -0.36232894062995913,
+              "no_speech_prob": 0.011299638077616692,
+              "compression_ratio": 0.7837837837837838
+            }
+          ]
+        },
+        "context": {
+          "text": "78, I'll be clearing in route.",
+          "prompt": "7J27, can I get a 78 on code 4? Hi, copy. Is there another you and anybody back?",
+          "duration_seconds": 2.688,
+          "token_limit": 46,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 78, I'll be clearing in route.",
+              "avg_logprob": -0.4329526697595914,
+              "no_speech_prob": 0.000984970829449594,
+              "compression_ratio": 0.7894736842105263
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785477153.m4a": {
+      "index": 1633,
+      "epoch": 1785477153,
+      "sha256": "9ae27e37df684b5e30eef27443a8ae12b42c57cc43f7d6692e8b01377d6417dd",
+      "passes": {
+        "original": {
+          "text": "copy seven days",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy seven days",
+              "avg_logprob": -0.6938452025254568,
+              "no_speech_prob": 0.010109932161867619,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Happy 7 days!",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Happy 7 days!",
+              "avg_logprob": -0.6197070223944527,
+              "no_speech_prob": 0.0074156466871500015,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "copy 7J",
+          "prompt": "7J27, can I get a 78 on code 4? Hi, copy. Is there another you and anybody back? 78 I'll be clearing en route",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.53,
+              "text": " copy 7J",
+              "avg_logprob": -0.5141738414764404,
+              "no_speech_prob": 0.007072737440466881,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785477156.m4a": {
+      "index": 1634,
+      "epoch": 1785477156,
+      "sha256": "f6259c858b0ee4f125e468a8d0941e0361b42f9b8f384c010a3fbc0b05446b70",
+      "passes": {
+        "original": {
+          "text": "7J30, same traffic, you will show me first.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.42,
+              "text": " 7J30, same traffic, you will show me first.",
+              "avg_logprob": -0.5393195897340775,
+              "no_speech_prob": 0.07367370277643204,
+              "compression_ratio": 0.86
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J30, same traffic, you will show me first.",
+          "prompt": null,
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.44,
+              "text": " 7J30, same traffic, you will show me first.",
+              "avg_logprob": -0.5501136928796768,
+              "no_speech_prob": 0.043394412845373154,
+              "compression_ratio": 0.86
+            }
+          ]
+        },
+        "context": {
+          "text": "seven J 30 same traffic you will show me for.",
+          "prompt": "Hi, copy. Is there another you and anybody back? 78 I'll be clearing en route copy seven days",
+          "duration_seconds": 3.712,
+          "token_limit": 54,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.45,
+              "text": " seven J 30 same traffic you will show me for.",
+              "avg_logprob": -0.4392452606788048,
+              "no_speech_prob": 0.0045038568787276745,
+              "compression_ratio": 0.8653846153846154
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785477161.m4a": {
+      "index": 1635,
+      "epoch": 1785477161,
+      "sha256": "2a15ec7958ec045f528fb642fa75ce9d45589635abdafbf9671ef4aa84826f8f",
+      "passes": {
+        "original": {
+          "text": "I copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.7526562114556631,
+              "no_speech_prob": 0.01636115275323391,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.6470810870329539,
+              "no_speech_prob": 0.01707983948290348,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy.",
+          "prompt": "78 I'll be clearing en route copy seven days 7J30, same traffic, you will show me first.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " I copy.",
+              "avg_logprob": -0.5706668396790823,
+              "no_speech_prob": 0.019464459270238876,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785477164.m4a": {
+      "index": 1636,
+      "epoch": 1785477164,
+      "sha256": "2dd1a8f5f426be82dd2903a729adf6d709ece8ae95c2ba7a30873266262b8dda",
+      "passes": {
+        "original": {
+          "text": "7G31 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7G31 traffic.",
+              "avg_logprob": -0.5842764526605606,
+              "no_speech_prob": 0.009242244996130466,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "filtered": {
+          "text": "73.1 traffic.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 73.1 traffic.",
+              "avg_logprob": -0.8812990635633469,
+              "no_speech_prob": 0.02099880389869213,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        },
+        "context": {
+          "text": "7J31 traffic.",
+          "prompt": "copy seven days 7J30, same traffic, you will show me first. I copy.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J31 traffic.",
+              "avg_logprob": -0.294845100492239,
+              "no_speech_prob": 0.0015858154511079192,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785477166.m4a": {
+      "index": 1637,
+      "epoch": 1785477166,
+      "sha256": "7d3cbd2beb701c779d46ed1b888e5896447d68cbab484ea015d786edbc7cc9c8",
+      "passes": {
+        "original": {
+          "text": "7J31, go ahead.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J31, go ahead.",
+              "avg_logprob": -0.4347565233707428,
+              "no_speech_prob": 0.009331424720585346,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J31, go ahead.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J31, go ahead.",
+              "avg_logprob": -0.4292119950056076,
+              "no_speech_prob": 0.006768587976694107,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        },
+        "context": {
+          "text": "7J31, go ahead.",
+          "prompt": "7J30, same traffic, you will show me first. I copy. 7G31 traffic.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.54,
+              "text": " 7J31, go ahead.",
+              "avg_logprob": -0.34779115319252013,
+              "no_speech_prob": 0.005187634844332933,
+              "compression_ratio": 0.6521739130434783
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785477170.m4a": {
+      "index": 1638,
+      "epoch": 1785477170,
+      "sha256": "8e751a14d2bf59d2dedbc7e2260b43842340b06c551dba30bb0e3b91383126d6",
+      "passes": {
+        "original": {
+          "text": "It's going to be on Steak Street in front of the Rangio's Mexican food restaurant.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 25,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " It's going to be on Steak Street in front",
+              "avg_logprob": -0.31933850393845487,
+              "no_speech_prob": 0.013046413660049438,
+              "compression_ratio": 1.025
+            },
+            {
+              "start": 2.36,
+              "end": 4.92,
+              "text": " of the Rangio's Mexican food restaurant.",
+              "avg_logprob": -0.31933850393845487,
+              "no_speech_prob": 0.013046413660049438,
+              "compression_ratio": 1.025
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's going to be on stage street in front of the Rangio's Mexican food restaurant.",
+          "prompt": null,
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " It's going to be on stage street in front of the Rangio's Mexican food restaurant.",
+              "avg_logprob": -0.41427040618398914,
+              "no_speech_prob": 0.015301482751965523,
+              "compression_ratio": 1.0512820512820513
+            }
+          ]
+        },
+        "context": {
+          "text": "It's going to be on Steak Street in front of the Rancho's Mexican Food Restaurant.",
+          "prompt": "I copy. 7G31 traffic. 7J31, go ahead.",
+          "duration_seconds": 5.76,
+          "token_limit": 71,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " It's going to be on Steak Street in front of the Rancho's Mexican Food Restaurant.",
+              "avg_logprob": -0.29839296962903894,
+              "no_speech_prob": 0.008575663901865482,
+              "compression_ratio": 1.0123456790123457
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785477179.m4a": {
+      "index": 1639,
+      "epoch": 1785477179,
+      "sha256": "bdee04f041e7c4c68a17cb603de4691d755443191c6f519968a0bdec0d568f9c",
+      "passes": {
+        "original": {
+          "text": "Bye. Happy.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Bye.",
+              "avg_logprob": -0.6672205924987793,
+              "no_speech_prob": 0.019056720659136772,
+              "compression_ratio": 0.5789473684210527
+            },
+            {
+              "start": 0.5,
+              "end": 2.04,
+              "text": " Happy.",
+              "avg_logprob": -0.6672205924987793,
+              "no_speech_prob": 0.019056720659136772,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.4680201917886734,
+              "no_speech_prob": 0.02944272942841053,
+              "compression_ratio": 1.9545454545454546
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.4680201917886734,
+              "no_speech_prob": 0.02944272942841053,
+              "compression_ratio": 1.9545454545454546
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.4680201917886734,
+              "no_speech_prob": 0.02944272942841053,
+              "compression_ratio": 1.9545454545454546
+            }
+          ]
+        },
+        "context": {
+          "text": "Are you happy?",
+          "prompt": "7G31 traffic. 7J31, go ahead. It's going to be on Steak Street in front of the Rangio's Mexican food restaurant.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Are you happy?",
+              "avg_logprob": -0.7593964678900582,
+              "no_speech_prob": 0.0711657926440239,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1785477181.m4a": {
+      "index": 1640,
+      "epoch": 1785477181,
+      "sha256": "a5c48fbe337c681dcc4fcfb1625052bc6546f41842ff8121aa0b8de4268e7e76",
+      "passes": {
+        "original": {
+          "text": "It's going to be a dark gray Tesla, no play.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.6,
+              "text": " It's going to be a dark gray Tesla, no play.",
+              "avg_logprob": -0.4209777619689703,
+              "no_speech_prob": 0.006721355952322483,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It's going to be a dark gray Tesla, no play.",
+          "prompt": null,
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.5,
+              "text": " It's going to be a dark gray Tesla, no play.",
+              "avg_logprob": -0.4540541209280491,
+              "no_speech_prob": 0.007802573963999748,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        },
+        "context": {
+          "text": "It's going to be a dark gray Tesla. No play.",
+          "prompt": "7J31, go ahead. It's going to be on Steak Street in front of the Rangio's Mexican food restaurant. Bye. Happy.",
+          "duration_seconds": 3.2,
+          "token_limit": 50,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.8000000000000003,
+              "text": " It's going to be a dark gray Tesla. No play.",
+              "avg_logprob": -0.32367389649152756,
+              "no_speech_prob": 0.014634037390351295,
+              "compression_ratio": 0.8461538461538461
+            }
+          ]
+        }
+      }
+    }
+  }
+}

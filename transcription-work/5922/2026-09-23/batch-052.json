@@ -1,0 +1,668 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-23",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1790178947.m4a": {
+      "index": 511,
+      "epoch": 1790178947,
+      "sha256": "aa2b3eb047812f7e312ecc8bb6b851b9e982e67b085376c51905ea2f5e66971e",
+      "passes": {
+        "original": {
+          "text": "Please.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Please.",
+              "avg_logprob": -0.7451513290405274,
+              "no_speech_prob": 0.0958440974354744,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Please.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Please.",
+              "avg_logprob": -0.8304155349731446,
+              "no_speech_prob": 0.05258011445403099,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Please.",
+          "prompt": "5J20.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " Please.",
+              "avg_logprob": -0.6208073139190674,
+              "no_speech_prob": 0.07052038609981537,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790178949.m4a": {
+      "index": 512,
+      "epoch": 1790178949,
+      "sha256": "6264a552c1172c82f4542bfb6b40caa067d891b0624d0c6f0bd6e2d609715dc6",
+      "passes": {
+        "original": {
+          "text": "The face called in, they advised that the owner came back to the property. They were requesting that it cancel at the same time.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.44,
+              "text": " The face called in, they advised that the owner came back to the property.",
+              "avg_logprob": -0.3979478720575571,
+              "no_speech_prob": 0.05295432358980179,
+              "compression_ratio": 1.28
+            },
+            {
+              "start": 4.44,
+              "end": 5.96,
+              "text": " They were requesting that it cancel at the same time.",
+              "avg_logprob": -0.3979478720575571,
+              "no_speech_prob": 0.05295432358980179,
+              "compression_ratio": 1.28
+            }
+          ]
+        },
+        "filtered": {
+          "text": "The face called in, they advised that the owner came back to the property, they were requesting that it cancel at the same time.",
+          "prompt": null,
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.64,
+              "text": " The face called in, they advised that the owner came back to the property, they were",
+              "avg_logprob": -0.4408542774617672,
+              "no_speech_prob": 0.04157397150993347,
+              "compression_ratio": 1.292929292929293
+            },
+            {
+              "start": 4.64,
+              "end": 6.0,
+              "text": " requesting that it cancel at the same time.",
+              "avg_logprob": -0.4408542774617672,
+              "no_speech_prob": 0.04157397150993347,
+              "compression_ratio": 1.292929292929293
+            }
+          ]
+        },
+        "context": {
+          "text": "The face called in. They advised that the owner came back to the property. They were requesting that it cancel at the same time.",
+          "prompt": "5J20. Please.",
+          "duration_seconds": 6.4,
+          "token_limit": 76,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " The face called in. They advised that the owner came back to the property. They were requesting that it cancel at the same time.",
+              "avg_logprob": -0.32086858749389646,
+              "no_speech_prob": 0.09631519019603729,
+              "compression_ratio": 1.28
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790178956.m4a": {
+      "index": 513,
+      "epoch": 1790178956,
+      "sha256": "3337becfd6affac69b08f4bc371cf70bc310162fcb0f98e44012a8ecb63a3531",
+      "passes": {
+        "original": {
+          "text": "I copy. Will you show me arriving on 30th? 10-4.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I copy. Will you show me arriving on 30th?",
+              "avg_logprob": -0.5236306644621349,
+              "no_speech_prob": 0.06848254054784775,
+              "compression_ratio": 0.8571428571428571
+            },
+            {
+              "start": 5.0,
+              "end": 6.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.5236306644621349,
+              "no_speech_prob": 0.06848254054784775,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy. Will you show me arriving on 30th? 10-4.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I copy. Will you show me arriving on 30th?",
+              "avg_logprob": -0.5290997596014113,
+              "no_speech_prob": 0.07533105462789536,
+              "compression_ratio": 0.8571428571428571
+            },
+            {
+              "start": 5.0,
+              "end": 6.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.5290997596014113,
+              "no_speech_prob": 0.07533105462789536,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy. Will you show me arriving on 30th? 10-4.",
+          "prompt": "5J20. Please. The face called in, they advised that the owner came back to the property. They were requesting that it cancel at the same time.",
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 20,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " I copy. Will you show me arriving on 30th?",
+              "avg_logprob": -0.43526913438524517,
+              "no_speech_prob": 0.10729982703924179,
+              "compression_ratio": 0.8571428571428571
+            },
+            {
+              "start": 5.0,
+              "end": 6.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.43526913438524517,
+              "no_speech_prob": 0.10729982703924179,
+              "compression_ratio": 0.8571428571428571
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790179171.m4a": {
+      "index": 514,
+      "epoch": 1790179171,
+      "sha256": "4746c6cba042b727e86c7ae60d6631b7ea0768bd9ba7f529ff08269fc3920b14",
+      "passes": {
+        "original": {
+          "text": "E.T.G. 15, copy the lockup. Kevin.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " E.T.G. 15, copy the lockup.",
+              "avg_logprob": -0.5731497555971146,
+              "no_speech_prob": 0.016658306121826172,
+              "compression_ratio": 0.8095238095238095
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Kevin.",
+              "avg_logprob": -0.5731497555971146,
+              "no_speech_prob": 0.016658306121826172,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "filtered": {
+          "text": "82.15, copy the walkout. Kevin.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 82.15, copy the walkout.",
+              "avg_logprob": -0.863855816423893,
+              "no_speech_prob": 0.054144859313964844,
+              "compression_ratio": 0.7948717948717948
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Kevin.",
+              "avg_logprob": -0.863855816423893,
+              "no_speech_prob": 0.054144859313964844,
+              "compression_ratio": 0.7948717948717948
+            }
+          ]
+        },
+        "context": {
+          "text": "E.T.G. 15, copy the lockup. Kevin.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 19,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " E.T.G. 15, copy the lockup.",
+              "avg_logprob": -0.5731497555971146,
+              "no_speech_prob": 0.016658306121826172,
+              "compression_ratio": 0.8095238095238095
+            },
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "text": " Kevin.",
+              "avg_logprob": -0.5731497555971146,
+              "no_speech_prob": 0.016658306121826172,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790179176.m4a": {
+      "index": 515,
+      "epoch": 1790179176,
+      "sha256": "37d3674be416f5e1eead74b448632475a3f72f7bae7b71a3f9caca0fe2cfcd8d",
+      "passes": {
+        "original": {
+          "text": "I copy. It's going to be at 11831 North and 6190 West. It's going to be...",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 27,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I copy. It's going to be at 11831 North and 6190 West.",
+              "avg_logprob": -0.31085844550813946,
+              "no_speech_prob": 0.065408855676651,
+              "compression_ratio": 1.121212121212121
+            },
+            {
+              "start": 4.0,
+              "end": 6.0,
+              "text": " It's going to be...",
+              "avg_logprob": -0.31085844550813946,
+              "no_speech_prob": 0.065408855676651,
+              "compression_ratio": 1.121212121212121
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I copy it. It's going to be at 11831 North and 6190 West. It's going to be...",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.0,
+              "text": " I copy it. It's going to be at 11831 North and 6190 West.",
+              "avg_logprob": -0.28748548852986305,
+              "no_speech_prob": 0.05961177870631218,
+              "compression_ratio": 1.1323529411764706
+            },
+            {
+              "start": 4.0,
+              "end": 6.0,
+              "text": " It's going to be...",
+              "avg_logprob": -0.28748548852986305,
+              "no_speech_prob": 0.05961177870631218,
+              "compression_ratio": 1.1323529411764706
+            }
+          ]
+        },
+        "context": {
+          "text": "I copy it. It's going to be at 11831 North and 6190 West. It's going to be...",
+          "prompt": "E.T.G. 15, copy the lockup. Kevin.",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.6000000000000005,
+              "text": " I copy it. It's going to be at 11831 North and 6190 West. It's going to be...",
+              "avg_logprob": -0.2779817647404141,
+              "no_speech_prob": 0.0591169074177742,
+              "compression_ratio": 1.1323529411764706
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790179183.m4a": {
+      "index": 516,
+      "epoch": 1790179183,
+      "sha256": "16afb73be8793dc6ae6402af8d7b8cee20791230c4ad506a4ad342762a3f8940",
+      "passes": {
+        "original": {
+          "text": "Two children locked inside the vehicle to two-year-old and five-month-old green for escape.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " Two children locked inside the vehicle to two-year-old and five-month-old green for escape.",
+              "avg_logprob": -0.35188553810119627,
+              "no_speech_prob": 0.017932778224349022,
+              "compression_ratio": 1.0833333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Two children locked inside the vehicle, a two-year-old and a five-month-old green Ford Escape.",
+          "prompt": null,
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.48,
+              "text": " Two children locked inside the vehicle,",
+              "avg_logprob": -0.3946787077805092,
+              "no_speech_prob": 0.016998285427689552,
+              "compression_ratio": 1.0561797752808988
+            },
+            {
+              "start": 2.48,
+              "end": 5.38,
+              "text": " a two-year-old and a five-month-old green Ford Escape.",
+              "avg_logprob": -0.3946787077805092,
+              "no_speech_prob": 0.016998285427689552,
+              "compression_ratio": 1.0561797752808988
+            }
+          ]
+        },
+        "context": {
+          "text": "Two children locked inside the vehicle. It's a two-year-old and a five-month-old. Green for escape.",
+          "prompt": "E.T.G. 15, copy the lockup. Kevin. I copy. It's going to be at 11831 North and 6190 West. It's going to be...",
+          "duration_seconds": 5.888,
+          "token_limit": 72,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.5,
+              "text": " Two children locked inside the vehicle. It's a two-year-old and a five-month-old. Green for escape.",
+              "avg_logprob": -0.3656675974527995,
+              "no_speech_prob": 0.16110461950302124,
+              "compression_ratio": 1.076086956521739
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790179196.m4a": {
+      "index": 517,
+      "epoch": 1790179196,
+      "sha256": "b2fec1815b0d4ffcfd8b0f3d6a264133ce7cde2a045db9143c80fb08610e48cc",
+      "passes": {
+        "original": {
+          "text": "18J15, it looks like they found a spare key. It looks like you can 22.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 18J15, it looks like they found a spare key. It looks like you can 22.",
+              "avg_logprob": -0.309193624102551,
+              "no_speech_prob": 0.011022982187569141,
+              "compression_ratio": 1.044776119402985
+            }
+          ]
+        },
+        "filtered": {
+          "text": "18J15, it looks like they found a spare key. It looks like you can 22.",
+          "prompt": null,
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 18J15, it looks like they found a spare key. It looks like you can 22.",
+              "avg_logprob": -0.4449504017829895,
+              "no_speech_prob": 0.016407236456871033,
+              "compression_ratio": 1.044776119402985
+            }
+          ]
+        },
+        "context": {
+          "text": "E.T.G. 15, it looks like they found a spare key. It looks like you can 22.",
+          "prompt": "E.T.G. 15, copy the lockup. Kevin. I copy. It's going to be at 11831 North and 6190 West. It's going to be... Two children locked inside the vehicle to two-year-old and five-month-old green for escape.",
+          "duration_seconds": 5.376,
+          "token_limit": 68,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " E.T.G. 15, it looks like they found a spare key. It looks like you can 22.",
+              "avg_logprob": -0.16737404686433296,
+              "no_speech_prob": 0.003666497301310301,
+              "compression_ratio": 1.0422535211267605
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790179202.m4a": {
+      "index": 518,
+      "epoch": 1790179202,
+      "sha256": "a03363d05bc6236bdf5cc935d3ff12446dcdbb82fa18759ea48aea05f107d1dc",
+      "passes": {
+        "original": {
+          "text": "Got me, Jenny.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Got me, Jenny.",
+              "avg_logprob": -0.8938285559415817,
+              "no_speech_prob": 0.2159707397222519,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Tell me, Tony.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Tell me, Tony.",
+              "avg_logprob": -0.9228900521993637,
+              "no_speech_prob": 0.033295948058366776,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy, Jenny.",
+          "prompt": "I copy. It's going to be at 11831 North and 6190 West. It's going to be... Two children locked inside the vehicle to two-year-old and five-month-old green for escape. 18J15, it looks like they found a spare key. It looks like you can 22.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.2,
+              "text": " Copy, Jenny.",
+              "avg_logprob": -0.6642488581793649,
+              "no_speech_prob": 0.08870723843574524,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790179205.m4a": {
+      "index": 519,
+      "epoch": 1790179205,
+      "sha256": "493972ec439f126972d4d27e5f3342c34bae78957ee5449bfbde57c89715cfe5",
+      "passes": {
+        "original": {
+          "text": "Kemper.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Kemper.",
+              "avg_logprob": -0.9111060698827108,
+              "no_speech_prob": 0.06228593364357948,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "temper.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " temper.",
+              "avg_logprob": -1.1825337409973145,
+              "no_speech_prob": 0.13422319293022156,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "context": {
+          "text": "Camper.",
+          "prompt": "Two children locked inside the vehicle to two-year-old and five-month-old green for escape. 18J15, it looks like they found a spare key. It looks like you can 22. Got me, Jenny.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Camper.",
+              "avg_logprob": -0.8053592840830485,
+              "no_speech_prob": 0.016355743631720543,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    }
+  }
+}

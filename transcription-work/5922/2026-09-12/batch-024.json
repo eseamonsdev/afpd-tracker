@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-12",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789219924.m4a": {
+      "index": 231,
+      "epoch": 1789219924,
+      "sha256": "66838cf33e40797f5708b731a8c29f266d6b1cf14be07a685864118223c0c84e",
+      "passes": {
+        "original": {
+          "text": "165 North, 1650 West, Unit Mike 203, 24-year-old female, not conscious, breathing, having seizures.",
+          "prompt": null,
+          "duration_seconds": 10.368,
+          "token_limit": 107,
+          "token_count": 28,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " 165 North, 1650 West, Unit Mike 203, 24-year-old female, not conscious, breathing, having seizures.",
+              "avg_logprob": -0.4750792980194092,
+              "no_speech_prob": 0.027244461700320244,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "165 North, 1650 West, Unit Mike 203, 24-year-old female, not conscious, is breathing, having seizure.",
+          "prompt": null,
+          "duration_seconds": 10.368,
+          "token_limit": 107,
+          "token_count": 31,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.44,
+              "text": " 165 North, 1650 West, Unit Mike 203, 24-year-old female, not conscious, is breathing, having",
+              "avg_logprob": -0.46046989876776934,
+              "no_speech_prob": 0.010169117711484432,
+              "compression_ratio": 1.01
+            },
+            {
+              "start": 9.44,
+              "end": 9.94,
+              "text": " seizure.",
+              "avg_logprob": -0.46046989876776934,
+              "no_speech_prob": 0.010169117711484432,
+              "compression_ratio": 1.01
+            }
+          ]
+        },
+        "context": {
+          "text": "165 North, 1650 West, Unit Mike 203, 24-year-old female, not conscious, is breathing, having seizure.",
+          "prompt": "7J23, copy medical assist. Go ahead.",
+          "duration_seconds": 10.368,
+          "token_limit": 107,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 10.0,
+              "text": " 165 North, 1650 West, Unit Mike 203, 24-year-old female, not conscious, is breathing, having seizure.",
+              "avg_logprob": -0.4222107619047165,
+              "no_speech_prob": 0.008704093284904957,
+              "compression_ratio": 1.01
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789219940.m4a": {
+      "index": 232,
+      "epoch": 1789219940,
+      "sha256": "1d219855db5c004cc959ba448e43389883cb6a1269e20ee3f4b2d57ffdff510b",
+      "passes": {
+        "original": {
+          "text": "Copy.",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.5725934028625488,
+              "no_speech_prob": 0.020915642380714417,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.6027259826660156,
+              "no_speech_prob": 0.019839152693748474,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "7J23, copy medical assist. Go ahead. 165 North, 1650 West, Unit Mike 203, 24-year-old female, not conscious, breathing, having seizures.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.4450340270996094,
+              "no_speech_prob": 0.006461712997406721,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789220826.m4a": {
+      "index": 240,
+      "epoch": 1789220826,
+      "sha256": "c522b7b034f3205aa0f15397bd0b8d47e59da7984bb4a4ddeecb871cffbccb1e",
+      "passes": {
+        "original": {
+          "text": "7J20 clean",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J20 clean",
+              "avg_logprob": -0.6125217165265765,
+              "no_speech_prob": 0.052595287561416626,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J-21",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J-21",
+              "avg_logprob": -0.9137323583875384,
+              "no_speech_prob": 0.1299196183681488,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "7J20 clean",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7J20 clean",
+              "avg_logprob": -0.6125217165265765,
+              "no_speech_prob": 0.052595287561416626,
+              "compression_ratio": 0.5555555555555556
+            }
+          ]
+        }
+      }
+    }
+  }
+}

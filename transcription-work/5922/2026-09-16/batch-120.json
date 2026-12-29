@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-16",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1789599051.m4a": {
+      "index": 1191,
+      "epoch": 1789599051,
+      "sha256": "82c222ee74bf254295757d63ef6071ee090a394cf724938e75918e6aebd72bfd",
+      "passes": {
+        "original": {
+          "text": "10-4, and it looks like an off-duty 2-J officer is on scene as well, requesting two ambulances.",
+          "prompt": null,
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " 10-4, and it looks like an off-duty 2-J officer is on scene as well, requesting two ambulances.",
+              "avg_logprob": -0.382678625981013,
+              "no_speech_prob": 0.03531293943524361,
+              "compression_ratio": 1.0674157303370786
+            }
+          ]
+        },
+        "filtered": {
+          "text": "It looks like an off-duty 2-J officer is on scene as well, requesting two ambulances.",
+          "prompt": null,
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 16.0,
+              "text": " It looks like an off-duty 2-J officer is on scene as well, requesting two ambulances.",
+              "avg_logprob": -0.42139051052240223,
+              "no_speech_prob": 0.035321131348609924,
+              "compression_ratio": 1.0365853658536586
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4, and it looks like an off-duty 2-J officer is on scene as well, requesting two ambulances.",
+          "prompt": null,
+          "duration_seconds": 9.344,
+          "token_limit": 99,
+          "token_count": 29,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 9.0,
+              "text": " 10-4, and it looks like an off-duty 2-J officer is on scene as well, requesting two ambulances.",
+              "avg_logprob": -0.382678625981013,
+              "no_speech_prob": 0.03531293943524361,
+              "compression_ratio": 1.0674157303370786
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789599060.m4a": {
+      "index": 1192,
+      "epoch": 1789599060,
+      "sha256": "e4016aa3e71ca1ff6c6f14fd8df7c5bf947c848db211566a7cb64a46b8b503b1",
+      "passes": {
+        "original": {
+          "text": "Well, we've got the other patients as a 30-year-old female, 36 weeks pregnant.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.24,
+              "text": " Well, we've got the other patients as a 30-year-old female, 36 weeks pregnant.",
+              "avg_logprob": -0.28930066898465157,
+              "no_speech_prob": 0.0015504315961152315,
+              "compression_ratio": 0.975
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Well, we've got the other patients as a 30-year-old female, 36-year-old pregnant.",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 26,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.24,
+              "text": " Well, we've got the other patients as a 30-year-old female, 36-year-old pregnant.",
+              "avg_logprob": -0.30978771713044906,
+              "no_speech_prob": 0.0014263116754591465,
+              "compression_ratio": 1.0384615384615385
+            }
+          ]
+        },
+        "context": {
+          "text": "Well, we've got the other patients as 30-year-old females, 36 weeks pregnant.",
+          "prompt": "10-4, and it looks like an off-duty 2-J officer is on scene as well, requesting two ambulances.",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.24,
+              "text": " Well, we've got the other patients as 30-year-old females, 36 weeks pregnant.",
+              "avg_logprob": -0.2417378166447515,
+              "no_speech_prob": 0.0020006021950393915,
+              "compression_ratio": 0.9746835443037974
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789599068.m4a": {
+      "index": 1193,
+      "epoch": 1789599068,
+      "sha256": "c8f0ffcdd39f06332adb7622602aa69a02972265d10f6006d7eb5883e531c1f4",
+      "passes": {
+        "original": {
+          "text": "43, that's a friend.",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 43, that's a friend.",
+              "avg_logprob": -0.6230570375919342,
+              "no_speech_prob": 0.04302452132105827,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        },
+        "filtered": {
+          "text": "43 that's a friend",
+          "prompt": null,
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 7,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 43 that's a friend",
+              "avg_logprob": -0.6331581622362137,
+              "no_speech_prob": 0.0397394523024559,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "context": {
+          "text": "43, that's a friend.",
+          "prompt": "10-4, and it looks like an off-duty 2-J officer is on scene as well, requesting two ambulances. Well, we've got the other patients as a 30-year-old female, 36 weeks pregnant.",
+          "duration_seconds": 2.176,
+          "token_limit": 42,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 43, that's a friend.",
+              "avg_logprob": -0.4280495524406433,
+              "no_speech_prob": 0.031337957829236984,
+              "compression_ratio": 0.7142857142857143
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789599071.m4a": {
+      "index": 1194,
+      "epoch": 1789599071,
+      "sha256": "97354101f684c3b438468b55826455f88ec1f0979aa0edafe8ae916a3ff24507",
+      "passes": {
+        "original": {
+          "text": "That works.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " That works.",
+              "avg_logprob": -0.7388551036516825,
+              "no_speech_prob": 0.021523412317037582,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Time for things.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for things.",
+              "avg_logprob": -0.8861024379730225,
+              "no_speech_prob": 0.046780019998550415,
+              "compression_ratio": 0.6666666666666666
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4, thanks.",
+          "prompt": "10-4, and it looks like an off-duty 2-J officer is on scene as well, requesting two ambulances. Well, we've got the other patients as a 30-year-old female, 36 weeks pregnant. 43, that's a friend.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4, thanks.",
+              "avg_logprob": -0.5041869481404623,
+              "no_speech_prob": 0.05791501700878143,
+              "compression_ratio": 0.6190476190476191
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789599075.m4a": {
+      "index": 1195,
+      "epoch": 1789599075,
+      "sha256": "d1a73965574e3cf4f820f1273b0aa2f912ffbad70b1e34f3927ecd8fd47d7aad",
+      "passes": {
+        "original": {
+          "text": "I don't have my hand help.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I don't have my hand help.",
+              "avg_logprob": -0.737793662331321,
+              "no_speech_prob": 0.03232385963201523,
+              "compression_ratio": 0.8125
+            }
+          ]
+        },
+        "filtered": {
+          "text": "33, some cancel checks. I don't have my hand help.",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 33, some cancel checks. I don't have my hand help.",
+              "avg_logprob": -0.4670415485606474,
+              "no_speech_prob": 0.04820983484387398,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        },
+        "context": {
+          "text": "33, some cancer checks. I don't have my hand held.",
+          "prompt": "Well, we've got the other patients as a 30-year-old female, 36 weeks pregnant. 43, that's a friend. That works.",
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 33, some cancer checks. I don't have my hand held.",
+              "avg_logprob": -0.4037469695596134,
+              "no_speech_prob": 0.012443135492503643,
+              "compression_ratio": 0.8928571428571429
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789599079.m4a": {
+      "index": 1196,
+      "epoch": 1789599079,
+      "sha256": "4302504deff41502b1e78c7b480d8ce92c4583f09b68fd4235e536109d229380",
+      "passes": {
+        "original": {
+          "text": "Jennifer.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Jennifer.",
+              "avg_logprob": -0.6571684360504151,
+              "no_speech_prob": 0.14079225063323975,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Jennifer.",
+          "prompt": null,
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Jennifer.",
+              "avg_logprob": -0.9343537330627442,
+              "no_speech_prob": 0.11090562492609024,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Jennifer.",
+          "prompt": "43, that's a friend. That works. I don't have my hand help.",
+          "duration_seconds": 1.536,
+          "token_limit": 37,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Jennifer.",
+              "avg_logprob": -0.8159218788146972,
+              "no_speech_prob": 0.09063523262739182,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789599159.m4a": {
+      "index": 1197,
+      "epoch": 1789599159,
+      "sha256": "ba3be21f0080ba94a8b5a2a3c81931ee560803eb76206791239a99dd5e677eeb",
+      "passes": {
+        "original": {
+          "text": "7j22 returning",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7j22 returning",
+              "avg_logprob": -0.37490014519010273,
+              "no_speech_prob": 0.016239935532212257,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7j22 returning",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7j22 returning",
+              "avg_logprob": -0.19501820632389613,
+              "no_speech_prob": 0.010953856632113457,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "7j22 returning",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 7j22 returning",
+              "avg_logprob": -0.37490014519010273,
+              "no_speech_prob": 0.016239935532212257,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789599161.m4a": {
+      "index": 1198,
+      "epoch": 1789599161,
+      "sha256": "3413b40071bf3e7805f227c084ff09dde2cd4a54b880e3f03cacde8d83d2da77",
+      "passes": {
+        "original": {
+          "text": "Time for",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Time for",
+              "avg_logprob": -0.5916853904724121,
+              "no_speech_prob": 0.005103759933263063,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Time for...",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for...",
+              "avg_logprob": -0.5834028621514639,
+              "no_speech_prob": 0.009834597818553448,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "Time for",
+          "prompt": "7j22 returning",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Time for",
+              "avg_logprob": -0.3249843120574951,
+              "no_speech_prob": 0.004129150882363319,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789599179.m4a": {
+      "index": 1199,
+      "epoch": 1789599179,
+      "sha256": "85eb2fd31308fd76cca52d2aa507b13f5e0965dfe9ce436ce251b3ec8bb44dcb",
+      "passes": {
+        "original": {
+          "text": "720 copy keys.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 720 copy keys.",
+              "avg_logprob": -0.5385592154094151,
+              "no_speech_prob": 0.08000027388334274,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "720 copy keys.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 720 copy keys.",
+              "avg_logprob": -0.8125068119594029,
+              "no_speech_prob": 0.0683160275220871,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "context": {
+          "text": "720 copy keys.",
+          "prompt": "7j22 returning Time for",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 720 copy keys.",
+              "avg_logprob": -0.8811485767364502,
+              "no_speech_prob": 0.041768550872802734,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1789599185.m4a": {
+      "index": 1200,
+      "epoch": 1789599185,
+      "sha256": "e5dade17097caeca02c9931b1feb9b245baa8531e57bc34335f85ed270a3cc44",
+      "passes": {
+        "original": {
+          "text": "Okay",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Okay",
+              "avg_logprob": -0.66550312936306,
+              "no_speech_prob": 0.03715260326862335,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I got",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I got",
+              "avg_logprob": -0.5015862941741943,
+              "no_speech_prob": 0.04458065703511238,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Okay.",
+          "prompt": "7j22 returning Time for 720 copy keys.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Okay.",
+              "avg_logprob": -0.6101825714111329,
+              "no_speech_prob": 0.07311102747917175,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    }
+  }
+}

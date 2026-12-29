@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-25",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1790346781.m4a": {
+      "index": 201,
+      "epoch": 1790346781,
+      "sha256": "efd5ddaace8f011db12861e6ae81e4150e14b6f884f9eab2d70c3d0786630e9d",
+      "passes": {
+        "original": {
+          "text": "I'll be at 9967 North, 6670 West, negative checks.",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 7.0,
+              "text": " I'll be at 9967 North, 6670 West, negative checks.",
+              "avg_logprob": -0.3519771960046556,
+              "no_speech_prob": 0.021815653890371323,
+              "compression_ratio": 0.8620689655172413
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll be at 9 9 6 7 North 6 6 7 E West negative checks",
+          "prompt": null,
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 18,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.4,
+              "text": " I'll be at 9 9 6 7 North 6 6 7 E West negative checks",
+              "avg_logprob": -0.34608726438723114,
+              "no_speech_prob": 0.0144248241558671,
+              "compression_ratio": 0.9464285714285714
+            }
+          ]
+        },
+        "context": {
+          "text": "I'll be at 9967 North, 6670 West. Negative checks.",
+          "prompt": "18J22 follow-up. AT&T 22, go ahead.",
+          "duration_seconds": 6.272,
+          "token_limit": 75,
+          "token_count": 17,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.0,
+              "text": " I'll be at 9967 North, 6670 West. Negative checks.",
+              "avg_logprob": -0.31421105066935223,
+              "no_speech_prob": 0.019772503525018692,
+              "compression_ratio": 0.8620689655172413
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790346816.m4a": {
+      "index": 203,
+      "epoch": 1790346816,
+      "sha256": "2d4356357ee557b5f514aa3c8378671f49eb3274aecc5436a72f5273f096592f",
+      "passes": {
+        "original": {
+          "text": "7J11, will you show me at Spectrum Academy for a follow-up negative check?",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 21,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 7J11, will you show me at Spectrum Academy for a follow-up negative check?",
+              "avg_logprob": -0.38705110820856964,
+              "no_speech_prob": 0.042686618864536285,
+              "compression_ratio": 0.925
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J11, will you show me at Spectrum Academy for a follow-up of the negative checks?",
+          "prompt": null,
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 23,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 7J11, will you show me at Spectrum Academy for a follow-up of the negative checks?",
+              "avg_logprob": -0.4087507799267769,
+              "no_speech_prob": 0.031274233013391495,
+              "compression_ratio": 0.9761904761904762
+            }
+          ]
+        },
+        "context": {
+          "text": "7J11, will you show me at Spectrum Academy for a follow-up, negative checks?",
+          "prompt": "AT&T 22, go ahead. I'll be at 9967 North, 6670 West, negative checks.",
+          "duration_seconds": 5.504,
+          "token_limit": 69,
+          "token_count": 22,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.0,
+              "text": " 7J11, will you show me at Spectrum Academy for a follow-up, negative checks?",
+              "avg_logprob": -0.2917915893637616,
+              "no_speech_prob": 0.021679401397705078,
+              "compression_ratio": 0.926829268292683
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790346822.m4a": {
+      "index": 204,
+      "epoch": 1790346822,
+      "sha256": "9c62094d620d75f8f74563c1510e506787f921b01aba21fb6cabb48a4e8dd5a3",
+      "passes": {
+        "original": {
+          "text": "temper.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " temper.",
+              "avg_logprob": -0.9804076194763184,
+              "no_speech_prob": 0.05427543446421623,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.6940440698103472,
+              "no_speech_prob": 0.018617574125528336,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 1.02,
+              "text": " Thank you.",
+              "avg_logprob": -0.6940440698103472,
+              "no_speech_prob": 0.018617574125528336,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "context": {
+          "text": "10 per.",
+          "prompt": "I'll be at 9967 North, 6670 West, negative checks. 7J11, will you show me at Spectrum Academy for a follow-up negative check?",
+          "duration_seconds": 1.792,
+          "token_limit": 39,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10 per.",
+              "avg_logprob": -0.7395110030968984,
+              "no_speech_prob": 0.007496664300560951,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790347642.m4a": {
+      "index": 205,
+      "epoch": 1790347642,
+      "sha256": "6749d91153e0828af97208d4915450cf67dc97495100b878db3385dba0829fae",
+      "passes": {
+        "original": {
+          "text": "7J170, 1041",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J170, 1041",
+              "avg_logprob": -0.60297605726454,
+              "no_speech_prob": 0.02177654579281807,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "7J170, 1041",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.36,
+              "text": " 7J170, 1041",
+              "avg_logprob": -0.7143950992160373,
+              "no_speech_prob": 0.009917550720274448,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "context": {
+          "text": "7J170, 1041",
+          "prompt": null,
+          "duration_seconds": 3.328,
+          "token_limit": 51,
+          "token_count": 8,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 7J170, 1041",
+              "avg_logprob": -0.60297605726454,
+              "no_speech_prob": 0.02177654579281807,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790347646.m4a": {
+      "index": 206,
+      "epoch": 1790347646,
+      "sha256": "3954a133bdcacd49811484d267ed1dee6f1a2ad25178278dd1b5f1ce0cc01f95",
+      "passes": {
+        "original": {
+          "text": "Pemper.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Pemper.",
+              "avg_logprob": -0.9752261638641357,
+              "no_speech_prob": 0.02055656909942627,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        },
+        "filtered": {
+          "text": "10-4.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " 10-4.",
+              "avg_logprob": -0.9899866921561105,
+              "no_speech_prob": 0.03689027205109596,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "context": {
+          "text": "Pemper",
+          "prompt": "7J170, 1041",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Pemper",
+              "avg_logprob": -0.7418249547481537,
+              "no_speech_prob": 0.048438914120197296,
+              "compression_ratio": 0.42857142857142855
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790347756.m4a": {
+      "index": 207,
+      "epoch": 1790347756,
+      "sha256": "9d04d2f93a37adc52e1493ee138c227bb1ec6beec0faeafdcd95f14de9e8547a",
+      "passes": {
+        "original": {
+          "text": "5G, 171 follow-up.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5G, 171 follow-up.",
+              "avg_logprob": -0.6260840459303423,
+              "no_speech_prob": 0.11817105859518051,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5G, 171, follow-up.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 11,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5G, 171, follow-up.",
+              "avg_logprob": -0.7228981107473373,
+              "no_speech_prob": 0.018708286806941032,
+              "compression_ratio": 0.7037037037037037
+            }
+          ]
+        },
+        "context": {
+          "text": "5G, 171 follow-up.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 5G, 171 follow-up.",
+              "avg_logprob": -0.6260840459303423,
+              "no_speech_prob": 0.11817105859518051,
+              "compression_ratio": 0.6923076923076923
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790347762.m4a": {
+      "index": 208,
+      "epoch": 1790347762,
+      "sha256": "bfdbf82cfee2ede53fa417ed2953aebfc3ddc2649df26d383e6dedef72414ec4",
+      "passes": {
+        "original": {
+          "text": "Gosh.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Gosh.",
+              "avg_logprob": -0.8865956465403239,
+              "no_speech_prob": 0.17195285856723785,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Go ahead.",
+          "prompt": null,
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Go ahead.",
+              "avg_logprob": -0.7378052671750387,
+              "no_speech_prob": 0.11152582615613937,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        },
+        "context": {
+          "text": "Go ahead.",
+          "prompt": "5G, 171 follow-up.",
+          "duration_seconds": 1.92,
+          "token_limit": 40,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.5,
+              "text": " Go ahead.",
+              "avg_logprob": -0.8334614833196005,
+              "no_speech_prob": 0.30205321311950684,
+              "compression_ratio": 0.5294117647058824
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790347766.m4a": {
+      "index": 209,
+      "epoch": 1790347766,
+      "sha256": "eaaa87ac0679ec092c3c701626a4fb434e2fb121496a0c4d2c595228f3f7de49",
+      "passes": {
+        "original": {
+          "text": "643 north 550 east negative checks.",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.16,
+              "text": " 643 north 550 east negative checks.",
+              "avg_logprob": -0.386891094121066,
+              "no_speech_prob": 0.019235165789723396,
+              "compression_ratio": 0.813953488372093
+            }
+          ]
+        },
+        "filtered": {
+          "text": "643 north, 550 east, negative 643 north, 550 east, negative 643 north, 550 east, negative 643 north, 550 east,",
+          "prompt": null,
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 32,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 4.73,
+              "text": " 643 north, 550 east, negative 643 north, 550 east, negative 643 north, 550 east, negative 643 north, 550 east,",
+              "avg_logprob": -0.32551467779910925,
+              "no_speech_prob": 0.009535172954201698,
+              "compression_ratio": 2.682926829268293
+            }
+          ]
+        },
+        "context": {
+          "text": "643 north, 550 east, negative checks.",
+          "prompt": "5G, 171 follow-up. Gosh.",
+          "duration_seconds": 4.992,
+          "token_limit": 64,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 6.16,
+              "text": " 643 north, 550 east, negative checks.",
+              "avg_logprob": -0.31781970537625825,
+              "no_speech_prob": 0.003720237407833338,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1790347772.m4a": {
+      "index": 210,
+      "epoch": 1790347772,
+      "sha256": "78be4c2b439ff85e3045760caef41bd289b1565f3775bf4040c79713572ba763",
+      "passes": {
+        "original": {
+          "text": "Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 10,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.7995790243148804,
+              "no_speech_prob": 0.0587666817009449,
+              "compression_ratio": 1.0
+            },
+            {
+              "start": 1.0,
+              "end": 1.5,
+              "text": " Thank you.",
+              "avg_logprob": -0.7995790243148804,
+              "no_speech_prob": 0.0587666817009449,
+              "compression_ratio": 1.0
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Careful.",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Careful.",
+              "avg_logprob": -1.0010871291160583,
+              "no_speech_prob": 0.129054993391037,
+              "compression_ratio": 0.5
+            }
+          ]
+        },
+        "context": {
+          "text": "Gently.",
+          "prompt": "5G, 171 follow-up. Gosh. 643 north 550 east negative checks.",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Gently.",
+              "avg_logprob": -0.7018172740936279,
+              "no_speech_prob": 0.10721851885318756,
+              "compression_ratio": 0.4666666666666667
+            }
+          ]
+        }
+      }
+    }
+  }
+}

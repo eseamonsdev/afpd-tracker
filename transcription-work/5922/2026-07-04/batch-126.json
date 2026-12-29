@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "date": "2026-07-04",
+  "talkgroup": 5922,
+  "settings_sha256": "3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813",
+  "settings": {
+    "version": 1,
+    "engine": "faster-whisper",
+    "engine_version": "1.2.1",
+    "model": "small.en",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 4,
+    "language": "en",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "filter": "highpass=f=200,lowpass=f=3400,afftdn=nf=-25",
+    "sample_rate": 16000,
+    "context_calls": 3,
+    "context_seconds": 60,
+    "context_max_characters": 600,
+    "token_limit_base": 24,
+    "token_limit_per_second": 8,
+    "token_limit_max": 220,
+    "provenance": "Standardized 2026-10-16. Recovered historical choices: small.en, beam_size=5, temperature=0, condition_on_previous_text=false, original/filtered/original-with-preceding-text passes, up to three preceding calls. Exact historical filter, time gap, compute precision and token cap were not recovered; their values here are explicit new defaults."
+  },
+  "clips": {
+    "dcfems-5922-1783205270.m4a": {
+      "index": 1251,
+      "epoch": 1783205270,
+      "sha256": "7de8af8cae7848d800d51f2eb6bfb5227d244ff925d77804b39938d87faaa754",
+      "passes": {
+        "original": {
+          "text": "249 West, Pacific Drive, Tumantec.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 13,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.72,
+              "text": " 249 West, Pacific Drive, Tumantec.",
+              "avg_logprob": -0.7318312781197684,
+              "no_speech_prob": 0.041505761444568634,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        },
+        "filtered": {
+          "text": "249 West Pacific Drive, Tumantec.",
+          "prompt": null,
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.72,
+              "text": " 249 West Pacific Drive, Tumantec.",
+              "avg_logprob": -0.7443596032949594,
+              "no_speech_prob": 0.031215094029903412,
+              "compression_ratio": 0.8048780487804879
+            }
+          ]
+        },
+        "context": {
+          "text": "249 West, Pacific Drive, Comantec.",
+          "prompt": "I have G42 follow up. Go ahead.",
+          "duration_seconds": 4.096,
+          "token_limit": 57,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.6,
+              "text": " 249 West, Pacific Drive, Comantec.",
+              "avg_logprob": -0.6662340897780198,
+              "no_speech_prob": 0.00964698102325201,
+              "compression_ratio": 0.8095238095238095
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783205274.m4a": {
+      "index": 1252,
+      "epoch": 1783205274,
+      "sha256": "64083dd7297bcb30c158fb03cae6635da81ab7831074334700108bda84ea7d41",
+      "passes": {
+        "original": {
+          "text": "Time for...",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for...",
+              "avg_logprob": -0.7471050322055817,
+              "no_speech_prob": 0.015207214280962944,
+              "compression_ratio": 0.5789473684210527
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Thank you. Thank you. Thank you.",
+          "prompt": null,
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.4305659019284778,
+              "no_speech_prob": 0.015302787534892559,
+              "compression_ratio": 1.7272727272727273
+            },
+            {
+              "start": 1.0,
+              "end": 2.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.4305659019284778,
+              "no_speech_prob": 0.015302787534892559,
+              "compression_ratio": 1.7272727272727273
+            },
+            {
+              "start": 2.0,
+              "end": 3.0,
+              "text": " Thank you.",
+              "avg_logprob": -0.4305659019284778,
+              "no_speech_prob": 0.015302787534892559,
+              "compression_ratio": 1.7272727272727273
+            }
+          ]
+        },
+        "context": {
+          "text": "Time for it.",
+          "prompt": "I have G42 follow up. Go ahead. 249 West, Pacific Drive, Tumantec.",
+          "duration_seconds": 1.024,
+          "token_limit": 33,
+          "token_count": 6,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " Time for it.",
+              "avg_logprob": -0.6241877930504935,
+              "no_speech_prob": 0.009864261373877525,
+              "compression_ratio": 0.6
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783205298.m4a": {
+      "index": 1253,
+      "epoch": 1783205298,
+      "sha256": "5045142af9d0ba4c29ae5716b1d09cd4fa1b53c3ab033d3ac4e153e6bf95744a",
+      "passes": {
+        "original": {
+          "text": "Or",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Or",
+              "avg_logprob": -0.7717386782169342,
+              "no_speech_prob": 0.45386672019958496,
+              "compression_ratio": 0.2
+            }
+          ]
+        },
+        "filtered": {
+          "text": "Or",
+          "prompt": null,
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " Or",
+              "avg_logprob": -0.8042071759700775,
+              "no_speech_prob": 0.3222725987434387,
+              "compression_ratio": 0.2
+            }
+          ]
+        },
+        "context": {
+          "text": "We're...",
+          "prompt": "Go ahead. 249 West, Pacific Drive, Tumantec. Time for...",
+          "duration_seconds": 1.408,
+          "token_limit": 36,
+          "token_count": 5,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": " We're...",
+              "avg_logprob": -0.9142441550890604,
+              "no_speech_prob": 0.17625443637371063,
+              "compression_ratio": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783205322.m4a": {
+      "index": 1254,
+      "epoch": 1783205322,
+      "sha256": "308a92673de4826a56a2fe5d28bb787b19b8d09b9c66440793f37481bc8c6d93",
+      "passes": {
+        "original": {
+          "text": "5J42, that'll be me on the follow-up. You can do 24-up ahead.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.28,
+              "text": " 5J42, that'll be me on the follow-up. You can do 24-up ahead.",
+              "avg_logprob": -0.5269857215881347,
+              "no_speech_prob": 0.03178678825497627,
+              "compression_ratio": 0.9242424242424242
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J42, that'll be me on the follow-up. You can do 24-up kit.",
+          "prompt": null,
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.36,
+              "text": " 5J42, that'll be me on the follow-up. You can do 24-up kit.",
+              "avg_logprob": -0.48333887100219725,
+              "no_speech_prob": 0.07033611088991165,
+              "compression_ratio": 0.921875
+            }
+          ]
+        },
+        "context": {
+          "text": "5J42, that'll be me on the follow-up. You can do 24-up ahead.",
+          "prompt": "249 West, Pacific Drive, Tumantec. Time for... Or",
+          "duration_seconds": 3.968,
+          "token_limit": 56,
+          "token_count": 24,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 5.32,
+              "text": " 5J42, that'll be me on the follow-up. You can do 24-up ahead.",
+              "avg_logprob": -0.44889201164245607,
+              "no_speech_prob": 0.013651584275066853,
+              "compression_ratio": 0.9242424242424242
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783205327.m4a": {
+      "index": 1255,
+      "epoch": 1783205327,
+      "sha256": "93ba581e85f6bb3988b5b4688b30981c8957e5f272bc5d9f28f254daa5c8b0a0",
+      "passes": {
+        "original": {
+          "text": "have",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " have",
+              "avg_logprob": -0.8274113237857819,
+              "no_speech_prob": 0.09897484630346298,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "have",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " have",
+              "avg_logprob": -0.953292042016983,
+              "no_speech_prob": 0.12524458765983582,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Time.",
+          "prompt": "Time for... Or 5J42, that'll be me on the follow-up. You can do 24-up ahead.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Time.",
+              "avg_logprob": -0.4396937370300293,
+              "no_speech_prob": 0.09805942326784134,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783205340.m4a": {
+      "index": 1256,
+      "epoch": 1783205340,
+      "sha256": "aa2f55ced1f6b300566bcdaf1837de5640ce8b6b01375a3243418a694fd0f471",
+      "passes": {
+        "original": {
+          "text": "H-J, first up.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " H-J, first up.",
+              "avg_logprob": -0.8280449151992798,
+              "no_speech_prob": 0.07755004614591599,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        },
+        "filtered": {
+          "text": "A to do A for yourself.",
+          "prompt": null,
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " A to do A for yourself.",
+              "avg_logprob": -0.9434294700622559,
+              "no_speech_prob": 0.020104173570871353,
+              "compression_ratio": 0.7419354838709677
+            }
+          ]
+        },
+        "context": {
+          "text": "A2J, first up.",
+          "prompt": "Or 5J42, that'll be me on the follow-up. You can do 24-up ahead. have",
+          "duration_seconds": 2.304,
+          "token_limit": 43,
+          "token_count": 9,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.52,
+              "text": " A2J, first up.",
+              "avg_logprob": -0.9661072254180908,
+              "no_speech_prob": 0.11183387786149979,
+              "compression_ratio": 0.6363636363636364
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783205343.m4a": {
+      "index": 1257,
+      "epoch": 1783205343,
+      "sha256": "eecd6f4c221b475e4218038a9972d79c082d5775d86acd349a82bc72da4429d9",
+      "passes": {
+        "original": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.6043298989534378,
+              "no_speech_prob": 0.029408138245344162,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "filtered": {
+          "text": "copy",
+          "prompt": null,
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 3,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " copy",
+              "avg_logprob": -0.5414167642593384,
+              "no_speech_prob": 0.027088161557912827,
+              "compression_ratio": 0.3333333333333333
+            }
+          ]
+        },
+        "context": {
+          "text": "Copy.",
+          "prompt": "5J42, that'll be me on the follow-up. You can do 24-up ahead. have H-J, first up.",
+          "duration_seconds": 0.896,
+          "token_limit": 32,
+          "token_count": 4,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 0.5,
+              "text": " Copy.",
+              "avg_logprob": -0.4969032287597656,
+              "no_speech_prob": 0.050354696810245514,
+              "compression_ratio": 0.38461538461538464
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783205456.m4a": {
+      "index": 1258,
+      "epoch": 1783205456,
+      "sha256": "58b6591277f95e552e01840645439704584e99b7057b05f2a7ab61fe6d5ba843",
+      "passes": {
+        "original": {
+          "text": "I have to get part of two, can we get one more?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have to get part of two, can we get one more?",
+              "avg_logprob": -0.4282822328455308,
+              "no_speech_prob": 0.08592002838850021,
+              "compression_ratio": 0.9038461538461539
+            }
+          ]
+        },
+        "filtered": {
+          "text": "I'll give it to you, can we get one more?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I'll give it to you, can we get one more?",
+              "avg_logprob": -0.5970869399607182,
+              "no_speech_prob": 0.046666305512189865,
+              "compression_ratio": 0.8367346938775511
+            }
+          ]
+        },
+        "context": {
+          "text": "I have to get part of two, can we get one more?",
+          "prompt": null,
+          "duration_seconds": 2.432,
+          "token_limit": 44,
+          "token_count": 16,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " I have to get part of two, can we get one more?",
+              "avg_logprob": -0.4282822328455308,
+              "no_speech_prob": 0.08592002838850021,
+              "compression_ratio": 0.9038461538461539
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783205460.m4a": {
+      "index": 1259,
+      "epoch": 1783205460,
+      "sha256": "e309d64a64d8f345119c73c34ba879144cd4e32571bef33b8aa31cabb8fd4c0a",
+      "passes": {
+        "original": {
+          "text": "10-4, unit of Act 249 West, visiting.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 10-4, unit of Act 249 West, visiting.",
+              "avg_logprob": -0.7349629720052083,
+              "no_speech_prob": 0.015918683260679245,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "filtered": {
+          "text": "10-4, unit of act 249 West, visiting.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 14,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.72,
+              "text": " 10-4, unit of act 249 West, visiting.",
+              "avg_logprob": -0.7698570171991984,
+              "no_speech_prob": 0.00782774854451418,
+              "compression_ratio": 0.8222222222222222
+            }
+          ]
+        },
+        "context": {
+          "text": "10-4, you need to back 249 West, visiting.",
+          "prompt": "I have to get part of two, can we get one more?",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 15,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 3.0,
+              "text": " 10-4, you need to back 249 West, visiting.",
+              "avg_logprob": -0.7486385107040405,
+              "no_speech_prob": 0.039262555539608,
+              "compression_ratio": 0.84
+            }
+          ]
+        }
+      }
+    },
+    "dcfems-5922-1783205469.m4a": {
+      "index": 1260,
+      "epoch": 1783205469,
+      "sha256": "99ab48f8da65dae1502871f4f5cea91d03cf9a307b22797eeb72d9328b8311c5",
+      "passes": {
+        "original": {
+          "text": "5J27, I can have that way.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J27, I can have that way.",
+              "avg_logprob": -0.5216892132392297,
+              "no_speech_prob": 0.08808362483978271,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "filtered": {
+          "text": "5J27, I can have that way.",
+          "prompt": null,
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J27, I can have that way.",
+              "avg_logprob": -0.4918474784264198,
+              "no_speech_prob": 0.0910235196352005,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        },
+        "context": {
+          "text": "5J27, I can head that way.",
+          "prompt": "I have to get part of two, can we get one more? 10-4, unit of Act 249 West, visiting.",
+          "duration_seconds": 3.072,
+          "token_limit": 49,
+          "token_count": 12,
+          "token_cap_reached": false,
+          "segments": [
+            {
+              "start": 0.0,
+              "end": 2.0,
+              "text": " 5J27, I can head that way.",
+              "avg_logprob": -0.4329908719429603,
+              "no_speech_prob": 0.019985966384410858,
+              "compression_ratio": 0.7647058823529411
+            }
+          ]
+        }
+      }
+    }
+  }
+}
