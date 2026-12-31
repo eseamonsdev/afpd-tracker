@@ -1,0 +1,56 @@
+name: Recover September 21 and finalize monthly ZIP import
+on:
+  push:
+    branches: [archive/import-september-2026]
+    paths: ['.github/workflows/recover-utah-county-september-21.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: utah-county-openmhz-archive
+  cancel-in-progress: false
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PYTHONUNBUFFERED: '1'
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/recover_utah_county_september_zip.py
+            tests/test_recover_utah_county_september_zip.py
+            data/collection-requests/utah-county-september-zip-import.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - run: python -m unittest discover -s tests -p 'test_recover_utah_county_september_zip.py' -v
+      - name: Recover September 21 only
+        run: python -u scripts/recover_utah_county_september_zip.py --phase day --day 21
+  finalize:
+    needs: recover
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/recover_utah_county_september_zip.py
+            data/collection-requests/utah-county-september-zip-import.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Verify all 30 days and finalize index
+        run: python -u scripts/recover_utah_county_september_zip.py --phase finalize
