@@ -1,0 +1,191 @@
+name: November archive metadata inventory
+on:
+  push:
+    branches: ['research/november-2026-radio-inventory']
+    paths: ['.github/workflows/november-archive-metadata-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+      R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install S3 client
+        run: python -m pip install 'boto3>=1.40,<2'
+      - name: Run private metadata scan
+        shell: bash
+        run: |
+          python -u - <<'PY'
+          import boto3, os, json, csv, io, gzip, time, re, hashlib
+          from botocore.config import Config
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from collections import defaultdict, Counter
+          from datetime import datetime, timezone
+          
+          BUCKET = "utah-county-radio"
+          PREFIX = "utah-county-site-month-zips/11-afpd-radio-inventory/"
+          MONTH = "2026-11"
+          s3 = boto3.client("s3", endpoint_url=os.environ["R2_ENDPOINT"], aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"], aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto", config=Config(max_pool_connections=32,retries={"max_attempts":8,"mode":"standard"},connect_timeout=15,read_timeout=90))
+          def get(key):
+              r=s3.get_object(Bucket=BUCKET,Key=key)
+              with r["Body"] as b:
+                  raw=b.read()
+              return json.loads(raw),r.get("ETag","")
+          def put(filename, data, mime):
+              s3.put_object(Bucket=BUCKET, Key=PREFIX+filename, Body=data, ContentType=mime)
+          def put_json(filename, data):
+              put(filename, json.dumps(data, ensure_ascii=False, indent=2).encode()+b"\n","application/json")
+          def put_csv(filename, rows, fields):
+              buf=io.StringIO()
+              w=csv.DictWriter(buf,fieldnames=fields,extrasaction="ignore")
+              w.writeheader()
+              for row in rows:
+                  w.writerow({k: "; ".join(map(str,v)) if isinstance(v,(list,tuple,set)) else v for k,v in row.items()})
+              put(filename,buf.getvalue().encode("utf-8-sig"),"text/csv; charset=utf-8")
+          def ids_from(c):
+              values=c.get("radio_ids") or c.get("radioIds") or []
+              if not isinstance(values,list): values=[values]
+              src=c.get("srcList") or []
+              if isinstance(src,list): values=values+[v.get("src") for v in src if isinstance(v,dict)]
+              return {str(v).strip() for v in values if v is not None}
+          def audio_info(c):
+              st=c.get("audio_storage") or {}
+              if not isinstance(st,dict): st={}
+              key=st.get("key") or c.get("audio_key")
+              size=st.get("size_bytes") or c.get("size_bytes") or c.get("audio_size_bytes") or 0
+              try: size=int(size)
+              except (ValueError,TypeError): size=0
+              available=bool(key and c.get("audio_downloaded") is not False and (size>0 or st.get("verified") is True or c.get("audio_status")=="downloaded" or c.get("audio_downloaded") is True))
+              return available,st.get("bucket") or BUCKET,key,size,st.get("verified") is True
+          def has_transcript(c):
+              for k in ("transcript","original_transcript","transcription","transcript_text"):
+                  v=c.get(k)
+                  if isinstance(v,str) and v.strip(): return True
+                  if isinstance(v,dict) and isinstance(v.get("text"),str) and v["text"].strip(): return True
+              return False
+          def new_counts():
+              return {"matching_records":0,"audio_records":0,"metadata_only_records":0,"manifest_transcript_records":0,"audio_seconds":0.0,"days":set(),"radio_ids":set()}
+          def add(g,c,date):
+              g["matching_records"]+=1
+              g["radio_ids"].update(c["radio_ids"])
+              if c["audio_available"]:
+                  g["audio_records"]+=1
+                  g["days"].add(date)
+                  g["audio_seconds"]+=c["duration_seconds"]
+                  g["manifest_transcript_records"]+=int(c["manifest_transcript_present"])
+              else: g["metadata_only_records"]+=1
+          def finish(g):
+              return {**g,"days_with_audio":len(g["days"]),"days":sorted(g["days"]),"radio_id_count":len(g["radio_ids"]),"radio_ids":sorted(g["radio_ids"]),"audio_seconds":round(g["audio_seconds"],2)}
+          def main():
+              snap,watch_etag=get(PREFIX+"association-snapshot.json")
+              watch=defaultdict(set)
+              for a in snap["associations"]:
+                  watch[str(a["radio_id"])].add(a["source_status"])
+              if not watch: raise ValueError("Empty watchlist")
+              index,index_etag=get("index.json")
+              rows={}
+              for d in index["days"]:
+                  if str(d.get("date","")).startswith(MONTH+"-"):
+                      key=d["metadata_key"]
+                      if not re.fullmatch(r"dcfems/\d+/2026-11-(0[1-9]|[12]\d|30)/calls\.json",key): raise ValueError("Unexpected manifest key")
+                      rows[key]=d
+              if not rows: raise ValueError("Empty archive selection")
+              def scan(item):
+                  key,d=item
+                  try:
+                      data,etag=get(key)
+                      tg=int(d["talkgroup"])
+                      date=d["date"]
+                      if int(data["talkgroup"])!=tg or data["date"]!=date: raise ValueError("Manifest identity mismatch")
+                      calls=data["calls"]
+                      if not isinstance(calls,list): raise ValueError("Invalid calls")
+                      name=data.get("talkgroup_name") or d.get("talkgroup_name") or "Talkgroup "+str(tg)
+                      results=[]
+                      seen=set()
+                      duplicate=0
+                      labels=Counter()
+                      for i,c in enumerate(calls):
+                          label=c.get("talkgroup_description") or c.get("talkgroup_tag")
+                          if label: labels[str(label)]+=1
+                          matched=sorted(ids_from(c)&watch.keys())
+                          if not matched: continue
+                          available,bucket,audio_key,size,verified=audio_info(c)
+                          cid=str(c.get("id") or c.get("_id") or c.get("original_filename") or i)
+                          dedupe=cid
+                          if dedupe in seen:
+                              duplicate+=1
+                              continue
+                          seen.add(dedupe)
+                          try: sec=float(c.get("audio_duration_seconds") or c.get("call_length") or c.get("displayed_seconds") or 0)
+                          except (ValueError,TypeError): sec=0
+                          results.append({"talkgroup":tg,"date":date,"manifest_key":key,"call_id":cid,"radio_ids":matched,"audio_available":available,"audio_bucket":bucket if audio_key else None,"audio_key":audio_key,"audio_size_bytes":size,"audio_metadata_verified":verified,"duration_seconds":max(0,sec),"manifest_transcript_present":has_transcript(c)})
+                      return {"key":key,"etag":etag,"talkgroup":tg,"date":date,"name":name,"agency":data.get("agency") or d.get("agency"),"labels":dict(labels),"records":len(calls),"indexed_count":d.get("count"),"duplicate_matching_ids_skipped":duplicate,"results":results}
+                  except Exception as e:
+                      return {"key":key,"error_type":type(e).__name__}
+              print("Starting private metadata scan.", flush=True)
+              results=[]
+              with ThreadPoolExecutor(max_workers=24) as pool:
+                  futures=[pool.submit(scan,x) for x in sorted(rows.items())]
+                  for i,f in enumerate(as_completed(futures),1):
+                      results.append(f.result())
+                      if i%500==0: print("Metadata scan in progress.",flush=True)
+              groups=defaultdict(new_counts)
+              per_radio=defaultdict(new_counts)
+              per_pair=defaultdict(new_counts)
+              per_day=defaultdict(new_counts)
+              label_counts=defaultdict(Counter)
+              coverage=[]
+              failures=[]
+              matched=[]
+              all_calls=0
+              for r in sorted(results,key=lambda x:x["key"]):
+                  if r.get("error_type"):
+                      failures.append(r)
+                      continue
+                  tg,date=r["talkgroup"],r["date"]
+                  all_calls+=r["records"]
+                  coverage.append({k:v for k,v in r.items() if k not in ("results","labels")})
+                  label_counts[tg].update(r["labels"])
+                  label_counts[tg][r["name"]]+=1
+                  for c in r["results"]:
+                      matched.append(c)
+                      add(groups[tg],c,date)
+                      add(per_day[(tg,date)],c,date)
+                      for rid in c["radio_ids"]:
+                          one={**c,"radio_ids":[rid]}
+                          add(per_radio[rid],one,date)
+                          add(per_pair[(tg,rid)],one,date)
+              def name_for(tg):
+                  meaningful=[(label,n) for label,n in label_counts[tg].items() if label.lower() not in ("unidentified",f"talkgroup {tg}",f"unidentified talkgroup {tg}")]
+                  return max(meaningful,key=lambda p:p[1])[0] if meaningful else f"Talkgroup {tg}"
+              talkgroups=[{"talkgroup":tg,"name":name_for(tg),**finish(g)} for tg,g in groups.items()]
+              talkgroups.sort(key=lambda g:(-g["audio_records"],g["talkgroup"]))
+              pairs=[{"talkgroup":tg,"name":name_for(tg),"radio_id":rid,"association_statuses":sorted(watch[rid]),**finish(g)} for (tg,rid),g in per_pair.items()]
+              pairs.sort(key=lambda x:(x["talkgroup"],-x["audio_records"],x["radio_id"]))
+              radios=[{"radio_id":rid,"association_statuses":sorted(watch[rid]),"talkgroups_with_audio":sorted(tg for (tg,r),g in per_pair.items() if r==rid and g["audio_records"]),**finish(per_radio[rid])} for rid in sorted(watch)]
+              days=[{"talkgroup":tg,"name":name_for(tg),"date":date,**finish(g)} for (tg,date),g in sorted(per_day.items())]
+              fields=["matching_records","audio_records","metadata_only_records","manifest_transcript_records","audio_seconds","days_with_audio","days","radio_id_count","radio_ids"]
+              put_csv("talkgroups.csv",talkgroups,["talkgroup","name"]+fields)
+              put_csv("radio-talkgroups.csv",pairs,["talkgroup","name","radio_id","association_statuses"]+fields)
+              put_csv("radios.csv",radios,["radio_id","association_statuses","talkgroups_with_audio"]+fields)
+              put_csv("talkgroup-days.csv",days,["talkgroup","name","date"]+fields)
+              put_csv("coverage.csv",coverage,["key","etag","talkgroup","date","name","agency","records","indexed_count","duplicate_matching_ids_skipped"])
+              put("matching-records.jsonl.gz",gzip.compress(b"".join(json.dumps(c,separators=(",",":")).encode()+b"\n" for c in matched)),"application/gzip")
+              if failures: put_json("scan-errors.json",failures)
+              summary={"month":MONTH,"timezone":"America/Denver","generated_at":datetime.now(timezone.utc).isoformat(),"source_index_etag":index_etag,"watchlist_etag":watch_etag,"watch_radio_ids":len(watch),"index_manifest_count":len(rows),"scanned_manifest_count":len(coverage),"failed_manifest_count":len(failures),"indexed_talkgroup_count":len({d["talkgroup"] for d in rows.values()}),"scanned_call_records":all_calls,"index_count_total":sum(int(d.get("count") or 0) for d in rows.values()),"manifest_count_discrepancies":sum(r["records"]!=r["indexed_count"] for r in coverage),"matching_records":len(matched),"matching_audio_records":sum(c["audio_available"] for c in matched),"talkgroups_with_audio":sum(g["audio_records"]>0 for g in talkgroups),"radios_with_audio":sum(g["audio_records"]>0 for g in radios),"complete":not failures,"method":"Union of radio_ids and srcList source IDs; exact string match. Counts are distinct matching record IDs per manifest, not independently deduplicated cross-manifest. Audio presence uses stored key and positive size/verified/downloaded metadata, not independent object reads or listening. Association statuses are watchlist labels, not speaker confirmation. Transcript field only describes canonical manifest; separate transcription-run output not included.","talkgroups":talkgroups}
+              put_json("summary.json",summary)
+              print("Private inventory output saved.",flush=True)
+              if failures: raise RuntimeError("Incomplete metadata scan")
+          if __name__=="__main__":
+              try: main()
+              except Exception:
+                  print("Inventory scan failed or was incomplete. Review private output.",flush=True)
+                  raise SystemExit(1)
+          PY
