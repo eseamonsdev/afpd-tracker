@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inspect/import the user-provided November county ZIP without changing its bytes."""
+"""Inspect/import the user-provided September county ZIP without changing its bytes."""
 import collections
 import argparse
 import concurrent.futures
@@ -20,12 +20,12 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 BUCKET = 'utah-county-radio'
-ZIP_KEY = 'utah-county-site-month-zips/11.zip'
-ZIP_SIZE = 17224947864
-ZIP_ETAG = '6796bb1c59ab3f91a0cf62ab63dc3672-3286'
-REPORT_KEY = 'utah-county-site-month-zips/11-import-inspection.json'
-REPORT_ROOT = 'utah-county-site-month-zips/11-import-days'
-MEMBER = re.compile(r'11/(\d{1,2})/(\d+)-(\d+(?:\.\d+)?)_([0-9.]+)-call_(\d+)\.(json|m4a)')
+ZIP_KEY = 'utah-county-site-month-zips/9.zip'
+ZIP_SIZE = 20957598664
+ZIP_ETAG = 'dbf26479ba86ff035c4be4549c6a8917-3998'
+REPORT_KEY = 'utah-county-site-month-zips/9-import-inspection.json'
+REPORT_ROOT = 'utah-county-site-month-zips/9-import-days'
+MEMBER = re.compile(r'0?9/(\d{1,2})/(\d+)-(\d+(?:\.\d+)?)_([0-9.]+)-call_(\d+)\.(json|m4a)')
 ZONE = ZoneInfo('America/Denver')
 
 
@@ -154,8 +154,8 @@ def parse_member(name):
     raw_day, group, stamp, freq, number, ext = m.groups()
     group, epoch = int(group), int(float(stamp))
     dt = datetime.fromtimestamp(epoch, timezone.utc)
-    if not 1 <= group <= 65535 or not datetime(2026,10,31,tzinfo=timezone.utc)<=dt<datetime(2026,12,2,tzinfo=timezone.utc):
-        raise ValueError('Archive identity outside November 2026: '+name)
+    if not 1 <= int(raw_day) <= 30 or not 1 <= group <= 65535 or not datetime(2026,8,31,tzinfo=timezone.utc)<=dt<datetime(2026,10,2,tzinfo=timezone.utc):
+        raise ValueError('Archive identity outside September 2026: '+name)
     return dict(raw_day=str(int(raw_day)), talkgroup=group, epoch=epoch,
         day=dt.astimezone(ZONE).date().isoformat(), stem=name.rsplit('.',1)[0],
         original_filename=name.rsplit('/',1)[1], extension=ext)
@@ -175,7 +175,7 @@ def prepare_import(s3):
             row['uncompressed_bytes']+=entry.file_size
         report=dict(source_key=ZIP_KEY,source_etag=ZIP_ETAG,source_size=ZIP_SIZE,
             days={k:dict(v) for k,v in days.items()},state='planned',updated_at=now())
-    put_json(s3,'utah-county-site-month-zips/11-import-plan.json',report)
+    put_json(s3,'utah-county-site-month-zips/9-import-plan.json',report)
     matrix={'day':sorted(days,key=int)}
     with open(os.environ['GITHUB_OUTPUT'],'a') as f:
         f.write('matrix='+json.dumps(matrix,separators=(',',':'))+'\n')
@@ -300,7 +300,7 @@ def import_raw_day(s3,raw_day):
         db=sqlite3.connect(str(pathlib.Path(tmp)/'calls.sqlite'))
         db.execute('create table metadata (stem text primary key, tg int, day text, data text)')
         db.execute('create table audio (stem text primary key, tg int, day text, data text)')
-        selected=[e for e in z.infolist() if not e.is_dir() and e.filename.startswith(f'11/{raw_day}/')]
+        selected=[e for e in z.infolist() if not e.is_dir() and re.match(r'0?9/0?'+raw_day+r'/',e.filename)]
         if not selected:
             raise ValueError('No archive entries for source day '+raw_day)
         selected.sort(key=lambda e:e.header_offset)
@@ -365,7 +365,7 @@ def import_raw_day(s3,raw_day):
 
 
 def finalize_import(s3):
-    plan,_=read_json(s3,'utah-county-site-month-zips/11-import-plan.json')
+    plan,_=read_json(s3,'utah-county-site-month-zips/9-import-plan.json')
     summaries=[];keys=set();totals=collections.Counter()
     for raw_day in plan['days']:
         report,_=read_json(s3,f'{REPORT_ROOT}/{raw_day}.json')
@@ -407,7 +407,7 @@ def finalize_import(s3):
         source_zip_preserved=True,counters=dict(totals),manifest_count=len(rows),
         talkgroups=len({r['talkgroup'] for r in rows}),dates=sorted({r['date'] for r in rows}),
         manifests=rows,updated_at=now())
-    put_json(s3,'utah-county-site-month-zips/11-import-report.json',report)
+    put_json(s3,'utah-county-site-month-zips/9-import-report.json',report)
     print(json.dumps({k:v for k,v in report.items() if k!='manifests'},indent=2))
 
 
@@ -455,8 +455,8 @@ def main():
     parser.add_argument('--phase',choices=['plan','day','finalize'])
     parser.add_argument('--day')
     args=parser.parse_args()
-    request = json.loads(pathlib.Path('data/collection-requests/utah-county-november-zip-import.json').read_text())
-    if request.get('source_key')!=ZIP_KEY or request.get('month')!='2026-11':
+    request = json.loads(pathlib.Path('data/collection-requests/utah-county-september-zip-import.json').read_text())
+    if request.get('source_key')!=ZIP_KEY or request.get('month')!='2026-09':
         raise ValueError('Unexpected import request')
     s3=client()
     if request['mode']=='inspect':
