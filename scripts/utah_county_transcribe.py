@@ -19,7 +19,7 @@ import utah_county_openmhz as archive
 from transcribe_afpd_radio import context_indices
 
 SETTINGS = Path(__file__).with_name('radio-transcription-settings.json')
-REQUEST = Path('data/collection-requests/utah-county-transcription.json')
+REQUEST = Path(os.environ.get('COUNTY_TRANSCRIPTION_REQUEST', 'data/collection-requests/utah-county-transcription.json'))
 KINDS = {'original', 'filtered', 'context'}
 SOURCE_HALT_KEY = 'locks/county-source-audio-halt.json'
 
