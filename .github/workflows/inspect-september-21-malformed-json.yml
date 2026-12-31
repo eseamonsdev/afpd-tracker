@@ -1,0 +1,67 @@
+name: Inspect malformed September 21 ZIP metadata
+on:
+  push:
+    branches: [archive/import-september-2026]
+    paths: ['.github/workflows/inspect-september-21-malformed-json.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PYTHONUNBUFFERED: '1'
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Identify exact bad source member without modifying source or archive
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python -u - <<'PY'
+          import json,re,hashlib
+          import import_utah_county_month_zip as m
+          s3=m.client()
+          with m.checked_zip(s3) as z:
+              entries=[e for e in z.infolist() if not e.is_dir() and re.match(r'0?9/21/',e.filename)]
+              entries.sort(key=lambda e:e.header_offset)
+              byname={e.filename:e for e in entries}
+              empties=[(i,e) for i,e in enumerate(entries) if e.filename.endswith('.json') and e.file_size==0]
+              def inspect(i,e):
+                  data=z.read(e)
+                  try:json.loads(data);return None
+                  except (json.JSONDecodeError,UnicodeDecodeError) as exc:
+                      companion=byname.get(e.filename[:-5]+'.m4a')
+                      return dict(ordinal=i,member=e.filename,size_bytes=len(data),zip_crc_hex=format(e.CRC,'08x'),
+                          sha256=hashlib.sha256(data).hexdigest(),error_type=type(exc).__name__,error=str(exc),
+                          classification='empty' if not data else 'whitespace-only' if not data.strip() else 'contains non-JSON or truncated content',
+                          companion_audio=companion.filename if companion else None,companion_audio_bytes=companion.file_size if companion else None)
+              found=[]
+              for i,e in empties:
+                  found.append(inspect(i,e))
+              first=None;checked=0
+              for i,e in enumerate(entries[3768:],start=3768):
+                  if not e.filename.endswith('.json'):continue
+                  bad=inspect(i,e);checked+=1
+                  if bad:first=bad;break
+              if not first:raise ValueError('No malformed JSON reproduced after last checkpoint')
+              report=dict(source_key=m.ZIP_KEY,source_etag=m.ZIP_ETAG,source_size=m.ZIP_SIZE,raw_day='21',
+                  day_entries=len(entries),last_checkpoint_entries=3768,first_reproduced_failure=first,
+                  empty_metadata_members=found,checked_after_checkpoint=checked,source_unchanged=True,
+                  note='Read-only diagnosis of the ZIP; no audio or manifest mutation. Other malformed members beyond first failure have not been fully screened.')
+              key='utah-county-site-month-zips/9-import-diagnostics/2026-09-21-malformed-json.json'
+              m.put_json(s3,key,report)
+              print(json.dumps(report),flush=True)
+          PY
