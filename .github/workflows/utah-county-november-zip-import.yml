@@ -1,0 +1,39 @@
+name: Import November county ZIP from R2
+run-name: November county ZIP / inspect and import
+'on':
+  push:
+    branches: [archive/import-november-2026]
+    paths:
+      - scripts/import_utah_county_month_zip.py
+      - data/collection-requests/utah-county-november-zip-import.json
+      - .github/workflows/utah-county-november-zip-import.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: utah-county-openmhz-archive
+  cancel-in-progress: false
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PYTHONUNBUFFERED: '1'
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/import_utah_county_month_zip.py
+            data/collection-requests/utah-county-november-zip-import.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install R2 client
+        run: python -m pip install 'boto3>=1.40,<2'
+      - name: Inspect or import the completed November archive
+        run: python -u scripts/import_utah_county_month_zip.py
