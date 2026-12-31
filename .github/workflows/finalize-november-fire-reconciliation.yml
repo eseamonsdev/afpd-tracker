@@ -1,0 +1,110 @@
+name: Finalize Greg Hazard November fire reconciliation
+on:
+  push:
+    branches: [research/november-2026-radio-inventory]
+    paths: ['.github/workflows/finalize-november-fire-reconciliation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PYTHONUNBUFFERED: '1'
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Preserve previous reconciliations and complete remaining saved three-pass calls
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python -u - <<'PY'
+          import os,json,re
+          from datetime import datetime,timezone
+          from concurrent.futures import ThreadPoolExecutor
+          import boto3
+          from botocore.config import Config
+          import utah_county_openmhz as a
+          import utah_county_transcribe as t
+          from reconcile_utah_county_snapshot import conservative_text,concerns
+          s3=boto3.client('s3',endpoint_url=os.environ['UTAH_COUNTY_R2_ENDPOINT'],region_name='auto',
+             aws_access_key_id=os.environ['UTAH_COUNTY_R2_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['UTAH_COUNTY_R2_SECRET_ACCESS_KEY'],
+             config=Config(max_pool_connections=24,retries={'max_attempts':8,'mode':'standard'}))
+          root='transcription-runs/fire-nov11-12-17-seven-talkgroups-three-pass-2026-12-30'
+          plan,_=a.read_json(s3,root+'/plan.json')
+          _,sig=t.config()
+          assert sig==plan['settings_sha256']=='3906253b04d3c268a711cc65c94a797cbaa52dac418217965a4ce21b8f390813'
+          results=[]
+          def save_new(key,data):
+              old,_=a.read_json(s3,key)
+              if old is not None:
+                  if old!=data:raise ValueError('Refusing to replace existing result: '+key)
+              else:a.write_json(s3,key,data,None)
+              check,_=a.read_json(s3,key)
+              if check!=data:raise ValueError('Readback mismatch '+key)
+          for day,target,prev_count in [('2026-11-11',788,712),('2026-11-17',861,822)]:
+              group=5936
+              jobs=[j for j in plan['jobs'] if j['date']==day and j['talkgroup']==group]
+              assert len(jobs)==1 and jobs[0]['start']==0 and jobs[0]['end']==target
+              data,_=a.read_json(s3,f'{root}/inputs/{group}/{day}.json')
+              assert (data['system'],data['date'],data['talkgroup'],len(data['calls']))==('dcfems',day,group,target)
+              prefix=f'dcfems/{group}/{day}'
+              dest=f'{prefix}/reconciled/{sig}'
+              partial=dest+'/partials/52929265363/calls.json'
+              prior,_=a.read_json(s3,partial)
+              assert (prior['system'],prior['date'],prior['talkgroup'],prior['settings_sha256'],prior['count'],len(prior['calls']))==('dcfems',day,group,sig,prev_count,prev_count)
+              old={c['id']:c for c in prior['calls']}
+              assert len(old)==prev_count
+              frozen=[t.normalize_call(c,day,group) for c in data['calls']]
+              ids={c['id'] for c in frozen}
+              assert len(ids)==target and set(old)<=ids
+              def reconcile(c):
+                  key=t.result_key(data,c,sig)
+                  def verify(aid):
+                      assert (aid.get('call_id'),aid.get('epoch'),aid.get('bucket'),aid.get('key'),aid.get('verified'))==(c['id'],c['epoch'],a.BUCKET,prefix+'/'+c['original_filename'],True)
+                      assert aid['sha256']==c['sha256'] and aid['size_bytes']==c['size_bytes']
+                  if c['id'] in old:
+                      row=old[c['id']]
+                      assert row['reconciled'] is True and row['settings_sha256']==sig and set(row['source_passes'])==t.KINDS and row['source_checkpoint']=={'bucket':a.BUCKET,'key':key}
+                      verify(row['audio'])
+                      return row
+                  record,_=a.read_json(s3,key)
+                  t.validate_result(record,c,sig)
+                  if not record or set(record.get('passes',{}))!=t.KINDS:return None
+                  aid=record['audio'];verify(aid)
+                  text,method=conservative_text(record['passes']);flags=concerns(record)
+                  if flags and '[' not in text:text='['+text.rstrip('.')+'?]'
+                  return dict(id=c['id'],epoch=c['epoch'],timestamp_mountain=c['timestamp_mountain'],
+                     original_filename=c['original_filename'],radio_ids=c['radio_ids'],transcript=text,original_transcript=text,
+                     reconciled=True,reconciliation_method=method,confidence_flags=flags,needs_review=bool(flags or '[' in text),
+                     validated=False,human_validated=False,audio_listening_verified=False,settings_sha256=sig,audio=aid,
+                     source_passes=record['passes'],source_checkpoint={'bucket':a.BUCKET,'key':key})
+              with ThreadPoolExecutor(max_workers=20) as pool:
+                  calls=[c for c in pool.map(reconcile,frozen) if c is not None]
+              calls.sort(key=lambda c:(c['epoch'],c['id']))
+              complete=len(calls)==target
+              output=dict(schema_version=1,system='dcfems',talkgroup=group,date=day,timezone='America/Denver',
+                 count=len(calls),target_count=target,complete=complete,coverage='frozen-request-calls' if complete else 'completed-three-pass-snapshot',
+                 coverage_note='Covers saved audio in the frozen request, not necessarily complete radio reception.',
+                 method='Preserves prior reconciled entries; new calls use conservative automated comparison of three ASR passes with disagreements bracketed. No audio listening or human verification.',
+                 reconciled=True,human_validated=False,source_request=root,settings_sha256=sig,calls=calls)
+              key=dest+'/calls.json' if complete else dest+'/partials/'+os.environ['GITHUB_RUN_ID']+'/calls.json'
+              save_new(key,output)
+              row=dict(date=day,talkgroup=group,target=target,previously_reconciled=prev_count,newly_reconciled=len(calls)-prev_count,final_count=len(calls),remaining=target-len(calls),needs_audio_review=sum(bool(c['needs_review']) for c in calls),key=key,verified_by_readback=True)
+              results.append(row);print(json.dumps(row),flush=True)
+          summary=dict(results=results,newly_reconciled=sum(x['newly_reconciled'] for x in results),all_complete=all(x['remaining']==0 for x in results),raw_passes_preserved=True)
+          save_new(root+'/final-reconciliation-'+os.environ['GITHUB_RUN_ID']+'.json',summary)
+          print(json.dumps(summary),flush=True)
+          PY
