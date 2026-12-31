@@ -19,7 +19,7 @@ import utah_county_openmhz as archive
 from transcribe_afpd_radio import context_indices
 
 SETTINGS = Path(__file__).with_name('radio-transcription-settings.json')
-REQUEST = Path('data/collection-requests/utah-county-transcription.json')
+REQUEST = Path(os.environ.get('COUNTY_TRANSCRIPTION_REQUEST', 'data/collection-requests/utah-county-transcription.json'))
 KINDS = {'original', 'filtered', 'context'}
 SOURCE_HALT_KEY = 'locks/county-source-audio-halt.json'
 
@@ -286,7 +286,12 @@ def prepare(s3, root):
         for key in keys:
             data, _ = archive.read_json(s3, key)
             if data is None:
+                if request.get('allow_missing_days') and request.get('saved_audio_only') and selection is None:
+                    continue
                 raise ValueError('Frozen source metadata is missing: '+key)
+            if request.get('skip_unavailable_audio') and request.get('saved_audio_only'):
+                data = dict(data, calls=[c for c in data['calls']
+                    if c.get('audio_status') != 'unavailable'])
             if selection is not None:
                 groups = {}
                 for call in data['calls']:
@@ -409,10 +414,21 @@ def audio(s3, call, day, group, folder, *, pause_ms=1000):
                 or storage.get('key') != key or storage.get('sha256') != call.get('sha256')
                 or storage.get('size_bytes') != call.get('size_bytes')):
             raise ValueError('Requested saved audio is unavailable; source download disabled')
-        archive.verify_object(s3, key, storage['sha256'], storage['size_bytes'])
+        response = s3.get_object(Bucket=archive.BUCKET, Key=key)
+        with response['Body'] as body:
+            content = body.read(storage['size_bytes']+1)
+        if len(content) != storage['size_bytes'] or hashlib.sha256(content).hexdigest() != storage['sha256']:
+            raise ValueError('Stored audio failed checksum verification')
+        path = folder/call['original_filename']
+        path.write_bytes(content)
+        probe = json.loads(subprocess.check_output(['ffprobe', '-v', 'error',
+            '-show_entries', 'format=duration:stream=codec_type', '-of', 'json', str(path)], timeout=90))
+        duration = float(probe['format']['duration'])
+        if not any(s.get('codec_type') == 'audio' for s in probe.get('streams', [])) or not 0 < duration < 86400:
+            raise ValueError('Invalid saved audio stream or duration')
         saved = {'call_id':call['id'], 'epoch':call['epoch'], 'bucket':archive.BUCKET,
                  'key':key, 'sha256':storage['sha256'], 'size_bytes':storage['size_bytes'],
-                 'duration_seconds':call['audio_duration_seconds'], 'verified':True}
+                 'duration_seconds':duration, 'verified':True}
         save(s3, metadata_key, saved)
     if not saved:
         reserve_download(s3, pause_ms=pause_ms)
@@ -603,5 +619,6 @@ def main():
     else:report(s3,root)
 
 if __name__=='__main__':main()
+
 
 
