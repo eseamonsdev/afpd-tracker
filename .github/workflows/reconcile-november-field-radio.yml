@@ -1,0 +1,130 @@
+name: Reconcile filtered November historical field-radio audio
+on:
+  push:
+    branches: [research/november-2026-radio-inventory]
+    paths: ['.github/workflows/reconcile-november-field-radio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PYTHONUNBUFFERED: '1'
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Reconcile completed 1779 first, then last 50 as available
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python -u - <<'PY'
+          import os,json,time,hashlib
+          from collections import Counter,defaultdict
+          from datetime import datetime,timezone
+          from concurrent.futures import ThreadPoolExecutor
+          import boto3
+          from botocore.config import Config
+          import utah_county_openmhz as a
+          import utah_county_transcribe as t
+          from reconcile_utah_county_snapshot import conservative_text,concerns
+          ROOT='transcription-runs/november-2026-field-6001-6036-radios-three-pass'
+          CUTOFF='2026-12-31T12:56:10.708169+00:00'
+          s3=boto3.client('s3',endpoint_url=os.environ['UTAH_COUNTY_R2_ENDPOINT'],region_name='auto',
+             aws_access_key_id=os.environ['UTAH_COUNTY_R2_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['UTAH_COUNTY_R2_SECRET_ACCESS_KEY'],
+             config=Config(max_pool_connections=32,retries={'max_attempts':8,'mode':'standard'}))
+          plan,_=a.read_json(s3,ROOT+'/plan.json')
+          _,sig=t.config()
+          assert plan['total_calls']==1829 and plan['settings_sha256']==sig
+          alljobs=plan['jobs'];assert len(alljobs)==212
+          assert len({(j['date'],j['talkgroup']) for j in alljobs})==len(alljobs)
+          assert all(j['start']==0 for j in alljobs)
+          def read_state(j):
+              state,_=a.read_json(s3,f"{ROOT}/shards/{j['part']:03d}.json")
+              return j,state
+          with ThreadPoolExecutor(max_workers=24) as pool:
+              states=list(pool.map(read_state,alljobs))
+          first=[j for j,s in states if s and s['state']=='complete' and s['completed']==j['end'] and s['updated_at']<=CUTOFF]
+          first_parts={j['part'] for j in first}
+          last=[j for j in alljobs if j['part'] not in first_parts]
+          print(json.dumps({'initial_calls':sum(j['end'] for j in first),'last_calls':sum(j['end'] for j in last)}),flush=True)
+          def save(key,data):
+              old,_=a.read_json(s3,key)
+              if old is not None:
+                  if old!=data:raise ValueError('Existing research result differs '+key)
+              else:a.write_json(s3,key,data,None)
+              check,_=a.read_json(s3,key)
+              if check!=data:raise ValueError('Readback mismatch '+key)
+          def process(j):
+              day=j['date'];group=j['talkgroup'];target=j['end']
+              data,_=a.read_json(s3,f'{ROOT}/inputs/{group}/{day}.json')
+              assert (data['system'],data['date'],data['talkgroup'],len(data['calls']))==('dcfems',day,group,target)
+              calls=[];missing=[];prefix=f'dcfems/{group}/{day}';seen=set()
+              for raw in data['calls']:
+                  c=t.normalize_call(raw,day,group)
+                  assert c['id'] not in seen;seen.add(c['id'])
+                  key=t.result_key(data,c,sig)
+                  record,_=a.read_json(s3,key)
+                  t.validate_result(record,c,sig)
+                  if not record or set(record.get('passes',{}))!=t.KINDS:
+                      missing.append(c['id']);continue
+                  aid=record['audio']
+                  assert (aid.get('call_id'),aid.get('epoch'),aid.get('bucket'),aid.get('key'),aid.get('verified'))==(c['id'],c['epoch'],a.BUCKET,prefix+'/'+c['original_filename'],True)
+                  assert aid['sha256']==c['sha256'] and aid['size_bytes']==c['size_bytes']
+                  text,method=conservative_text(record['passes']);flags=concerns(record)
+                  if flags and '[' not in text:text='['+text.rstrip('.')+'?]'
+                  calls.append(dict(id=c['id'],epoch=c['epoch'],timestamp_mountain=c['timestamp_mountain'],
+                     original_filename=c['original_filename'],radio_ids=c['radio_ids'],transcript=text,original_transcript=text,
+                     reconciled=True,reconciliation_method=method,confidence_flags=flags,needs_review=bool(flags or '[' in text),
+                     validated=False,human_validated=False,audio_listening_verified=False,settings_sha256=sig,audio=aid,
+                     source_passes=record['passes'],source_checkpoint={'bucket':a.BUCKET,'key':key}))
+              calls.sort(key=lambda c:(c['epoch'],c['id']))
+              complete=not missing;review=sum(bool(c['needs_review']) for c in calls)
+              output=dict(schema_version=1,system='dcfems',talkgroup=group,date=day,timezone='America/Denver',
+                 count=len(calls),target_count=target,complete=complete,coverage='filtered-historical-radio-matches-only',
+                 coverage_note='Only saved audio matching retained 6001/6036 historical IDs outside the baseline talkgroups; not a complete talkgroup day.',
+                 method='Conservative automated comparison of original, filtered and context ASR; uncertainty bracketed. No audio listening or human verification.',
+                 reconciled=True,human_validated=False,source_request=ROOT,settings_sha256=sig,calls=calls)
+              dest=f'{ROOT}/reconciled/{group}/{day}'
+              if complete:
+                  key=dest+'/calls.json'
+              elif calls:
+                  digest=hashlib.sha256(json.dumps(output,sort_keys=True).encode()).hexdigest()[:16]
+                  key=dest+'/partials/'+digest+'/calls.json'
+              else:key=None
+              if key:save(key,output)
+              return dict(part=j['part'],date=day,talkgroup=group,count=len(calls),target=target,missing=len(missing),needs_audio_review=review,key=key,verified_by_readback=bool(key))
+          results={}
+          def wave(jobs):
+              with ThreadPoolExecutor(max_workers=24) as pool:
+                  for row in pool.map(process,jobs):
+                      results[row['part']]=row
+          wave(first)
+          print('First phase: '+json.dumps({'reconciled':sum(x['count'] for x in results.values()),'groups':len(results)}),flush=True)
+          wave(last)
+          for attempt in range(24):
+              todo=[j for j in alljobs if results[j['part']]['missing']]
+              if not todo:break
+              print('Waiting for remaining three-pass records: '+str(sum(results[j['part']]['missing'] for j in todo)),flush=True)
+              time.sleep(30);wave(todo)
+          rows=sorted(results.values(),key=lambda x:x['part'])
+          summary=dict(total_calls=plan['total_calls'],reconciled_calls=sum(x['count'] for x in rows),
+              remaining_calls=sum(x['missing'] for x in rows),complete_groups=sum(x['missing']==0 for x in rows),
+              needs_audio_review=sum(x['needs_audio_review'] for x in rows),first_phase_target=sum(j['end'] for j in first),
+              last_phase_target=sum(j['end'] for j in last),outputs=rows,raw_passes_preserved=True,
+              scope='Private filtered November research dataset; canonical full-day outputs and audio untouched.')
+          save(ROOT+'/reconciliation-results-'+os.environ['GITHUB_RUN_ID']+'.json',summary)
+          print(json.dumps({k:v for k,v in summary.items() if k!='outputs'}),flush=True)
+          PY
