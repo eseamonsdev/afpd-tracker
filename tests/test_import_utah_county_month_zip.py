@@ -45,8 +45,8 @@ class ImportTests(unittest.TestCase):
     def setUp(self):self.size,self.etag=m.ZIP_SIZE,m.ZIP_ETAG
     def tearDown(self):m.ZIP_SIZE,m.ZIP_ETAG=self.size,self.etag
     def test_streamed_import_preserves_existing_text_missing_audio_and_orphan_audio(self):
-        epoch=int(datetime(2026,11,1,18,tzinfo=timezone.utc).timestamp())
-        stem=lambda delta:f'11/1/6010-{epoch+delta}_771231250.0-call_{delta}'
+        epoch=int(datetime(2026,9,1,18,tzinfo=timezone.utc).timestamp())
+        stem=lambda delta:f'9/1/6010-{epoch+delta}_771231250.0-call_{delta}'
         audio=b'\x00\x00\x00\x18ftypM4A '+b'audio'*50
         buffer=io.BytesIO()
         with zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as z:
@@ -56,9 +56,9 @@ class ImportTests(unittest.TestCase):
             z.writestr(stem(2)+'.m4a',audio+b'orphan')
         source=buffer.getvalue();m.ZIP_SIZE=len(source);m.ZIP_ETAG='test-source'
         s=S3(source)
-        day_key='dcfems/6010/2026-11-01/calls.json'
+        day_key='dcfems/6010/2026-09-01/calls.json'
         original={'id':'existing','epoch':epoch-1,'transcript':'User corrected wording.','human_validated':True,'note':'Preserve this.'}
-        s.objects[day_key]=json.dumps({'system':'dcfems','talkgroup':6010,'date':'2026-11-01','agency':'Lehi','talkgroup_name':'Lehi','calls':[original]}).encode()
+        s.objects[day_key]=json.dumps({'system':'dcfems','talkgroup':6010,'date':'2026-09-01','agency':'Lehi','talkgroup_name':'Lehi','calls':[original]}).encode()
         m.import_raw_day(s,'1')
         day=json.loads(s.objects[day_key]);self.assertEqual(day['count'],4)
         self.assertEqual(next(c for c in day['calls'] if c['id']=='existing'),original)
@@ -67,16 +67,16 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(sum(c.get('source_metadata_missing',False) for c in day['calls']),1)
         self.assertEqual(s.objects[m.ZIP_KEY],source)
         before=dict(s.objects);m.import_raw_day(s,'1');self.assertEqual(before,s.objects)
-        s.objects['utah-county-site-month-zips/11-import-plan.json']=json.dumps({'days':{'1':{'json':2,'m4a':2}}}).encode()
+        s.objects['utah-county-site-month-zips/9-import-plan.json']=json.dumps({'days':{'1':{'json':2,'m4a':2}}}).encode()
         m.finalize_import(s)
-        final=json.loads(s.objects['utah-county-site-month-zips/11-import-report.json'])
+        final=json.loads(s.objects['utah-county-site-month-zips/9-import-report.json'])
         self.assertEqual(final['state'],'complete');self.assertEqual(final['counters']['audio_verified'],2)
         self.assertEqual(json.loads(s.objects['index.json'])['days'][0]['count'],4)
     def test_audio_conflict_never_overwrites_existing_bytes(self):
-        info={'talkgroup':6010,'day':'2026-11-01','original_filename':'sample.m4a'}
-        s=S3(b'zip');s.objects['dcfems/6010/2026-11-01/sample.m4a']=b'older-recording'
+        info={'talkgroup':6010,'day':'2026-09-01','original_filename':'sample.m4a'}
+        s=S3(b'zip');s.objects['dcfems/6010/2026-09-01/sample.m4a']=b'older-recording'
         saved=m.upload_audio(s,info,b'new-recording')
-        self.assertEqual(s.objects['dcfems/6010/2026-11-01/sample.m4a'],b'older-recording')
+        self.assertEqual(s.objects['dcfems/6010/2026-09-01/sample.m4a'],b'older-recording')
         self.assertTrue(saved['conflict_preserved']);self.assertTrue(saved['verified'])
     def test_cached_reader_crc_and_traversal_rejection(self):
         b=io.BytesIO()
