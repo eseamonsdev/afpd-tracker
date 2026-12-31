@@ -1,5 +1,5 @@
 name: Import November county ZIP from R2
-run-name: November county ZIP / inspect and import
+run-name: November county ZIP / verified daily import
 'on':
   push:
     branches: [archive/import-november-2026]
@@ -19,7 +19,33 @@ env:
   UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
   PYTHONUNBUFFERED: '1'
 jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/import_utah_county_month_zip.py
+            data/collection-requests/utah-county-november-zip-import.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Validate archive identity and plan source-day batches
+        id: plan
+        run: python -u scripts/import_utah_county_month_zip.py --phase plan
   import:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    name: Import November source day ${{ matrix.day }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -33,7 +59,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install R2 client
-        run: python -m pip install 'boto3>=1.40,<2'
-      - name: Inspect or import the completed November archive
-        run: python -u scripts/import_utah_county_month_zip.py
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Import and verify source-day audio and daily manifests
+        run: python -u scripts/import_utah_county_month_zip.py --phase day --day "${{ matrix.day }}"
+  finalize:
+    needs: [prepare, import]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/import_utah_county_month_zip.py
+            data/collection-requests/utah-county-november-zip-import.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Verify all batch totals and update the county archive index
+        run: python -u scripts/import_utah_county_month_zip.py --phase finalize
