@@ -1,0 +1,248 @@
+name: November all historical baseline radio IDs - private R2 transcription
+on:
+  push:
+    branches:
+      - research/november-2026-radio-inventory
+    paths:
+      - '.github/workflows/november-all-baseline-radio-transcribe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PYTHONUNBUFFERED: '1'
+  COUNTY_TRANSCRIPTION_REQUEST: /tmp/november-baseline-radio-request.json
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      has_work: ${{ steps.plan.outputs.has_work }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /public/records/openmhz/openmhz-afpd-car-to-car-*/calls.json
+            /public/records/openmhz/openmhz-afpd-6036-*/calls.json
+            /public/records/openmhz/afpd-radio-ids.json
+            /records-pending-review/openmhz-metadata/car-to-car/**/calls.json
+            /records-pending-review/openmhz-metadata/car-to-car/**/source-api-calls.json
+            /records-pending-review/openmhz-metadata/6036/**/calls.json
+            /records-pending-review/openmhz-metadata/6036/**/source-api-calls.json
+            /data/inventories/openmhz/6036-inventory.json
+            /data/inventories/openmhz/6001-inventory.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Build exact historical RID watchlist and November frozen audio queue
+        id: plan
+        env:
+          PYTHONPATH: scripts
+        run: |
+          printf '%s\n' '{"id":"november-2026-all-6001-6036-radios-three-pass","saved_audio_only":true,"canonical_audio_verified":true}' > "$COUNTY_TRANSCRIPTION_REQUEST"
+          python -u - <<'PY'
+          import json, re, hashlib, os, heapq
+          from collections import Counter, defaultdict
+          from pathlib import Path
+          from datetime import datetime, timezone
+          from concurrent.futures import ThreadPoolExecutor
+          from botocore.config import Config
+          import boto3
+          import utah_county_openmhz as a
+          import utah_county_transcribe as tr
+          BUCKET=a.BUCKET
+          RUN="november-2026-all-6001-6036-radios-three-pass"
+          ROOT="transcription-runs/"+RUN
+          INV="utah-county-site-month-zips/11-all-6001-6036-radio-inventory"
+          BASE={6001,6036}
+          EXCLUDED={6001,6036,5922}
+          s3=boto3.client("s3",endpoint_url=os.environ["UTAH_COUNTY_R2_ENDPOINT"],region_name="auto",
+              aws_access_key_id=os.environ["UTAH_COUNTY_R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["UTAH_COUNTY_R2_SECRET_ACCESS_KEY"],
+              config=Config(max_pool_connections=32,connect_timeout=15,read_timeout=90,retries={"max_attempts":8,"mode":"standard"}))
+          def read(key):
+              obj,etag=a.read_json(s3,key)
+              if obj is None: raise ValueError("Missing archive object: "+key)
+              return obj,etag
+          def save(key,data):
+              old,etag=a.read_json(s3,key)
+              if old is not None:
+                  if old!=data: raise ValueError("Immutable object conflict: "+key)
+                  return
+              a.write_json(s3,key,data,None)
+          def valid(v):
+              return str(v).isdigit() and int(v)>1
+          def ids(c):
+              return {str(v) for v in (c.get("radio_ids") or [])+[x.get("src") for x in (c.get("srcList") or []) if isinstance(x,dict)] if valid(v)}
+          def records(x):
+              if isinstance(x,list):return x
+              return x.get("calls",[])
+          def group(c,default):
+              try:return int(c.get("talkgroup",c.get("talkgroupNum",default)))
+              except (TypeError, ValueError):return default
+          def matrix(plan):
+              jobs=plan["jobs"]
+              if not jobs: raise ValueError("No eligible calls")
+              # Lanes cap the GitHub matrix at 256 jobs, balancing total selected clips.
+              lanes=[(0,i,[]) for i in range(min(256,len(jobs)))]
+              heapq.heapify(lanes)
+              for j in sorted(jobs,key=lambda x:(-(x["end"]-x["start"]),x["part"])):
+                  weight,i,parts=heapq.heappop(lanes)
+                  heapq.heappush(lanes,(weight+j["end"]-j["start"],i,parts+[j["part"]]))
+              out={"include":[{"lane":i,"parts":" ".join(map(str,sorted(parts))),"calls":weight} for weight,i,parts in sorted(lanes,key=lambda x:x[1])]}
+              with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+                  f.write("matrix="+json.dumps(out,separators=(",",":"))+"\n")
+                  f.write("has_work=true\n")
+              print(json.dumps({"calls":plan["total_calls"],"shards":len(jobs),"lanes":len(lanes)}),flush=True)
+          def main():
+              existing,_=a.read_json(s3,ROOT+"/plan.json")
+              if existing is not None:
+                  matrix(existing);return
+              index,etag=read("index.json")
+              if index["system"]!="dcfems":raise ValueError("Unexpected system")
+              watch=set();provenance=[];source_counts=Counter()
+              sources=[]
+              for pattern,default in [
+                  ("public/records/openmhz/openmhz-afpd-car-to-car-*/calls.json",6001),
+                  ("public/records/openmhz/openmhz-afpd-6036-*/calls.json",6036),
+                  ("records-pending-review/openmhz-metadata/car-to-car/**/calls.json",6001),
+                  ("records-pending-review/openmhz-metadata/car-to-car/**/source-api-calls.json",6001),
+                  ("records-pending-review/openmhz-metadata/6036/**/calls.json",6036),
+                  ("records-pending-review/openmhz-metadata/6036/**/source-api-calls.json",6036),
+                  ("data/inventories/openmhz/6036-inventory.json",6036),
+                  ("data/inventories/openmhz/6001-inventory.json",6001)]:
+                  sources.extend((p,default) for p in sorted(Path(".").glob(pattern)))
+              sources=list(dict.fromkeys(sources))
+              for path,default in sources:
+                  x=json.loads(path.read_text()); found=set();n=0
+                  for c in records(x):
+                      if group(c,default) in BASE:
+                          found.update(ids(c));n+=1
+                  watch.update(found);source_counts["github_rows"]+=n
+                  provenance.append({"source":"github","path":str(path),"records":n,"ids":sorted(found)})
+              aggregate=Path("public/records/openmhz/afpd-radio-ids.json")
+              if aggregate.exists():
+                  x=json.loads(aggregate.read_text()); found={str(v) for v in x.get("radio_ids",[]) if valid(v)}
+                  watch.update(found);provenance.append({"source":"github-derived-inventory","path":str(aggregate),"ids":sorted(found)})
+              baseline=[d for d in index["days"] if int(d["talkgroup"]) in BASE]
+              with ThreadPoolExecutor(max_workers=24) as pool:
+                  def baseline_read(d):
+                      x,_=read(d["metadata_key"]);found=set()
+                      for c in x["calls"]:found.update(ids(c))
+                      return {"source":"r2","path":d["metadata_key"],"date":d["date"],"talkgroup":d["talkgroup"],"records":len(x["calls"]),"ids":sorted(found)}
+                  for row in pool.map(baseline_read,baseline):
+                      watch.update(row["ids"]);provenance.append(row);source_counts["r2_rows"]+=row["records"]
+              if not watch or not sources or not baseline:raise ValueError("Incomplete baseline source discovery")
+              watchlist={"system":"dcfems","source_talkgroups":sorted(BASE),"radio_ids":sorted(watch,key=int),"count":len(watch),
+                  "scope":"All discoverable historical GitHub raw/canonical manifests and retained inventories plus indexed R2 6001/6036 manifests. Excludes invalid IDs <=1, no agency filtering. Unindexed ZIP content not independently scanned.",
+                  "github_commit":os.environ["GITHUB_SHA"],"source_counts":dict(source_counts),"sources":provenance}
+              save(INV+"/watchlist.json",watchlist)
+              rows=[d for d in index["days"] if d["date"].startswith("2026-11") and int(d["talkgroup"]) not in EXCLUDED]
+              cfg,sig=tr.config()
+              def scan(d):
+                  x,_=read(d["metadata_key"]);date=d["date"];tg=int(d["talkgroup"])
+                  if (x["system"],x["date"],int(x["talkgroup"]))!=("dcfems",date,tg):raise ValueError("Manifest identity mismatch")
+                  matches=0;per_radio=Counter();per_radio_audio=Counter();selected=[];seen=set()
+                  for raw in x["calls"]:
+                      hit=ids(raw)&watch
+                      if not hit:continue
+                      matches+=1;per_radio.update(hit)
+                      st=raw.get("audio_storage") or {}
+                      if not (raw.get("audio_downloaded") and st.get("verified") is True and st.get("bucket")==BUCKET and isinstance(raw.get("size_bytes"),int) and raw["size_bytes"]>0):
+                          continue
+                      c=tr.normalize_call(raw,date,tg)
+                      if c["id"] in seen:raise ValueError("Duplicate source call ID")
+                      seen.add(c["id"]);per_radio_audio.update(hit);selected.append(c)
+                  selected.sort(key=lambda c:(c["epoch"],c["id"]))
+                  if selected:
+                      data={"system":"dcfems","date":date,"talkgroup":tg,"coverage":"radio-id-matched-saved-audio-only","count":len(selected),"sources":[d["metadata_key"]],"calls":selected}
+                      save(f"{ROOT}/inputs/{tg}/{date}.json",data)
+                  return {"date":date,"talkgroup":tg,"manifest":d["metadata_key"],"scanned":len(x["calls"]),"matching_records":matches,"matching_audio":len(selected),"radio_counts":dict(per_radio),"radio_audio_counts":dict(per_radio_audio)}
+              scanned=[]; radio_tot=Counter(); radio_audio=Counter();tg_counts=Counter();jobs=[]
+              with ThreadPoolExecutor(max_workers=24) as pool:
+                  for row in pool.map(scan,rows):
+                      scanned.append(row);radio_tot.update(row["radio_counts"]);radio_audio.update(row["radio_audio_counts"])
+                      if len(scanned)%250==0:print(f"Scanned {len(scanned)}/{len(rows)} November manifests",flush=True)
+              for row in sorted(scanned,key=lambda x:(x["date"],x["talkgroup"])):
+                  n=row["matching_audio"];tg_counts[str(row["talkgroup"])]+=n
+                  for start in range(0,n,200):
+                      jobs.append({"part":len(jobs),"date":row["date"],"talkgroup":row["talkgroup"],"start":start,"end":min(start+200,n)})
+              total=sum(x["matching_audio"] for x in scanned)
+              summary={"month":"2026-11","watch_radio_ids":len(watch),"excluded_talkgroups":sorted(EXCLUDED),"index_etag":etag,
+                  "scanned_manifest_count":len(scanned),"scanned_call_records":sum(x["scanned"] for x in scanned),"matching_records":sum(x["matching_records"] for x in scanned),
+                  "matching_audio_records":total,"talkgroups_with_audio":sum(v>0 for v in tg_counts.values()),"talkgroup_days_with_audio":sum(x["matching_audio"]>0 for x in scanned),
+                  "radio_counts":dict(radio_tot),"radio_audio_counts":dict(radio_audio),"talkgroup_audio_counts":dict(tg_counts),"complete":len(scanned)==len(rows),"source_scope":watchlist["scope"],
+                  "method":"Match any valid RID in radio_ids or srcList. All verified saved audio records outside 6001,6036,5922. A call with multiple matching IDs is queued once. Existing three-pass checkpoints are reused by worker. No association or agency inferred from matches."}
+              save(INV+"/manifest-coverage.json",scanned);save(INV+"/summary.json",summary)
+              plan={"schema_version":1,"bucket":BUCKET,"settings":cfg,"settings_sha256":sig,"jobs":jobs,"days":summary["talkgroup_days_with_audio"],"total_calls":total,"created_at":datetime.now(timezone.utc).isoformat(),"scope":summary["method"],"inventory_key":INV+"/summary.json"}
+              save(ROOT+"/plan.json",plan)
+              print(json.dumps({k:v for k,v in summary.items() if not isinstance(v,dict)}),flush=True)
+              matrix(plan)
+          if __name__=="__main__":main()
+          PY
+  transcribe:
+    needs: prepare
+    if: needs.prepare.outputs.has_work == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    name: lane ${{ matrix.lane }} / ${{ matrix.calls }} calls
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned transcription engine and audio verifier
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r scripts/requirements-radio.txt 'boto3>=1.40,<2'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/county-radio-models
+          key: county-whisper-${{ runner.os }}-${{ hashFiles('scripts/radio-transcription-settings.json') }}
+      - name: Checkpoint all three passes for saved audio
+        env:
+          PARTS: ${{ matrix.parts }}
+        run: |
+          printf '%s\n' '{"id":"november-2026-all-6001-6036-radios-three-pass","saved_audio_only":true,"canonical_audio_verified":true}' > "$COUNTY_TRANSCRIPTION_REQUEST"
+          failed=0
+          for part in $PARTS; do
+            python -u scripts/utah_county_transcribe.py worker --part "$part" --model-dir "$RUNNER_TEMP/county-radio-models" || failed=1
+          done
+          exit "$failed"
+  report:
+    needs: [prepare, transcribe]
+    if: ${{ always() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Save final three-pass progress in R2
+        run: |
+          printf '%s\n' '{"id":"november-2026-all-6001-6036-radios-three-pass","saved_audio_only":true,"canonical_audio_verified":true}' > "$COUNTY_TRANSCRIPTION_REQUEST"
+          python -u scripts/utah_county_transcribe.py report
