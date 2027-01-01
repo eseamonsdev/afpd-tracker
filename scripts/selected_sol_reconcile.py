@@ -17,6 +17,8 @@ def validate(q):
     if not isinstance(q['talkgroups'],list) or not q['talkgroups'] or len(set(q['talkgroups']))!=len(q['talkgroups']) or any(type(x)!=int or not 1<=x<=65535 for x in q['talkgroups']):raise ValueError('Invalid talkgroups')
     if any(not re.fullmatch(r'[0-9]{4,8}',x) for x in q['radio_prefixes']):raise ValueError('Invalid radio prefixes')
     if any(not re.fullmatch(r'[A-Za-z0-9_-]+',x) for x in q.get('clip_ids',[])):raise ValueError('Invalid clip IDs')
+    if not isinstance(q.get('radio_ids_exact',[]),list) or any(not isinstance(x,str) or not re.fullmatch(r'[0-9]{1,12}',x) for x in q.get('radio_ids_exact',[])):raise ValueError('Invalid exact radio IDs')
+    if type(q.get('apply_to_calls',False)) is not bool or (q.get('apply_to_calls') and q.get('holdout_origin')):raise ValueError('Writeback is an explicit non-benchmark choice')
     if type(q['limit'])!=int or not 1<=q['limit']<=2000 or type(q['neighbors'])!=int or not 0<=q['neighbors']<=2:raise ValueError('Invalid limit or neighbors')
     if type(q['budget_microdollars'])!=int or not 0<=q['budget_microdollars']<=15_000_000:raise ValueError('Invalid budget')
     if q['mode'] not in ('prepare_only','paid') or (q['mode']=='paid' and (not q['budget_microdollars'] or not re.fullmatch(r'[A-Za-z0-9_-]{8,80}',q.get('authorization','')))):raise ValueError('Authorization required')
@@ -43,7 +45,7 @@ def full(rec):
     return rec and set(rec.get('passes',{}))==set(old.PASS_NAMES) and all(isinstance(rec['passes'][m].get('text'),str) for m in old.PASS_NAMES)
 def collect(s3,day,tg,q):
     sources=[]
-    if tg in FOLDERS:
+    if tg in FOLDERS and not q.get('apply_to_calls'):
         path=old.ROOT/'public/records/openmhz'/('openmhz-afpd-'+FOLDERS[tg]+'-'+day)/'calls.json'
         if path.is_file():
             doc=old.read_json(path); calls=doc['calls']
@@ -73,6 +75,9 @@ def collect(s3,day,tg,q):
             return cache[i]
         for i,anchors in chosen.items():
             c=calls[i];k=(c['epoch'],c.get('sha256'))
+            if q.get('apply_to_calls'):
+                from apply_selected_sol_results import protected
+                if protected(c):continue
             if k in seen or not re.fullmatch(r'[0-9a-f]{64}',str(c.get('sha256'))):continue
             cp=record(i)
             if not full(cp):continue
@@ -107,7 +112,7 @@ def prepare(s3,prefix,q,run):
         if q['mode']!='paid' or not re.fullmatch(r'\d+-\d+',q['source_run']):raise ValueError('Invalid frozen source run')
         origin=ROOT+q['source_run']+'/'
         p=old.get(s3,origin+'plan.json')
-        scope=('start_date','end_date','talkgroups','radio_prefixes','clip_ids','limit','neighbors','holdout_origin','exclude_runs','cross_limit')
+        scope=('start_date','end_date','talkgroups','radio_prefixes','radio_ids_exact','clip_ids','limit','neighbors','apply_to_calls','holdout_origin','exclude_runs','cross_limit')
         if p['request']['mode']!='prepare_only' or p['selected']!=q['limit'] or any(p['request'].get(k)!=q.get(k) for k in scope):raise ValueError('Frozen selection does not match authorized scope')
         for i in range(LANES):
             cases=old.get(s3,origin+f'input-{i}.json')
@@ -172,6 +177,8 @@ def prepare(s3,prefix,q,run):
         old.put(s3,prefix+f'input-{i}.json',lane_cases)
     old.put(s3,prefix+'blind-review-input.json',review);old.put(s3,prefix+'comparison-reference.json',comparison)
     plan={'request':q,'eligible':available,'selected':len(selected),'lanes':LANES,'budget_per_lane':q['budget_microdollars']//LANES,'fresh_required':True,'existing_verified_references':sum(v['verified_text'] is not None for v in comparison.values()),'dates':dict(collections.Counter(c['date'] for c in selected)),'talkgroups':dict(collections.Counter(str(c['talkgroup']) for c in selected)),'holdout_prior_excluded':len(excluded_ids),'holdout_prior_audio_hashes':len(excluded_audio),'cross_inventory':CROSS_INVENTORY if cross_pairs else None,'primary_count':sum(c['talkgroup'] in FOLDERS for c in selected),'cross_count':sum(c['talkgroup'] not in FOLDERS for c in selected),'law2_evidence_source':LAW2,'historical_snapshot':SNAPSHOT}
+    plan['benchmark_cost_estimate_microdollars']=len(selected)*13975
+    plan['estimate_basis']='400-clip v5 standard API benchmark; actual/reserved costs can vary; no charge in prepare_only'
     old.put(s3,prefix+'plan.json',plan);print(json.dumps(plan),flush=True)
 def lane(s3,prefix,i):
     p=old.get(s3,prefix+'plan.json');q=p['request']

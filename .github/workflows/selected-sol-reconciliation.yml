@@ -26,6 +26,7 @@ jobs:
     timeout-minutes: 40
     outputs:
       paid: ${{ steps.request.outputs.paid }}
+      writeback: ${{ steps.request.outputs.writeback }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +35,7 @@ jobs:
             scripts/
             transcription-helpers/
             tests/test_selected_sol_reconcile.py
+            tests/test_apply_selected_sol_results.py
             public/records/openmhz/openmhz-afpd-*/calls.json
             transcription-work/
           sparse-checkout-cone-mode: false
@@ -44,7 +46,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install 'boto3>=1.40,<2'
-      - run: python -m unittest discover -s tests -p test_selected_sol_reconcile.py -v
+      - run: |
+          python -m unittest discover -s tests -p test_selected_sol_reconcile.py -v
+          python -m unittest discover -s tests -p test_apply_selected_sol_results.py -v
       - id: request
         env:
           INPUT_REQUEST: ${{ inputs.request_json }}
@@ -54,7 +58,9 @@ jobs:
           p=pathlib.Path('scripts/selected-sol-request.json')
           if os.environ.get('INPUT_REQUEST'):p.write_text(os.environ['INPUT_REQUEST'])
           q=json.loads(p.read_text())
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('paid='+str(q['mode']=='paid').lower()+'\n')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('paid='+str(q['mode']=='paid').lower()+'\n')
+              f.write('writeback='+str(q['mode']=='paid' and q.get('apply_to_calls') is True).lower()+'\n')
           PY
       - run: python -u scripts/selected_sol_reconcile.py prepare --run "$RUN"
   reconcile:
@@ -96,3 +102,23 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install 'boto3>=1.40,<2'
       - run: python -u scripts/selected_sol_reconcile.py score --run "$RUN"
+  apply-to-canonical:
+    needs: [prepare, score]
+    if: ${{ needs.prepare.outputs.writeback == 'true' && needs.score.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: utah-county-openmhz-archive
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - run: python -u scripts/apply_selected_sol_results.py --run "$RUN"
