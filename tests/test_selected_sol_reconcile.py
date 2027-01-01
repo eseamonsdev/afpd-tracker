@@ -106,5 +106,10 @@ class Tests(unittest.TestCase):
   audit=y.validate_citations(c,a)
   self.assertEqual(audit['invalid_clip_ids'],['945'])
   self.assertEqual(audit['historical_clip_number_refs'][0]['canonical_clip_id'],None)
+ def test_exclude_prior_cohorts(self):
+  q=dict(self.request(),talkgroups=[5922,6001,6036],holdout_origin='53126312739-1',exclude_runs=['53177263288-1'],cross_limit=200)
+  self.assertEqual(len(x.validate(q)),30)
+  with self.assertRaises(ValueError):x.validate(dict(q,exclude_runs=['53126312739-1']))
+  with self.assertRaises(ValueError):x.validate(dict(q,exclude_runs=['invalid']))
 if __name__=='__main__':unittest.main()
 
