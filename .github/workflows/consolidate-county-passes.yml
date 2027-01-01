@@ -1,0 +1,82 @@
+name: Consolidate existing county ASR passes (no reconciliation)
+on:
+  workflow_dispatch:
+    inputs:
+      transcription_run:
+        description: Frozen private R2 transcription run identifier
+        required: true
+        type: string
+      apply:
+        description: Write verified pass text to canonical calls.json (otherwise preview)
+        required: true
+        type: boolean
+        default: false
+  push:
+    branches: [staging, research/november-2026-radio-inventory]
+    paths: [data/collection-requests/consolidate-county-passes.json]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: county-asr-consolidation-${{ github.ref_name }}
+  cancel-in-progress: false
+  queue: max
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/
+            /tests/test_utah_county_consolidation.py
+            /data/collection-requests/consolidate-county-passes.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - run: python -m unittest discover -s tests -p test_utah_county_consolidation.py -v
+      - name: Resolve explicit metadata-only request
+        env:
+          INPUT_RUN: ${{ inputs.transcription_run }}
+          INPUT_APPLY: ${{ inputs.apply }}
+        run: |
+          python - <<'PY'
+          import json,os,re
+          from pathlib import Path
+          if os.environ['GITHUB_EVENT_NAME']=='push':
+              q=json.loads(Path('data/collection-requests/consolidate-county-passes.json').read_text())
+          else:
+              q={'transcription_run':os.environ['INPUT_RUN'],'apply':os.environ['INPUT_APPLY']=='true'}
+          if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,79}',q['transcription_run']) or type(q['apply']) is not bool:
+              raise ValueError('Invalid consolidation request')
+          wait=str(q.get('wait_for_run_id',''))
+          if wait and not re.fullmatch(r'[0-9]+',wait):raise ValueError('Invalid wait run ID')
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write('SOURCE_RUN='+q['transcription_run']+'\nAPPLY='+str(q['apply']).lower()+'\nWAIT_RUN='+wait+'\n')
+          PY
+      - name: Wait for an explicitly selected existing transcription run, if requested
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ -n "$WAIT_RUN" ]]; then
+            for ((i=0;i<600;i++)); do
+              status="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$WAIT_RUN" --jq .status)"
+              if [[ "$status" = completed ]]; then exit 0; fi
+              sleep 30
+            done
+            echo "Source run still active; rerun consolidation after completion."
+            exit 1
+          fi
+      - name: Consolidate checkpoint text only
+        run: |
+          args=()
+          if [[ "$APPLY" = true ]]; then args+=(--apply); fi
+          python -u scripts/consolidate_county_passes.py --run "$SOURCE_RUN" "${args[@]}"
