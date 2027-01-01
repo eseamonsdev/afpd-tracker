@@ -99,6 +99,30 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(final['counters']['audio_verified'],1)
         self.assertEqual(final['counters']['audio_empty'],2)
         self.assertEqual(s.objects[m.ZIP_KEY],source)
+    def test_wav_members_excluded_even_with_matching_metadata(self):
+        epoch=int(datetime(2026,12,30,18,tzinfo=timezone.utc).timestamp())
+        stem=f'12/30/3701-{epoch}_772718750.0-call_1'
+        m4a=b'\x00\x00\x00\x18ftypM4A '+b'other'
+        b=io.BytesIO()
+        with zipfile.ZipFile(b,'w') as z:
+            z.writestr(stem+'.json',json.dumps({'talkgroup':3701,'srcList':[]}))
+            z.writestr(stem+'.wav',b'original WAV')
+            z.writestr(stem+'.m4a',m4a)
+            stem2=stem.replace('call_1','call_2')
+            z.writestr(stem2+'.json',json.dumps({'talkgroup':3701,'srcList':[]}))
+            z.writestr(stem2+'.wav',b'original WAV')
+        source=b.getvalue();m.ZIP_SIZE=len(source);m.ZIP_ETAG='test-source'
+        s=S3(source);m.import_raw_day(s,'30')
+        d=json.loads(s.objects['dcfems/3701/2026-12-30/calls.json'])
+        self.assertEqual(d['count'],2)
+        self.assertEqual(sum(c['audio_status']=='downloaded' for c in d['calls']),1)
+        self.assertFalse(any(k.endswith('.wav') for k in s.objects))
+        self.assertEqual(s.objects[m.ZIP_KEY],source)
+        s.objects['utah-county-site-month-zips/12-import-plan.json']=json.dumps({'days':{'30':{'json':2,'m4a':1,'wav':2}}}).encode()
+        m.finalize_import(s)
+        final=json.loads(s.objects['utah-county-site-month-zips/12-import-report.json'])
+        self.assertEqual(final['counters']['wav_excluded'],2)
+        self.assertEqual(final['counters']['audio_verified'],1)
     def test_audio_conflict_never_overwrites_existing_bytes(self):
         info={'talkgroup':6010,'day':'2026-12-01','original_filename':'sample.m4a'}
         s=S3(b'zip');s.objects['dcfems/6010/2026-12-01/sample.m4a']=b'older-recording'
