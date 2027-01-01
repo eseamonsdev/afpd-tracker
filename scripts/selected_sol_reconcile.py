@@ -2,6 +2,7 @@
 import argparse, collections, concurrent.futures, datetime, hashlib, json, os, pathlib, re, subprocess
 import contextual_radio_reconcile_v2 as old
 import association_reconcile_v3 as v3
+import selected_sol_refinements as enhanced
 
 ROOT='contextual-reconciliation/selected-sol-v1/'
 SNAPSHOT='contextual-reconciliation/context-snapshots/20270101-verified-pilot-v1.json'
@@ -110,6 +111,9 @@ def prepare(s3,prefix,q,run):
             old.put(s3,prefix+name,old.get(s3,origin+name))
         plan={**p,'request':q,'budget_per_lane':q['budget_microdollars']//LANES,'frozen_source_run':q['source_run']}
         old.put(s3,prefix+'plan.json',plan);print(json.dumps(plan),flush=True)
+        if q.get('replay_source_run'):
+            if not re.fullmatch(r'\d+-\d+',q['replay_source_run']):raise ValueError('Invalid replay source run')
+            enhanced.replay(s3,prefix,ROOT+q['replay_source_run']+'/')
         return
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         groups=list(pool.map(lambda pair:collect(s3,*pair,q),[(d,tg) for d in dates for tg in q['talkgroups']]))
@@ -146,13 +150,13 @@ def lane(s3,prefix,i):
     if q['mode']!='paid':raise ValueError('Not paid')
     spent=actual=0;counts=collections.Counter()
     for c in old.get(s3,prefix+f'input-{i}.json'):
-        try:rs={m:v3.reserve(c,m) for m in MODES}
+        try:rs={m:enhanced.reserve(c,m) for m in MODES}
         except Exception as e:counts['token_count_failed']+=1;print(str(e)[:120],flush=True);break
         if spent+sum(x['reserved_microdollars'] for x in rs.values())>p['budget_per_lane']:
             counts['budget_deferred']+=1;continue
         for m,r in rs.items():
             s3.put_object(Bucket=old.BUCKET,Key=prefix+'claims/'+c['id']+'-'+m+'.json',Body=old.encode(r),ContentType='application/json',IfNoneMatch='*')
-            try:out=v3.infer(c,m,r)
+            try:out=enhanced.infer(c,m,r)
             except Exception as e:
                 out={'status':'failed','error':str(e)[:160],'debit':r['reserved_microdollars']}
             spent+=out['debit'];actual+=old.usage_microdollars(out.get('usage',{}));counts[m+'_'+out['status']]+=1
@@ -182,6 +186,8 @@ def score(s3,prefix):
     summary={'counts':dict(n),'complete_lane_reports':sum(x is not None for x in reports),'estimated_cost_microdollars':sum(x['estimated_cost_microdollars'] for x in reports if x),'debit_microdollars':sum(x['debit_microdollars'] for x in reports if x),'independent_review_pending':True}
     if summary['debit_microdollars']>p['request']['budget_microdollars']:raise ValueError('Budget invariant')
     old.put(s3,prefix+'details.json',rows);old.put(s3,prefix+'score.json',summary);print(json.dumps(summary),flush=True)
+    if p['request'].get('replay_source_run') and p.get('frozen_source_run'):
+        enhanced.compare(s3,prefix,ROOT+p['request']['replay_source_run']+'/',ROOT+p['frozen_source_run']+'/')
 def main():
     a=argparse.ArgumentParser();a.add_argument('phase',choices=['prepare','lane','score']);a.add_argument('--run',required=True);a.add_argument('--lane',type=int);a.add_argument('--request',default='scripts/selected-sol-request.json');args=a.parse_args()
     if not re.fullmatch(r'\d+-\d+',args.run):raise ValueError('Invalid run ID')

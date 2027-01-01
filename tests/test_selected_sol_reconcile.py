@@ -15,4 +15,35 @@ class Tests(unittest.TestCase):
   c=dict(id='x',date='2026-11-01',talkgroup=6001,epoch=0,radio_ids=['14590001'],passes={m:{'text':'hello'} for m in x.old.PASS_NAMES},neighbors=[{'id':'n','passes':{'original':'DO NOT INJECT THIS'}}],references=[],examples=[],spelling_options=[],context_c={'radio_candidates':[]})
   p=json.dumps(x.v3.payload(c,'transcript',800));self.assertNotIn('DO NOT INJECT THIS',p);self.assertNotIn('14590001',p)
   self.assertIn('DO NOT INJECT THIS',json.dumps(x.v3.payload(c,'association_c',1400)))
+
+ def test_historical_citations(self):
+  import selected_sol_refinements as y
+  def radio(rid,eid,clip):
+   return {'radio_id':rid,'candidates':[{'earlier':[{'evidence_id':eid,'clip_ids':[clip]}],'later':[],'same_day':[]}]}
+  c={'id':'target','radio_ids':['14590001'],'neighbors':[{'id':'next','radio_ids':['14590002']}],'context_c':{'radio_candidates':[radio('14590001','e1','past1'),radio('14590002','e2','past2')]}}
+  a={'radio_id':'14590001','clip_ids':['target','past1'],'association_evidence_ids':['e1']}
+  self.assertEqual(y.validate_citations(c,a)['invalid_clip_ids'],[])
+  self.assertEqual(y.validate_citations(c,a)['accepted_historical_clip_ids'],['past1'])
+  a['clip_ids']+=['past2'];self.assertEqual(y.validate_citations(c,a)['invalid_clip_ids'],['past2'])
+  a['association_evidence_ids']=['e2'];self.assertEqual(y.validate_citations(c,a)['invalid_association_evidence_ids'],['e2'])
+  self.assertIn('past1',y.validate_citations(c,a)['invalid_clip_ids'])
+ def test_target_hints_and_isolation(self):
+  import selected_sol_refinements as y
+  c=dict(id='x',date='2026-11-01',talkgroup=6001,epoch=0,radio_ids=['14590001'],passes={m:{'text':'5 day 46, Advantage Point','low_confidence':False} for m in x.old.PASS_NAMES},neighbors=[{'id':'n','passes':{'original':'NOT IN TARGET'}}],references=[{'name':'Vantage Point','spoken_forms':[],'category':'location'}],examples=[],spelling_options=[],context_c={'radio_candidates':[]})
+  h=y.target_hints(c);self.assertTrue(any('5J46' in v['possible_spellings'] for v in h['callsign_spellings']))
+  self.assertTrue(any(v['spelling']=='Vantage Point' for v in h['raw_supported_reference_spellings']))
+  p=json.dumps(y.payload(c,'transcript',800));self.assertNotIn('NOT IN TARGET',p);self.assertNotIn('14590001',p)
+ def test_low_confidence_and_missing_markers(self):
+  import selected_sol_refinements as y
+  c={'passes':{m:{'text':'You','low_confidence':True} for m in x.old.PASS_NAMES}}
+  a={'transcript':'You','review_transcript':'You','needs_review':False}
+  y.apply_transcript(c,a);self.assertEqual(a['review_transcript'],'[unclear: You]');self.assertTrue(a['needs_review'])
+  self.assertEqual(a['quality_audit']['before']['review_transcript'],'You')
+  c={'passes':{m:{'text':'Thanks for watching!' if m=='original' else '','low_confidence':True} for m in x.old.PASS_NAMES}}
+  a={'transcript':'Thanks for watching!','review_transcript':'Thanks for watching!','needs_review':False}
+  y.apply_transcript(c,a);self.assertEqual(a['transcript'],'[unclear]')
+  c={'passes':{m:{'text':'something else','low_confidence':False} for m in x.old.PASS_NAMES}}
+  a={'transcript':'something else','review_transcript':'something else','needs_review':True}
+  y.apply_transcript(c,a);self.assertEqual(a['review_transcript'],'[unclear: something else]')
+
 if __name__=='__main__':unittest.main()
