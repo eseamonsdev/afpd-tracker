@@ -46,4 +46,25 @@ class Tests(unittest.TestCase):
   a={'transcript':'something else','review_transcript':'something else','needs_review':True}
   y.apply_transcript(c,a);self.assertEqual(a['review_transcript'],'[unclear: something else]')
 
+
+ def test_discovery_alternatives_displayed_and_searchable(self):
+  import selected_sol_refinements as y
+  c={'passes':{'original':{'text':"I'm talking about a holiday."},'filtered':{'text':"I'm talking about Halladay."},'context':{'text':"I'm talking about a holiday."}}}
+  a={'transcript':"I'm talking about a holiday.",'review_transcript':"I'm talking about [unclear: a holiday].",'needs_review':False,'alternative_groups':[{'primary':'a holiday','category':'name','options':[{'wording':'Halladay','source_pass':'filtered','source_text':'Halladay'},{'wording':'unsupported person','source_pass':'filtered','source_text':'not present'}]}]}
+  y.apply_discovery(c,a);self.assertEqual(a['transcript'],"I'm talking about a holiday.")
+  self.assertIn('[unclear: a holiday / Halladay]',a['discovery_transcript'])
+  self.assertEqual(a['searchable_alternatives'],['Halladay']);self.assertIn('Halladay',a['search_text']);self.assertTrue(a['needs_review'])
+  self.assertEqual(len(a['alternative_audit']['rejected']),1)
+ def test_discovery_multiple_options_and_repeat_anchor(self):
+  import selected_sol_refinements as y
+  c={'passes':{'original':{'text':'Copy. Copy.'},'filtered':{'text':'Sorry. Copy.'},'context':{'text':'Happy. Copy.'}}}
+  a={'transcript':'Copy. Copy.','review_transcript':'Copy. Copy.','needs_review':False,'alternative_groups':[{'primary':'Copy','category':'wording','options':[{'wording':'Sorry','source_pass':'filtered','source_text':'Sorry'},{'wording':'Happy','source_pass':'context','source_text':'Happy'},{'wording':'Copy!','source_pass':'original','source_text':'Copy'}]}]}
+  y.apply_discovery(c,a);self.assertEqual(a['searchable_alternatives'],['Sorry','Happy'])
+  self.assertIn('[alternatives for "Copy": Sorry / Happy]',a['discovery_transcript'])
+ def test_discovery_format_and_target_only(self):
+  import selected_sol_refinements as y
+  c=dict(id='x',date='2026-11-01',talkgroup=6001,epoch=0,radio_ids=['14590001'],passes={m:{'text':'5 day 46, Advantage Point','low_confidence':False} for m in x.old.PASS_NAMES},neighbors=[{'id':'n','passes':{'original':'NOT IN TARGET'}}],references=[],examples=[],spelling_options=[],context_c={'radio_candidates':[]})
+  p=y.payload(c,'transcript',1200);self.assertIn('alternative_groups',p['text']['format']['schema']['required'])
+  self.assertNotIn('NOT IN TARGET',json.dumps(p));self.assertNotIn('14590001',json.dumps(p))
+
 if __name__=='__main__':unittest.main()

@@ -1,14 +1,24 @@
 """Selected Sol refinement: replayable citation checks and target-only ASR safeguards."""
-import collections, difflib, hashlib, json, re
+import collections, copy, difflib, hashlib, json, re
 import contextual_radio_reconcile_v2 as old
 import association_reconcile_v3 as v3
 
-VERSION='selected-sol-v2'
+VERSION='selected-sol-v3-discovery'
 CONFIDENCE={'candidate','supporting','strong','insufficient','conflict'}
 STOCK=re.compile(r"^(?:you|i|but|and|thank you(?:[.! ]+thank you)*|thanks for watching|thank you for watching|i'll see you next time|bye(?:-bye)?)[.!?\s]*$",re.I)
 BEEP=re.compile(r"^(?:beep|bleep)(?:[,.!\s]+(?:beep|bleep))*[.!\s]*$",re.I)
 # Parse a limited agency callsign pattern as a possible spelling, never an identity.
 CALLSIGN=re.compile(r"\b(1[358]|[578])\s*[- ]?\s*(j|jay|juliet|day|g|gee)\s*[- ]?\s*(\d{1,3})\b",re.I)
+# Structured alternatives carry target-pass provenance. No neighboring/contextual speaker evidence.
+OPTION={'type':'object','additionalProperties':False,'properties':{
+    'wording':{'type':'string'},'source_pass':{'type':'string','enum':list(old.PASS_NAMES)},
+    'source_text':{'type':'string'}},'required':['wording','source_pass','source_text']}
+GROUP={'type':'object','additionalProperties':False,'properties':{
+    'primary':{'type':'string'},'category':{'type':'string','enum':['name','place','business','callsign','number','radio_code','negation','wording','other']},
+    'options':{'type':'array','items':OPTION}},'required':['primary','category','options']}
+DISCOVERY_SCHEMA=copy.deepcopy(old.SCHEMA)
+DISCOVERY_SCHEMA['properties']['alternative_groups']={'type':'array','items':GROUP}
+DISCOVERY_SCHEMA['required'].append('alternative_groups')
 def target_hints(case):
     passes=case['passes'];texts={k:v['text'] for k,v in passes.items()}
     hints=[]
@@ -49,7 +59,8 @@ def payload(c,mode,max_output):
     inp=json.loads(p['input'][1]['content'])
     if mode=='transcript':
         inp['target_only_quality_and_spelling_hints']=target_hints(c)
-        system+=""" Prioritize meaningful domain speech, not simple majority voting when the candidate is a short stock phrase or a low-confidence ASR artifact. 'Thanks for watching', 'you', repetitive thanks, and similar fragments may be genuine, but if low confidence, empty competing passes, or beeps give doubt, do not present the stock phrase as known fact. Put plausible but disputed words together inside [unclear: selected wording]; if no reasonable speech survives use [unclear]. Distinguish non-speech tones with [beeps] in the review field instead of inventing speech. Callsign and local reference spelling options come only from target ASR; normalize clearly supported phonetic variants, never infer speaker identity or insert a reference unsupported by the target. Reserve inline [unclear: ...] for the exact material whose meaning is uncertain, not trivial capitalization, punctuation, contractions or numerical formatting. When needs_review is true, mark the actual disputed passage in review_transcript, with the most likely wording preserved; keep alternatives and explicit rationale. Do not use any association or neighboring words for target text."""
+        p['text']['format']['schema']=DISCOVERY_SCHEMA
+        system+=""" Prioritize meaningful domain speech, not simple majority voting when the candidate is a short stock phrase or a low-confidence ASR artifact. 'Thanks for watching', 'you', repetitive thanks, and similar fragments may be genuine, but if low confidence, empty competing passes, or beeps give doubt, do not present the stock phrase as known fact. Put plausible but disputed words together inside [unclear: selected wording]; if no reasonable speech survives use [unclear]. Distinguish non-speech tones with [beeps] in the review field instead of inventing speech. Callsign and local reference spelling options come only from target ASR; normalize clearly supported phonetic variants, never infer speaker identity or insert a reference unsupported by the target. Reserve inline [unclear: ...] for the exact material whose meaning is uncertain, not trivial capitalization, punctuation, contractions or numerical formatting. When needs_review is true, mark the actual disputed passage in review_transcript, with the most likely wording preserved; keep alternatives and explicit rationale. Do not use any association or neighboring words for target text. Discovery mode: list ALL meaningfully plausible competing readings in alternative_groups, even if lower confidence. Each group anchors the exact primary transcript phrase; each option includes a verbatim supporting phrase and the name of its target ASR pass. Include potential names, places, businesses, identifiers, negations and wording changes; omit mere formatting, contraction variants and implausible artifacts. Rank most likely alternative first. The program displays these groups; review_transcript can retain the selected reading and its uncertainty marker without repeating the whole group. Use an empty array only when no meaningful competing reading is supported."""
     else:
         system+=""" Cite local target/neighbor clip IDs in clip_ids. Historical clip IDs may also appear in clip_ids ONLY when they occur in a cited association_evidence_id for that same radio. Directory and Law 2 callsign cues are uncertain and must not be elevated to independent identity proof. Do not cite references you did not receive. Candidate evidence may remain ambiguous. A candidate or strong label is never a human confirmation."""
     p['input'][0]['content']=system;p['input'][1]['content']=old.encode(inp).decode()
@@ -101,8 +112,88 @@ def apply_transcript(case,answer):
         edits.append('missing_review_marker')
     if re.search(r'\[unclear',answer['review_transcript'],re.I):answer['needs_review']=True
     answer['quality_audit']={'before':before,'edits':edits,'target_hints':h}
+def normalized(text):
+    return ' '.join(old.tokens(text.replace('’',"'")))
+def passage(needle,haystack):
+    n=normalized(needle);h=normalized(haystack)
+    return bool(n) and (' '+n+' ') in (' '+h+' ')
+def trivial_key(text):
+    x=normalized(text)
+    for a,b in (("i'm","i am"),("you're","you are"),("he's","he is"),("she's","she is"),("it's","it is"),("we're","we are"),("they're","they are"),("gonna","going to"),("wanna","want to"),("can't","cannot"),("don't","do not"),("didn't","did not"),("won't","will not")):
+        x=re.sub(r'(?<!\w)'+re.escape(a)+r'(?!\w)',b,x)
+    return re.sub(r'[^a-z0-9]','',x)
+def option_supported(case,opt,hints):
+    raw=case['passes'].get(opt['source_pass'],{}).get('text','')
+    source=opt['source_text'];wording=opt['wording']
+    if not passage(source,raw):return False,'source_phrase_not_in_target_pass'
+    if passage(wording,source):return True,'literal_target_pass'
+    # Permit a spelling option only if it is phonetic/lexical, or a known
+    # target-derived candidate matched to this exact quoted source.
+    for h in hints['raw_supported_reference_spellings']:
+        if normalized(h['spelling'])==normalized(wording) and passage(h['observed'],source):return True,'target_reference_spelling'
+    for h in hints['callsign_spellings']:
+        if wording.upper() in h['possible_spellings'] and passage(h['observed'],source):return True,'target_callsign_spelling'
+    # A direct phonetic or near-spelling alternative can be retained even if
+    # there is no directory entry; the exact raw phrase remains attached.
+    a=trivial_key(wording);b=trivial_key(source)
+    if a and b and len(a)>=4 and .65<=len(a)/len(b)<=1.55:
+        lexical=difflib.SequenceMatcher(None,a,b).ratio()
+        phonetic=difflib.SequenceMatcher(None,old.sound_key(a),old.sound_key(b)).ratio()
+        if lexical>=.78 or (phonetic>=.85 and lexical>=.45):return True,'target_phonetic_spelling'
+    return False,'wording_not_supported_by_quoted_phrase'
+def anchor_pattern(anchor):
+    return re.compile(r'(?<!\w)'+re.escape(anchor)+r'(?!\w)',re.I)
+def display_groups(review,groups):
+    # Preserve uncertainty already in the review field. Insert groups in place
+    # only if an unambiguous anchor exists; otherwise append a visibly labeled
+    # alternative. Never make the alternative look like a second spoken line.
+    for g in groups:
+        anchor=g['primary'];options=[o['wording'] for o in g['options']]
+        display=' / '.join([anchor,*options]);pattern=anchor_pattern(anchor)
+        blocks=list(re.finditer(r'\[unclear:\s*([^\]]+)\]',review,re.I))
+        contained=[m for m in blocks if pattern.search(m.group(1))]
+        matches=list(pattern.finditer(review))
+        if len(contained)==1 and len(matches)==1:
+            m=contained[0]
+            inside=m.group(1);new_inside=pattern.sub(display,inside,count=1)
+            # Existing output may already list an alternative; dedupe exact options.
+            pieces=[p.strip() for p in new_inside.split(' / ')]
+            unique=list(dict.fromkeys(pieces))
+            review=review[:m.start()]+'[unclear: '+' / '.join(unique)+']'+review[m.end():]
+        elif len(matches)==1 and not contained:
+            m=matches[0];review=review[:m.start()]+'[unclear: '+display+']'+review[m.end():]
+        else:
+            review+=' [alternatives for "'+anchor+'": '+' / '.join(options)+']'
+    return review
+def apply_discovery(case,answer):
+    raw=copy.deepcopy(answer.get('alternative_groups',[]));h=target_hints(case)
+    accepted={};rejected=[];primary=answer['transcript']
+    for g in raw:
+        anchor=g['primary'].strip();key=normalized(anchor)
+        if not anchor or not passage(anchor,primary):
+            rejected.append({'group':g,'reason':'anchor_not_in_primary_transcript'});continue
+        for o in g['options']:
+            wording=o['wording'].strip()
+            if not wording or trivial_key(wording)==trivial_key(anchor):
+                rejected.append({'option':o,'reason':'duplicate_or_trivial'});continue
+            if STOCK.fullmatch(wording) and not STOCK.fullmatch(anchor):
+                rejected.append({'option':o,'reason':'stock_phrase_artifact'});continue
+            ok,basis=option_supported(case,o,h)
+            if not ok:
+                rejected.append({'option':o,'reason':basis});continue
+            rec=accepted.setdefault(key,{'primary':anchor,'category':g['category'],'options':[]})
+            if any(trivial_key(x['wording'])==trivial_key(wording) for x in rec['options']):continue
+            rec['options'].append({**o,'wording':wording,'support_basis':basis,'verified':False})
+    groups=list(accepted.values())
+    answer['alternative_groups']=groups
+    answer['searchable_alternatives']=list(dict.fromkeys(o['wording'] for g in groups for o in g['options']))
+    answer['search_text']=' '.join([primary,*answer['searchable_alternatives']])
+    answer['review_transcript']=display_groups(answer['review_transcript'],groups)
+    answer['discovery_transcript']=answer['review_transcript']
+    if groups:answer['needs_review']=True
+    answer['alternative_audit']={'model_groups':raw,'rejected':rejected,'accepted_option_count':sum(len(g['options']) for g in groups),'audio_verified':False}
 def reserve(c,mode):
-    max_output=800 if mode=='transcript' else 1400
+    max_output=1200 if mode=='transcript' else 1400
     p=payload(c,mode,max_output)
     d=v3.post('/input_tokens',{k:p[k] for k in ('model','input','reasoning','text')})
     n=d.get('input_tokens')
@@ -118,8 +209,10 @@ def infer(c,mode,r):
     if d.get('status')!='completed' or len(texts)!=1:return {**result,'status':'incomplete','reason':(d.get('incomplete_details') or {}).get('reason'),'partial_output':texts}
     try:answer=json.loads(texts[0])
     except ValueError:return {**result,'status':'malformed','partial_output':texts}
-    if set(answer)!=set((old.SCHEMA if mode=='transcript' else old.ASSOC_SCHEMA)['required']):return {**result,'status':'malformed'}
-    if mode=='transcript':apply_transcript(c,answer)
+    if set(answer)!=set((DISCOVERY_SCHEMA if mode=='transcript' else old.ASSOC_SCHEMA)['required']):return {**result,'status':'malformed'}
+    if mode=='transcript':
+        apply_transcript(c,answer)
+        apply_discovery(c,answer)
     else:apply_association(c,answer,mode)
     return {**result,'result':answer}
 def replay(s3,prefix,previous):
@@ -151,6 +244,24 @@ def compare(s3,prefix,previous,origin):
         detail={'id':cid,'independent':ref,'previous':o,'new':n}
         if o and n:
             summary['paired']+=1;uncertain='[unclear' in ref.lower()
+            groups=n.get('alternative_groups',[])
+            options=n.get('searchable_alternatives',[])
+            summary['new_discovery_clips_with_alternatives']+=bool(options)
+            summary['new_discovery_groups']+=len(groups)
+            summary['new_discovery_searchable_alternatives']+=len(options)
+            summary['new_discovery_rejected_options']+=len(n.get('alternative_audit',{}).get('rejected',[]))
+            summary['new_discovery_options_visible']+=sum(passage(x,n.get('discovery_transcript','')) for x in options)
+            summary['new_discovery_options_searchable']+=sum(passage(x,n.get('search_text','')) for x in options)
+            for g in groups:summary['new_discovery_group_'+g['category']]+=1
+            for match in re.finditer(r'\[unclear:\s*([^\]]+)\]',ref,re.I):
+                choices=[x.strip() for x in match.group(1).split('/') if x.strip()]
+                if len(choices)<2:continue
+                summary['independent_explicit_alternative_groups']+=1
+                for choice in choices:
+                    summary['independent_explicit_alternative_options']+=1
+                    for label,v in [('previous',o),('new',n)]:
+                        display=v.get('discovery_transcript',v['review_transcript'])
+                        summary[label+'_independent_alternative_options_visible']+=passage(choice,display)
             for label,v in [('previous',o),('new',n)]:
                 marker='[unclear' in v['review_transcript'].lower()
                 summary[label+'_unclear_markers']+=marker;summary[label+'_needs_review']+=v['needs_review']
@@ -170,4 +281,4 @@ def compare(s3,prefix,previous,origin):
             detail[label+'_association_candidates']=candidates
         rows.append(detail)
     result={'counts':dict(summary),'same_frozen_clip_ids':True,'limitations':'Same cohort used to design changes; not an independent holdout. Text-only independent comparison is not audio ground truth. Citation validity is not identity accuracy.'}
-    old.put(s3,prefix+'comparison-v1-v2.json',{'summary':result,'rows':rows});print(json.dumps(result),flush=True)
+    old.put(s3,prefix+'comparison-v2-v3-discovery.json',{'summary':result,'rows':rows});print(json.dumps(result),flush=True)
