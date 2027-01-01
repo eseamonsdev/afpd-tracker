@@ -72,7 +72,9 @@ class TestPilot(unittest.TestCase):
             return io.BytesIO(b'{"input_tokens":100}')
         with patch.dict(m.os.environ,{'OPENAI_API_KEY':'test'}),patch.object(m,'urlopen',side_effect=fake_open):
             counted=m.count_case(c,650)
+        restored=json.loads(m.encode(c))  # R2 round-trip sorts all nested keys
         for mode,res in counted.items():
+            self.assertEqual(res['payload_sha256'],m.hashlib.sha256(m.encode(m.model_payload(restored,m.SOL_MODEL,mode,650))).hexdigest())
             self.assertEqual(res['reserved_microdollars'],7390)
             self.assertEqual(res['payload_sha256'],m.hashlib.sha256(m.encode(m.model_payload(c,m.SOL_MODEL,mode,650))).hexdigest())
         with patch.dict(m.os.environ,{'OPENAI_API_KEY':'test'}),patch.object(m,'urlopen') as never:

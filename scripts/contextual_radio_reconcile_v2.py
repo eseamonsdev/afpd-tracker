@@ -315,7 +315,7 @@ def model_input(case,mode):
 def model_payload(case,model,mode,max_tokens):
     system=SYSTEM if mode=='transcription' else ASSOCIATION_SYSTEM
     schema=SCHEMA if mode=='transcription' else ASSOC_SCHEMA
-    return {'model':model,'store':False,'service_tier':'default','prompt_cache_options':{'ttl':'30m'},'input':[{'role':'system','content':system},{'role':'user','content':json.dumps(model_input(case,mode),ensure_ascii=False)}],
+    return {'model':model,'store':False,'service_tier':'default','prompt_cache_options':{'ttl':'30m'},'input':[{'role':'system','content':system},{'role':'user','content':encode(model_input(case,mode)).decode('utf-8')}],
         'max_output_tokens':max_tokens,'reasoning':{'effort':'low'},'text':{'format':{'type':'json_schema','name':'radio_'+mode,'strict':True,'schema':schema}}}
 def estimated_request_microdollars(case,context,max_tokens):
     # Byte length includes both prompts and schema; reserve extra framing tokens.
