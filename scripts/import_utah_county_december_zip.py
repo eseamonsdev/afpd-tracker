@@ -25,7 +25,7 @@ ZIP_SIZE = 16698175948
 ZIP_ETAG = 'd398ff01c7dee9cc1796ffae7a905079-3185'
 REPORT_KEY = 'utah-county-site-month-zips/12-import-inspection.json'
 REPORT_ROOT = 'utah-county-site-month-zips/12-import-days'
-MEMBER = re.compile(r'12/(\d{1,2})/(\d+)-(\d+(?:\.\d+)?)_([0-9.]+)-call_(\d+)\.(json|m4a)')
+MEMBER = re.compile(r'12/(\d{1,2})/(\d+)-(\d+(?:\.\d+)?)_([0-9.]+)-call_(\d+)\.(json|m4a|wav)')
 ZONE = ZoneInfo('America/Denver')
 
 
@@ -179,8 +179,8 @@ def prepare_import(s3):
     matrix={'day':sorted(days,key=int)}
     with open(os.environ['GITHUB_OUTPUT'],'a') as f:
         f.write('matrix='+json.dumps(matrix,separators=(',',':'))+'\n')
-    print(json.dumps({'planned_days':len(days),'json':sum(x['json'] for x in days.values()),
-        'audio':sum(x['m4a'] for x in days.values())}))
+    print(json.dumps({'planned_days':len(days),'json':sum(x.get('json',0) for x in days.values()),
+        'audio':sum(x.get('m4a',0) for x in days.values()),'wav_excluded':sum(x.get('wav',0) for x in days.values())}))
 
 
 def content_digest(s3,key):
@@ -316,6 +316,10 @@ def import_raw_day(s3,raw_day):
         with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
             for e in selected:
                 info=parse_member(e.filename)
+                if info['extension']=='wav':
+                    counters['wav_excluded']+=1
+                    counters['entries_processed']+=1
+                    continue  # Preserve in source ZIP; never extract, upload or convert.
                 if e.file_size > 512*1024*1024:
                     raise ValueError('Unexpectedly large single member: '+e.filename)
                 content=z.read(e)  # ZIP CRC is verified by zipfile before upload.
@@ -391,8 +395,10 @@ def finalize_import(s3):
         report,_=read_json(s3,f'{REPORT_ROOT}/{raw_day}.json')
         if not report or report.get('state')!='complete' or report.get('source_etag')!=ZIP_ETAG:
             raise ValueError('Source day not complete: '+raw_day)
-        if report['counters'].get('metadata_records',0)!=plan['days'][raw_day]['json'] or (report['counters'].get('audio_verified',0)+report['counters'].get('audio_empty',0))!=plan['days'][raw_day]['m4a']:
+        if report['counters'].get('metadata_records',0)!=plan['days'][raw_day].get('json',0) or (report['counters'].get('audio_verified',0)+report['counters'].get('audio_empty',0))!=plan['days'][raw_day].get('m4a',0):
             raise ValueError('Source day counts differ: '+raw_day)
+        if report['counters'].get('wav_excluded',0)!=plan['days'][raw_day].get('wav',0):
+            raise ValueError('Excluded WAV count differs: '+raw_day)
         totals.update(report['counters']);summaries.append(report)
         keys.update(x['key'] for x in report['manifests'])
     rows=[]
