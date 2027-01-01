@@ -67,4 +67,27 @@ class Tests(unittest.TestCase):
   p=y.payload(c,'transcript',1200);self.assertIn('alternative_groups',p['text']['format']['schema']['required'])
   self.assertNotIn('NOT IN TARGET',json.dumps(p));self.assertNotIn('14590001',json.dumps(p))
 
+ def test_holdout_parameters(self):
+  q=dict(self.request(),talkgroups=[5922,6001,6036],holdout_origin='53126312739-1',cross_limit=200)
+  self.assertEqual(len(x.validate(q)),30)
+  with self.assertRaises(ValueError):x.validate(dict(q,cross_limit=199))
+  self.assertFalse(x.selects({'id':'x','radio_ids':['14590002']},dict(q,radio_ids_exact=['14590001'])))
+ def test_v4_beeps_and_radio_codes(self):
+  import selected_sol_refinements as y
+  c={'passes':{m:{'text':'Beep beep beep'} for m in x.old.PASS_NAMES}}
+  a={'transcript':'[unclear]','review_transcript':'[unclear]','needs_review':True}
+  y.apply_transcript(c,a);self.assertEqual(a['transcript'],'[beeps]')
+  c={'passes':{m:{'text':'10 for you too.'} for m in x.old.PASS_NAMES}}
+  a={'transcript':'10 for you too.','review_transcript':'10 for you too.','needs_review':False}
+  y.apply_discovery(c,a);self.assertEqual(a['transcript'],'10 for you too.')
+  self.assertIn('10-4',a['searchable_alternatives'])
+ def test_v4_automatic_disagreement(self):
+  import selected_sol_refinements as y
+  c={'passes':{'original':{'text':'See if he tried.'},'context':{'text':'See if you tried.'},'filtered':{'text':'See if you tried.'}}}
+  a={'transcript':'See if he tried.','review_transcript':'See if he tried.','needs_review':False}
+  y.apply_discovery(c,a);self.assertEqual(a['transcript'],'See if he tried.')
+  self.assertIn('you',a['searchable_alternatives'])
+  self.assertEqual(a['alternative_groups'][0]['options'][0]['strength'],'supporting')
+
 if __name__=='__main__':unittest.main()
+

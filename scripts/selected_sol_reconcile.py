@@ -8,6 +8,7 @@ ROOT='contextual-reconciliation/selected-sol-v1/'
 SNAPSHOT='contextual-reconciliation/context-snapshots/20270101-verified-pilot-v1.json'
 LAW2='contextual-reconciliation/law2-5922-prefixes-1458-1459-all-dates/53121169320-1/law2-5922-prefixes-1458-1459-all-dates.json'
 LANES=8
+CROSS_INVENTORY='utah-county-site-month-zips/11-field-6001-6036-radio-inventory/'
 FOLDERS={5922:'law-2',6001:'car-to-car',6036:'6036'}
 MODES=('transcript','association_c')
 def validate(q):
@@ -19,6 +20,8 @@ def validate(q):
     if type(q['limit'])!=int or not 1<=q['limit']<=2000 or type(q['neighbors'])!=int or not 0<=q['neighbors']<=2:raise ValueError('Invalid limit or neighbors')
     if type(q['budget_microdollars'])!=int or not 0<=q['budget_microdollars']<=15_000_000:raise ValueError('Invalid budget')
     if q['mode'] not in ('prepare_only','paid') or (q['mode']=='paid' and (not q['budget_microdollars'] or not re.fullmatch(r'[A-Za-z0-9_-]{8,80}',q.get('authorization','')))):raise ValueError('Authorization required')
+    if q.get('holdout_origin'):
+        if not re.fullmatch(r'\d+-\d+',q['holdout_origin']) or q.get('cross_limit')!=200 or q['limit']!=400 or q['start_date']!='2026-11-01' or q['end_date']!='2026-11-30' or set(q['talkgroups'])!=set(FOLDERS):raise ValueError('Invalid mixed holdout scope')
     return [(a+datetime.timedelta(days=i)).isoformat() for i in range((b-a).days+1)]
 def ids(c):
     return sorted({str(x) for x in c.get('radio_ids',[]) + [v.get('src') for v in c.get('srcList',[])] if str(x).isdigit()})
@@ -26,7 +29,7 @@ def epoch(c):
     return c.get('epoch') or int(datetime.datetime.fromisoformat((c.get('timestamp_utc') or c['time']).replace('Z','+00:00')).timestamp())
 def selects(c,q):
     explicit=q.get('clip_ids',[])
-    return (not explicit or c['id'] in explicit) and (not q['radio_prefixes'] or any(r.startswith(tuple(q['radio_prefixes'])) for r in ids(c)))
+    return (not explicit or c['id'] in explicit) and (not q.get('radio_ids_exact') or bool(set(ids(c)) & set(q['radio_ids_exact']))) and (not q['radio_prefixes'] or any(r.startswith(tuple(q['radio_prefixes'])) for r in ids(c)))
 def select_indices(calls,q):
     chosen={}
     for i,c in enumerate(calls):
@@ -115,17 +118,37 @@ def prepare(s3,prefix,q,run):
             if not re.fullmatch(r'\d+-\d+',q['replay_source_run']):raise ValueError('Invalid replay source run')
             enhanced.replay(s3,prefix,ROOT+q['replay_source_run']+'/')
         return
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        groups=list(pool.map(lambda pair:collect(s3,*pair,q),[(d,tg) for d in dates for tg in q['talkgroups']]))
-    available=sum(map(len,groups));queues=[collections.deque(sorted(g,key=lambda c:(-len(set(x['text'] for x in c['passes'].values())),c['epoch']))) for g in groups]
-    selected=[];seen=set()
-    while any(queues) and len(selected)<q['limit']:
-        for queue in queues:
-            while queue:
-                c=queue.popleft();k=(c['talkgroup'],c['epoch'],c['audio_sha256'])
-                if c['id'] not in seen and k not in seen:
-                    selected.append(c);seen.update((c['id'],k));break
-            if len(selected)>=q['limit']:break
+    primary_pairs=[(d,tg,q) for d in dates for tg in q['talkgroups']]
+    excluded_ids=set();excluded_audio=set();cross_pairs=[]
+    if q.get('holdout_origin'):
+        prior=old.get(s3,ROOT+q['holdout_origin']+'/blind-review-input.json')
+        if len(prior)!=400:raise ValueError('Prior cohort not 400')
+        excluded_ids={c['id'] for c in prior};excluded_audio={c['audio_sha256'] for c in prior}
+        watch=old.get(s3,CROSS_INVENTORY+'watchlist.json');coverage=old.get(s3,CROSS_INVENTORY+'manifest-coverage.json')
+        watch_ids=watch['radio_ids']
+        cq={**q,'radio_ids_exact':watch_ids,'radio_prefixes':[],'neighbors':0}
+        cross_pairs=[(r['date'],int(r['talkgroup']),cq) for r in coverage if r['matching_audio']>0 and int(r['talkgroup']) not in FOLDERS and r['date'] in dates]
+        if not cross_pairs:raise ValueError('No qualifying cross-channel inventory')
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+        groups=list(pool.map(lambda pair:collect(s3,*pair),primary_pairs+cross_pairs))
+    available=sum(map(len,groups));selected=[];seen=set(excluded_ids);seen_audio=set(excluded_audio)
+    def choose(groups,limit):
+        result=[];queues=[collections.deque(sorted(g,key=lambda c:(-len(set(x['text'] for x in c['passes'].values())),c['epoch']))) for g in groups]
+        while any(queues) and len(result)<limit:
+            for queue in queues:
+                while queue:
+                    c=queue.popleft();k=(c['talkgroup'],c['epoch'],c['audio_sha256'])
+                    if c['id'] not in seen and k not in seen and c['audio_sha256'] not in seen_audio:
+                        result.append(c);seen.update((c['id'],k));seen_audio.add(c['audio_sha256']);break
+                if len(result)>=limit:break
+        return result
+    if cross_pairs:
+        core=choose(groups[:len(primary_pairs)],q['limit']-q['cross_limit'])
+        cross=choose(groups[len(primary_pairs):],q['cross_limit'])
+        if len(core)!=200 or len(cross)!=200:raise ValueError(f'Mixed holdout insufficient: {len(core)} primary, {len(cross)} cross; no API calls')
+        selected=[c for pair in zip(core,cross) for c in pair]
+        assert len({c['id'] for c in selected})==400 and not (excluded_audio & {c['audio_sha256'] for c in selected})
+    else:selected=choose(groups,q['limit'])
     if not selected:raise ValueError('No complete identity-matched three-pass clips')
     if q['mode']=='paid' and len(selected)!=q['limit']:raise ValueError('Fewer eligible clips than requested; no API calls')
     snap=old.get(s3,SNAPSHOT); report=old.get(s3,LAW2)
@@ -141,9 +164,11 @@ def prepare(s3,prefix,q,run):
         g=gold.get(cid)
         comparison[cid]={'prior_transcript':c.pop('prior_transcript'),'prior_validated':c.pop('prior_validated'),'verified_text':g['transcript'] if g and g['audio_sha256']==c['audio_sha256'] else None}
         review.append({k:c[k] for k in ('id','date','talkgroup','epoch','audio_sha256','passes','references','spelling_options')})
-    for i in range(LANES):old.put(s3,prefix+f'input-{i}.json',selected[i::LANES])
+    for i in range(LANES):
+        lane_cases=[c for j,c in enumerate(selected) if (j+(j//LANES if cross_pairs else 0))%LANES==i]
+        old.put(s3,prefix+f'input-{i}.json',lane_cases)
     old.put(s3,prefix+'blind-review-input.json',review);old.put(s3,prefix+'comparison-reference.json',comparison)
-    plan={'request':q,'eligible':available,'selected':len(selected),'lanes':LANES,'budget_per_lane':q['budget_microdollars']//LANES,'fresh_required':True,'existing_verified_references':sum(v['verified_text'] is not None for v in comparison.values()),'dates':dict(collections.Counter(c['date'] for c in selected)),'talkgroups':dict(collections.Counter(str(c['talkgroup']) for c in selected)),'law2_evidence_source':LAW2,'historical_snapshot':SNAPSHOT}
+    plan={'request':q,'eligible':available,'selected':len(selected),'lanes':LANES,'budget_per_lane':q['budget_microdollars']//LANES,'fresh_required':True,'existing_verified_references':sum(v['verified_text'] is not None for v in comparison.values()),'dates':dict(collections.Counter(c['date'] for c in selected)),'talkgroups':dict(collections.Counter(str(c['talkgroup']) for c in selected)),'holdout_prior_excluded':len(excluded_ids),'cross_inventory':CROSS_INVENTORY if cross_pairs else None,'primary_count':sum(c['talkgroup'] in FOLDERS for c in selected),'cross_count':sum(c['talkgroup'] not in FOLDERS for c in selected),'law2_evidence_source':LAW2,'historical_snapshot':SNAPSHOT}
     old.put(s3,prefix+'plan.json',plan);print(json.dumps(plan),flush=True)
 def lane(s3,prefix,i):
     p=old.get(s3,prefix+'plan.json');q=p['request']
@@ -167,23 +192,24 @@ def lane(s3,prefix,i):
     summary={'debit_microdollars':spent,'estimated_cost_microdollars':actual,'counts':dict(counts)}
     old.put(s3,prefix+f'lane-{i}.json',summary);print(json.dumps(summary),flush=True)
 def score(s3,prefix):
-    p=old.get(s3,prefix+'plan.json'); refs=old.get(s3,prefix+'comparison-reference.json'); rows=[];n=collections.Counter()
+    p=old.get(s3,prefix+'plan.json'); refs=old.get(s3,prefix+'comparison-reference.json'); rows=[];n=collections.Counter();strata=collections.defaultdict(collections.Counter)
     for i in range(LANES):
         for c in old.get(s3,prefix+f'input-{i}.json'):
             cid=c['id'];out={m:old.optional_get(s3,prefix+'results/'+cid+'-'+m+'.json') for m in MODES}
             r=(out['transcript'] or {}).get('result');ref=refs[cid];n['selected']+=1
+            st=strata['primary_channels' if c['talkgroup'] in FOLDERS else 'cross_channel'];st['selected']+=1;st['raw_three_pass_exact_agreement']+=len({enhanced.normalized(v['text']) for v in c['passes'].values()})==1
             row={'case':c,'reference':ref,'results':out}
             if r:
-                n['fresh_reconciled']+=1;n['needs_review']+=int(r['needs_review'])
+                n['fresh_reconciled']+=1;n['needs_review']+=int(r['needs_review']);st['reconciled']+=1;st['needs_review']+=int(r['needs_review']);st['clips_with_alternatives']+=bool(r.get('searchable_alternatives'));st['searchable_alternatives']+=len(r.get('searchable_alternatives',[]));st['primary_preserved_by_discovery']+=r.get('alternative_audit',{}).get('fixed_primary')==r['transcript']
                 if ref['verified_text'] is not None:
                     truth=old.tokens(ref['verified_text']);n['verified_scored']+=1;n['verified_words']+=len(truth)
                     n['api_word_errors']+=old.edit_distance(truth,old.tokens(r['transcript']))
                     for mode,v in c['passes'].items():n[mode+'_word_errors']+=old.edit_distance(truth,old.tokens(v['text']))
                 if ref['prior_transcript'] is not None:n['prior_available']+=1;n['prior_differs']+=int(old.tokens(ref['prior_transcript'])!=old.tokens(r['transcript']))
-            if (out['association_c'] or {}).get('result'):n['association_completed']+=1
+            if (out['association_c'] or {}).get('result'):n['association_completed']+=1;st['association_completed']+=1
             rows.append(row)
     reports=[old.optional_get(s3,prefix+f'lane-{i}.json') for i in range(LANES)]
-    summary={'counts':dict(n),'complete_lane_reports':sum(x is not None for x in reports),'estimated_cost_microdollars':sum(x['estimated_cost_microdollars'] for x in reports if x),'debit_microdollars':sum(x['debit_microdollars'] for x in reports if x),'independent_review_pending':True}
+    summary={'counts':dict(n),'strata':{k:dict(v) for k,v in strata.items()},'complete_lane_reports':sum(x is not None for x in reports),'estimated_cost_microdollars':sum(x['estimated_cost_microdollars'] for x in reports if x),'debit_microdollars':sum(x['debit_microdollars'] for x in reports if x),'independent_review_pending':True}
     if summary['debit_microdollars']>p['request']['budget_microdollars']:raise ValueError('Budget invariant')
     old.put(s3,prefix+'details.json',rows);old.put(s3,prefix+'score.json',summary);print(json.dumps(summary),flush=True)
     if p['request'].get('replay_source_run') and p.get('frozen_source_run'):
@@ -196,3 +222,4 @@ def main():
     elif args.phase=='lane':lane(s3,prefix,args.lane)
     else:score(s3,prefix)
 if __name__=='__main__':main()
+

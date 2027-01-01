@@ -3,12 +3,14 @@ import collections, copy, difflib, hashlib, json, re
 import contextual_radio_reconcile_v2 as old
 import association_reconcile_v3 as v3
 
-VERSION='selected-sol-v3-discovery'
+VERSION='selected-sol-v4-holdout'
 CONFIDENCE={'candidate','supporting','strong','insufficient','conflict'}
 STOCK=re.compile(r"^(?:you|i|but|and|thank you(?:[.! ]+thank you)*|thanks for watching|thank you for watching|i'll see you next time|bye(?:-bye)?)[.!?\s]*$",re.I)
 BEEP=re.compile(r"^(?:beep|bleep)(?:[,.!\s]+(?:beep|bleep))*[.!\s]*$",re.I)
 # Parse a limited agency callsign pattern as a possible spelling, never an identity.
-CALLSIGN=re.compile(r"\b(1[358]|[578])\s*[- ]?\s*(j|jay|juliet|day|g|gee)\s*[- ]?\s*(\d{1,3})\b",re.I)
+CALLSIGN=re.compile(r"\b(1[358]|[578])\s*[- ]?\s*(j|jay|juliet|day|g|gee)\s*[- ,]?\s*(\d{1,3})\b",re.I)
+RADIO_CODE=re.compile(r"\b(?:10|ten)\s*[- ]?\s*(four|for|4|nine|9|twenty|20|eight|8|seven|7)\b|\bcode\s*[- ]?\s*(four|for|4)\b",re.I)
+CODE_NUM={"four":"4","for":"4","nine":"9","twenty":"20","eight":"8","seven":"7"}
 # Structured alternatives carry target-pass provenance. No neighboring/contextual speaker evidence.
 OPTION={'type':'object','additionalProperties':False,'properties':{
     'wording':{'type':'string'},'source_pass':{'type':'string','enum':list(old.PASS_NAMES)},
@@ -27,6 +29,11 @@ def target_hints(case):
             marker=m[2].lower()
             choices=[m[1]+'J'+m[3]] if marker in {'j','jay','juliet','day'} else [m[1]+'J'+m[3],m[1]+'G'+m[3]]
             hints.append({'pass':name,'observed':m[0],'possible_spellings':choices,'not_identity_evidence':True})
+    radio_codes=[]
+    for pn,raw in texts.items():
+        for m in RADIO_CODE.finditer(raw):
+            value=(m[1] or m[2]).lower(); code=CODE_NUM.get(value,value)
+            radio_codes.append({"pass":pn,"observed":m[0],"spelling":("10-" if m[1] else "Code ")+code})
     references=[]
     for ref in case.get('references',[]):
         name=ref.get('name') or ''
@@ -43,8 +50,10 @@ def target_hints(case):
                         observed=' '.join(words[i:i+width]);candidate=''.join(words[i:i+width])
                         if not .7<=len(candidate)/len(norm)<=1.4:continue
                         similarity=difflib.SequenceMatcher(None,norm,candidate).ratio()
-                        if similarity>=.83 and (len(ft)>1 or len(norm)>=6):
-                            references.append({'pass':pn,'observed':observed,'spelling':name if form==name else form,'score':round(similarity,3),'category':ref.get('category')})
+                        phonetic=difflib.SequenceMatcher(None,old.sound_key(norm),old.sound_key(candidate)).ratio()
+                        domain=ref.get("category") in ("officer","agency_call_sign","radio_term","location","place","business")
+                        if similarity>=.83 or (domain and len(norm)>=5 and similarity>=.45 and phonetic>=.80 and old.sound_key(norm)[:1]==old.sound_key(candidate)[:1]):
+                            references.append({'pass':pn,'observed':observed,'spelling':name if form==name else form,'score':round(max(similarity,.65*phonetic+.35*similarity),3),'category':ref.get('category')})
     unique={}
     for x in sorted(references,key=lambda x:-x['score']):
         unique.setdefault((x['spelling'],x['observed']),x)
@@ -52,7 +61,7 @@ def target_hints(case):
     blank=[k for k,t in texts.items() if not t.strip()]
     stock=[k for k,t in texts.items() if STOCK.fullmatch(t.strip())]
     beep=[k for k,t in texts.items() if BEEP.fullmatch(t.strip())]
-    return {'callsign_spellings':hints[:12],'raw_supported_reference_spellings':list(unique.values())[:10],'low_confidence_passes':low,'blank_passes':blank,'stock_phrase_passes':stock,'non_speech_beep_passes':beep}
+    return {'callsign_spellings':hints[:12],'radio_code_spellings':radio_codes[:12],'raw_supported_reference_spellings':list(unique.values())[:10],'low_confidence_passes':low,'blank_passes':blank,'stock_phrase_passes':stock,'non_speech_beep_passes':beep}
 def payload(c,mode,max_output):
     p=v3.payload(c,mode,max_output)
     system=p['input'][0]['content']
@@ -60,7 +69,7 @@ def payload(c,mode,max_output):
     if mode=='transcript':
         inp['target_only_quality_and_spelling_hints']=target_hints(c)
         p['text']['format']['schema']=DISCOVERY_SCHEMA
-        system+=""" Prioritize meaningful domain speech, not simple majority voting when the candidate is a short stock phrase or a low-confidence ASR artifact. 'Thanks for watching', 'you', repetitive thanks, and similar fragments may be genuine, but if low confidence, empty competing passes, or beeps give doubt, do not present the stock phrase as known fact. Put plausible but disputed words together inside [unclear: selected wording]; if no reasonable speech survives use [unclear]. Distinguish non-speech tones with [beeps] in the review field instead of inventing speech. Callsign and local reference spelling options come only from target ASR; normalize clearly supported phonetic variants, never infer speaker identity or insert a reference unsupported by the target. Reserve inline [unclear: ...] for the exact material whose meaning is uncertain, not trivial capitalization, punctuation, contractions or numerical formatting. When needs_review is true, mark the actual disputed passage in review_transcript, with the most likely wording preserved; keep alternatives and explicit rationale. Do not use any association or neighboring words for target text. Discovery mode: list ALL meaningfully plausible competing readings in alternative_groups, even if lower confidence. Each group anchors the exact primary transcript phrase; each option includes a verbatim supporting phrase and the name of its target ASR pass. Include potential names, places, businesses, identifiers, negations and wording changes; omit mere formatting, contraction variants and implausible artifacts. Rank most likely alternative first. The program displays these groups; review_transcript can retain the selected reading and its uncertainty marker without repeating the whole group. Use an empty array only when no meaningful competing reading is supported."""
+        system+=""" Prioritize meaningful domain speech, not simple majority voting when the candidate is a short stock phrase or a low-confidence ASR artifact. 'Thanks for watching', 'you', repetitive thanks, and similar fragments may be genuine, but if low confidence, empty competing passes, or beeps give doubt, do not present the stock phrase as known fact. Put plausible but disputed words together inside [unclear: selected wording]; if no reasonable speech survives use [unclear]. Distinguish non-speech tones with [beeps] in the review field instead of inventing speech. Callsign and local reference spelling options come only from target ASR; normalize clearly supported phonetic variants, never infer speaker identity or insert a reference unsupported by the target. Reserve inline [unclear: ...] for the exact material whose meaning is uncertain, not trivial capitalization, punctuation, contractions or numerical formatting. When needs_review is true, mark the actual disputed passage in review_transcript, with the most likely wording preserved; keep alternatives and explicit rationale. Do not use any association or neighboring words for target text. First produce the best primary transcript independently of the desired search coverage; do not change that choice to display an alternative. The discovery view is assembled separately. Preserve uncertain pronouns, negations, number and identifier variants. Discovery mode: list ALL meaningfully plausible competing readings in alternative_groups, even if lower confidence. Each group anchors the exact primary transcript phrase; each option includes a verbatim supporting phrase and the name of its target ASR pass. Include potential names, places, businesses, identifiers, negations and wording changes; omit mere formatting, contraction variants and implausible artifacts. Rank most likely alternative first. Use an empty array only when no meaningful competing reading is supported."""
     else:
         system+=""" Cite local target/neighbor clip IDs in clip_ids. Historical clip IDs may also appear in clip_ids ONLY when they occur in a cited association_evidence_id for that same radio. Directory and Law 2 callsign cues are uncertain and must not be elevated to independent identity proof. Do not cite references you did not receive. Candidate evidence may remain ambiguous. A candidate or strong label is never a human confirmation."""
     p['input'][0]['content']=system;p['input'][1]['content']=old.encode(inp).decode()
@@ -102,7 +111,7 @@ def apply_transcript(case,answer):
         answer['needs_review']=True
         answer['review_transcript']='[unclear: '+search+']' if search else '[unclear]'
         edits.append('all_passes_low_confidence')
-    if len(h['non_speech_beep_passes'])>=2 and (not search or BEEP.fullmatch(search)):
+    if len(h['non_speech_beep_passes'])==3 or (len(h['non_speech_beep_passes'])>=2 and (not search or BEEP.fullmatch(search) or search.lower()=='[unclear]')):
         answer['review_transcript']='[beeps]';answer['needs_review']=True;edits.append('probable_non_speech_tones')
         answer['transcript']='[beeps]' # Original model text is preserved in quality_audit.before.
     if answer['needs_review'] and not re.search(r'\[(?:unclear|beeps)',answer['review_transcript'],re.I):
@@ -131,6 +140,8 @@ def option_supported(case,opt,hints):
     # target-derived candidate matched to this exact quoted source.
     for h in hints['raw_supported_reference_spellings']:
         if normalized(h['spelling'])==normalized(wording) and passage(h['observed'],source):return True,'target_reference_spelling'
+    for h in hints['radio_code_spellings']:
+        if normalized(h['spelling'])==normalized(wording) and passage(h['observed'],source):return True,'target_radio_code_spelling'
     for h in hints['callsign_spellings']:
         if wording.upper() in h['possible_spellings'] and passage(h['observed'],source):return True,'target_callsign_spelling'
     # A direct phonetic or near-spelling alternative can be retained even if
@@ -165,33 +176,71 @@ def display_groups(review,groups):
         else:
             review+=' [alternatives for "'+anchor+'": '+' / '.join(options)+']'
     return review
+def raw_alternative_groups(case,primary,hints):
+    # A deterministic, target-only discovery pass; no additional paid inference.
+    # Anchor each differing span to the fixed primary and keep the exact source quote.
+    words=re.findall(r"[a-zA-Z0-9]+(?:['’][a-zA-Z0-9]+)?",primary)
+    if not words or primary.strip().lower() in ('[unclear]','[beeps]'):return []
+    pt=[w.lower().replace('’',"'") for w in words];out=[]
+    if len(pt)>1 and len(set(pt))==1:return [] # ambiguous repeat alignment
+    def add(anchor,wording,pn,source,category):
+        if anchor and wording and (trivial_key(anchor)!=trivial_key(wording) or (category in ('callsign','radio_code') and anchor.casefold()!=wording.casefold())):
+            out.append({'primary':anchor,'category':category,'options':[{'wording':wording,'source_pass':pn,'source_text':source,'method':'programmatic'}]})
+    for pn,p in case['passes'].items():
+        raw=p['text']
+        if not raw.strip() or BEEP.fullmatch(raw.strip()) or STOCK.fullmatch(raw.strip()):continue
+        spans=list(re.finditer(r"[a-zA-Z0-9]+(?:['’][a-zA-Z0-9]+)?",raw));st=[m[0].lower().replace('’',"'") for m in spans]
+        if not st:continue
+        matcher=difflib.SequenceMatcher(None,pt,st,autojunk=False)
+        for tag,i,j,k,l in matcher.get_opcodes():
+            if tag=='equal':continue
+            # Only add localized variants; long divergent speech needs model judgment.
+            if tag in ('delete','insert'):
+                if i>0 and k>0 and pt[i-1]==st[k-1]:i-=1;k-=1
+                elif j<len(pt) and l<len(st) and pt[j]==st[l]:j+=1;l+=1
+            if not (0<j-i<=8 and 0<l-k<=8):continue
+            anchor=' '.join(words[i:j]);source=raw[spans[k].start():spans[l-1].end()]
+            category='negation' if any(w in {'not','no','never',"don't","can't","didn't","won't"} for w in pt[i:j]+st[k:l]) else 'wording'
+            add(anchor,source,pn,source,category)
+    # Domain spellings are searchable candidates only; anchor to observed primary words.
+    for h in hints['raw_supported_reference_spellings']+hints['radio_code_spellings']:
+        if passage(h['observed'],primary):
+            add(h['observed'],h['spelling'],h['pass'],h['observed'],'radio_code' if h in hints['radio_code_spellings'] else ('name' if h.get('category')=='officer' else 'other'))
+    for h in hints['callsign_spellings']:
+        if passage(h['observed'],primary):
+            for spelling in h['possible_spellings']:add(h['observed'],spelling,h['pass'],h['observed'],'callsign')
+    return out
 def apply_discovery(case,answer):
     raw=copy.deepcopy(answer.get('alternative_groups',[]));h=target_hints(case)
     accepted={};rejected=[];primary=answer['transcript']
-    for g in raw:
+    programmatic=raw_alternative_groups(case,primary,h)
+    for g in raw+programmatic:
         anchor=g['primary'].strip();key=normalized(anchor)
         if not anchor or not passage(anchor,primary):
             rejected.append({'group':g,'reason':'anchor_not_in_primary_transcript'});continue
         for o in g['options']:
             wording=o['wording'].strip()
-            if not wording or trivial_key(wording)==trivial_key(anchor):
+            if not wording or (trivial_key(wording)==trivial_key(anchor) and g['category'] not in ('callsign','radio_code')):
                 rejected.append({'option':o,'reason':'duplicate_or_trivial'});continue
-            if STOCK.fullmatch(wording) and not STOCK.fullmatch(anchor):
+            if STOCK.fullmatch(wording) and not STOCK.fullmatch(anchor) and STOCK.fullmatch(case['passes'][o['source_pass']]['text'].strip()):
                 rejected.append({'option':o,'reason':'stock_phrase_artifact'});continue
             ok,basis=option_supported(case,o,h)
             if not ok:
                 rejected.append({'option':o,'reason':basis});continue
             rec=accepted.setdefault(key,{'primary':anchor,'category':g['category'],'options':[]})
             if any(trivial_key(x['wording'])==trivial_key(wording) for x in rec['options']):continue
-            rec['options'].append({**o,'wording':wording,'support_basis':basis,'verified':False})
+            supporting=[pn for pn,v in case['passes'].items() if passage(wording,v['text']) and not v.get('low_confidence')]
+            rec['options'].append({**o,'wording':wording,'support_basis':basis,'verified':False,'supporting_passes':supporting,'strength':'supporting' if len(supporting)>=2 or (basis in ('target_callsign_spelling','target_radio_code_spelling') and not case['passes'][o['source_pass']].get('low_confidence')) else 'candidate'})
     groups=list(accepted.values())
+    for g in groups:g['options'].sort(key=lambda o:(o['strength']!='supporting',-len(o['supporting_passes']),o.get('method')=='programmatic'))
     answer['alternative_groups']=groups
     answer['searchable_alternatives']=list(dict.fromkeys(o['wording'] for g in groups for o in g['options']))
     answer['search_text']=' '.join([primary,*answer['searchable_alternatives']])
     answer['review_transcript']=display_groups(answer['review_transcript'],groups)
     answer['discovery_transcript']=answer['review_transcript']
     if groups:answer['needs_review']=True
-    answer['alternative_audit']={'model_groups':raw,'rejected':rejected,'accepted_option_count':sum(len(g['options']) for g in groups),'audio_verified':False}
+    assert answer['transcript']==primary
+    answer['alternative_audit']={'fixed_primary':primary,'programmatic_groups':programmatic,'model_groups':raw,'rejected':rejected,'accepted_option_count':sum(len(g['options']) for g in groups),'audio_verified':False}
 def reserve(c,mode):
     max_output=1200 if mode=='transcript' else 1400
     p=payload(c,mode,max_output)
@@ -282,3 +331,4 @@ def compare(s3,prefix,previous,origin):
         rows.append(detail)
     result={'counts':dict(summary),'same_frozen_clip_ids':True,'limitations':'Same cohort used to design changes; not an independent holdout. Text-only independent comparison is not audio ground truth. Citation validity is not identity accuracy.'}
     old.put(s3,prefix+'comparison-v2-v3-discovery.json',{'summary':result,'rows':rows});print(json.dumps(result),flush=True)
+
