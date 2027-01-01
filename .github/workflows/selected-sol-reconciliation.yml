@@ -1,0 +1,98 @@
+name: Selected Sol reconciliation / private validation
+run-name: Selected Sol reconciliation / ${{ github.ref_name }}
+'on':
+  workflow_dispatch:
+    inputs:
+      request_json:
+        description: 'JSON selection and explicit budget; prepare_only never calls OpenAI'
+        required: true
+        type: string
+  push:
+    branches: [research/selected-sol-reconciliation]
+    paths: [scripts/selected-sol-request.json]
+permissions:
+  contents: read
+concurrency:
+  group: selected-sol-reconciliation
+  cancel-in-progress: false
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      paid: ${{ steps.request.outputs.paid }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/
+            transcription-helpers/
+            tests/test_selected_sol_reconcile.py
+            public/records/openmhz/openmhz-afpd-*/calls.json
+            transcription-work/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - run: python -m unittest discover -s tests -p test_selected_sol_reconcile.py -v
+      - id: request
+        env:
+          INPUT_REQUEST: ${{ inputs.request_json }}
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path('scripts/selected-sol-request.json')
+          if os.environ.get('INPUT_REQUEST'):p.write_text(os.environ['INPUT_REQUEST'])
+          q=json.loads(p.read_text())
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('paid='+str(q['mode']=='paid').lower()+'\n')
+          PY
+      - run: python -u scripts/selected_sol_reconcile.py prepare --run "$RUN"
+  reconcile:
+    needs: prepare
+    if: needs.prepare.outputs.paid == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || secrets.OPEN_API_KEY }}
+          LANE: ${{ matrix.lane }}
+        run: python -u scripts/selected_sol_reconcile.py lane --run "$RUN" --lane "$LANE"
+  score:
+    if: always() && needs.prepare.result == 'success' && needs.prepare.outputs.paid == 'true'
+    needs: [prepare,reconcile]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - run: python -u scripts/selected_sol_reconcile.py score --run "$RUN"
