@@ -89,5 +89,22 @@ class Tests(unittest.TestCase):
   self.assertIn('you',a['searchable_alternatives'])
   self.assertEqual(a['alternative_groups'][0]['options'][0]['strength'],'supporting')
 
+ def test_v5_weak_reference_not_searchable(self):
+  import selected_sol_refinements as y
+  c={'passes':{m:{'text':'Give it ten minutes and see.'} for m in x.old.PASS_NAMES},'references':[{'name':'Dustin Manis','spoken_forms':['Manis'],'category':'officer'}]}
+  a={'transcript':'Give it ten minutes and see.','review_transcript':'Give it ten minutes and see.','needs_review':False}
+  y.apply_discovery(c,a);self.assertNotIn('Manis',a['search_text'])
+ def test_v5_code_context_and_thousands(self):
+  import selected_sol_refinements as y
+  self.assertEqual(y.radio_code_hints('Clearance code for that call, apartment 108.', 'original'),[])
+  self.assertTrue(y.passage('36,000 West','36000 West'))
+  self.assertTrue(any(o['spelling']=='10-42' for o in y.radio_code_hints('15J11 going 1042','original')))
+ def test_v5_numeric_citations_are_not_canonical(self):
+  import selected_sol_refinements as y
+  c={'id':'target','radio_ids':['14590001'],'neighbors':[],'context_c':{'radio_candidates':[{'radio_id':'14590001','candidates':[{'earlier':[{'evidence_id':'law2-e','source_clip_number':943,'evidence_clip_number':944}],'later':[],'same_day':[]}]}]}}
+  a={'radio_id':'14590001','clip_ids':['target','943','945'],'association_evidence_ids':['law2-e']}
+  audit=y.validate_citations(c,a)
+  self.assertEqual(audit['invalid_clip_ids'],['945'])
+  self.assertEqual(audit['historical_clip_number_refs'][0]['canonical_clip_id'],None)
 if __name__=='__main__':unittest.main()
 
