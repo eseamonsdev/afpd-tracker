@@ -102,7 +102,7 @@ def client():
         aws_access_key_id=os.environ['UTAH_COUNTY_R2_ACCESS_KEY_ID'],
         aws_secret_access_key=os.environ['UTAH_COUNTY_R2_SECRET_ACCESS_KEY'],
         region_name='auto', config=Config(connect_timeout=20, read_timeout=120,
-            retries={'max_attempts':5}, max_pool_connections=64))
+            retries={'max_attempts':10,'mode':'standard'}, max_pool_connections=64))
 
 
 def now():
@@ -388,9 +388,13 @@ def import_raw_day(s3,raw_day):
     print(json.dumps({'raw_day':raw_day,'state':'complete',**counters}),flush=True)
 
 
-def finalize_import(s3):
+def collect_final_inputs(s3):
     plan,_=read_json(s3,'utah-county-site-month-zips/12-import-plan.json')
-    summaries=[];keys=set();totals=collections.Counter()
+    if not plan or not plan.get('days'):
+        raise ValueError('Missing import plan')
+    if plan.get('source_etag',ZIP_ETAG)!=ZIP_ETAG:
+        raise ValueError('Import plan source identity changed')
+    keys=set();totals=collections.Counter()
     for raw_day in plan['days']:
         report,_=read_json(s3,f'{REPORT_ROOT}/{raw_day}.json')
         if not report or report.get('state')!='complete' or report.get('source_etag')!=ZIP_ETAG:
@@ -399,25 +403,53 @@ def finalize_import(s3):
             raise ValueError('Source day counts differ: '+raw_day)
         if report['counters'].get('wav_excluded',0)!=plan['days'][raw_day].get('wav',0):
             raise ValueError('Excluded WAV count differs: '+raw_day)
-        totals.update(report['counters']);summaries.append(report)
+        totals.update(report['counters'])
         keys.update(x['key'] for x in report['manifests'])
-    rows=[]
-    for key in sorted(keys):
-        d,_=read_json(s3,key)
-        row={k:d[k] for k in ('date','talkgroup','agency','talkgroup_name','count')}
-        row.update(metadata_key=key,coverage=d.get('coverage'),full_day_coverage=d.get('full_day_coverage',False),
-            downloaded=sum(c.get('audio_status')=='downloaded' for c in d['calls']),
-            unavailable=sum(c.get('audio_status')=='unavailable' for c in d['calls']),
-            failed=sum(c.get('audio_status')=='failed' for c in d['calls']),
-            transcribed=sum(bool(c.get('transcript')) for c in d['calls']))
-        row['remaining']=row['count']-row['downloaded']-row['unavailable']-row['failed']
-        rows.append(row)
+    if not keys:
+        raise ValueError('No imported manifest keys')
+    return dict(source_etag=ZIP_ETAG,keys=sorted(keys),totals=dict(totals))
+
+
+def verify_manifest(s3,key):
+    d,_=read_json(s3,key)
+    if not d or not isinstance(d.get('calls'),list):
+        raise ValueError('Missing or invalid daily manifest: '+key)
+    if key!=f"dcfems/{d['talkgroup']}/{d['date']}/calls.json" or d['count']!=len(d['calls']):
+        raise ValueError('Daily manifest identity or count differs: '+key)
+    row={k:d[k] for k in ('date','talkgroup','count')}
+    # Preserve a known label, otherwise defer to the current index or an explicit unknown value.
+    for k in ('agency','talkgroup_name'):
+        if isinstance(d.get(k),str) and d[k].strip():
+            row[k]=d[k]
+    row.update(metadata_key=key,coverage=d.get('coverage'),full_day_coverage=d.get('full_day_coverage',False),
+        downloaded=sum(c.get('audio_status')=='downloaded' for c in d['calls']),
+        unavailable=sum(c.get('audio_status')=='unavailable' for c in d['calls']),
+        failed=sum(c.get('audio_status')=='failed' for c in d['calls']),
+        transcribed=sum(bool(c.get('transcript')) for c in d['calls']))
+    row['remaining']=row['count']-row['downloaded']-row['unavailable']-row['failed']
+    return row
+
+
+def assert_source_identity(s3):
+    head=s3.head_object(Bucket=BUCKET,Key=ZIP_KEY)
+    if head['ContentLength']!=ZIP_SIZE or head['ETag'].strip('"')!=ZIP_ETAG:
+        raise ValueError('Source ZIP identity changed during import')
+
+
+def publish_final_report(s3,rows,totals):
+    assert_source_identity(s3)
     for attempt in range(12):
         index,etag=read_json(s3,'index.json')
         index=index or dict(schema_version=1,system='dcfems',days=[])
         merged={r['metadata_key']:r for r in index.get('days',[])}
-        for row in rows:
-            merged[row['metadata_key']]={**merged.get(row['metadata_key'],{}),**row}
+        final_rows=[]
+        for original in rows:
+            row=dict(original)
+            previous=merged.get(row['metadata_key'],{})
+            row['agency']=row.get('agency') or previous.get('agency') or 'Unidentified'
+            row['talkgroup_name']=row.get('talkgroup_name') or previous.get('talkgroup_name') or f"Talkgroup {row['talkgroup']}"
+            merged[row['metadata_key']]={**previous,**row}
+            final_rows.append(row)
         index['days']=sorted(merged.values(),key=lambda r:(r['date'],r['talkgroup']),reverse=True)
         index['updated_at']=now()
         try:
@@ -426,15 +458,76 @@ def finalize_import(s3):
             if error_code(e) not in ('412','PreconditionFailed','409','ConditionalRequestConflict'):raise
             time.sleep(min(1+attempt,8))
     else:raise RuntimeError('Archive index kept changing')
-    head=s3.head_object(Bucket=BUCKET,Key=ZIP_KEY)
-    if head['ContentLength']!=ZIP_SIZE or head['ETag'].strip('"')!=ZIP_ETAG:
-        raise ValueError('Source ZIP identity changed during import')
+    assert_source_identity(s3)
     report=dict(state='complete',source_key=ZIP_KEY,source_etag=ZIP_ETAG,source_size=ZIP_SIZE,
-        source_zip_preserved=True,counters=dict(totals),manifest_count=len(rows),
-        talkgroups=len({r['talkgroup'] for r in rows}),dates=sorted({r['date'] for r in rows}),
-        manifests=rows,updated_at=now())
+        source_zip_preserved=True,counters=dict(totals),manifest_count=len(final_rows),
+        talkgroups=len({r['talkgroup'] for r in final_rows}),dates=sorted({r['date'] for r in final_rows}),
+        manifests=final_rows,updated_at=now())
     put_json(s3,'utah-county-site-month-zips/12-import-report.json',report)
     print(json.dumps({k:v for k,v in report.items() if k!='manifests'},indent=2))
+
+
+def finalize_import(s3):
+    inputs=collect_final_inputs(s3)
+    publish_final_report(s3,[verify_manifest(s3,k) for k in inputs['keys']],inputs['totals'])
+
+
+VERIFY_SHARDS=6
+
+def verification_root():
+    run_id=os.environ['GITHUB_RUN_ID']
+    if not re.fullmatch(r'\d+',run_id):
+        raise ValueError('Invalid GitHub run ID')
+    return f'utah-county-site-month-zips/12-final-verification/{run_id}/'
+
+
+def prepare_verification(s3):
+    assert_source_identity(s3)
+    inputs=collect_final_inputs(s3)
+    inputs['shards']=VERIFY_SHARDS
+    put_json(s3,verification_root()+'plan.json',inputs)
+    print(f"Verified source-day batch totals; {len(inputs['keys'])} manifests assigned to {VERIFY_SHARDS} shards")
+
+
+def read_verification_plan(s3):
+    plan,_=read_json(s3,verification_root()+'plan.json')
+    if not plan or plan.get('source_etag')!=ZIP_ETAG or plan.get('shards')!=VERIFY_SHARDS:
+        raise ValueError('Invalid parallel verification plan')
+    if not plan['keys'] or len(set(plan['keys']))!=len(plan['keys']):
+        raise ValueError('Invalid parallel manifest selection')
+    return plan
+
+
+def verify_shard(s3,shard):
+    plan=read_verification_plan(s3)
+    if not 0<=shard<VERIFY_SHARDS:
+        raise ValueError('Invalid shard number')
+    keys=plan['keys'][shard::VERIFY_SHARDS]
+    rows=[]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        for i,row in enumerate(pool.map(lambda k:verify_manifest(s3,k),keys),1):
+            rows.append(row)
+            if i%100==0: print(f'Shard {shard}: {i}/{len(keys)}',flush=True)
+    put_json(s3,verification_root()+f'shard-{shard}.json',dict(state='complete',source_etag=ZIP_ETAG,shard=shard,rows=rows))
+    print(f'Shard {shard}: {len(rows)} manifests verified')
+
+
+def finalize_shards(s3):
+    plan=read_verification_plan(s3)
+    current=collect_final_inputs(s3)
+    if current['keys']!=plan['keys'] or current['totals']!=plan['totals']:
+        raise ValueError('Daily import reports changed since verification plan')
+    rows=[]
+    for shard in range(VERIFY_SHARDS):
+        report,_=read_json(s3,verification_root()+f'shard-{shard}.json')
+        if not report or report.get('state')!='complete' or report.get('source_etag')!=ZIP_ETAG or report.get('shard')!=shard:
+            raise ValueError(f'Missing verified shard {shard}')
+        if [r['metadata_key'] for r in report['rows']]!=plan['keys'][shard::VERIFY_SHARDS]:
+            raise ValueError(f'Verification coverage mismatch in shard {shard}')
+        rows.extend(report['rows'])
+    if sorted(r['metadata_key'] for r in rows)!=plan['keys']:
+        raise ValueError('Parallel verification coverage incomplete')
+    publish_final_report(s3,sorted(rows,key=lambda r:r['metadata_key']),plan['totals'])
 
 
 def inspect_zip(s3):
@@ -478,8 +571,9 @@ def inspect_zip(s3):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--phase',choices=['plan','day','finalize'])
+    parser.add_argument('--phase',choices=['plan','day','finalize','verify-plan','verify-shard','finalize-shards'])
     parser.add_argument('--day')
+    parser.add_argument('--shard',type=int)
     args=parser.parse_args()
     request = json.loads(pathlib.Path('data/collection-requests/utah-county-december-zip-import.json').read_text())
     if request.get('source_key')!=ZIP_KEY or request.get('month')!='2026-12':
@@ -491,6 +585,9 @@ def main():
         if args.phase=='plan':prepare_import(s3)
         elif args.phase=='day' and args.day and re.fullmatch(r'[1-9]|[12][0-9]|3[01]',args.day):import_raw_day(s3,args.day)
         elif args.phase=='finalize':finalize_import(s3)
+        elif args.phase=='verify-plan':prepare_verification(s3)
+        elif args.phase=='verify-shard' and args.shard is not None:verify_shard(s3,args.shard)
+        elif args.phase=='finalize-shards':finalize_shards(s3)
         else:raise ValueError('Import phase/day required')
     else:raise ValueError('Unexpected request mode')
 
