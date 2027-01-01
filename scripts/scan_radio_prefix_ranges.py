@@ -33,8 +33,9 @@ def prepare(s,root):
  for month,n in plan['months'].items():
   if not n:write(s,root+'plan-'+month+'.json',[])
  write(s,root+'plan.json',plan);print(json.dumps(plan),flush=True)
-def scan(s,root,month):
+def scan(s,root,month,shard=None):
  days,_=read(s,root+'plan-'+month+'.json')
+ if shard is not None:days=sorted(days,key=lambda d:d['metadata_key'])[shard::3]
  def one(d):
   try:
    data,etag=read(s,d['metadata_key']);tg=int(d['talkgroup'])
@@ -49,12 +50,17 @@ def scan(s,root,month):
   for i,row in enumerate(pool.map(one,sorted(days,key=lambda d:d['metadata_key'])),1):
    out.append(row)
    if i%500==0:print(f'{month}: {i}/{len(days)} manifests',flush=True)
- write(s,root+'coverage-'+month+'.json',out)
+ write(s,root+'coverage-'+month+('' if shard is None else '-shard-'+str(shard))+'.json',out)
  print(json.dumps({'month':month,'planned':len(days),'scanned':sum('error' not in x for x in out),'failed':sum('error' in x for x in out),'records':sum(x.get('scanned',0) for x in out),'matched':sum(x.get('matched',0) for x in out)}),flush=True)
 def merge(s,root):
  plan,_=read(s,root+'plan.json');stats={};coverage={};ranges=collections.defaultdict(lambda:collections.Counter())
  for month,n in plan['months'].items():
-  rows,_=read(s,root+'coverage-'+month+'.json')
+  rows=[]
+  for shard in range(3):
+   part,_=read(s,root+'coverage-'+month+'-shard-'+str(shard)+'.json');rows.extend(part)
+  planned,_=read(s,root+'plan-'+month+'.json')
+  if sorted(r['key'] for r in rows)!=sorted(r['metadata_key'] for r in planned):raise ValueError('Shard coverage mismatch')
+  write(s,root+'coverage-'+month+'.json',rows)
   if len(rows)!=n:raise ValueError('Manifest count mismatch')
   good=[r for r in rows if 'error' not in r]
   coverage[month]={'planned':n,'scanned':len(good),'failed':n-len(good),'records':sum(r['scanned'] for r in good),'matching_records':sum(r['matched'] for r in good),'indexed_count_discrepancies':sum(r['index_count'] is not None and r['index_count']!=r['scanned'] for r in good),'days':sorted(set(r['date'] for r in good))}
@@ -72,13 +78,14 @@ def merge(s,root):
  summary={'index_etag':plan['index_etag'],'coverage':coverage,'observed_ids':len(keys),'prefix_counts':dict(collections.Counter(k[:4] for k in keys)),'blocks':{k:dict(v) for k,v in sorted(ranges.items(),key=lambda z:int(z[0]))},'scope':'Indexed R2 July–December manifests at captured index ETag; not a guarantee of unindexed ZIP coverage or agency membership.'}
  write(s,root+'radio-ids.json',stats);write(s,root+'summary.json',summary)
  print(json.dumps(summary),flush=True)
+ if any(x['failed'] for x in coverage.values()):raise RuntimeError('One or more manifests could not be scanned; inspect coverage')
 def main():
- p=argparse.ArgumentParser();p.add_argument('phase',choices=['prepare','scan','merge']);p.add_argument('--run',required=True);p.add_argument('--month');a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('phase',choices=['prepare','scan','merge']);p.add_argument('--run',required=True);p.add_argument('--month');p.add_argument('--shard',type=int,choices=[0,1,2]);a=p.parse_args()
  if not re.fullmatch(r'\d+-\d+',a.run):raise ValueError('Invalid run ID')
  s=client();root=PREFIX+a.run+'/'
  if a.phase=='prepare':prepare(s,root)
  elif a.phase=='scan':
   if not re.fullmatch(r'2026-(07|08|09|10|11|12)',a.month or ''):raise ValueError('Invalid month')
-  scan(s,root,a.month)
+  scan(s,root,a.month,a.shard)
  else:merge(s,root)
 if __name__=='__main__':main()
