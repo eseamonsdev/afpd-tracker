@@ -19,7 +19,7 @@ jobs:
           key=os.environ.get('OPENAI_API_KEY')
           if not key:
               print('Credential is absent'); raise SystemExit(1)
-          body=json.dumps({'model':'gpt-6.2-sol','input':'Reply with OK.','max_output_tokens':32,'reasoning':{'effort':'none'},'store':False}).encode()
+          body=json.dumps({'model':'gpt-6.2-sol','input':'Reply with OK.','max_output_tokens':128,'reasoning':{'effort':'low'},'store':False}).encode()
           req=urllib.request.Request('https://api.openai.com/v1/responses',data=body,headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'},method='POST')
           safe_headers=['retry-after','x-ratelimit-limit-requests','x-ratelimit-remaining-requests','x-ratelimit-limit-tokens','x-ratelimit-remaining-tokens','x-ratelimit-reset-requests','x-ratelimit-reset-tokens','x-should-retry']
           try:
