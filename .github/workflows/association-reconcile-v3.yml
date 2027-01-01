@@ -1,0 +1,85 @@
+name: Sol v3 / controlled association reconciliation benchmark
+'on':
+  push:
+    branches: [research/association-sol-v3]
+    paths:
+      - .github/workflows/association-reconcile-v3.yml
+      - scripts/association_reconcile_v3.py
+      - scripts/prepare_association_reconcile_v3.cjs
+permissions:
+  contents: read
+concurrency:
+  group: sol-context-v3
+  cancel-in-progress: false
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PILOT_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+  PYTHONUNBUFFERED: '1'
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/association_reconcile_v3.py
+            scripts/prepare_association_reconcile_v3.cjs
+            scripts/radio_association_context_v3.cjs
+            scripts/association_official_directory.json
+            scripts/contextual_radio_reconcile_v2.py
+            tests/test_association_reconcile_v3.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - run: python -m unittest discover -s tests -p test_association_reconcile_v3.py -v
+      - run: python -u scripts/association_reconcile_v3.py prepare --run "$PILOT_RUN"
+  reconcile:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/association_reconcile_v3.py
+            scripts/contextual_radio_reconcile_v2.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || secrets.OPEN_API_KEY }}
+          LANE: ${{ matrix.lane }}
+        run: python -u scripts/association_reconcile_v3.py lane --run "$PILOT_RUN" --lane "$LANE"
+  score:
+    needs: [prepare, reconcile]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/association_reconcile_v3.py
+            scripts/contextual_radio_reconcile_v2.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - run: python -u scripts/association_reconcile_v3.py score --run "$PILOT_RUN"
