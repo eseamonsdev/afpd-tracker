@@ -1,4 +1,5 @@
-import sys, pathlib, unittest
+import sys, pathlib, unittest, json, io
+from unittest.mock import patch
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
 import contextual_radio_reconcile_v2 as m
 
@@ -60,6 +61,23 @@ class TestPilot(unittest.TestCase):
             expected=((len(body)+m.FRAMING_TOKEN_RESERVE)*5+1)//2+1200*10
             self.assertEqual(m.estimated_request_microdollars(c,context,1200),expected)
         self.assertEqual(m.usage_microdollars({'input_tokens':4000,'output_tokens':500}),13000)
+    def test_official_count_reservation_and_identical_request(self):
+        c={'id':'target','date':'2026-09-12','talkgroup':6001,'epoch':123,'radio_ids':['123'],
+           'passes':{k:{'text':'raw'} for k in m.PASS_NAMES},'neighbors':[],
+           'references':[],'associations':[],'examples':[]}
+        def fake_open(req,timeout):
+            self.assertTrue(req.full_url.endswith('/responses/input_tokens'))
+            body=json.loads(req.data)
+            self.assertEqual(set(body),{'model','input','reasoning','text'})
+            return io.BytesIO(b'{"input_tokens":100}')
+        with patch.dict(m.os.environ,{'OPENAI_API_KEY':'test'}),patch.object(m,'urlopen',side_effect=fake_open):
+            counted=m.count_case(c,650)
+        for mode,res in counted.items():
+            self.assertEqual(res['reserved_microdollars'],7390)
+            self.assertEqual(res['payload_sha256'],m.hashlib.sha256(m.encode(m.model_payload(c,m.SOL_MODEL,mode,650))).hexdigest())
+        with patch.dict(m.os.environ,{'OPENAI_API_KEY':'test'}),patch.object(m,'urlopen') as never:
+            with self.assertRaises(ValueError):m.ask_model(c,m.SOL_MODEL,'transcription',650)
+            never.assert_not_called()
     def test_word_errors(self):
         self.assertEqual(m.edit_distance(m.tokens('on my way'),m.tokens('on the list')),2)
 if __name__=='__main__':unittest.main()

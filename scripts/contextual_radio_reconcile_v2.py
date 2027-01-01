@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Blind evaluation of contextual radio ASR reconciliation; no canonical writes."""
-import argparse, collections, datetime, difflib, hashlib, json, os, pathlib, re, subprocess, time
+import argparse, collections, concurrent.futures, datetime, difflib, hashlib, json, os, pathlib, re, subprocess, time
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
@@ -272,7 +272,18 @@ def prep(s3,root,request):
         if not 0<authorized<=MAX_PILOT_MICRODOLLARS or not 1<=max_tokens<=1200:raise ValueError('Invalid paid pilot budget or output cap')
         # Keep a prefix of the date-round-robin set for breadth. Reserve a full
         # output cap and a deliberately conservative input-byte count per call.
-        reserves=[sum(estimated_request_microdollars(c,mode,max_tokens) for mode in ('transcription','association')) for c in tests]
+        if request['mode']=='benchmark':
+            # Official Responses input-token counting is free. Count precisely the same
+            # model, messages, structured schema and reasoning effort before inference.
+            # Reserve max output tokens, worst short-context input/cache-write price,
+            # and extra input margin; fail closed if any count fails.
+            with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+                for index,(case,by_mode) in enumerate(zip(tests,pool.map(lambda c:count_case(c,max_tokens),tests)),1):
+                    case['request_reservations']=by_mode
+                    if index%25==0:print(json.dumps({'counted_cases':index,'total':len(tests)}),flush=True)
+            reserves=[sum(x['reserved_microdollars'] for x in c['request_reservations'].values()) for c in tests]
+        else:
+            reserves=[sum(estimated_request_microdollars(c,mode,max_tokens) for mode in ('transcription','association')) for c in tests]
         budget=sum(reserves)
         affordable_count=sum(1 for i in range(len(reserves)) if sum(reserves[:i+1])<=authorized)
         if request['mode']=='benchmark' and budget>authorized:raise ValueError(f'Full selected cohort requires reserved ceiling {budget}; authorized {authorized}; no requests made')
@@ -285,7 +296,7 @@ def prep(s3,root,request):
         'v1_comparison_cases':sum(c['cohort']=='v1_comparison' for c in tests),'new_holdout_cases':sum(c['cohort']=='new_holdout' for c in tests),'reference_matches':sum(bool(c['references']) for c in tests),'association_matches':sum(bool(c['associations']) for c in tests),
         'neighbor_matches':sum(bool(c['neighbors']) for c in tests),'lanes':min(5,len(tests)),
         'model':request.get('model',''),'max_output_tokens':int(request.get('max_output_tokens',750)),
-        'reserved_cost_microdollars':budget,'authorized_cost_microdollars':authorized,'affordable_under_current_limit':affordable_count,'paid_requests':2*len(tests) if request['mode']=='benchmark' else 0,'planned_requests':2*len(tests)}
+        'reservation_method':'official_input_token_count_plus_256_margin_max_output' if request['mode']=='benchmark' else 'conservative_byte_estimate','reserved_cost_microdollars':budget,'authorized_cost_microdollars':authorized,'affordable_under_current_limit':affordable_count,'paid_requests':2*len(tests) if request['mode']=='benchmark' else 0,'planned_requests':2*len(tests)}
     put(s3,root+'gold.json',{k:gold[k] for k in holdout})
     for lane in range(plan['lanes']):put(s3,root+f'input-{lane}.json',tests[lane::plan['lanes']])
     put(s3,root+'plan.json',plan)
@@ -312,12 +323,42 @@ def estimated_request_microdollars(case,context,max_tokens):
     # This is a pessimistic estimate, not an API billing guarantee.
     body=encode(model_payload(case,SOL_MODEL,context,max_tokens))
     return ((len(body)+FRAMING_TOKEN_RESERVE)*5+1)//2+max_tokens*SOL_OUTPUT_RATE
+def count_case(case,max_tokens):
+    key=os.environ.get('OPENAI_API_KEY')
+    if not key:raise ValueError('API credential needed for free input count')
+    out={}
+    for mode in ('transcription','association'):
+        payload=model_payload(case,SOL_MODEL,mode,max_tokens)
+        count_body=encode({k:payload[k] for k in ('model','input','reasoning','text')})
+        req=Request('https://api.openai.com/v1/responses/input_tokens',data=count_body,headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'},method='POST')
+        for attempt in range(3):
+            try:
+                with urlopen(req,timeout=60) as response:d=json.load(response)
+                break
+            except HTTPError as e:
+                # Free token count endpoint only; never retry billed inference.
+                if e.code in (429,500,502,503,504) and attempt<2:
+                    time.sleep(2**attempt*3);continue
+                try:err=json.loads(e.read()).get('error',{})
+                except Exception:err={}
+                code=err.get('code')
+                code=code if isinstance(code,str) and re.fullmatch(r'[a-zA-Z0-9_]{1,100}',code) else 'unknown'
+                raise RuntimeError(f'Free input-token count failed: HTTP {e.code} {code}') from None
+        n=d.get('input_tokens')
+        if type(n)!=int or not 0<n<271000:raise ValueError('Unusable input token count')
+        out[mode]={'counted_input_tokens':n,'input_token_margin':256,'max_output_tokens':max_tokens,
+                   'payload_sha256':hashlib.sha256(encode(payload)).hexdigest(),
+                   'reserved_microdollars':((n+256)*5+1)//2+max_tokens*SOL_OUTPUT_RATE}
+    return out
 def usage_microdollars(usage):
     return usage.get('input_tokens',0)*SOL_INPUT_RATE+usage.get('output_tokens',0)*SOL_OUTPUT_RATE
 def ask_model(case,model,context,max_tokens):
     key=os.environ.get('OPENAI_API_KEY')
     if not key or model!=SOL_MODEL:raise ValueError('Explicit Sol model and OPENAI_API_KEY required')
     body=encode(model_payload(case,model,context,max_tokens))
+    reserve=case.get('request_reservations',{}).get(context)
+    if not reserve or reserve['payload_sha256']!=hashlib.sha256(body).hexdigest() or reserve['max_output_tokens']!=max_tokens:
+        raise ValueError('Billed request differs from counted and reserved payload')
     # No retries: a network failure may occur after billing, so never duplicate calls.
     try:
         req=Request('https://api.openai.com/v1/responses',data=body,headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'},method='POST')
@@ -345,6 +386,9 @@ def ask_model(case,model,context,max_tokens):
             a['invalid_radio_id']=a['radio_id'] not in radios
             if a['confidence'] not in ('candidate','supporting','strong','insufficient','conflict'):a['confidence']='insufficient'
             if a['invalid_source_refs'] or a['invalid_radio_id']:a['confidence']='insufficient'
+    usage=data.get('usage',{})
+    if usage.get('input_tokens',0)>reserve['counted_input_tokens']+reserve['input_token_margin'] or usage.get('output_tokens',0)>max_tokens:
+        raise RuntimeError('Actual tokens exceeded conservative per-request reservation; stop lane')
     return {'result':result,'model':data.get('model',model),'usage':data.get('usage',{}),'prompt_sha256':hashlib.sha256(body).hexdigest(),'response_id':data.get('id'),'estimated_actual_cost_microdollars':usage_microdollars(data.get('usage',{}))}
 def run_lane(s3,root,lane):
     from reconcile_utah_county_snapshot import conservative_text
