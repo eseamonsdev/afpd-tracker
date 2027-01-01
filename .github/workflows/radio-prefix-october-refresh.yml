@@ -1,0 +1,32 @@
+name: October radio ID inventory refresh
+'on':
+  push:
+    branches: [research/county-radio-prefix-inventory]
+    paths: ['.github/workflows/radio-prefix-october-refresh.yml']
+permissions:
+  contents: read
+concurrency:
+  group: county-radio-prefix-inventory
+  cancel-in-progress: false
+env:
+  R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  INVENTORY_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+jobs:
+  october:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/scan_radio_prefix_october_refresh.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - run: python -u scripts/scan_radio_prefix_october_refresh.py refresh_october --run "$INVENTORY_RUN"
+      - run: python -u scripts/scan_radio_prefix_october_refresh.py scan --run "$INVENTORY_RUN" --month 2026-10
+      - run: python -u scripts/scan_radio_prefix_october_refresh.py merge --run "$INVENTORY_RUN"
