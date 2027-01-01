@@ -14,10 +14,13 @@ def identity(c):
 def project_coverage(root,day):
     path=root/'public'/'records'/'openmhz'/f'openmhz-afpd-law-2-{day}'/'calls.json'
     doc=json.loads(path.read_text()) if path.exists() else {'calls':[]}
-    calls=doc['calls']; finals=set(); passes=set()
+    calls=doc['calls']; finals=set(); passes=set(); final_aliases=set(); pass_aliases=set()
+    def aliases(c):
+        return {(c['sha256'],pathlib.PurePosixPath(r['audio_key']).name) for r in c.get('receiver_sources',[]) if isinstance(r,dict) and isinstance(r.get('audio_key'),str)}
     for c in calls:
         i=identity(c)
-        if i and final(c):finals.add(i)
+        if i and final(c):
+            finals.add(i);final_aliases.update(aliases(c))
     by_file={c.get('original_filename'):c for c in calls}
     for f in (root/'transcription-work'/'5922'/day).glob('batch-*.json'):
         saved=json.loads(f.read_text())
@@ -25,8 +28,8 @@ def project_coverage(root,day):
         for name,r in saved['clips'].items():
             c=by_file.get(name)
             if c and identity(c) and (r.get('sha256'),r.get('epoch'))==identity(c) and full(r.get('passes')):
-                passes.add(identity(c))
-    return finals,passes,len(calls)
+                passes.add(identity(c));pass_aliases.update(aliases(c))
+    return finals,passes,final_aliases,pass_aliases,len(calls)
 def keys(s, prefix):
     return [o['Key'] for page in s.get_paginator('list_objects_v2').paginate(Bucket=archive.BUCKET,Prefix=prefix) for o in page.get('Contents',[])]
 def read(s,key):
@@ -36,7 +39,7 @@ def read(s,key):
 def audit_day(s,root,day,key):
     doc=read(s,key)
     if (doc.get('system'),doc.get('date'),int(doc.get('talkgroup')))!=('dcfems',day,5922):raise ValueError('Manifest identity mismatch')
-    pf,pp,project_count=project_coverage(root,day)
+    pf,pp,pfa,ppa,project_count=project_coverage(root,day)
     pre=f'dcfems/5922/{day}/'
     private_final=set()
     for k in keys(s,pre+'reconciled/'):
@@ -62,6 +65,14 @@ def audit_day(s,root,day,key):
         if final(c) or ident in private_final:counts['private_final']+=1;continue
         if ident in pf:counts['project_final']+=1;continue
         if ident in pp:counts['project_three_pass']+=1;continue
+        alias=(ident[0],c.get('original_filename'))
+        if alias in pfa:counts['project_final_receiver_alias']+=1;continue
+        if alias in ppa:counts['project_three_pass_receiver_alias']+=1;continue
+        # Identical audio bytes within a two-second recorder clock offset are safe to reuse.
+        if any((ident[0],ident[1]+offset) in pf for offset in (-2,-1,1,2)):
+            counts['project_final_timestamp_offset']+=1;continue
+        if any((ident[0],ident[1]+offset) in pp for offset in (-2,-1,1,2)):
+            counts['project_three_pass_timestamp_offset']+=1;continue
         if c.get('transcript_passes_complete') is True and set(c.get('transcript_passes',{}))==PASSES:
             # Still verify the raw checkpoint if listed, rather than trusting a marker alone.
             pass
@@ -76,7 +87,7 @@ def audit_day(s,root,day,key):
         if partial:counts['partial_passes']+=1
         missing.append({'id':cid,'epoch':ident[1],'sha256':ident[0],'filename':c.get('original_filename'),'partial_passes':partial})
     assert counts['metadata']==counts['verified_audio']+counts['unavailable_or_unverified']
-    assert counts['verified_audio']==sum(counts[k] for k in ('private_final','project_final','project_three_pass','private_three_pass','missing'))
+    assert counts['verified_audio']==sum(counts[k] for k in ('private_final','project_final','project_three_pass','project_final_receiver_alias','project_three_pass_receiver_alias','project_final_timestamp_offset','project_three_pass_timestamp_offset','private_three_pass','missing'))
     return {'day':day,'manifest':key,'project_manifest_records':project_count,'counts':dict(counts),'missing':missing}
 def main():
     s=archive.client();root=pathlib.Path(os.environ.get('PROJECT_ROOT','project'))
@@ -91,7 +102,7 @@ def main():
             rows.append(r);print(json.dumps({'day':r['day'],'counts':r['counts']}),flush=True)
     months=collections.defaultdict(collections.Counter)
     for r in rows:months[r['day'][:7]].update(r['counts'])
-    summary={'scope':'Verified saved R2 Law 2 audio, July–December; exact audio SHA256 plus epoch for project matches; final OR three passes; snapshot of in-flight checkpoints; no transcription or reconciliation','dates':len(rows),'months':{k:dict(v) for k,v in months.items()},'project_ref':os.environ.get('PROJECT_REF'),'active_december_run':'53201912902'}
+    summary={'scope':'Verified saved R2 Law 2 audio, July–December; exact audio SHA256 plus epoch, documented receiver alias, or ±2s timestamp offset for project matches; final OR three passes; snapshot of in-flight checkpoints; no transcription or reconciliation','dates':len(rows),'months':{k:dict(v) for k,v in months.items()},'project_ref':os.environ.get('PROJECT_REF'),'active_december_run':'53201912902'}
     archive.write_json(s,out+'missing-clips.json',rows,None)
     archive.write_json(s,out+'summary.json',summary,None)
     print(json.dumps(summary),flush=True)
