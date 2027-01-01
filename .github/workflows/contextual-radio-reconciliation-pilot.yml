@@ -1,0 +1,87 @@
+name: Contextual AI radio reconciliation pilot
+run-name: Contextual radio reconciliation / blind verified benchmark
+'on':
+  push:
+    branches: [research/contextual-radio-reconciliation]
+    paths:
+      - .github/workflows/contextual-radio-reconciliation-pilot.yml
+      - data/collection-requests/contextual-radio-pilot.json
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: contextual-radio-reconciliation-pilot
+  cancel-in-progress: false
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PILOT_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+  PYTHONUNBUFFERED: '1'
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      benchmark: ${{ steps.plan.outputs.benchmark }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Test selection, identity and blind input boundaries
+        run: python -m unittest discover -s tests -p test_contextual_radio_reconcile.py -v
+      - name: Freeze reference inputs, verified targets and raw ASR checkpoints privately
+        id: plan
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python -u scripts/contextual_radio_reconcile.py --phase prepare --run-id "$PILOT_RUN"
+  reconcile:
+    needs: prepare
+    if: needs.prepare.outputs.benchmark == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    name: Blind AI reconciliation lane ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/contextual_radio_reconcile.py
+            scripts/reconcile_utah_county_snapshot.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Compare rule baseline, AI without references, and AI with references
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LANE: ${{ matrix.lane }}
+        run: python -u scripts/contextual_radio_reconcile.py --phase lane --run-id "$PILOT_RUN" --lane "$LANE"
+  score:
+    needs: [prepare, reconcile]
+    if: needs.prepare.outputs.benchmark == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/contextual_radio_reconcile.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Score against withheld verified references
+        run: python -u scripts/contextual_radio_reconcile.py --phase score --run-id "$PILOT_RUN"
