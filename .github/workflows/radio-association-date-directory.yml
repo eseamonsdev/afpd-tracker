@@ -1,0 +1,43 @@
+name: Date-aware radio association benchmark
+'on':
+  push:
+    branches: [research/radio-association-date-directory]
+    paths:
+      - .github/workflows/radio-association-date-directory.yml
+      - scripts/radio_association_date_directory.cjs
+      - scripts/run_radio_association_date_directory.py
+      - tests/test_radio_association_date_directory.cjs
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: radio-association-date-directory
+  cancel-in-progress: false
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PILOT_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/radio_association_date_directory.cjs
+            scripts/run_radio_association_date_directory.py
+            scripts/contextual_radio_reconcile_v2.py
+            tests/test_radio_association_date_directory.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - run: node --test tests/test_radio_association_date_directory.cjs
+      - run: python scripts/run_radio_association_date_directory.py
