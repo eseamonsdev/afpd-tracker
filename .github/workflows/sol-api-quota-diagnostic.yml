@@ -1,0 +1,37 @@
+name: Sol API quota diagnostic
+on:
+  push:
+    branches: [research/sol-api-quota-diagnostic]
+    paths: [.github/workflows/sol-api-quota-diagnostic.yml]
+permissions: {}
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || secrets.OPEN_API_KEY }}
+    steps:
+      - name: Single minimal API request with sanitized diagnostics
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error, re
+          key=os.environ.get('OPENAI_API_KEY')
+          if not key:
+              print('Credential is absent'); raise SystemExit(1)
+          body=json.dumps({'model':'gpt-6.2-sol','input':'Reply with OK.','max_output_tokens':32,'reasoning':{'effort':'none'},'store':False}).encode()
+          req=urllib.request.Request('https://api.openai.com/v1/responses',data=body,headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'},method='POST')
+          safe_headers=['retry-after','x-ratelimit-limit-requests','x-ratelimit-remaining-requests','x-ratelimit-limit-tokens','x-ratelimit-remaining-tokens','x-ratelimit-reset-requests','x-ratelimit-reset-tokens','x-should-retry']
+          try:
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  d=json.load(r)
+                  print(json.dumps({'http_status':r.status,'status':d.get('status'),'usage':d.get('usage')}))
+          except urllib.error.HTTPError as e:
+              try: err=json.loads(e.read()).get('error',{})
+              except Exception: err={}
+              def safe_enum(v):
+                  return v if isinstance(v,str) and re.fullmatch(r'[a-zA-Z0-9_]{1,100}',v) else None
+              print(json.dumps({'http_status':e.code,'error_type':safe_enum(err.get('type')),'error_code':safe_enum(err.get('code')),'headers':{h:e.headers[h] for h in safe_headers if h in e.headers}}))
+          except Exception as e:
+              print(json.dumps({'transport_error':type(e).__name__}))
+          PY
