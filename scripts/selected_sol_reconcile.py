@@ -97,6 +97,20 @@ def prepare(s3,prefix,q,run):
     dates=validate(q)
     if q['mode']=='paid':
         s3.put_object(Bucket=old.BUCKET,Key=ROOT+'authorizations/'+q['authorization']+'.json',Body=old.encode({'run':run,'request':q}),ContentType='application/json',IfNoneMatch='*')
+    if q.get('source_run'):
+        if q['mode']!='paid' or not re.fullmatch(r'\d+-\d+',q['source_run']):raise ValueError('Invalid frozen source run')
+        origin=ROOT+q['source_run']+'/'
+        p=old.get(s3,origin+'plan.json')
+        scope=('start_date','end_date','talkgroups','radio_prefixes','clip_ids','limit','neighbors')
+        if p['request']['mode']!='prepare_only' or p['selected']!=q['limit'] or any(p['request'].get(k)!=q.get(k) for k in scope):raise ValueError('Frozen selection does not match authorized scope')
+        for i in range(LANES):
+            cases=old.get(s3,origin+f'input-{i}.json')
+            old.put(s3,prefix+f'input-{i}.json',cases)
+        for name in ('blind-review-input.json','comparison-reference.json'):
+            old.put(s3,prefix+name,old.get(s3,origin+name))
+        plan={**p,'request':q,'budget_per_lane':q['budget_microdollars']//LANES,'frozen_source_run':q['source_run']}
+        old.put(s3,prefix+'plan.json',plan);print(json.dumps(plan),flush=True)
+        return
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         groups=list(pool.map(lambda pair:collect(s3,*pair,q),[(d,tg) for d in dates for tg in q['talkgroups']]))
     available=sum(map(len,groups));queues=[collections.deque(sorted(g,key=lambda c:(-len(set(x['text'] for x in c['passes'].values())),c['epoch']))) for g in groups]
