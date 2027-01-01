@@ -350,6 +350,11 @@ def count_case(case,max_tokens):
                    'payload_sha256':hashlib.sha256(encode(payload)).hexdigest(),
                    'reserved_microdollars':((n+256)*5+1)//2+max_tokens*SOL_OUTPUT_RATE}
     return out
+class IncompleteModelResponse(RuntimeError):
+    def __init__(self,diagnostics):
+        super().__init__('Model response incomplete; no wording silently accepted')
+        self.diagnostics=diagnostics
+
 def usage_microdollars(usage):
     return usage.get('input_tokens',0)*SOL_INPUT_RATE+usage.get('output_tokens',0)*SOL_OUTPUT_RATE
 def ask_model(case,model,context,max_tokens):
@@ -370,7 +375,12 @@ def ask_model(case,model,context,max_tokens):
         code=code if isinstance(code,str) and re.fullmatch(r'[a-zA-Z0-9_]{1,100}',code) else 'unknown'
         raise RuntimeError(f'Model request failed: HTTP {e.code} {code}') from None
     except (TimeoutError,URLError):raise RuntimeError('Model connection failed; no retry') from None
-    if data.get('status')!='completed':raise RuntimeError('Model response incomplete; no wording silently accepted')
+    if data.get('status')!='completed':
+        details=data.get('incomplete_details') or {}
+        reason=str(details.get('reason') or 'not_reported')
+        raise IncompleteModelResponse({'status':data.get('status'),'reason':reason,
+            'response_id':data.get('id'),'usage':data.get('usage') or {},
+            'partial_output':[x.get('text','') for o in data.get('output',[]) for x in o.get('content',[]) if x.get('type')=='output_text']})
     out=[x['text'] for o in data.get('output',[]) for x in o.get('content',[]) if x.get('type')=='output_text']
     if len(out)!=1:raise RuntimeError('Missing structured output')
     result=json.loads(out[0])
@@ -413,6 +423,141 @@ def run_lane(s3,root,lane):
             'audio_sha256':case['audio_sha256'],'cohort':case['cohort'],'baseline':{'transcript':baseline,'method':method,'needs_review':flagged or '[' in baseline},
             'ai_contextual':transcript,'association_analysis':association,'human_validated':False})
     print(json.dumps({'lane':lane,'completed':len(cases)}))
+RESUME_SOURCE='53078238495-1'
+def worst_usage_cost(usage,reservation):
+    # Charge all input as 30-minute cache writes; output includes reasoning.
+    if not isinstance(usage,dict) or type(usage.get('input_tokens'))!=int or type(usage.get('output_tokens'))!=int:
+        return reservation['reserved_microdollars']
+    n=usage['input_tokens'];o=usage['output_tokens']
+    if not 0<=n<=reservation['counted_input_tokens']+reservation['input_token_margin'] or not 0<=o<=reservation['max_output_tokens']:
+        raise RuntimeError('Reported tokens outside reserved bound; stop lane')
+    return (n*5+1)//2+o*SOL_OUTPUT_RATE
+
+def optional_get(s3,key):
+    try:return get(s3,key)
+    except Exception as e:
+        if getattr(e,'response',{}).get('Error',{}).get('Code') not in ('NoSuchKey','404','NotFound'):raise
+        return None
+
+def resized_reservation(case,mode,new_max):
+    old=case['request_reservations'][mode]
+    old_payload=model_payload(case,SOL_MODEL,mode,old['max_output_tokens'])
+    if hashlib.sha256(encode(old_payload)).hexdigest()!=old['payload_sha256']:raise ValueError('Source counted payload identity mismatch')
+    new_payload=model_payload(case,SOL_MODEL,mode,new_max)
+    # Free token count included all model inputs and schema; max_output_tokens is
+    # explicitly excluded from the count endpoint. No other parameter can change.
+    if {k:v for k,v in old_payload.items() if k!='max_output_tokens'}!={k:v for k,v in new_payload.items() if k!='max_output_tokens'}:raise ValueError('Resume changed input payload')
+    return {**old,'max_output_tokens':new_max,'payload_sha256':hashlib.sha256(encode(new_payload)).hexdigest(),
+            'reserved_microdollars':((old['counted_input_tokens']+old['input_token_margin'])*5+1)//2+new_max*SOL_OUTPUT_RATE}
+
+def resume_prep(s3,root,request):
+    origin=run_root(RESUME_SOURCE);old=get(s3,origin+'plan.json')
+    authorized=int(request['budget_microdollars'])
+    if authorized!=old['authorized_cost_microdollars'] or not 0<authorized<=MAX_PILOT_MICRODOLLARS:
+        raise ValueError('Resume must retain original approval')
+    if request['model']!=old['model'] or request['sample_size']!=old['selected']:raise ValueError('Resume cohort/model changed')
+    cap=int(request['association_max_output_tokens'])
+    if not 1000<=cap<=2000:raise ValueError('Invalid association cap')
+    gold=get(s3,origin+'gold.json');all_cases=[];past_cost=0;counts=collections.Counter()
+    for lane in range(old['lanes']):
+        cases=get(s3,origin+f'input-{lane}.json')
+        for c in cases:
+            oid=c['id'];stored=optional_get(s3,origin+'results/'+oid+'.json')
+            transcript=optional_get(s3,origin+'partial/'+oid+'-transcription.json')
+            claimed=optional_get(s3,origin+'claims/'+oid+'.json')
+            if stored:
+                if stored['audio_sha256']!=c['audio_sha256'] or not transcript or stored['ai_contextual']!=transcript:raise ValueError('Prior result identity mismatch')
+                past_cost+=worst_usage_cost(stored['association_analysis']['usage'],c['request_reservations']['association'])
+                counts['completed']+=1
+                put(s3,root+'results/'+oid+'.json',{**stored,'reused_from':RESUME_SOURCE})
+            elif claimed:
+                if not transcript:raise ValueError('Unknown prior billed transcript; do not retry automatically')
+                past_cost+=c['request_reservations']['association']['reserved_microdollars']
+                counts['previous_incomplete_associations']+=1
+            if transcript:
+                if transcript['prompt_sha256']!=c['request_reservations']['transcription']['payload_sha256']:raise ValueError('Prior transcript fingerprint mismatch')
+                past_cost+=worst_usage_cost(transcript['usage'],c['request_reservations']['transcription'])
+                counts['reused_transcripts']+=1
+                put(s3,root+'partial/'+oid+'-transcription.json',transcript)
+            c['request_reservations']={**c['request_reservations'],'association':resized_reservation(c,'association',cap)}
+            c['resume_done']=bool(stored);c['resume_transcript']=bool(transcript)
+            all_cases.append(c)
+    if len(all_cases)!=len(gold) or len(all_cases)!=old['selected']:raise ValueError('Frozen cohort mismatch')
+    remaining=authorized-past_cost
+    if remaining<=0:raise ValueError('No budget remaining')
+    # Balance outstanding cases across lanes; equal independent hard partitions
+    # make concurrent spending safe without any shared mutable budget counter.
+    pending=[c for c in all_cases if not c['resume_done']]
+    lanes=old['lanes']
+    lane_cases=[pending[i::lanes] for i in range(lanes)]
+    # Keep complete records in index for scoring (no model calls for them).
+    for i,c in enumerate(c for c in all_cases if c['resume_done']):lane_cases[i%lanes].append(c)
+    budgets=[remaining//lanes+(i<remaining%lanes) for i in range(lanes)]
+    plan={**old,'source_commit':git('rev-parse','HEAD').strip(),'resume_source':RESUME_SOURCE,
+          'reservation_method':'independent_rolling_lane_budgets_with_worst_case_debit',
+          'reserved_cost_microdollars':authorized,'prior_upper_cost_microdollars':past_cost,
+          'remaining_budget_microdollars':remaining,'lane_budgets_microdollars':budgets,'association_max_output_tokens':cap,
+          'reused_complete':counts['completed'],'reused_transcripts':counts['reused_transcripts'],
+          'prior_incomplete_associations':counts['previous_incomplete_associations'],
+          'paid_requests':len(pending)+sum(not c['resume_transcript'] for c in pending)}
+    put(s3,root+'gold.json',gold)
+    for i,cases in enumerate(lane_cases):put(s3,root+f'input-{i}.json',cases)
+    put(s3,root+'plan.json',plan)
+    print(json.dumps({k:plan[k] for k in ('resume_source','selected','reused_complete','reused_transcripts','prior_upper_cost_microdollars','remaining_budget_microdollars','association_max_output_tokens','paid_requests','lane_budgets_microdollars')},sort_keys=True),flush=True)
+    return plan
+
+def run_resume_lane(s3,root,lane):
+    from reconcile_utah_county_snapshot import conservative_text
+    plan=get(s3,root+'plan.json');cases=get(s3,root+f'input-{lane}.json')
+    if plan['prior_upper_cost_microdollars']+sum(plan['lane_budgets_microdollars'])!=plan['authorized_cost_microdollars']:
+        raise ValueError('Unsafe lane budget partition')
+    budget=plan['lane_budgets_microdollars'][lane];spent=0;counts=collections.Counter()
+    def call(case,mode):
+        nonlocal spent
+        reserve=case['request_reservations'][mode];amount=reserve['reserved_microdollars'];oid=case['id']
+        if spent+amount>budget:
+            put(s3,root+'diagnostics/'+oid+'-'+mode+'.json',{'status':'budget_deferred','remaining_microdollars':budget-spent,'required_microdollars':amount})
+            counts['budget_deferred']+=1;return None
+        # An immutable claim before any billed request prevents repeat billing if runner is rerun.
+        s3.put_object(Bucket=BUCKET,Key=root+'claims/'+oid+'-'+mode+'.json',Body=encode({'id':oid,'mode':mode,'reserved_microdollars':amount}),ContentType='application/json',IfNoneMatch='*')
+        try:
+            answer=ask_model(case,plan['model'],mode,reserve['max_output_tokens'])
+        except IncompleteModelResponse as e:
+            debit=worst_usage_cost(e.diagnostics.get('usage'),reserve);spent+=debit
+            put(s3,root+'diagnostics/'+oid+'-'+mode+'.json',{**e.diagnostics,'status':'incomplete','debit_microdollars':debit,'output_limit':reserve['max_output_tokens']})
+            counts['incomplete']+=1;return None
+        except (RuntimeError,ValueError) as e:
+            # No usage on ambiguous failures: debit the entire reservation, no retry.
+            spent+=amount
+            put(s3,root+'diagnostics/'+oid+'-'+mode+'.json',{'status':'failed','error':str(e)[:240],'debit_microdollars':amount})
+            counts['failed']+=1
+            if 'HTTP 429' in str(e) or 'HTTP 401' in str(e) or 'HTTP 403' in str(e) or 'outside' in str(e) or 'exceeded' in str(e) or 'differs from counted' in str(e):raise
+            return None
+        spent+=worst_usage_cost(answer['usage'],reserve)
+        counts[mode+'_success']+=1
+        put(s3,root+'partial/'+oid+'-'+mode+'.json',answer)
+        return answer
+    for case in cases:
+        oid=case['id']
+        if case['resume_done']:counts['reused_complete']+=1;continue
+        baseline,method=conservative_text(case['passes'])
+        flagged=any(p['low_confidence'] or p['token_cap_reached'] for p in case['passes'].values())
+        if flagged and '[' not in baseline:baseline='['+baseline.rstrip('.')+'?]'
+        transcript=optional_get(s3,root+'partial/'+oid+'-transcription.json')
+        if transcript is None:transcript=call(case,'transcription')
+        association=call(case,'association')
+        if transcript and association:
+            put(s3,root+'results/'+oid+'.json',{'id':oid,'date':case['date'],'talkgroup':case['talkgroup'],'epoch':case['epoch'],
+                'audio_sha256':case['audio_sha256'],'cohort':case['cohort'],'baseline':{'transcript':baseline,'method':method,'needs_review':flagged or '[' in baseline},
+                'ai_contextual':transcript,'association_analysis':association,'human_validated':False})
+            counts['complete']+=1
+        # Keep separately successful transcript or association, even when the other stage fails.
+        if (counts['complete']+counts['incomplete']+counts['budget_deferred'])%10==0:
+            print(json.dumps({'lane':lane,'spent_microdollars':spent,'counts':dict(counts)}),flush=True)
+    report={'lane':lane,'allocated_microdollars':budget,'debited_microdollars':spent,'counts':dict(counts)}
+    put(s3,root+f'lane-{lane}-report.json',report)
+    print(json.dumps(report,sort_keys=True),flush=True)
+
 def edit_distance(a,b):
     prev=list(range(len(b)+1))
     for i,x in enumerate(a,1):
@@ -423,11 +568,28 @@ def edit_distance(a,b):
 def score(s3,root):
     plan=get(s3,root+'plan.json');gold=get(s3,root+'gold.json');case_index={c['id']:c for lane in range(plan['lanes']) for c in get(s3,root+f'input-{lane}.json')};totals=collections.defaultdict(lambda:collections.Counter());items=[]
     prior_by_id={r['id']:r for r in get(s3,PREFIX+PRIOR_RUN+'/score.json')['per_clip']}
+    missing_transcripts=[];missing_associations=[];fully_complete=0
     for k,r in gold.items():
-        out=get(s3,root+'results/'+k+'.json')
-        if r['audio_sha256']!=out['audio_sha256']:raise ValueError('Benchmark identity mismatch')
-        truth=tokens(r['text']);row={'id':k,'verified_transcript':r['text']}
         c=case_index[k]
+        out=optional_get(s3,root+'results/'+k+'.json') if plan.get('resume_source') else get(s3,root+'results/'+k+'.json')
+        diagnostic_rows={}
+        if out is None:
+            from reconcile_utah_county_snapshot import conservative_text
+            tr=optional_get(s3,root+'partial/'+k+'-transcription.json')
+            assoc=optional_get(s3,root+'partial/'+k+'-association.json')
+            for mode in ('transcription','association'):
+                diagnostic=optional_get(s3,root+'diagnostics/'+k+'-'+mode+'.json')
+                if diagnostic:diagnostic_rows[mode]=diagnostic
+            baseline,method=conservative_text(c['passes'])
+            flagged=any(p['low_confidence'] or p['token_cap_reached'] for p in c['passes'].values())
+            if flagged and '[' not in baseline:baseline='['+baseline.rstrip('.')+'?]'
+            out={'audio_sha256':c['audio_sha256'],'baseline':{'transcript':baseline,'method':method,'needs_review':flagged or '[' in baseline},
+                 'ai_contextual':tr,'association_analysis':assoc}
+        else:fully_complete+=1
+        if r['audio_sha256']!=out['audio_sha256']:raise ValueError('Benchmark identity mismatch')
+        if not out['ai_contextual']:missing_transcripts.append(k)
+        if not out['association_analysis']:missing_associations.append(k)
+        truth=tokens(r['text']);row={'id':k,'verified_transcript':r['text'],'diagnostics':diagnostic_rows}
         row.update(date=c['date'],talkgroup=c['talkgroup'],epoch=c['epoch'],filename=c['filename'],cohort=c['cohort'],audio_sha256=c['audio_sha256'])
         entities={}
         for ref in c['references']:
@@ -442,6 +604,7 @@ def score(s3,root):
         truth_phrase=' '+' '.join(truth)+' '
         expected={e for e in entities if ' '+e+' ' in truth_phrase}
         for mode in ('baseline','ai_contextual'):
+            if not out['ai_contextual']:continue  # paired baseline and v2 use the same scored subset
             r2=out[mode] if mode=='baseline' else out[mode]['result'];pred=tokens(r2['transcript'])
             if mode!='baseline':
                 usage=out[mode]['usage'];totals[mode].update({'input_tokens':usage.get('input_tokens',0),'output_tokens':usage.get('output_tokens',0),'estimated_uncached_cost_microdollars':usage_microdollars(usage)})
@@ -450,8 +613,8 @@ def score(s3,root):
             found={e for e in entities if ' '+e+' ' in pred_phrase}
             t.update({'reference_mentions_expected':len(expected),'reference_mentions_matched':len(expected&found),'reference_mentions_extra':len(found-expected)})
             row[mode]={'transcript':r2['transcript'],'review_transcript':r2.get('review_transcript',r2['transcript']),'alternatives':r2.get('alternatives',[]),'uncertain_spans':r2.get('uncertain_spans',[]),'decision_notes':r2.get('decision_notes',[]),'needs_review':r2.get('needs_review',False),'word_errors':errors,'reference_words':len(truth),'reference_mentions_expected':len(expected),'reference_mentions_matched':len(expected&found),'reference_mentions_extra':len(found-expected)}
-        row['association_analysis']=out['association_analysis']['result']
-        row['association_usage']=out['association_analysis']['usage']
+        row['association_analysis']=out['association_analysis']['result'] if out['association_analysis'] else None
+        row['association_usage']=out['association_analysis']['usage'] if out['association_analysis'] else {}
         row['reference_candidates']=c['references']
         row['historical_association_candidates']=c['associations']
         row['neighbor_clip_ids']=[n['id'] for n in c['neighbors']]
@@ -461,15 +624,22 @@ def score(s3,root):
             prior_result=get(s3,PREFIX+PRIOR_RUN+'/results/'+k+'.json')
             if prior_result['audio_sha256']!=r['audio_sha256']:raise ValueError('v1 paired identity mismatch')
             row['v1_transcripts']={m:prior_result[m]['result'] if m!='baseline' else prior_result[m] for m in ('baseline','ai_plain','ai_contextual')}
-        row['v2_vs_baseline_error_delta']=row['ai_contextual']['word_errors']-row['baseline']['word_errors']
-        row['v2_vs_v1_contextual_error_delta']=row['ai_contextual']['word_errors']-row['v1_scores']['ai_contextual']['word_errors'] if row['v1_scores'] else None
+        row['v2_vs_baseline_error_delta']=row['ai_contextual']['word_errors']-row['baseline']['word_errors'] if 'ai_contextual' in row else None
+        row['v2_vs_v1_contextual_error_delta']=row['ai_contextual']['word_errors']-row['v1_scores']['ai_contextual']['word_errors'] if row['v1_scores'] and 'ai_contextual' in row else None
         items.append(row)
     summary={m:{**dict(v),'wer':v['word_errors']/v['reference_words']} for m,v in totals.items()}
     association_cost=sum(usage_microdollars(r['association_usage']) for r in items)
-    comparison=[r for r in items if r['v1_scores']]
+    comparison=[r for r in items if r['v1_scores'] and 'ai_contextual' in r]
     paired={m:sum((r['v1_scores'][m]['word_errors'] if m!='v2' else r['ai_contextual']['word_errors']) for r in comparison) for m in ('baseline','ai_plain','ai_contextual','v2')}
     paired['clips']=len(comparison);paired['reference_words']=sum(r['ai_contextual']['reference_words'] for r in comparison)
-    put(s3,root+'score.json',{'plan':plan,'scores':summary,'paired_v1_comparison':paired,'association_cost_microdollars':association_cost,'per_clip':items})
+    completion={'requested':len(gold),'fully_complete':fully_complete,'transcripts_scored':len(gold)-len(missing_transcripts),'associations_complete':len(gold)-len(missing_associations),'missing_transcripts':missing_transcripts,'missing_associations':missing_associations}
+    debit=plan.get('prior_upper_cost_microdollars',0)
+    if plan.get('resume_source'):
+        reports=[get(s3,root+f'lane-{i}-report.json') for i in range(plan['lanes'])]
+        debit+=sum(x['debited_microdollars'] for x in reports)
+        if debit>plan['authorized_cost_microdollars']:raise ValueError('Overall budget invariant failed')
+    put(s3,root+'score.json',{'plan':plan,'scores':summary,'paired_v1_comparison':paired,'association_cost_microdollars':association_cost,'completion':completion,'cumulative_conservative_debit_microdollars':debit,'per_clip':items})
+    print(json.dumps({**{k:v for k,v in completion.items() if not k.startswith('missing_')},'cumulative_conservative_debit_microdollars':debit},sort_keys=True))
     print(json.dumps({'paired_v1_comparison':paired,'association_cost_microdollars':association_cost},sort_keys=True))
     print(json.dumps(summary,sort_keys=True))
 def main():
@@ -477,17 +647,19 @@ def main():
     args=p.parse_args();s3=private_client();root=run_root(args.run_id)
     if args.phase=='prepare':
         request=read_json(ROOT/V2_REQUEST)
-        if request['mode'] not in ('prepare_only','benchmark'):raise ValueError('Invalid pilot mode')
-        if request['mode']=='benchmark' and (not request.get('model') or not os.environ.get('OPENAI_API_KEY')):raise ValueError('Benchmark not authorized/configured: model and API secret required')
-        plan=prep(s3,root,request)
-        if request['mode']=='benchmark':
+        if request['mode'] not in ('prepare_only','benchmark','resume'):raise ValueError('Invalid pilot mode')
+        if request['mode'] in ('benchmark','resume') and (not request.get('model') or not os.environ.get('OPENAI_API_KEY')):raise ValueError('Benchmark not authorized/configured: model and API secret required')
+        plan=resume_prep(s3,root,request) if request['mode']=='resume' else prep(s3,root,request)
+        if request['mode'] in ('benchmark','resume'):
             # One paid execution per authorization, even if GitHub reruns the workflow.
             claim=request.get('authorization_id','')
             if not re.fullmatch(r'[a-z0-9-]{8,80}',claim):raise ValueError('Invalid paid authorization ID')
             s3.put_object(Bucket=BUCKET,Key=PREFIX+'authorizations/'+claim+'.json',Body=encode({'run_id':args.run_id,'reserved_cost_microdollars':plan['reserved_cost_microdollars']}),ContentType='application/json',IfNoneMatch='*')
         with open(os.environ['GITHUB_OUTPUT'],'a') as f:
             f.write('matrix='+json.dumps({'lane':list(range(plan['lanes']))})+'\n')
-            f.write('benchmark='+str(request['mode']=='benchmark').lower()+'\n')
-    elif args.phase=='lane':run_lane(s3,root,args.lane)
+            f.write('benchmark='+str(request['mode'] in ('benchmark','resume')).lower()+'\n')
+    elif args.phase=='lane':
+        if get(s3,root+'plan.json').get('resume_source'):run_resume_lane(s3,root,args.lane)
+        else:run_lane(s3,root,args.lane)
     else:score(s3,root)
 if __name__=='__main__':main()

@@ -80,6 +80,38 @@ class TestPilot(unittest.TestCase):
         with patch.dict(m.os.environ,{'OPENAI_API_KEY':'test'}),patch.object(m,'urlopen') as never:
             with self.assertRaises(ValueError):m.ask_model(c,m.SOL_MODEL,'transcription',650)
             never.assert_not_called()
+    def test_resize_preserves_counted_input_and_worst_cost(self):
+        c={'id':'t','date':'2026-09-12','talkgroup':6001,'epoch':123,'radio_ids':['123'],
+           'passes':{k:{'text':'raw'} for k in m.PASS_NAMES},'neighbors':[],'references':[],'associations':[],'examples':[]}
+        payload=m.model_payload(c,m.SOL_MODEL,'association',650)
+        c['request_reservations']={'association':{'counted_input_tokens':100,'input_token_margin':256,'max_output_tokens':650,
+            'payload_sha256':m.hashlib.sha256(m.encode(payload)).hexdigest(),'reserved_microdollars':7390}}
+        reserve=m.resized_reservation(c,'association',1600)
+        self.assertEqual(reserve['reserved_microdollars'],16890)
+        self.assertEqual(m.worst_usage_cost({'input_tokens':100,'output_tokens':200},reserve),2250)
+        self.assertEqual(m.worst_usage_cost({},reserve),16890)
+        with self.assertRaises(RuntimeError):m.worst_usage_cost({'input_tokens':100,'output_tokens':1601},reserve)
+        c['passes']['original']['text']='changed'
+        with self.assertRaises(ValueError):m.resized_reservation(c,'association',1600)
+    def test_resume_reuses_transcript_and_accounts_failed_association(self):
+        c={'id':'t','date':'2026-09-12','talkgroup':6001,'epoch':123,'radio_ids':['123'],'cohort':'new_holdout','audio_sha256':'a'*64,
+           'passes':{k:{'text':'raw'} for k in m.PASS_NAMES},'neighbors':[],'references':[],'associations':[],'examples':[]}
+        c['request_reservations']={mode:{'counted_input_tokens':100,'input_token_margin':256,'max_output_tokens':650,
+            'payload_sha256':m.hashlib.sha256(m.encode(m.model_payload(c,m.SOL_MODEL,mode,650))).hexdigest(),'reserved_microdollars':7390}
+            for mode in ('transcription','association')}
+        src=m.run_root(m.RESUME_SOURCE)
+        objects={src+'plan.json':{'authorized_cost_microdollars':4750000,'model':m.SOL_MODEL,'selected':1,'lanes':1},
+            src+'gold.json':{'t':{'audio_sha256':'a'*64,'text':'raw'}},src+'input-0.json':[c],
+            src+'claims/t.json':{'id':'t'},src+'partial/t-transcription.json':{'prompt_sha256':c['request_reservations']['transcription']['payload_sha256'],'usage':{'input_tokens':100,'output_tokens':200}}}
+        def put(_,k,v):objects[k]=v
+        with patch.object(m,'get',side_effect=lambda _,k:objects[k]),patch.object(m,'optional_get',side_effect=lambda _,k:objects.get(k)),patch.object(m,'put',side_effect=put),patch.object(m,'git',return_value='test'):
+            plan=m.resume_prep(None,'new/',{'model':m.SOL_MODEL,'sample_size':1,'budget_microdollars':4750000,'association_max_output_tokens':1600})
+        self.assertEqual(plan['reused_transcripts'],1)
+        self.assertEqual(plan['paid_requests'],1)
+        self.assertEqual(plan['prior_upper_cost_microdollars'],9640)
+        self.assertEqual(sum(plan['lane_budgets_microdollars'])+plan['prior_upper_cost_microdollars'],4750000)
+        self.assertEqual(objects['new/input-0.json'][0]['request_reservations']['association']['max_output_tokens'],1600)
+        self.assertIn('new/partial/t-transcription.json',objects)
     def test_word_errors(self):
         self.assertEqual(m.edit_distance(m.tokens('on my way'),m.tokens('on the list')),2)
 if __name__=='__main__':unittest.main()
