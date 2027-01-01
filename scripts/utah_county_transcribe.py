@@ -599,6 +599,12 @@ def report(s3, root):
                 archive.update_index(s3,data)
     result={'total_calls':plan['total_calls'],'three_pass_clips':sum(r['completed'] for r in rows),
             'shards':rows,'reconciled':False,'audio_bucket':archive.BUCKET,'results_bucket':archive.BUCKET}
+    result['consolidation_pending']=True
+    save(s3,root+'/status.json',result)
+    from consolidate_county_passes import consolidate_run
+    consolidated=consolidate_run(s3,root,apply=True)
+    result['consolidation_pending']=False
+    result['consolidation']=consolidated['counts']
     save(s3,root+'/status.json',result)
     text=f"County three-pass candidates: {result['three_pass_clips']}/{result['total_calls']}; audio and results in {archive.BUCKET}. Reconciliation remains separate."
     print(text)
