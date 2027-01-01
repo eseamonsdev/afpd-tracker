@@ -36,6 +36,15 @@ class TestPilot(unittest.TestCase):
         self.assertNotIn('SECRET GOLD',str(plain));self.assertNotIn('SECRET GOLD',str(ctx))
         self.assertNotIn('reference_candidates',plain);self.assertIn('reference_candidates',ctx)
         self.assertNotIn('different-day demonstration',str(plain));self.assertIn('different-day demonstration',str(ctx))
+    def test_paid_reservation_covers_input_and_output(self):
+        c={'date':'2026-09-12','talkgroup':6001,'epoch':123,'radio_ids':['123'],
+           'passes':{k:{'text':'raw'} for k in m.PASS_NAMES},'neighbors':[],
+           'references':[{'name':'candidate'}],'associations':[],'examples':[]}
+        for context in (False,True):
+            body=m.encode(m.model_payload(c,m.SOL_MODEL,context,1200))
+            expected=((len(body)+m.FRAMING_TOKEN_RESERVE)*5+1)//2+1200*10
+            self.assertEqual(m.estimated_request_microdollars(c,context,1200),expected)
+        self.assertEqual(m.usage_microdollars({'input_tokens':4000,'output_tokens':500}),13000)
     def test_word_errors(self):
         self.assertEqual(m.edit_distance(m.tokens('on my way'),m.tokens('on the list')),2)
 if __name__=='__main__':unittest.main()
