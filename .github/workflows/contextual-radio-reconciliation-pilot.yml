@@ -39,7 +39,7 @@ jobs:
       - name: Freeze reference inputs, verified targets and raw ASR checkpoints privately
         id: plan
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || secrets.OPEN_API_KEY }}
         run: python -u scripts/contextual_radio_reconcile.py --phase prepare --run-id "$PILOT_RUN"
   reconcile:
     needs: prepare
@@ -65,7 +65,7 @@ jobs:
       - run: python -m pip install 'boto3>=1.40,<2'
       - name: Compare rule baseline, AI without references, and AI with references
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || secrets.OPEN_API_KEY }}
           LANE: ${{ matrix.lane }}
         run: python -u scripts/contextual_radio_reconcile.py --phase lane --run-id "$PILOT_RUN" --lane "$LANE"
   score:
