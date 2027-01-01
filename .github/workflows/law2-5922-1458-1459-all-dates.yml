@@ -1,0 +1,76 @@
+name: "Law 2 (5922) | 1458 + 1459 | all indexed dates"
+run-name: "Law 2 5922 | 1458 + 1459 | all dates | existing callsign evidence | 20 shards"
+'on':
+  push:
+    branches: [research/law2-5922-1458-1459-all-dates]
+    paths: ['.github/workflows/law2-5922-1458-1459-all-dates.yml']
+permissions:
+  contents: read
+concurrency:
+  group: law2-5922-1458-1459-all-dates
+  cancel-in-progress: false
+env:
+  R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  INVENTORY_RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/law2_prefix_all_dates.py
+            public/records/openmhz/officer-associations.json
+            public/records/openmhz/openmhz-afpd-law-2-*/law-2-transcript-*.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - run: python -u scripts/law2_prefix_all_dates.py prepare --run "$INVENTORY_RUN"
+  scan:
+    name: Law 2 / shard ${{ matrix.shard }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/law2_prefix_all_dates.py
+            public/records/openmhz/officer-associations.json
+            public/records/openmhz/openmhz-afpd-law-2-*/law-2-transcript-*.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - env:
+          SHARD: ${{ matrix.shard }}
+        run: python -u scripts/law2_prefix_all_dates.py scan --run "$INVENTORY_RUN" --shard "$SHARD"
+  merge:
+    if: ${{ always() && needs.prepare.result == 'success' }}
+    needs: [prepare, scan]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/law2_prefix_all_dates.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - run: python -u scripts/law2_prefix_all_dates.py merge --run "$INVENTORY_RUN"
