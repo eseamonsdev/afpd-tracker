@@ -2,6 +2,8 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
+from unittest.mock import patch
 import pathlib
 import tempfile
 import unittest
@@ -68,8 +70,18 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(s.objects[m.ZIP_KEY],source)
         before=dict(s.objects);m.import_raw_day(s,'1');self.assertEqual(before,s.objects)
         s.objects['utah-county-site-month-zips/12-import-plan.json']=json.dumps({'days':{'1':{'json':2,'m4a':2}}}).encode()
-        m.finalize_import(s)
+        # Legacy manifest is missing labels; keep the known index labels.
+        day.pop('agency');day.pop('talkgroup_name')
+        s.objects[day_key]=json.dumps(day).encode()
+        s.objects['index.json']=json.dumps({'days':[{'metadata_key':day_key,'agency':'Lehi Police','talkgroup_name':'Lehi dispatch'}]}).encode()
+        with patch.dict(os.environ,{'GITHUB_RUN_ID':'42'}):
+            m.prepare_verification(s)
+            with self.assertRaises(ValueError):m.finalize_shards(s)
+            for shard in range(m.VERIFY_SHARDS):m.verify_shard(s,shard)
+            m.finalize_shards(s)
         final=json.loads(s.objects['utah-county-site-month-zips/12-import-report.json'])
+        self.assertEqual(final['manifests'][0]['agency'],'Lehi Police')
+        self.assertEqual(final['manifests'][0]['talkgroup_name'],'Lehi dispatch')
         self.assertEqual(final['state'],'complete');self.assertEqual(final['counters']['audio_verified'],2)
         self.assertEqual(json.loads(s.objects['index.json'])['days'][0]['count'],4)
     def test_empty_source_files_are_unavailable_and_finalize(self):
@@ -94,8 +106,12 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(sum(c.get('source_metadata_invalid',False) for c in day['calls']),3)
         self.assertEqual(sum(c.get('source_audio_empty',False) for c in day['calls']),2)
         s.objects['utah-county-site-month-zips/12-import-plan.json']=json.dumps({'days':{'21':{'json':3,'m4a':3}}}).encode()
+        day.pop('agency');day.pop('talkgroup_name')
+        s.objects['dcfems/5923/2026-12-21/calls.json']=json.dumps(day).encode()
         m.finalize_import(s)
         final=json.loads(s.objects['utah-county-site-month-zips/12-import-report.json'])
+        self.assertEqual(final['manifests'][0]['agency'],'Unidentified')
+        self.assertEqual(final['manifests'][0]['talkgroup_name'],'Talkgroup 5923')
         self.assertEqual(final['counters']['audio_verified'],1)
         self.assertEqual(final['counters']['audio_empty'],2)
         self.assertEqual(s.objects[m.ZIP_KEY],source)
