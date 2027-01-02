@@ -1,0 +1,97 @@
+name: Build historical officer callsigns on staging
+on:
+  push:
+    branches: [staging]
+    paths: [.github/workflows/build-historical-officer-callsigns.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-historical-officer-callsigns
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and validate officer profiles
+        run: |
+          npm ci --no-audit --no-fund
+          make build
+          node --test tests/officer-identifiers.test.js tests/directory-call-sign-confirmations.test.js
+      - name: Publish only the affected generated officer pages
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- public/officers/brennen-l-stimpson/index.html \
+            public/officers/tanner-p-kahl/index.html \
+            public/officers/jonathan-wagley/index.html \
+            public/officers/bronson-t-kitchen/index.html \
+            public/officers/cole-g-richardson/index.html \
+            public/officers/samuel-canizalez/index.html \
+            public/officers/brennan-cox/index.html \
+            public/officers/spencer-tonga/index.html \
+            public/officers/kyle-b-pitt/index.html \
+            public/officers/yahel-a-coral/index.html \
+            public/officers/david-gonzalez/index.html \
+            public/officers/brandon-k-mason/index.html \
+            public/officers/j-tayler-somerville/index.html \
+            public/officers/dustin-r-renter/index.html \
+            public/officers/s-scott-daughrity/index.html \
+            public/officers/philip-e-valadez/index.html \
+            public/officers/russell-m-anderson/index.html \
+            public/officers/trini-s-ochoa/index.html \
+            public/officers/cory-a-maxfield/index.html \
+            public/officers/kolten-d-fraughton/index.html \
+            public/officers/austin-w-murray/index.html \
+            public/officers/kadance-n-st-peter/index.html \
+            public/officers/wyatt-s-nicosia/index.html \
+            public/officers/joseph-a-nordin/index.html \
+            public/officers/dustin-k-manis/index.html \
+            public/officers/caleb-m-kinnaman/index.html \
+            public/officers/seth-m-waite/index.html \
+            public/officers/christian-l-halverson/index.html \
+            public/officers/m-marquel-whetton/index.html \
+            public/officers/ashleigh-l-gutierrez/index.html \
+            public/officers/sierra-savage/index.html \
+            public/officers/greg-b-mecham/index.html \
+            public/officers/david-o-guerra/index.html \
+            public/officers/jaclyn-g-strong/index.html \
+            public/officers/mckay-a-valadez/index.html \
+            public/officers/carlos-t-mootz-de-arbeloa/index.html \
+            public/officers/joshua-p-christensen/index.html \
+            public/officers/adam-r-stowers/index.html \
+            public/officers/diego-o-garcia/index.html \
+            public/officers/brian-e-morgan/index.html \
+            public/officers/bryce-tholl/index.html \
+            public/officers/shawn-e-lott/index.html \
+            public/officers/ronald-j-bibeau/index.html \
+            public/officers/mitchell-r-godfrey/index.html \
+            public/officers/jaykob-p-thacker/index.html \
+            public/officers/joshua-m-jensen/index.html \
+            public/officers/colton-j-rothe/index.html \
+            public/officers/sammantha-j-halladay/index.html \
+            public/officers/jordan-d-mcomie/index.html \
+            public/officers/luke-a-sumbot/index.html \
+            public/officers/jake-d-laycock/index.html \
+            public/officers/steven-g-hawkins/index.html \
+            public/officers/anthony-s-neil/index.html \
+            public/officers/kirienn-a-marrott/index.html \
+            public/officers/stuart-d-fore/index.html \
+            public/officers/ryan-j-archuleta/index.html \
+            public/officers/quinn-j-adamson/index.html \
+            public/officers/austin-s-lunt/index.html
+          if git diff --cached --quiet; then
+            echo 'Officer profiles already current.'
+            exit 0
+          fi
+          git diff --cached --stat
+          git commit -m 'Rebuild officer pages with historical callsigns'
+          git push origin HEAD:staging
