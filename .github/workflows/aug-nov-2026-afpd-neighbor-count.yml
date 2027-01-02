@@ -1,0 +1,38 @@
+name: August–November 2026 | AFPD plus two neighbors before and after | metadata count only
+on:
+  push:
+    branches: [research/aug-nov-2026-afpd-neighbor-count]
+    paths: ['.github/workflows/aug-nov-2026-afpd-neighbor-count.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PYTHONUNBUFFERED: '1'
+jobs:
+  audit:
+    name: Month ${{ matrix.month }} / metadata only
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        month: ['08', '09', '10', '11']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /public/records/openmhz/**/calls.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Count verified monthly neighbors and existing saved text (no ASR)
+        run: python -u scripts/count_aug_nov_afpd_neighbors.py '${{ matrix.month }}'
