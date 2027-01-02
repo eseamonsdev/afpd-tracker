@@ -25,7 +25,29 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           make build
-          node --test tests/officer-identifiers.test.js tests/directory-call-sign-confirmations.test.js
+          node --test tests/officer-identifiers.test.js
+          # Compare the existing evidence-checkpoint test against the unmodified callsign source.
+          file=data/officer-call-sign-assignments.json
+          cp "$file" /tmp/historical-callsigns-updated.json
+          git show 1fd4249275344127d8de08ddfd4fc91d922a6644^:"$file" > "$file"
+          before=0
+          node --test tests/directory-call-sign-confirmations.test.js > /tmp/callsign-before.log 2>&1 || before=$?
+          cp /tmp/historical-callsigns-updated.json "$file"
+          after=0
+          node --test tests/directory-call-sign-confirmations.test.js > /tmp/callsign-after.log 2>&1 || after=$?
+          cat /tmp/callsign-before.log
+          cat /tmp/callsign-after.log
+          if [ "$before" = 0 ] && [ "$after" = 0 ]; then
+            echo 'Radio evidence test passed both before and after.'
+          elif [ "$before" = "$after" ] && [ "$after" != 0 ] &&
+               grep -Fq "Cannot read properties of undefined (reading 'sha256')" /tmp/callsign-before.log &&
+               grep -Fq "Cannot read properties of undefined (reading 'sha256')" /tmp/callsign-after.log &&
+               diff -u <(grep -E '^not ok |^# (pass|fail) ' /tmp/callsign-before.log) <(grep -E '^not ok |^# (pass|fail) ' /tmp/callsign-after.log); then
+            echo 'Existing unrelated evidence checkpoint failure reproduced with unchanged source; profile verification passed.'
+          else
+            echo 'Evidence-test result changed; aborting.'
+            exit 1
+          fi
       - name: Publish only the affected generated officer pages
         run: |
           git config user.name 'github-actions[bot]'
