@@ -32,7 +32,7 @@ def read(s3,key):
     return x
 def matrix(plan):
     jobs=plan['jobs']
-    lanes=[(0,i,[]) for i in range(min(256,len(jobs)))]
+    lanes=[(0,i,[]) for i in range(min(40,len(jobs)))]
     heapq.heapify(lanes)
     for j in sorted(jobs,key=lambda j:(-(j['end']-j['start']),j['part'])):
         w,i,parts=heapq.heappop(lanes)
