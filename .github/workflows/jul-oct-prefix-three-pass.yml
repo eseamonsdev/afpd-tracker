@@ -1,0 +1,99 @@
+name: July–October 2026 | 1459 + selected 17 1458 | three ASR passes only
+on:
+  push:
+    branches: [research/jul-oct-1459-17-1458-three-pass]
+    paths: ['.github/workflows/jul-oct-prefix-three-pass.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nov-dec-prefix-three-pass
+  queue: max
+  cancel-in-progress: false
+env:
+  UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
+  UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+  UTAH_COUNTY_R2_SECRET_ACCESS_KEY: ${{ secrets.UTAH_COUNTY_R2_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+  PYTHONUNBUFFERED: '1'
+  COUNTY_TRANSCRIPTION_REQUEST: /tmp/jul-oct-prefix-three-pass.json
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      has_work: ${{ steps.plan.outputs.has_work }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /public/records/openmhz/**/calls.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Audit existing finals and checkpoint completeness; freeze exact RID selection
+        id: plan
+        run: |
+          printf '%s\n' '{"id":"jul-oct-2026-1459-plus-17-1458-three-pass","saved_audio_only":true,"canonical_audio_verified":true}' > "$COUNTY_TRANSCRIPTION_REQUEST"
+          python -u scripts/prepare_jul_oct_prefix_three_pass.py
+  transcribe:
+    needs: prepare
+    if: needs.prepare.outputs.has_work == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    name: lane ${{ matrix.lane }} / ${{ matrix.calls }} clips
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r scripts/requirements-radio.txt 'boto3>=1.40,<2'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/county-radio-models
+          key: county-whisper-${{ runner.os }}-${{ hashFiles('scripts/radio-transcription-settings.json') }}
+      - name: Generate original, filtered, context ASR; checkpoint only
+        env:
+          PARTS: ${{ matrix.parts }}
+        run: |
+          printf '%s\n' '{"id":"jul-oct-2026-1459-plus-17-1458-three-pass","saved_audio_only":true,"canonical_audio_verified":true}' > "$COUNTY_TRANSCRIPTION_REQUEST"
+          failed=0
+          for part in $PARTS; do
+            python -u scripts/utah_county_transcribe.py worker --part "$part" --model-dir "$RUNNER_TEMP/county-radio-models" || failed=1
+          done
+          exit "$failed"
+  report:
+    needs: [prepare, transcribe]
+    if: ${{ always() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.40,<2'
+      - name: Record completion and consolidate raw ASR fields; no reconciliation
+        run: |
+          printf '%s\n' '{"id":"jul-oct-2026-1459-plus-17-1458-three-pass","saved_audio_only":true,"canonical_audio_verified":true}' > "$COUNTY_TRANSCRIPTION_REQUEST"
+          python -u scripts/utah_county_transcribe.py report
