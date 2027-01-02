@@ -26,6 +26,26 @@ class FakeR2:
         if Bucket != archive.BUCKET:
             raise AssertionError('Unexpected bucket')
 
+    def get_paginator(self, operation_name):
+        if operation_name != 'list_objects_v2':
+            raise AssertionError('Unexpected paginator operation: '+operation_name)
+        storage = self
+
+        class ObjectPaginator:
+            def paginate(self, Bucket, Prefix='', PaginationConfig=None):
+                storage.head_bucket(Bucket)
+                size = (PaginationConfig or {}).get('PageSize', 1000)
+                if not isinstance(size, int) or size <= 0:
+                    raise AssertionError('Invalid paginator page size')
+                keys = sorted(k for k in storage.objects if k.startswith(Prefix))
+                if not keys:
+                    yield {'Contents': []}
+                    return
+                for start in range(0, len(keys), size):
+                    yield {'Contents': [{'Key': k} for k in keys[start:start+size]]}
+
+        return ObjectPaginator()
+
     def get_object(self, Bucket, Key):
         if Key not in self.objects:
             raise Missing()
@@ -60,6 +80,21 @@ class UtahCountyArchiveTests(unittest.TestCase):
     def normalized(self):
         raw, summary = fixture()
         return archive.normalize(raw, summary, raw['date'], raw['talkgroup'])
+
+    def test_fake_r2_paginator_filters_prefix_and_lists_every_page(self):
+        s3 = FakeR2()
+        s3.objects.update({'a/2': b'2', 'b/1': b'3', 'a/1': b'1'})
+        paginator = s3.get_paginator('list_objects_v2')
+        pages = list(paginator.paginate(Bucket=archive.BUCKET, Prefix='a/',
+                                       PaginationConfig={'PageSize': 1}))
+        self.assertEqual(pages, [{'Contents': [{'Key': 'a/1'}]},
+                                 {'Contents': [{'Key': 'a/2'}]}])
+        self.assertEqual(list(paginator.paginate(Bucket=archive.BUCKET, Prefix='missing/')),
+                         [{'Contents': []}])
+        with self.assertRaises(AssertionError):
+            s3.get_paginator('unsupported')
+        with self.assertRaises(AssertionError):
+            list(paginator.paginate(Bucket='wrong-bucket'))
 
     def test_audio_request_identifies_archive_and_preserves_source_url(self):
         call = self.normalized()['calls'][0]

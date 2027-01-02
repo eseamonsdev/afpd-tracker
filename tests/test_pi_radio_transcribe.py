@@ -176,6 +176,14 @@ class PiTranscriptionTests(unittest.TestCase):
             pi.shared.worker(s3, root, 0, '/tmp/pi-model-test')
             self.assertEqual(len(seen), 8)
         pi.shared.report(s3, root)
+        status, _ = pi.archive.read_json(s3, root+'/status.json')
+        self.assertFalse(status['consolidation_pending'])
+        self.assertEqual(status['consolidation']['complete'], 2)
+        self.assertEqual(status['consolidation']['updated'], 2)
+        canonical, _ = pi.archive.read_json(s3, 'dcfems/2261/2026-12-24/calls.json')
+        for call in canonical['calls']:
+            self.assertTrue(call['transcript_passes_complete'])
+            self.assertEqual(set(call['transcript_passes']), set(pi.KINDS))
 
 
 if __name__ == '__main__':
