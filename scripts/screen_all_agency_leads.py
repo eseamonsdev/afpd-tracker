@@ -10,11 +10,11 @@ DATE=re.compile(r'^2026-(?:0[789]|1[012])-\d\d$')
 TERMS={
 'afpd_reference':r'\b(?:american fork|cedar hills|afpd|a\.?f\.? signal|5\s*[jg]\s*\d{1,2}|greg(?:ory)? hazard|chief (?:cameron )?paul|adamson|goodale|makai|halladay|ashlee)\b',
 'complaint_legality':r'\b(?:complain(?:t|ts|ed|ing|ant)|accountab\w*|lawsuit|su(?:e|es|ing|ed)|litigat\w*|attorney|lawyer|civil rights|constitutional|rights violation|retaliat\w*|corrupt\w*|grievance|internal affairs|misconduct|disciplin\w*|report us|film(?:ing|ed)? us|record(?:ing|ed)? us|reporter|journalist|news crew|interview|KSL|body.?cam|dash.?cam)\b',
-'stop_search_force':r'\b(?:find (?:a|the|some) reason|reason to stop|grounds to stop|reasonable suspicion|probable cause|pretext|without (?:a )?warrant|consent|warrant|search|detain|arrest|citation quota|quota|hook (?:him|her|them) up|trespass\w*|(?:taser|taze|bean.?bag|use of force|pursu(?:it|e)|pit maneuver|ram (?:him|her|them)|shoot (?:him|her|them)))\b',
-'care_disability':r'\b(?:wheel.?chair|autis\w*|disab\w*|handicap\w*|mental (?:health|illness|patient|subject)|suicid\w*|welfare check|homeless|panhandl\w*|seizure|group home|care facility|special needs|deaf|blind|ADA|service dog|dementia|overdose)\b',
+'stop_search_force':r'\b(?:find (?:a|the|some) reason|reason to stop|grounds to stop|reasonable suspicion|probable cause|PC|pretext|without (?:a )?warrant|consent|warrant|K.?9|canine|search|detain|arrest|citation quota|quota|hook (?:him|her|them) up|trespass\w*|(?:taser|taze|bean.?bag|use of force|pursu(?:it|e)|pit maneuver|ram (?:him|her|them)|shoot (?:him|her|them)))\b',
+'care_disability':r'\b(?:wheel.?chair|autis\w*|disab\w*|handicap\w*|mental (?:health|illness|patient|subject)|suicid\w*|welfare check|homeless|panhandl\w*|seizure|group home|care facility|special needs|deaf|blind|ADA|service dog|puppy|dementia|overdose)\b',
 'attitude':r'\b(?:idiot|moron|stupid|dumb|crazy|weirdo|loser|tweaker|tweaking|doper|lazy|worthless|clown|[a-z]*fuck[a-z]*|bitch|asshole|hate (?:him|her|them)|laugh at|make fun|not (?:my|our) problem|don.t care|don.t want to (?:deal|respond)|(?:not|never) going to (?:help|respond|deal)|bend over backwards|harass\w*)\b',
 'department':r'\b(?:chief|lieutenant|sergeant|supervisor|administration|command staff|policy|procedure|training|trainee|rookie|FTO|academy|certifi\w*|instructor|promotion|retir\w*|staffing|overtime|short staffed|minimum staffing|shift supervisor|body camera|ride.?along|equipment|drone|records request|GRAMA|dispatch center|CAD (?:down|crash)|VPN|flock camera|evidence\.com|signal|group chat|radio channel|radio station|encrypt\w*|switch channels|private channel|radio (?:change|issue|problem))\b',
-'public_event':r'\b(?:city council|mayor|city manager|public meeting|news (?:media|station)|protest\w*|demonstrat\w*|press conference|press release|public information|correction|wrong (?:person|car|vehicle|address)|mistak\w*|complain\w*|victim|witness)\b'
+'public_event':r'\b(?:city council|mayor|city manager|public meeting|news (?:media|station)|protest\w*|demonstrat\w*|press conference|press release|public information|correction|wrong (?:person|car|vehicle|address)|different (?:car|vehicle|person)|mistak\w*|complain\w*|victim|witness)\b'
 }
 RX={k:re.compile(v,re.I) for k,v in TERMS.items()}
 def listkeys(s3,prefix,delimiter=None):
@@ -36,10 +36,10 @@ def text_fields(c):
     out={}
     for k in ('transcript','original_transcript','final_transcript','reconciled_transcript','manual_reconciled_transcript'):
         if isinstance(c.get(k),str) and c[k].strip():out[k]=c[k]
-    for name in ('transcript_passes','passes'):
+    for name in ('transcript_passes','passes','source_passes'):
         for k,v in (c.get(name) or {}).items() if isinstance(c.get(name),dict) else []:
             t=v.get('text') if isinstance(v,dict) else v
-            if isinstance(t,str) and t.strip():out['pass_'+k]=t
+            if isinstance(t,str) and t.strip():out[name+'_'+k]=t
     return out
 def rows(d):
     if not isinstance(d,dict):return []
@@ -50,7 +50,7 @@ def rows(d):
 def identity(c):
     epoch=c.get('epoch')
     sha=c.get('sha256') or (c.get('audio_storage') or {}).get('sha256') or (c.get('audio') or {}).get('sha256')
-    cid=c.get('id') or c.get('call_id')
+    cid=c.get('id') or c.get('call_id') or c.get('_id')
     if not cid or not isinstance(epoch,(int,float)):return None
     return (str(cid),int(epoch),str(sha or ''))
 def discover(s3):
@@ -87,6 +87,10 @@ def discover(s3):
             if DATE.match(str(date)) and str(tg).isdigit() and any(text_fields(c) for c in cs):
                 pair=(date,int(tg));pairs.add(pair);project[pair].append(str(path))
         except Exception as e:errors.append({'source':str(path),'error':str(e)})
+    for path in Path('transcription-work').glob('**/*.json'):
+        m=re.search(r'transcription-work/(\d+)/(2026-\d\d-\d\d)/',str(path))
+        if m and DATE.match(m[2]):
+            pair=(m[2],int(m[1]));pairs.add(pair);project[pair].append(str(path))
     return pairs,sources,project,run_info,errors
 def scan(s3,pair,extra,project):
     date,tg=pair;base=f'dcfems/{tg}/{date}/';merged={};failures=[];n_sources=Counter();canonical_count=0
