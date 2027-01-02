@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: all-agency-lead-screen
-  cancel-in-progress: false
+  cancel-in-progress: true
 env:
   UTAH_COUNTY_R2_ENDPOINT: ${{ vars.UTAH_COUNTY_R2_ENDPOINT || vars.R2_ENDPOINT }}
   UTAH_COUNTY_R2_ACCESS_KEY_ID: ${{ secrets.UTAH_COUNTY_R2_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
@@ -27,6 +27,7 @@ jobs:
           sparse-checkout: |
             /scripts/
             /public/records/openmhz/**/calls.json
+            /transcription-work/**/*.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
